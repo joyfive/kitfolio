@@ -705,7 +705,9 @@ Tailwind CSS v4 `@theme` 블록에 아래 토큰을 등록해서 사용한다.
 - 레이아웃: 960px 기준 자동 반응형(≥좌우분할/<상하분할). 텍스트 편집기는 모바일 min 240px / max 600px (`field-sizing: content`).
 
 ### SEO
-- 페이지별 title/description/keywords + `canonical` + `hreflang`(ko-KR/en-US/x-default) + OpenGraph
+- 페이지별 title/description/keywords + `canonical` + `hreflang`(ko/en/x-default) + OpenGraph.
+  hreflang 은 언어 기준이라 페이지 메타데이터와 sitemap 이 같은 코드 `ko`·`en`·`x-default`(=KO)를 쓴다 (2026-12-02 통일, `routes.test.ts` 검사).
+  관련 도구(`relatedTools`)는 우선순위 도구가 관련 페이지 3곳 이상에서 링크를 받도록 배치한다 (`docs/plans/seo-keyword-review.md`).
 - **동적 OG 이미지**: 도구·허브 라우트별 `opengraph-image.tsx`(1200×630 PNG, 빌드 시 정적 생성).
   공통 렌더러 `app/lib/og.tsx`가 레지스트리 `og.title/subtitle` 소비.
   한글 폰트는 `app/lib/fonts/NotoSansKR-{Bold,Medium}.ttf` (리포 포함, 빌드 시 로컬 로드)

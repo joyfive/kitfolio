@@ -1078,7 +1078,7 @@ export function buildLegalVersionMetadata(slug: PolicySlug, lang: Lang, id: stri
     description: s.description,
     alternates: {
       canonical: lang === "ko" ? koUrl : enUrl,
-      languages: { "ko-KR": koUrl, "en-US": enUrl, "x-default": koUrl },
+      languages: { ko: koUrl, en: enUrl, "x-default": koUrl },
     },
     robots: { index: false, follow: true },
   };
@@ -1095,7 +1095,7 @@ export function buildLegalMetadata(slug: LegalSlug, lang: Lang): Metadata {
     description: s.description,
     alternates: {
       canonical: url,
-      languages: { "ko-KR": koUrl, "en-US": enUrl, "x-default": koUrl },
+      languages: { ko: koUrl, en: enUrl, "x-default": koUrl },
     },
     openGraph: {
       title: s.title,
@@ -1126,7 +1126,7 @@ export const TOOLS: Tool[] = [
     ready: true,
     indexable: true,
     name: { ko: "글자 수·단어 수 카운터", en: "Character Counter" },
-    relatedTools: ["json-formatter", "slack-timestamp-converter", "css-gradient"],
+    relatedTools: ["resume-builder", "open-graph-preview", "json-formatter"],
     seo: {
       ko: {
         title: "글자수 세기 | 공백 포함·제외 글자 수와 바이트 계산",
@@ -1346,7 +1346,7 @@ export const TOOLS: Tool[] = [
     ready: true,
     indexable: true,
     name: { ko: "PDF 도구", en: "PDF Tools" },
-    relatedTools: ["qr-code-generator", "qr-code-reader", "open-graph-preview"],
+    relatedTools: ["image-optimizer", "image-resizer-cropper", "qr-code-generator"],
     seo: {
       ko: {
         title: "PDF 합치기·나누기 | 병합·분할·회전·페이지 삭제",
@@ -1622,7 +1622,7 @@ export const TOOLS: Tool[] = [
     ready: true,
     indexable: true,
     name: { ko: "이미지 최적화", en: "Image Optimizer" },
-    relatedTools: ["image-resizer-cropper", "open-graph-preview", "css-gradient"],
+    relatedTools: ["image-resizer-cropper", "pdf-tools", "open-graph-preview"],
     seo: {
       ko: {
         title: "이미지 용량 줄이기 | PNG·JPG·WebP 압축·최적화",
@@ -1927,7 +1927,7 @@ export const TOOLS: Tool[] = [
     ready: true,
     indexable: true,
     name: { ko: "이미지 리사이즈·크롭", en: "Image Resizer & Cropper" },
-    relatedTools: ["image-optimizer", "open-graph-preview", "css-gradient"],
+    relatedTools: ["image-optimizer", "pdf-tools", "open-graph-preview"],
     seo: {
       ko: {
         title: "이미지 크기 조절·사진 자르기 | 픽셀·비율 리사이즈",
@@ -2472,7 +2472,7 @@ export const TOOLS: Tool[] = [
     ready: true,
     indexable: false,
     name: { ko: "포트폴리오 빌더", en: "Portfolio Builder" },
-    relatedTools: ["resume-builder", "image-optimizer", "pdf-tools"],
+    relatedTools: ["resume-builder", "image-optimizer", "image-resizer-cropper"],
     seo: {
       ko: {
         title: "포트폴리오 빌더 | 프로젝트 케이스를 가로형 PDF로",
@@ -2684,7 +2684,7 @@ export const TOOLS: Tool[] = [
     ready: true,
     indexable: true,
     name: { ko: "QR 코드 생성기", en: "QR Code Generator" },
-    relatedTools: ["qr-code-reader", "css-gradient", "open-graph-preview"],
+    relatedTools: ["qr-code-reader", "open-graph-preview", "pdf-tools"],
     seo: {
       ko: {
         title: "QR코드 만들기 | 무료 QR 코드 생성기·디자인 QR",
@@ -2923,7 +2923,7 @@ export const TOOLS: Tool[] = [
     ready: true,
     indexable: true,
     name: { ko: "QR 코드 읽기", en: "QR Code Reader" },
-    relatedTools: ["qr-code-generator", "open-graph-preview", "css-gradient"],
+    relatedTools: ["qr-code-generator", "open-graph-preview", "image-resizer-cropper"],
     seo: {
       ko: {
         title: "QR코드 읽기 | 사진·이미지로 QR 스캔하고 링크 확인",
@@ -3153,7 +3153,7 @@ export const TOOLS: Tool[] = [
     indexable: false,
     verifiedAt: KST_UTC_VERIFIED_AT,
     name: { ko: "KST UTC 변환기", en: "KST ↔ UTC Converter" },
-    relatedTools: ["slack-timestamp-converter", "json-formatter", "time-calculator"],
+    relatedTools: ["slack-timestamp-converter", "lunar-solar-converter", "json-formatter"],
     seo: {
       ko: {
         title: "KST UTC 변환기 | 한국 시간 ↔ UTC 변환 + 코드 예제",
@@ -3393,7 +3393,7 @@ export const TOOLS: Tool[] = [
     ready: true,
     indexable: true,
     name: { ko: "슬랙 타임스탬프 변환기", en: "Slack Timestamp Converter" },
-    relatedTools: ["kst-utc-converter", "slack-message-builder", "json-formatter"],
+    relatedTools: ["kst-utc-converter", "slack-message-builder", "lunar-solar-converter"],
     seo: {
       ko: {
         title: "타임스탬프 변환기 | Unix 시간 ↔ 날짜·슬랙 date 구문",
@@ -3809,7 +3809,7 @@ export const TOOLS: Tool[] = [
     ready: true,
     indexable: true,
     name: { ko: "시간 단위 변환기", en: "Time Converter" },
-    relatedTools: ["time-calculator", "flex-work-calculator", "slack-timestamp-converter"],
+    relatedTools: ["time-calculator", "flex-work-calculator", "lunar-solar-converter"],
     seo: {
       ko: {
         title: "시간 단위 변환기 | 분·시간·일·주 환산 계산",
@@ -4005,7 +4005,7 @@ export const TOOLS: Tool[] = [
     ready: true,
     indexable: true,
     name: { ko: "음력 양력 변환기", en: "Lunar-Solar Converter" },
-    relatedTools: ["slack-timestamp-converter", "time-calculator", "flex-work-calculator"],
+    relatedTools: ["kst-utc-converter", "time-calculator", "time-converter"],
     seo: {
       ko: {
         title: "음력 양력 변환기 | 음력 생일 양력 날짜 확인",
@@ -4249,7 +4249,7 @@ export const TOOLS: Tool[] = [
     ready: true,
     indexable: true,
     name: { ko: "유연근무 잔여시간 계산기", en: "Flex Work Calculator" },
-    relatedTools: ["time-calculator", "time-converter", "salary-calculator"],
+    relatedTools: ["time-calculator", "annual-leave-calculator", "salary-calculator"],
     seo: {
       ko: {
         title: "유연근무 계산기 | 남은 근무시간·하루 평균 필요시간",
@@ -4780,11 +4780,7 @@ export const TOOLS: Tool[] = [
     indexable: true,
     verifiedAt: POLICY_VERIFIED_AT,
     name: { ko: "연봉 실수령액 계산기", en: "Salary Net Pay Calculator" },
-    relatedTools: [
-      "growth-rate-calculator",
-      "time-converter",
-      "flex-work-calculator",
-    ],
+    relatedTools: ["freelancer-tax-calculator", "income-tax-calculator", "severance-pay-calculator"],
     seo: {
       ko: {
         title: "연봉 실수령액 계산기 2026 | 월급 세후 실수령액·공제 내역",
@@ -5391,7 +5387,7 @@ export const TOOLS: Tool[] = [
     indexable: false,
     verifiedAt: FREELANCER_VERIFIED_AT,
     name: { ko: "프리랜서 3.3% 계산기", en: "Korea Freelancer Tax Calculator (3.3%)" },
-    relatedTools: ["income-tax-calculator", "vat-calculator", "salary-calculator"],
+    relatedTools: ["income-tax-calculator", "vat-calculator", "unemployment-benefit-calculator"],
     seo: {
       ko: {
         title: "프리랜서 3.3% 계산기 | 실수령액·역산·8.8% 기타소득",
@@ -5673,7 +5669,7 @@ export const TOOLS: Tool[] = [
     indexable: false,
     verifiedAt: INCOMETAX_VERIFIED_AT,
     name: { ko: "종합소득세 계산기", en: "Korea Income Tax Calculator for Freelancers" },
-    relatedTools: ["freelancer-tax-calculator", "salary-calculator", "severance-pay-calculator"],
+    relatedTools: ["freelancer-tax-calculator", "vat-calculator", "salary-calculator"],
     seo: {
       ko: {
         title: "종합소득세 계산기 | 프리랜서 3.3% 환급·추가 납부 예상",
@@ -5942,7 +5938,7 @@ export const TOOLS: Tool[] = [
     indexable: false,
     verifiedAt: VAT_VERIFIED_AT,
     name: { ko: "부가세 계산기", en: "Korea VAT Calculator" },
-    relatedTools: ["freelancer-tax-calculator", "salary-calculator", "ad-metrics-calculator"],
+    relatedTools: ["freelancer-tax-calculator", "income-tax-calculator", "ad-metrics-calculator"],
     seo: {
       ko: {
         title: "부가세 계산기 | 부가세 포함·별도 역산 · 간이과세 납부세액",
@@ -6567,7 +6563,7 @@ export const TOOLS: Tool[] = [
     ready: true,
     indexable: true,
     name: { ko: "광고 지표 계산기", en: "Ad Metrics Calculator" },
-    relatedTools: ["ad-budget-pacing-calculator", "funnel-conversion-calculator", "growth-rate-calculator"],
+    relatedTools: ["ad-budget-pacing-calculator", "funnel-conversion-calculator", "vat-calculator"],
     seo: {
       ko: {
         title: "ROAS 계산기 | 광고 지표 CPA·CPC·CPM·CTR 계산·역산",
@@ -9317,7 +9313,7 @@ export const TOOLS: Tool[] = [
     name: { ko: "HTML 접근성 검사기", en: "HTML Accessibility Checker" },
     // 정적 HTML 검사가 판정하지 못하는 두 영역(렌더링된 색상 대비 · 색상 의존)을
     // 그대로 이어받는 도구만 연결한다. 관련성이 약한 개발 도구를 채워 넣지 않는다.
-    relatedTools: ["color-contrast-checker", "color-blindness-simulator"],
+    relatedTools: ["color-contrast-checker", "color-blindness-simulator", "accessibility-checklist"],
     seo: {
       ko: {
         title: "HTML 접근성 검사기 | 헤딩·alt·label 구조 점검",
@@ -9755,7 +9751,7 @@ export const TOOLS: Tool[] = [
     verifiedAt: "2026-09-11",
     name: { ko: "명도대비 검사기", en: "Color Contrast Checker" },
     // 색각이상 시뮬레이터가 가장 직접적인 후속 작업이라 open-graph-preview 를 대체한다.
-    relatedTools: ["color-blindness-simulator", "tailwind-palette-generator", "css-gradient"],
+    relatedTools: ["color-blindness-simulator", "accessibility-checklist", "tailwind-palette-generator"],
     seo: {
       ko: {
         title: "명도대비 검사기 | WCAG 색상 대비·팔레트 점검",
@@ -11479,7 +11475,7 @@ export function buildToolMetadata(slug: string, lang: Lang): Metadata {
     // 콘텐츠가 덜 갖춰진 새 도구를 추가할 때도 안전장치로 계속 쓴다.
     alternates: {
       canonical: url,
-      languages: { "ko-KR": koUrl, "en-US": enUrl, "x-default": koUrl },
+      languages: { ko: koUrl, en: enUrl, "x-default": koUrl },
     },
     openGraph: {
       title: `${t.og?.[lang].title ?? s.title!} | Kitfolio`,
@@ -11504,7 +11500,7 @@ export function buildHubMetadata(lang: Lang): Metadata {
     keywords: s.keywords,
     alternates: {
       canonical: url,
-      languages: { "ko-KR": koUrl, "en-US": enUrl, "x-default": koUrl },
+      languages: { ko: koUrl, en: enUrl, "x-default": koUrl },
     },
     openGraph: {
       title: s.title,

@@ -14,7 +14,7 @@ import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { CATEGORIES, LEGAL_SLUGS, SITE, TOOLS, categoryOf, hubJsonLd, publishedTools, toolDefinition, toolJsonLd } from "../content.ts";
+import { CATEGORIES, LEGAL_SLUGS, SITE, TOOLS, buildHubMetadata, buildToolMetadata, categoryOf, hubJsonLd, publishedTools, toolDefinition, toolJsonLd } from "../content.ts";
 import { toolGuideContext } from "../tool-guide-context.ts";
 import sitemap from "../../sitemap.ts";
 
@@ -108,6 +108,20 @@ describe("자동 노출: 허브 · sitemap · ItemList", () => {
     for (const t of published) {
       assert.ok(urls.has(`${SITE.url}/${t.slug}`), `sitemap: /${t.slug}`);
       assert.ok(urls.has(`${SITE.url}/en/${t.slug}`), `sitemap: /en/${t.slug}`);
+    }
+  });
+
+  test("hreflang 은 메타데이터와 sitemap 이 같은 코드(ko · en + x-default)를 쓴다", () => {
+    const expected = ["en", "ko", "x-default"];
+    for (const lang of ["ko", "en"] as const) {
+      assert.deepEqual(Object.keys(buildHubMetadata(lang).alternates?.languages ?? {}).sort(), expected, `hub/${lang}`);
+      for (const t of published)
+        assert.deepEqual(Object.keys(buildToolMetadata(t.slug, lang).alternates?.languages ?? {}).sort(), expected, `${t.slug}/${lang}`);
+    }
+    for (const e of sitemap()) {
+      const keys = Object.keys(e.alternates?.languages ?? {});
+      assert.ok(keys.includes("x-default"), `sitemap x-default 누락: ${e.url}`);
+      assert.ok(keys.every((k) => ["ko", "en", "x-default"].includes(k)), `sitemap hreflang 코드: ${e.url} ${keys}`);
     }
   });
 

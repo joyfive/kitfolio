@@ -18,7 +18,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const p of paths) {
     const koUrl = SITE.url + localizedHref("ko", p);
     const enUrl = SITE.url + localizedHref("en", p);
-    const languages = { ko: koUrl, en: enUrl };
+    // hreflang: 페이지 메타데이터와 같은 코드 (ko · en + x-default = KO)
+    const languages = { ko: koUrl, en: enUrl, "x-default": koUrl };
     for (const url of [koUrl, enUrl]) {
       entries.push({
         url,
@@ -44,7 +45,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const languages: Record<string, string> = {};
     if (inKo) languages.ko = SITE.url + localizedHref("ko", p);
     if (inEn) languages.en = SITE.url + localizedHref("en", p);
-    for (const url of Object.values(languages)) {
+    languages["x-default"] = languages.ko ?? languages.en;
+    for (const url of [languages.ko, languages.en].filter((u): u is string => !!u)) {
       entries.push({ url, changeFrequency: "weekly", priority: 0.7, alternates: { languages } });
     }
   }
