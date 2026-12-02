@@ -1,14 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { categoryHref, categoryOf, getTool, toolNames } from "../lib/content";
+import { categoryHref, categoryOf, getTool, toolDefinition, toolNames } from "../lib/content";
 import { useLang } from "../lib/i18n";
 
-/** 작업을 시작하는 데 필요한 제목과 짧은 소개. */
+/** 작업을 시작하는 데 필요한 제목과 정의 문장.
+ *  정의 문장은 레지스트리 `content.aeo.what` 의 첫 문장이며 JSON-LD description 과 출처가 같다 (AEO).
+ *  짧은 카드 문구(`card`)는 허브 카드·관련 도구에서만 쓴다. */
 export default function PageHead({ slug, toolAnchor = true }: { slug: string; toolAnchor?: boolean }) {
   const { lang } = useLang();
   const c = getTool(slug);
-  const copy = c.content[lang];
   const cat = categoryOf(c.category);
   const names = toolNames(c, lang);
 
@@ -27,7 +28,7 @@ export default function PageHead({ slug, toolAnchor = true }: { slug: string; to
         )}
       </span>
       <h1>{names.main}</h1>
-      <p className="ph-lead">{copy.card}</p>
+      <p className="ph-lead">{toolDefinition(c, lang, false)}</p>
       {toolAnchor && <a className="kf-support-link" href="#guide">{lang === "ko" ? "사용 가이드" : "How to use this tool"} ↓</a>}
     </div>
   );

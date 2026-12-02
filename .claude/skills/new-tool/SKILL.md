@@ -23,7 +23,7 @@ Each tool must include:
 - ko **and** en content (both locales mandatory)
 - metadata (title / description / keywords)
 - Tool → Guide → FAQ → Background in each locale. The guide needs a real use case, a guide figure (redrawn work area + numbered markers + matching notes, written with `/tool-guide`), 2-4 actionable steps and at least one worked input-to-result example. Background explains how to interpret the result, including relevant limits and sources.
-- FAQ for real blockers and exceptions, generally 4-6 questions. The editorial `aeo` fields support the indexable-tool check. See `docs/ai/CONTENT_POLICY.md` for what appears on the page.
+- FAQ for real blockers and exceptions, generally 4-6 questions. `aeo.what` is the definition sentence shown under the h1 and used in JSON-LD; the other `aeo` fields support the indexable-tool check. See `docs/ai/CONTENT_POLICY.md` for what appears on the page.
 - Related tools
 - OG metadata (unique per tool)
 - JSON-LD (WebApplication + FAQPage)

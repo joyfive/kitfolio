@@ -337,6 +337,18 @@ export function toolNames(t: Pick<Tool, "name">, lang: Lang) {
   return { main: t.name[lang], sub: t.name[sub], subLang: sub };
 }
 
+/** 정의 문장 ("○○는 ~하는 도구입니다"): 레지스트리 `content.aeo.what` 이 단일 출처.
+ *  AEO 규칙상 본문과 구조화 데이터 양쪽에 같은 문장을 쓴다 (PageHead · toolJsonLd).
+ *  full=false 이면 첫 문장만 돌려준다: 상세 상단에는 한 문장만 둔다. aeo 가 없으면 card 로 대신한다. */
+export function toolDefinition(t: Pick<Tool, "content">, lang: Lang, full = true): string {
+  const copy = t.content[lang];
+  const what = copy.aeo?.what?.trim();
+  if (!what) return copy.card;
+  if (full) return what;
+  const first = what.match(/^.+?[.!?](?=\s|$)/);
+  return first ? first[0] : what;
+}
+
 /** 허브 분류 필터 링크: 경로가 아니라 쿼리스트링 (플랫 URL 원칙) */
 export function categoryHref(lang: Lang, id: CategoryId) {
   return localizedHref(lang, "/") + "?cat=" + id;
@@ -11505,28 +11517,44 @@ export function buildHubMetadata(lang: Lang): Metadata {
   };
 }
 
-/** 도구 페이지 JSON-LD: WebApplication (+ FAQ가 있으면 FAQPage 포함 배열) */
+/** 도구 페이지 JSON-LD: WebApplication + BreadcrumbList (+ FAQ가 있으면 FAQPage).
+ *  - name: 도구명(h1 과 같은 값), description: 정의 문장(화면 상단과 같은 출처)
+ *  - dateModified: 외부 기준을 검증한 날짜(verifiedAt)가 있는 도구만. 근거 없는 날짜는 넣지 않는다.
+ *  - image: 라우트별 opengraph-image (빌드 시 정적 생성되는 1200×630 PNG) */
 export function toolJsonLd(slug: string, lang: Lang) {
   const t = getTool(slug);
   const url = SITE.url + localizedHref(lang, "/" + t.slug);
+  const cat = categoryOf(t.category);
   const app = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: t.seo[lang].title!,
+    name: t.name[lang],
     url,
-    description: t.seo[lang].description!,
-    applicationCategory: categoryOf(t.category).appCategory,
+    description: toolDefinition(t, lang),
+    image: url + "/opengraph-image",
+    applicationCategory: cat.appCategory,
     operatingSystem: "Any (web browser)",
     browserRequirements: "Requires JavaScript",
     inLanguage: lang === "ko" ? "ko-KR" : "en-US",
     isAccessibleForFree: true,
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    offers: { "@type": "Offer", price: "0", priceCurrency: lang === "ko" ? "KRW" : "USD" },
+    ...(t.verifiedAt ? { dateModified: t.verifiedAt } : {}),
     publisher: PUBLISHER_JSONLD,
   };
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE.name, item: SITE.url + localizedHref(lang, "/") },
+      { "@type": "ListItem", position: 2, name: cat.label[lang], item: SITE.url + categoryHref(lang, t.category) },
+      { "@type": "ListItem", position: 3, name: t.name[lang], item: url },
+    ],
+  };
   const qa = t.faq?.[lang] ?? [];
-  if (qa.length === 0) return app;
+  if (qa.length === 0) return [app, breadcrumb];
   return [
     app,
+    breadcrumb,
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -11559,7 +11587,7 @@ export function hubJsonLd(lang: Lang) {
       itemListElement: publishedTools().map((t, i) => ({
         "@type": "ListItem",
         position: i + 1,
-        name: t.seo[lang].title!,
+        name: t.name[lang],
         url: SITE.url + localizedHref(lang, "/" + t.slug),
       })),
     },

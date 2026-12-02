@@ -3,7 +3,7 @@
 
    도구 하나는 독립 URL 페이지 하나(`/<slug>` · `/en/<slug>`)이고, 레지스트리 항목 하나다.
    레지스트리에 ready 로 넣으면 허브 카드 · sitemap · 허브 ItemList · 메타데이터 ·
-   WebApplication/FAQPage JSON-LD 가 자동으로 따라온다 (publishedTools · buildToolMetadata ·
+   WebApplication/BreadcrumbList/FAQPage JSON-LD 가 자동으로 따라온다 (publishedTools · buildToolMetadata ·
    toolJsonLd). 이 테스트는 그 연결이 끊긴 경우를 잡는다:
    - 레지스트리에 없는 도구 페이지 (카드·sitemap·SEO 에서 빠진다)
    - 페이지가 없는 공개 도구 (카드가 404 로 간다)
@@ -14,7 +14,7 @@ import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { CATEGORIES, LEGAL_SLUGS, SITE, TOOLS, hubJsonLd, publishedTools, toolJsonLd } from "../content.ts";
+import { CATEGORIES, LEGAL_SLUGS, SITE, TOOLS, categoryOf, hubJsonLd, publishedTools, toolDefinition, toolJsonLd } from "../content.ts";
 import { toolGuideContext } from "../tool-guide-context.ts";
 import sitemap from "../../sitemap.ts";
 
@@ -113,8 +113,10 @@ describe("자동 노출: 허브 · sitemap · ItemList", () => {
 
   test("허브 ItemList 는 공개 도구 전체와 같다", () => {
     for (const lang of ["ko", "en"] as const) {
-      const list = (hubJsonLd(lang)[1] as { itemListElement: unknown[] }).itemListElement;
+      const list = (hubJsonLd(lang)[1] as { itemListElement: { name: string }[] }).itemListElement;
       assert.equal(list.length, published.length);
+      // 이름은 검색 제목이 아니라 도구명 (h1 · 허브 카드와 같은 값)
+      assert.deepEqual(list.map((item) => item.name), published.map((t) => t.name[lang]));
     }
   });
 
@@ -124,4 +126,40 @@ describe("자동 노출: 허브 · sitemap · ItemList", () => {
     for (let i = 1; i < seq.length; i++)
       assert.ok(seq[i] >= seq[i - 1], `${TOOLS[i].slug}: ${TOOLS[i - 1].slug} 뒤에 올 수 없음`);
   });
+});
+
+describe("정의 문장 · 도구 JSON-LD (AEO)", () => {
+  type Entry = Record<string, unknown> & { "@type": string };
+  for (const t of publishedTools()) {
+    test(`${t.slug}: 정의 문장과 WebApplication · BreadcrumbList`, () => {
+      for (const lang of ["ko", "en"] as const) {
+        const what = t.content[lang].aeo?.what?.trim();
+        // 상세 상단(PageHead)과 JSON-LD description 이 같은 정의 문장을 쓴다: 공개 도구는 양 언어 모두 필수
+        assert.ok(what, `${t.slug}/${lang}: content.aeo.what 정의 문장 누락`);
+        const lead = toolDefinition(t, lang, false);
+        assert.ok(what.startsWith(lead) && /[.!?]$/.test(lead), `${t.slug}/${lang}: 상단 정의 문장은 aeo.what 의 첫 문장`);
+
+        const url = SITE.url + (lang === "ko" ? "" : "/en") + "/" + t.slug;
+        const entries = toolJsonLd(t.slug, lang) as Entry[];
+        const app = entries.find((e) => e["@type"] === "WebApplication")!;
+        assert.equal(app.name, t.name[lang], `${t.slug}/${lang}: name 은 도구명`);
+        assert.equal(app.description, what, `${t.slug}/${lang}: description 은 정의 문장`);
+        assert.equal(app.url, url);
+        assert.equal(app.image, url + "/opengraph-image");
+        assert.deepEqual(app.offers, { "@type": "Offer", price: "0", priceCurrency: lang === "ko" ? "KRW" : "USD" });
+        assert.equal(app.dateModified, t.verifiedAt, `${t.slug}/${lang}: dateModified 는 verifiedAt 이 있을 때만`);
+
+        const crumb = entries.find((e) => e["@type"] === "BreadcrumbList") as unknown as { itemListElement: { position: number; name: string; item: string }[] };
+        assert.ok(crumb, `${t.slug}/${lang}: BreadcrumbList 누락`);
+        assert.deepEqual(
+          crumb.itemListElement.map(({ position, name, item }) => [position, name, item]),
+          [
+            [1, SITE.name, SITE.url + (lang === "ko" ? "/" : "/en")],
+            [2, categoryOf(t.category).label[lang], SITE.url + (lang === "ko" ? "/" : "/en") + "?cat=" + t.category],
+            [3, t.name[lang], url],
+          ],
+        );
+      }
+    });
+  }
 });
