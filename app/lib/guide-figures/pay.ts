@@ -83,8 +83,8 @@ export const PAY_FIGURES: GuideFigureMap = {
       notes: [
         { title: "소득 구분", body: "계속 반복하는 외주는 보통 사업소득 3.3%, 일회성 강연·원고료는 기타소득 8.8%입니다. 지급처가 신고하는 구분에 맞추세요." },
         { title: "계산 방향", body: "지급액에서 받을 돈을 보려면 지급액 → 실수령액, 받고 싶은 금액에서 청구액을 정하려면 실수령액 → 지급액을 고르세요." },
-        { title: "금액", body: "세전 지급액이나 목표 실수령액을 넣습니다. 빠른 입력 버튼으로 자주 쓰는 금액을 바로 넣을 수 있습니다." },
-        { title: "세액과 실수령액", body: "소득세와 지방소득세는 각각 10원 미만을 버립니다. 역산에서는 10원 절사까지 반영한 최소 지급액을 알려줍니다." },
+        { title: "금액", body: "세전 지급액이나 받고 싶은 실수령액을 넣습니다. 빠른 입력 버튼으로 자주 쓰는 금액을 넣을 수 있고, 입력한 금액은 이 기기 밖으로 나가지 않고 저장되지도 않습니다." },
+        { title: "세액과 실수령액", body: "소득세와 지방소득세는 각각 10원 미만을 버립니다. 실수령액 → 지급액에서는 이 절사까지 반영한 필요한 최소 지급액을 보여 줍니다." },
       ],
     },
     en: {
@@ -99,7 +99,7 @@ export const PAY_FIGURES: GuideFigureMap = {
       notes: [
         { title: "Income type", body: "Recurring freelance work is usually business income at 3.3%, and a one-off talk or article is other income at 8.8%. Match what the payer reports." },
         { title: "Direction", body: "Choose Fee → net pay to see what you receive, or Net pay → fee to work out what to invoice for a target amount." },
-        { title: "Amount", body: "Enter the gross fee or the net amount you want. Quick amount buttons fill in common values." },
+        { title: "Amount", body: "Enter the gross fee or the net pay you want. Quick amount buttons fill in common values, and the amounts you enter stay on this device and are not saved." },
         { title: "Tax and net pay", body: "Income tax and local income tax each drop anything under 10 won. The reverse direction gives the smallest fee that reaches your target after that rounding." },
       ],
     },
