@@ -11,7 +11,7 @@ export const TOOL_GUIDE_CONTEXT = {
   "slack-timestamp-converter": ["슬랙 메시지에서 보는 사람의 시간대로 약속 시각을 보여주려면 이벤트 시각을 슬랙 날짜 형식으로 바꾸세요.", "Convert an event time to Slack's date syntax to display it in each reader's time zone."],
   "time-calculator": ["여러 작업의 소요 시간을 더하고 중간 휴식 시간을 빼야 할 때, 각 시간을 별도 줄에 입력하세요.", "Enter each work interval on a separate row to add work time and subtract breaks."],
   "time-converter": ["소요 시간을 다른 단위로 보고할 때 사용합니다. 근무일이 포함되면 하루를 몇 시간으로 계산하는지 먼저 확인하세요.", "Use this to report a duration in a different unit. Check the hours-per-day setting when converting workdays."],
-  "lunar-solar-converter": ["음력 생일이나 기념일을 달력에 넣으려면 해당 연도를 기준으로 변환하고 윤달 여부를 확인하세요.", "Convert a lunar birthday or anniversary for the intended year and check whether it falls in a leap month."],
+  "lunar-solar-converter": ["부모님 음력 생신이나 제사 날짜를 올해 달력에 옮길 때는 연도에 태어난 해가 아니라 확인할 해를 넣고, 그해 그 달에 윤달이 있는지 함께 보세요.", "When putting a lunar birthday or memorial day on this year's calendar, enter the year you want to check rather than the birth year, and see whether that month has a leap month that year."],
   "flex-work-calculator": ["월말까지 필요한 근무 시간을 알고 싶다면 해당 월과 지금까지 실제로 일한 시간부터 확인하세요.", "To plan the rest of the month, start with the month you want to review and the hours you have already worked."],
   "annual-leave-calculator": ["휴가를 잡거나 퇴사 전 잔여 연차를 확인할 때, 회사가 적용하는 산정 기준과 조회 날짜를 먼저 고르세요.", "Before booking leave or checking the balance before departure, choose the accrual basis your workplace uses and the date to check."],
   "salary-calculator": ["입사 제안을 비교할 때는 세전 금액을 같은 기준으로 입력하고, 매달 실제로 받을 예상 금액을 나란히 비교하세요.", "When comparing job offers, enter the gross amounts on the same basis and compare the estimated monthly take-home pay."],
