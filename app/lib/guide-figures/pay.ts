@@ -150,9 +150,9 @@ export const PAY_FIGURES: GuideFigureMap = {
       ],
       notes: [
         { title: "과세 유형", body: "견적·영수증 금액 계산은 일반과세 탭을, 간이과세자의 신고 세액과 납부 면제 여부는 간이과세 탭을 쓰세요." },
-        { title: "계산 방향", body: "부가세 별도 금액에 10%를 더하려면 공급가액 → 합계, 부가세 포함 금액을 나누려면 합계 → 공급가액을 고르세요." },
-        { title: "금액", body: "가진 금액이 부가세 포함인지 먼저 확인하고 넣으세요. 부가세 1원 미만은 절사·반올림·올림 중 고를 수 있습니다." },
-        { title: "결과", body: "공급가액·부가세·합계를 확인합니다. 역산에서는 영수증 방식과 세금계산서 방식을 함께 보여줘 1원 차이가 왜 나는지 설명합니다." },
+        { title: "계산 방향", body: "부가세 별도 금액에 10%를 더하려면 공급가액 → 합계, 부가세 포함 금액을 나누려면 합계 → 공급가액을 고르세요. 간이과세 탭에서는 이 자리에서 업종을 고릅니다." },
+        { title: "금액", body: "가진 금액이 부가세 포함인지 먼저 확인하고 넣으세요. 부가세 1원 미만은 절사·반올림·올림 중 고를 수 있고, 입력한 금액은 이 기기 밖으로 나가지 않고 저장되지도 않습니다." },
+        { title: "결과", body: "공급가액·부가세·합계를 확인합니다. 합계 → 공급가액에서는 영수증 방식과 세금계산서 방식을 나란히 보여 주고 1원 차이가 나는 이유를 함께 적습니다." },
       ],
     },
     en: {
@@ -166,8 +166,8 @@ export const PAY_FIGURES: GuideFigureMap = {
       ],
       notes: [
         { title: "Taxpayer type", body: "Use the general tab for quotes and receipts, and the simplified tab for a simplified taxpayer's VAT and whether payment is exempt." },
-        { title: "Direction", body: "Choose Supply value → total to add 10% VAT, or Total → supply value to split an amount that already includes VAT." },
-        { title: "Amount", body: "Check whether your amount includes VAT before entering it. You can choose to round down, round or round up VAT under 1 won." },
+        { title: "Direction", body: "Choose Supply value → total to add 10% VAT, or Total → supply value to split an amount that already includes VAT. On the simplified tab you choose the business type here instead." },
+        { title: "Amount", body: "Check whether your amount includes VAT before entering it. You can round down, round or round up VAT under 1 won, and the amounts you enter stay on this device and are not saved." },
         { title: "Result", body: "Check the supply value, VAT and total. Working back from a total shows both the receipt and tax invoice methods to explain any 1 won difference." },
       ],
     },

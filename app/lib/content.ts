@@ -5959,8 +5959,26 @@ export const TOOLS: Tool[] = [
     category: "pay-tax",
     actions: ["calculate"],
     searchTerms: {
-      ko: ["공급가액 역산", "부가세 포함 금액", "간이과세 납부세액"],
-      en: ["price before VAT", "VAT inclusive total", "simplified taxpayer VAT"],
+      ko: [
+        "부가세 역산",
+        "부가세 계산기 10%",
+        "부가세 1.1 계산",
+        "공급가액 계산",
+        "공급가액 역산",
+        "부가세 포함 금액",
+        "부가세 별도 금액",
+        "간이과세자 부가세 계산",
+        "간이과세 납부세액",
+        "간이과세 납부 면제",
+      ],
+      en: [
+        "reverse VAT",
+        "price before VAT",
+        "VAT inclusive total",
+        "add 10% VAT",
+        "simplified taxpayer VAT",
+        "VAT exemption 48 million won",
+      ],
     },
     scope: { ko: "대한민국 부가가치세법 · 2026년 기준", en: "South Korea · VAT Act · 2026" },
     ico: "VAT",
@@ -5971,15 +5989,18 @@ export const TOOLS: Tool[] = [
     relatedTools: ["freelancer-tax-calculator", "income-tax-calculator", "ad-metrics-calculator"],
     seo: {
       ko: {
-        title: "부가세 계산기 | 부가세 포함·별도 역산 · 간이과세 납부세액",
+        title: "부가세 계산기 | 부가세 역산·간이과세자 납부세액까지",
         description:
-          "공급가액을 넣으면 부가세 10%와 합계를, 부가세 포함 합계를 넣으면 공급가액을 역산합니다. 영수증 방식과 세금계산서 방식에서 1원이 달라지는 이유까지 보여주고, 간이과세자는 업종별 부가가치율·매입공제·카드 발행세액공제·납부 면제 기준으로 실제 낼 부가세를 계산합니다. 모든 계산은 브라우저 안에서만 이루어집니다.",
+          "부가세 포함 금액에서 공급가액을 역산하거나 공급가액에 부가세 10%를 더합니다. 영수증과 세금계산서에서 공급가액이 1원 달라지는 경우까지 보여 주고, 간이과세자는 업종과 매출·매입으로 낼 부가세와 납부 면제 여부를 계산합니다. 입력한 금액은 저장하지 않습니다.",
         keywords: [
           "부가세 계산기",
+          "부가세 계산기 10%",
           "부가세 계산",
+          "부가세 1.1 계산",
           "부가세 포함 금액 계산",
           "부가세 별도 계산",
           "부가세 역산",
+          "부가세 역산 계산기",
           "공급가액 계산",
           "간이과세자 부가세 계산",
           "간이과세 납부면제",
@@ -5987,9 +6008,9 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        title: "Korea VAT Calculator | VAT Included, Excluded and Simplified",
+        title: "Korea VAT Calculator | Reverse VAT and Simplified Taxpayer Tax",
         description:
-          "Enter a supply value to get 10% Korean VAT and the total, or enter a VAT-inclusive total to work back to the supply value, including why receipts and tax invoices can differ by 1 won. Simplified taxpayers get the VAT they actually owe from the value-added ratio, purchase and card credits and the payment exemption. Everything runs in your browser.",
+          "Add Korea's 10% VAT to a supply value or reverse a VAT-inclusive total, with 1 won gaps explained. Simplified taxpayers see the VAT due and if it is exempt.",
         keywords: [
           "korea vat calculator",
           "korean vat 10% calculator",
@@ -6002,26 +6023,27 @@ export const TOOLS: Tool[] = [
     },
     content: {
       ko: {
-        card: "공급가액과 부가세 포함 합계를 서로 계산하고, 간이과세자의 업종별 납부세액과 납부 면제 여부를 계산.",
+        card: "공급가액에 부가세를 더하거나 합계에서 공급가액을 역산하고, 간이과세자가 낼 부가세와 납부 면제 여부를 계산합니다.",
         description:
-          "공급가액을 넣으면 부가세 10%와 합계를, 부가세 포함 합계를 넣으면 공급가액을 역산합니다. 영수증 방식과 세금계산서 방식에서 1원이 달라지는 이유까지 보여주고, 간이과세자는 업종별 부가가치율·매입공제·카드 발행세액공제·납부 면제 기준으로 실제 낼 부가세를 계산합니다. 모든 계산은 브라우저 안에서만 이루어집니다.",
+          "부가세 포함 금액에서 공급가액을 역산하거나 공급가액에 부가세 10%를 더합니다. 영수증과 세금계산서에서 공급가액이 1원 달라지는 경우까지 보여 주고, 간이과세자는 업종과 매출·매입으로 낼 부가세와 납부 면제 여부를 계산합니다. 입력한 금액은 저장하지 않습니다.",
         howItWorks: [
-          "일반과세 또는 간이과세 탭 선택",
-          "공급가액·합계금액, 또는 업종과 연 매출·매입 입력",
-          "부가세와 합계(또는 공급가액), 간이과세 납부세액과 면제 여부 확인",
+          "과세 유형 선택: 일반과세 또는 간이과세",
+          "계산 방향 선택: 공급가액 → 합계 또는 합계 → 공급가액 (간이과세는 업종 선택)",
+          "금액 입력: 공급가액이나 합계, 간이과세는 1년 매출과 매입",
+          "결과 확인: 공급가액·부가세·합계, 간이과세는 납부할 부가세와 면제 여부",
         ],
         aeo: {
-          what: "부가세 계산기는 공급가액과 부가세 포함 합계금액을 서로 바꿔 계산하고, 간이과세자라면 업종별 부가가치율로 실제 납부할 부가가치세와 납부 면제 여부를 계산하는 도구입니다.",
-          who: "견적서와 세금계산서를 쓰는 1인 사업자와 사업자등록한 프리랜서, 카드 영수증의 공급가액을 확인하는 실무 담당자, 그리고 부가세 신고 전에 납부액을 미리 알고 싶은 간이과세자를 위한 도구입니다.",
+          what: "부가세 계산기는 공급가액과 부가세 포함 합계를 서로 계산하고, 간이과세자가 낼 부가세와 납부 면제 여부를 구하는 도구입니다. 합계에서 공급가액을 거꾸로 구할 때는 영수증 방식과 세금계산서 방식의 결과를 나란히 보여 주고, 간이과세는 업종별 부가가치율·매입공제·카드 발행세액공제를 반영합니다.",
+          who: "견적서와 세금계산서를 쓰는 1인 사업자와 사업자등록한 프리랜서, 카드 영수증의 공급가액을 확인하는 실무 담당자, 신고 전에 낼 세액을 미리 보려는 간이과세자가 씁니다.",
           how: "일반과세는 공급가액에 세율 10%를 곱해 부가세를 구하고, 합계에서는 100/110을 곱해 공급가액을 역산합니다. 간이과세는 공급대가에 업종별 부가가치율과 10%를 곱한 뒤 매입공제 0.5%와 카드 발행세액공제를 빼고, 연 매출이 4,800만 원 미만이면 납부 면제로 표시합니다.",
-          why: "합계를 1.1로 나눈 값은 반올림 방식과 계산 순서에 따라 1원씩 달라지고, 간이과세자의 부가세는 매출의 10%가 아니라 1.5~4% 수준이라 단순 계산과 크게 다릅니다. 견적·세금계산서 금액과 신고 전 납부액을 몇 초 만에 확인할 수 있습니다.",
+          why: "합계 99,999원의 공급가액은 영수증 방식이면 90,908원, 세금계산서 방식이면 90,909원으로 1원 어긋납니다. 간이과세자는 공제 전 기준으로 매출의 1.5~4%를 내므로, 매출 6,000만 원·매입 2,200만 원인 정보통신업이라면 169만 원입니다. 견적서를 보내거나 신고하기 전에 두 숫자를 맞춰 볼 수 있습니다.",
         },
         guide: [
           {
             heading: "부가세 포함과 별도는 어떻게 다른가요",
             body: [
               "부가가치세의 과세표준은 공급가액이고, 공급가액에는 부가가치세가 포함되지 않습니다(부가가치세법 제29조). 세율은 10%이므로(제30조) 공급가액 100만 원짜리 거래의 부가세는 10만 원, 받는 돈의 합계는 110만 원입니다. 견적서의 '부가세 별도 100만 원'은 실제로 110만 원을 받는다는 뜻입니다.",
-              "'부가세 포함 100만 원'은 합계가 100만 원이라는 뜻이라 공급가액은 909,091원, 부가세는 90,909원입니다. 같은 100만 원이라도 별도인지 포함인지에 따라 받는 금액이 9만 원 넘게 달라지므로, 견적과 계약서에는 어느 쪽인지 반드시 적어 두는 편이 안전합니다.",
+              "'부가세 포함 100만 원'은 합계가 100만 원이라는 뜻이라 공급가액은 909,091원, 부가세는 90,909원입니다. 같은 100만 원이라도 별도인지 포함인지에 따라 받는 금액이 9만 원 넘게 달라집니다. 견적서와 계약서에는 '부가세 별도'나 '부가세 포함'을 함께 적어 두세요.",
               "간이과세자에게는 '공급대가'라는 말이 자주 나옵니다. 공급대가는 부가세를 포함한 금액으로, 간이과세자의 과세표준과 각종 기준 금액(1억 400만 원·4,800만 원)은 모두 공급대가 기준입니다.",
             ],
           },
@@ -6037,9 +6059,9 @@ export const TOOLS: Tool[] = [
           {
             heading: "간이과세자는 부가세를 어떻게 계산하나요",
             body: [
-              "간이과세자의 납부세액은 공급대가 × 업종별 부가가치율 × 10%입니다(부가가치세법 제63조 제2항). 부가가치율은 소매업·음식점업 15%, 제조업 20%, 숙박업 25%, 건설업·운수업·정보통신업과 그 밖의 서비스업 30%, 금융·전문서비스·부동산임대업 등 40%로 정해져 있습니다(시행령 제111조 제2항). 그래서 매출 대비 실제 부담은 1.5~4%입니다.",
+              "간이과세자의 납부세액은 공급대가 × 업종별 부가가치율 × 10%입니다(부가가치세법 제63조 제2항). 부가가치율은 소매업·음식점업 15%, 제조업 20%, 숙박업 25%, 건설업·운수업·정보통신업과 그 밖의 서비스업 30%, 금융·전문서비스·부동산임대업 등 40%로 정해져 있습니다(시행령 제111조 제2항). 그래서 공제 전 세액은 매출의 1.5~4%입니다.",
               "세금계산서나 카드 영수증을 받은 매입이 있으면 그 공급대가의 0.5%를 납부세액에서 뺍니다(제63조 제3항). 신용카드·현금영수증으로 발행한 매출은 1.3%(연 1,000만 원 한도, 2026년 12월 31일까지)를 공제받을 수 있습니다(제46조). 2027년부터는 1%·연 500만 원으로 돌아갑니다.",
-              "공제 합계가 납부세액보다 많아도 남는 금액은 돌려받지 않습니다(제63조 제6항). 매입이 많은 달에 환급을 받을 수 있는 일반과세자와 가장 크게 다른 점입니다.",
+              "공제 합계가 납부세액보다 많아도 남는 금액은 돌려받지 않습니다(제63조 제6항). 매입이 많은 과세기간에 환급을 받을 수 있는 일반과세자와 다른 점입니다.",
             ],
           },
           {
@@ -6088,26 +6110,27 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Convert between supply value and VAT-inclusive totals, and estimate a simplified taxpayer's VAT and payment exemption in Korea.",
+        card: "Add Korea's 10% VAT or work back to the supply value, and estimate a simplified taxpayer's VAT and payment exemption.",
         description:
-          "Enter a supply value to get 10% Korean VAT and the total, or enter a VAT-inclusive total to work back to the supply value, including why receipts and tax invoices can differ by 1 won. Simplified taxpayers get the VAT they actually owe from the value-added ratio, purchase and card credits and the payment exemption. Everything runs in your browser.",
+          "Add Korea's 10% VAT to a supply value or reverse a VAT-inclusive total, with 1 won gaps explained. Simplified taxpayers see the VAT due and if it is exempt.",
         howItWorks: [
-          "Choose the general or simplified taxpayer tab",
-          "Enter a supply value or total, or your business type with annual sales and purchases",
-          "See VAT and the total (or supply value), or the simplified VAT and whether you are exempt",
+          "Choose the taxpayer type: general or simplified",
+          "Choose the direction: supply value → total or total → supply value (simplified: choose the business type)",
+          "Enter the amount: a supply value or total, or a year's sales and purchases for simplified",
+          "Read the result: supply value, VAT and total, or the VAT due and exemption for simplified",
         ],
         aeo: {
-          what: "A Korea VAT Calculator converts between a supply value and a VAT-inclusive total at Korea's 10% VAT rate, and for simplified taxpayers calculates the VAT actually owed from the business type's value-added ratio and whether payment is exempt.",
-          who: "It is for sole proprietors and VAT-registered freelancers in Korea who write quotes and tax invoices, staff who check the supply value on card receipts, and simplified taxpayers who want to know their VAT before filing.",
+          what: "A Korea VAT Calculator converts a supply value to a VAT-inclusive total and back at Korea's 10% rate, and works out a simplified taxpayer's VAT and whether payment is exempt. When working back from a total it shows the receipt and tax invoice methods side by side, and for simplified taxpayers it applies the value-added ratio, the purchase credit and the card credit.",
+          who: "Sole proprietors and VAT-registered freelancers in Korea who write quotes and tax invoices, staff who check the supply value on card receipts, and simplified taxpayers who want to see their VAT before filing.",
           how: "For general taxpayers it multiplies the supply value by 10% to get VAT, and multiplies a total by 100/110 to get the supply value. For simplified taxpayers it multiplies sales by the value-added ratio and 10%, subtracts the 0.5% purchase credit and the card credit, and flags payment as exempt when annual sales are under 48 million won.",
-          why: "Dividing a total by 1.1 can be off by 1 won depending on rounding and order, and a simplified taxpayer's VAT is around 1.5% to 4% of sales rather than 10%. It answers both in seconds before you quote, invoice or file.",
+          why: "A 99,999 won total has a supply value of 90,908 won by the receipt method and 90,909 won by the tax invoice method. A simplified taxpayer pays about 1.5% to 4% of sales before credits, so an information and communications business with 60 million won in sales and 22 million won in purchases pays 1,690,000 won. You can check both numbers before you send a quote or file.",
         },
         guide: [
           {
             heading: "VAT included vs VAT excluded",
             body: [
               "In Korea the VAT tax base is the supply value, which does not include VAT (VAT Act, Art. 29). The rate is 10% (Art. 30), so a deal with a supply value of 1,000,000 won carries 100,000 won of VAT and a total of 1,100,000 won. A quote of '1,000,000 won, VAT excluded' means you actually collect 1,100,000 won.",
-              "'1,000,000 won, VAT included' means the total is 1,000,000 won, so the supply value is 909,091 won and the VAT 90,909 won. The same headline figure differs by over 90,000 won depending on which you mean, so state it on quotes and contracts.",
+              "'1,000,000 won, VAT included' means the total is 1,000,000 won, so the supply value is 909,091 won and the VAT 90,909 won. The same headline figure differs by over 90,000 won depending on which you mean, so write 'VAT excluded' or 'VAT included' on quotes and contracts.",
               "For simplified taxpayers the term 'supply price including VAT' (gongkeup daega) comes up often. It is the amount with VAT included, and both the simplified tax base and the thresholds (104 million and 48 million won) are measured on it.",
             ],
           },
@@ -6123,9 +6146,9 @@ export const TOOLS: Tool[] = [
           {
             heading: "How a simplified taxpayer's VAT is calculated",
             body: [
-              "A simplified taxpayer's tax is sales including VAT × the business type's value-added ratio × 10% (VAT Act, Art. 63(2)). The ratios are 15% for retail and restaurants, 20% for manufacturing, 25% for lodging, 30% for construction, transport, information and communications and other services, and 40% for finance, professional services, real estate leasing and similar (Enforcement Decree, Art. 111(2)). The real burden is about 1.5% to 4% of sales.",
+              "A simplified taxpayer's tax is sales including VAT × the business type's value-added ratio × 10% (VAT Act, Art. 63(2)). The ratios are 15% for retail and restaurants, 20% for manufacturing, 25% for lodging, 30% for construction, transport, information and communications and other services, and 40% for finance, professional services, real estate leasing and similar (Enforcement Decree, Art. 111(2)). Before credits, that comes to about 1.5% to 4% of sales.",
               "Purchases backed by tax invoices or card receipts reduce the tax by 0.5% of their VAT-inclusive amount (Art. 63(3)). Sales paid by credit card or cash receipt earn a 1.3% credit, capped at 10 million won a year, through December 31, 2026 (Art. 46). From 2027 it returns to 1% with a 5 million won cap.",
-              "If the credits exceed the tax, the excess is not refunded (Art. 63(6)). That is the biggest difference from general taxpayers, who can get a refund in a period with heavy purchases.",
+              "If the credits exceed the tax, the excess is not refunded (Art. 63(6)). General taxpayers, by contrast, can get a refund in a period with heavy purchases.",
             ],
           },
           {
@@ -6187,6 +6210,11 @@ export const TOOLS: Tool[] = [
             "부가세 별도는 적힌 금액이 공급가액이고 10%를 더 받는다는 뜻이고, 부가세 포함은 적힌 금액이 이미 부가세를 포함한 합계라는 뜻입니다. 100만 원을 기준으로 별도면 110만 원을 받고, 포함이면 공급가액 909,091원과 부가세 90,909원으로 나뉩니다.",
         },
         {
+          question: "부가세 포함 금액을 1.1로 나누면 공급가액이 되나요?",
+          answer:
+            "대부분 맞지만 원 단위에서 1원이 어긋날 수 있습니다. 합계 99,999원을 1.1로 나누면 90,908.18원이라 반올림하면 영수증 방식 공급가액 90,908원이 되고, 세금계산서 방식으로는 공급가액 90,909원에 부가세 9,090원을 더해야 99,999원이 됩니다. 계산기의 '합계 → 공급가액'은 나눗셈 대신 원 단위 정수로 두 방식을 함께 계산합니다.",
+        },
+        {
           question: "같은 금액인데 왜 공급가액이 1원 다르게 나오나요?",
           answer:
             "법은 100/110을 곱하라고만 정하고 1원 미만 처리는 정하지 않아서입니다. 영수증은 합계를 고정하고 공급가액을 반올림하고, 세금계산서는 공급가액의 10%에서 1원 미만을 버려 부가세를 붙입니다. 합계 99,999원이면 공급가액이 90,908원과 90,909원으로 갈립니다.",
@@ -6202,9 +6230,9 @@ export const TOOLS: Tool[] = [
             "아니요. 간이과세자의 연 매출(공급대가)이 4,800만 원 미만이면 납부 의무만 면제되고 신고는 해야 합니다. 올해 개업했거나 휴업·폐업했다면 영업한 기간의 매출을 12개월로 환산해 판단합니다.",
         },
         {
-          question: "입력한 금액이 서버로 전송되나요?",
+          question: "입력한 금액이 어딘가에 저장되나요?",
           answer:
-            "아니요. 모든 계산은 브라우저 안에서만 이루어지며, 입력한 금액은 서버로 전송되거나 저장되지 않습니다.",
+            "아니요. 금액은 지금 쓰는 기기 안에서만 계산하고, 이 사이트의 서버로 보내거나 저장하지 않습니다. 페이지를 새로 열면 입력값은 처음 예시 값으로 돌아갑니다. 사이트가 쓰는 방문 통계(Google Analytics)에도 입력한 금액은 담기지 않습니다.",
         },
       ],
       en: [
@@ -6217,6 +6245,11 @@ export const TOOLS: Tool[] = [
           question: "What is the difference between VAT excluded and VAT included?",
           answer:
             "VAT excluded means the stated amount is the supply value and 10% is added on top. VAT included means the stated amount already contains VAT. For 1,000,000 won, excluded means you collect 1,100,000 won, while included splits into a 909,091 won supply value and 90,909 won of VAT.",
+        },
+        {
+          question: "Can I divide a VAT-inclusive amount by 1.1 to get the supply value?",
+          answer:
+            "Usually, but it can be off by 1 won. 99,999 won divided by 1.1 is 90,908.18, which rounds to the receipt method's supply value of 90,908 won, while the tax invoice method needs a supply value of 90,909 won plus 9,090 won of VAT to reach 99,999 won. 'Total → supply value' in the calculator works in whole won and shows both methods.",
         },
         {
           question: "Why does the same total give supply values 1 won apart?",
@@ -6234,20 +6267,20 @@ export const TOOLS: Tool[] = [
             "Yes. When a simplified taxpayer's annual sales including VAT are under 48 million won, only payment is exempt; the return must still be filed. If you opened, suspended or closed during the year, sales for the months you operated are scaled to 12 months.",
         },
         {
-          question: "Is the amount I enter sent to a server?",
+          question: "Is the amount I enter saved anywhere?",
           answer:
-            "No. Every calculation runs in your browser, and nothing you enter is sent to or stored on a server.",
+            "No. The amount is calculated on the device you are using and is not sent to this site's server or saved. Reopen the page and the inputs go back to the starting example values. The visitor statistics the site uses (Google Analytics) do not include the amounts you enter either.",
         },
       ],
     },
     og: {
       ko: {
         title: "부가세 계산기",
-        subtitle: "부가세 포함·별도 역산과 간이과세 납부세액",
+        subtitle: "부가세 역산과 간이과세자 납부세액·납부 면제",
       },
       en: {
         title: "Korea VAT Calculator",
-        subtitle: "VAT included or excluded, and simplified taxpayer VAT",
+        subtitle: "Reverse VAT and a simplified taxpayer's VAT due",
       },
     },
   },
