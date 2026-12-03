@@ -3997,86 +3997,105 @@ export const TOOLS: Tool[] = [
     category: "date-time",
     actions: ["convert"],
     searchTerms: {
-      ko: ["음력 생일 양력으로", "올해 음력 날짜", "띠 확인"],
-      en: ["lunar birthday to solar", "korean lunar calendar date"],
+      ko: [
+        "음력 양력 변환",
+        "양력 음력 변환",
+        "음력 생일 양력 변환",
+        "음력 생일 양력으로",
+        "올해 음력 생일",
+        "제사 날짜 양력",
+        "올해 음력 날짜",
+        "음력 변환기 띠",
+        "띠 확인",
+        "윤달 확인",
+      ],
+      en: [
+        "lunar to solar",
+        "korean lunar calendar converter",
+        "lunar birthday to solar",
+        "korean lunar birthday",
+        "korean lunar calendar date",
+        "leap month",
+      ],
     },
     scope: { ko: "1901~2100년", en: "1901-2100" },
     ico: "☽↔",
     ready: true,
     indexable: true,
-    name: { ko: "음력 양력 변환기", en: "Lunar-Solar Converter" },
+    name: { ko: "음력 양력 변환기", en: "Lunar Calendar Converter" },
     relatedTools: ["kst-utc-converter", "time-calculator", "time-converter"],
     seo: {
       ko: {
-        title: "음력 양력 변환기 | 음력 생일 양력 날짜 확인",
+        title: "음력 양력 변환기 | 음력 생일 양력 날짜·윤달·띠",
         description:
-          "양력 날짜를 음력으로, 음력 날짜를 양력으로 즉시 변환합니다. 1901년부터 2100년까지 지원하며 윤달 처리와 갑자·띠 정보도 함께 확인할 수 있습니다. 설치·가입 없이 브라우저에서 바로 사용하세요.",
-        keywords: ["음력 양력 변환", "음력 변환기", "양력 음력 변환", "음력 날짜 변환", "음력 양력 계산기", "음력 계산기", "윤달 계산", "음력 생일 계산", "음력 생일 양력 변환", "양력 음력 계산기"],
+          "음력 생일이나 제사 날짜를 올해 양력 날짜로, 양력 날짜를 음력으로 바꿉니다. 윤달은 그해 그 달에 실제로 있을 때만 켤 수 있고, 결과와 함께 간지와 띠를 보여 줍니다. 1901~2100년 날짜를 변환하며, 입력한 날짜는 저장하지 않습니다.",
+        keywords: ["음력 양력 변환기", "음력 양력 변환", "양력 음력 변환", "음력 생일 양력 변환", "음력 생일 계산", "음력 변환기 띠", "음력 변환기", "음력 날짜 변환", "음력 계산기", "윤달 계산", "양력 음력 계산기"],
       },
       en: {
-        title: "Korean Lunar Calendar Converter | Lunar to Solar Date (1901-2100)",
+        title: "Korean Lunar Calendar Converter | Lunar to Solar, Leap Months",
         description:
-          "Convert solar (Gregorian) dates to Korean lunar dates and vice versa. Covers 1901-2100, handles intercalation (leap) months, and displays the traditional Korean ganzhi year name. Runs entirely in your browser: no login, no installation.",
-        keywords: ["lunar solar converter", "korean lunar calendar", "lunar date converter", "solar to lunar", "lunar to solar", "korean calendar converter", "intercalation month", "korean lunar birthday", "lunar birthday converter", "korean lunar calendar converter"],
+          "Find this year's solar date for a lunar birthday or memorial day, or the lunar date of any solar day. Handles leap months and shows the zodiac, 1901-2100.",
+        keywords: ["korean lunar calendar converter", "lunar to solar", "solar to lunar", "lunar calendar converter", "korean lunar birthday", "lunar birthday converter", "korean lunar calendar", "lunar date converter", "leap month", "korean calendar converter"],
       },
     },
     content: {
       ko: {
-        card: "양력 ↔ 음력 날짜를 즉시 변환. 1901~2100년 범위, 윤달·갑자·띠 정보 포함.",
+        card: "음력 생일·제사 날짜를 양력으로, 양력을 음력으로 바꾸고 윤달과 띠까지 확인합니다.",
         description:
-          "양력 날짜를 음력으로, 음력 날짜를 양력으로 즉시 변환합니다. 1901년부터 2100년까지 지원하며 윤달 처리와 갑자·띠 정보도 함께 확인할 수 있습니다. 설치·가입 없이 브라우저에서 바로 사용하세요.",
+          "음력 생일이나 제사 날짜를 올해 양력 날짜로, 양력 날짜를 음력으로 바꿉니다. 윤달은 그해 그 달에 실제로 있을 때만 켤 수 있고, 결과와 함께 간지와 띠를 보여 줍니다. 1901~2100년 날짜를 변환하며, 입력한 날짜는 저장하지 않습니다.",
         howItWorks: [
-          "변환 방향 선택 (양력→음력 또는 음력→양력)",
-          "연·월·일 입력 (윤달 여부 선택 가능)",
-          "변환 결과와 갑자·띠 확인",
+          "변환 방향 선택: 양력 → 음력 또는 음력 → 양력",
+          "연·월·일 입력: 음력 생일의 올해 날짜는 연도에 올해를 넣기",
+          "윤달 선택: 그해 그 달에 윤달이 있을 때만",
+          "변환 결과와 간지·띠 확인",
         ],
         aeo: {
-          what: "음력 양력 변환기는 양력(그레고리력) 날짜와 음력(한국 음력) 날짜를 양방향으로 변환해주는 도구입니다. 1901년부터 2100년까지 지원하며 윤달도 정확하게 처리합니다.",
-          who: "제삿날·생일·명절처럼 음력 기준 날짜를 양력으로 확인해야 하는 직장인과 자영업자, 또는 양력 날짜가 음력으로 며칠인지 확인하려는 분을 위한 도구입니다.",
-          how: "변환 방향을 선택한 뒤 연·월·일을 입력하면 브라우저 안에서 즉시 상대 역법의 날짜로 변환하고 갑자(干支)와 띠 정보를 함께 표시합니다.",
-          why: "음력과 양력을 매년 달력을 뒤적이거나 검색하지 않고 1901~2100년 범위 어느 날짜든 한 번에 확인할 수 있기 때문입니다.",
+          what: "음력 양력 변환기는 음력 생일·제사 날짜를 양력으로, 양력 날짜를 음력으로 바꾸고 윤달과 간지·띠를 함께 확인하는 도구입니다. 1901~2100년 날짜를 변환하며, 윤달은 그해 그 달에 실제로 있을 때만 고를 수 있습니다.",
+          who: "부모님 음력 생신이나 제사, 설·추석 같은 음력 날짜를 올해 달력에 옮기는 사람, 양력 날짜가 음력으로 며칠인지 확인하려는 사람이 씁니다.",
+          how: "변환 방향을 고르고 연·월·일을 넣으면 바로 반대 달력의 날짜로 바꾸고, 그 날짜가 속한 음력 해의 간지와 띠를 함께 표시합니다. 음력을 양력으로 바꿀 때는 그해 그 달에 윤달이 있는지 확인해 윤달 선택을 열어 줍니다.",
+          why: "음력 생일은 해마다 양력 날짜가 바뀌어, 달력에 반복 일정으로 넣으면 어긋납니다. 음력 3월 12일은 2026년에 양력 4월 28일, 2027년에 4월 18일이라 해마다 다시 확인해야 합니다.",
         },
-              guide: [
+        guide: [
           {
             heading: "음력 날짜가 매년 옮겨 다니는 이유",
             body: [
-              "음력은 달이 차고 기우는 주기(약 29.53일)를 한 달로 삼습니다. 12달을 모으면 354일 정도라 태양력 1년보다 11일쯤 짧고, 그래서 같은 음력 생일이 양력으로는 매년 11일씩 앞당겨집니다. 그대로 두면 몇 년 만에 설날이 여름에 오게 되므로, 약 2~3년에 한 번 같은 달을 두 번 넣어 계절을 맞춥니다. 이렇게 끼워 넣은 달이 윤달입니다.",
-              "부모님 생신이나 제사를 음력으로 지내는 집이라면 매년 양력 날짜를 새로 확인해야 하는 이유가 여기 있습니다. 규칙이 단순한 나눗셈이 아니라 실제 천문 계산에 근거하기 때문에, 손으로 환산하는 것은 사실상 불가능합니다.",
+              "음력은 달이 차고 기우는 주기(약 29.53일)를 한 달로 삼습니다. 12달을 모으면 354일 정도라 태양력 1년보다 11일쯤 짧고, 그래서 같은 음력 생일이 양력으로는 해마다 11일 안팎 앞당겨집니다. 그대로 두면 십여 년 만에 설날이 여름으로 밀려나므로, 약 2~3년에 한 번 같은 달을 두 번 넣어 계절을 맞춥니다. 이렇게 끼워 넣은 달이 윤달입니다.",
+              "그래서 부모님 생신이나 제사를 음력으로 지내는 집은 해마다 양력 날짜를 새로 확인해야 합니다. 어느 해 어느 달에 윤달을 넣을지는 달과 해의 실제 움직임을 계산해 정하므로, 손으로 환산하기는 어렵습니다.",
             ],
           },
           {
             heading: "윤달을 만났을 때",
             body: [
-              "윤달이 있는 해에는 예를 들어 6월이 두 번 나옵니다. 앞의 것이 평달 6월, 뒤의 것이 윤6월입니다. 음력 6월 15일이 생일인 사람은 윤6월이 든 해에 어느 쪽을 쇠는지 집안마다 다릅니다. 일반적으로는 평달을 따르지만, 제사는 윤달을 피해 평달에 지내는 관례가 넓게 쓰입니다.",
-              "이 변환기에서는 해당 월에 윤달이 존재할 때만 윤달 선택을 켤 수 있습니다. 선택할 수 없다면 그 해 그 달에는 윤달이 없다는 뜻이므로, 평달 날짜를 그대로 쓰면 됩니다.",
+              "윤달이 있는 해에는 같은 숫자의 달이 두 번 나옵니다. 2025년이 그런 해로, 평달 6월 다음에 윤6월이 왔습니다. 음력 6월 15일은 평달로 양력 7월 9일, 윤달로 8월 8일입니다. 이런 해에 생일을 어느 쪽에 쇠는지는 집안마다 다릅니다. 보통은 평달을 따르고, 제사는 윤달을 피해 평달에 지내는 관례가 널리 쓰입니다.",
+              "이 변환기의 음력 → 양력에서는 그해 그 달에 윤달이 있을 때만 윤달 선택을 켤 수 있습니다. 켤 수 없고 '이 달에는 윤달이 없습니다'가 보이면 그해 그 달에는 윤달이 없으니 평달 날짜를 그대로 쓰면 됩니다.",
             ],
           },
           {
             heading: "간지와 띠는 언제 바뀌는가",
             body: [
-              "변환 결과에는 그 날짜의 간지(갑자·을축 등 60갑자)와 띠가 함께 표시됩니다. 여기서 자주 생기는 혼동은 띠가 바뀌는 시점입니다. 이 도구는 음력 정월 초하루를 해의 경계로 삼습니다. 즉 양력 1월에 태어난 사람은 음력으로는 아직 전년도에 속해 앞 해의 띠가 됩니다.",
-              "다만 사주 명리에서는 입춘(양력 2월 4일경)을 해의 경계로 보는 관습도 있어, 1월~2월 초 출생자의 띠는 기준에 따라 달라질 수 있습니다. 공식적인 용도가 아니라면 음력설 기준을 쓰는 것이 일반적입니다.",
+              "변환 결과에는 그 날짜가 속한 음력 해의 간지(갑자·을축 등 60갑자)와 띠가 함께 표시됩니다. 자주 헷갈리는 것은 띠가 바뀌는 시점입니다. 이 도구는 음력 1월 1일(설날)을 해의 경계로 삼습니다. 그래서 양력 1월이나 2월 초에 태어났어도 음력 설 전이면 앞 해의 띠가 됩니다. 예를 들어 양력 2026년 1월 20일은 음력 2025년 12월 2일이라 을사년, 뱀띠입니다.",
+              "사주에서는 입춘(양력 2월 4일 무렵)을 해의 경계로 보기도 해서, 1월~2월 초에 태어난 사람의 띠는 기준에 따라 달라질 수 있습니다. 일상에서는 음력 설 기준을 많이 씁니다.",
             ],
           },
         ],
         examples: [
           {
-            title: "음력 생신을 올해 양력 날짜로 확인",
-            input: "음력 1958년 3월 12일 · 평달",
-            result: "해당 양력 날짜와 요일, 간지·띠가 함께 표시",
-            note: "매년 양력 날짜가 달라지므로, 캘린더에 반복 일정으로 넣어 두면 어긋납니다. 해마다 다시 확인하는 편이 안전합니다.",
+            title: "음력 생일을 올해 양력 날짜로 확인",
+            input: "음력 → 양력 · 2026년 3월 12일 · 평달",
+            result: "양력 2026년 4월 28일 화요일 · 간지 병오년 · 띠 말",
+            note: "연도에는 태어난 해가 아니라 확인할 해를 넣습니다. 같은 음력 3월 12일이 2027년에는 4월 18일 일요일이라, 달력에 반복 일정으로 넣지 말고 해마다 다시 확인하세요.",
           },
           {
-            title: "양력 날짜의 음력 확인",
-            input: "양력 2026년 8월 18일",
-            result: "대응하는 음력 연·월·일과 윤달 여부",
-            note: "양력 → 음력 방향은 제사나 명절이 음력 며칠인지 역으로 확인할 때 씁니다.",
+            title: "양력 날짜가 음력 며칠인지 확인",
+            input: "양력 → 음력 · 2026년 8월 18일",
+            result: "음력 2026년 7월 6일 (평달) · 간지 병오년 · 띠 말",
+            note: "제사나 명절이 음력으로 며칠인지 거꾸로 확인할 때 씁니다. 결과가 윤달에 속하면 날짜 앞에 '윤달' 표시가 붙습니다.",
           },
           {
-            title: "윤달이 든 해 확인",
-            input: "윤달이 있는 연·월 선택",
-            result: "윤달 선택이 활성화되고, 평달과 윤달의 양력 날짜가 서로 다르게 나옴",
-            note: "윤달 선택을 켤 수 없다면 그 해 그 달에는 윤달이 없습니다.",
+            title: "윤달이 든 해: 2025년 음력 6월",
+            input: "음력 → 양력 · 2025년 6월 15일 · 평달과 윤달",
+            result: "평달 6월 15일은 양력 7월 9일 수요일, 윤6월 15일은 8월 8일 금요일",
+            note: "윤달 선택을 켤 수 없다면 그해 그 달에는 윤달이 없습니다.",
           },
         ],
         limitations: [
@@ -4087,39 +4106,40 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Convert Gregorian dates to Korean lunar dates and back. Covers 1901-2100 with leap months.",
+        card: "Turns a lunar birthday or memorial date into its solar date, or a solar date into its lunar date, with leap months and zodiac.",
         description:
-          "Convert solar (Gregorian) dates to Korean lunar dates and vice versa. Covers 1901-2100, handles intercalation (leap) months, and displays the traditional Korean ganzhi year name. Runs entirely in your browser: no login, no installation.",
+          "Find this year's solar date for a lunar birthday or memorial day, or the lunar date of any solar day. Handles leap months and shows the zodiac, 1901-2100.",
         howItWorks: [
-          "Choose conversion direction (solar → lunar or lunar → solar)",
-          "Enter year, month and day (toggle intercalation if needed)",
-          "See the converted date with ganzhi year and zodiac",
+          "Choose the direction: Solar → Lunar or Lunar → Solar",
+          "Enter the year, month and day: for this year's date of a lunar birthday, enter this year",
+          "Turn on Leap month: only when that month has one in that year",
+          "Read the result with its ganzhi year and zodiac",
         ],
         aeo: {
-          what: "A Lunar-Solar Converter converts dates between the Gregorian (solar) calendar and the Korean lunisolar calendar in both directions. It covers 1901 to 2100 and correctly handles intercalation (leap) months.",
-          who: "It is for office workers and small business owners who need to look up lunar-calendar anniversaries, memorial days and traditional holidays in the Gregorian calendar, or the reverse.",
-          how: "Select a conversion direction, enter a year, month and day, and the result is calculated instantly in your browser: including the traditional Korean ganzhi year name and zodiac animal.",
-          why: "It saves the annual calendar-flipping or search needed to cross-reference lunar and solar dates for any date from 1901 to 2100.",
+          what: "A Lunar Calendar Converter turns a lunar birthday or memorial date into its solar date, or a solar date into its lunar date, with leap months and zodiac. It covers 1901 to 2100, and the leap-month option opens only when that month really has a leap month in the chosen year.",
+          who: "People who keep a parent's birthday, ancestral rites or holidays such as Seollal and Chuseok on the lunar calendar and need this year's solar date, or who want to know the lunar date of a solar day.",
+          how: "Choose a direction and enter a year, month and day; the date in the other calendar appears at once, with the ganzhi year and zodiac animal of the lunar year it falls in. When converting lunar to solar, it checks whether that month has a leap month in that year and only then lets you turn the option on.",
+          why: "A lunar birthday lands on a different solar date every year, so a repeating calendar entry drifts. The 12th day of the 3rd lunar month is 28 April in 2026 but 18 April in 2027, so it needs checking again each year.",
         },
-              guide: [
+        guide: [
           {
             heading: "Why lunar dates move around the solar calendar",
             body: [
-              "The lunar calendar takes one month as a full cycle of moon phases, about 29.53 days. Twelve of those come to roughly 354 days, some eleven days short of a solar year, which is why the same lunar birthday lands about eleven days earlier on the solar calendar each year. Left alone that would drift Seollal into summer within a couple of decades, so roughly every two to three years an extra month is inserted to pull the calendar back in line. That inserted month is the intercalary, or leap, month.",
-              "If your family keeps birthdays or ancestral rites on the lunar calendar, this is why the solar date has to be looked up again every year. The rule rests on real astronomical calculation rather than simple division, so converting by hand is not practical.",
+              "The lunar calendar takes one month as a full cycle of moon phases, about 29.53 days. Twelve of those come to roughly 354 days, some eleven days short of a solar year, which is why the same lunar birthday lands about eleven days earlier on the solar calendar each year. Left alone that would push Seollal into summer within a dozen or so years, so roughly every two to three years an extra month is inserted to pull the calendar back in line. That inserted month is the intercalary, or leap, month.",
+              "So a family that keeps birthdays or ancestral rites on the lunar calendar has to look up the solar date again every year. Which year and month get a leap month is decided from the actual motion of the moon and sun, so converting by hand is not practical.",
             ],
           },
           {
             heading: "What to do when there is a leap month",
             body: [
-              "In a year with an intercalary month, the sixth month, say, occurs twice: the ordinary sixth month and then the leap sixth month. For someone born on the fifteenth of the sixth lunar month, which one to observe in such a year varies by family. The ordinary month is the usual choice, and ancestral rites in particular are widely kept in the ordinary month rather than the leap one.",
-              "In this converter the leap-month option can only be switched on for months that actually have one. If you cannot select it, that year and month simply has no leap month and the ordinary date applies.",
+              "In a year with a leap month, the same month number occurs twice. 2025 was such a year: the ordinary 6th month was followed by a leap 6th month. The 15th day of the 6th lunar month fell on 9 July in the ordinary month and on 8 August in the leap month. Which one a birthday is kept on in such a year varies by family. The ordinary month is the usual choice, and ancestral rites in particular are widely kept in the ordinary month rather than the leap one.",
+              "In this converter's Lunar → Solar direction, the Leap month option can only be turned on for months that actually have one in that year. If it stays off and 'No leap month for this month' appears, that month has no leap month that year and the ordinary date applies.",
             ],
           },
           {
             heading: "When the sexagenary cycle and zodiac sign change",
             body: [
-              "Each conversion also shows the date's ganzhi (the sixty-term sexagenary cycle) and its zodiac animal. The common confusion is when the animal changes. This tool uses the first day of the first lunar month as the boundary, so someone born in solar January still falls in the previous lunar year and takes the previous year's animal.",
+              "Each conversion also shows the ganzhi (the sixty-term sexagenary cycle) and zodiac animal of the lunar year the date falls in. The common confusion is when the animal changes. This tool uses the first day of the first lunar month (Seollal) as the boundary, so someone born in January or early February before the lunar new year takes the previous year's animal. For example, 20 January 2026 is the 2nd day of the 12th lunar month of 2025, in the 乙巳 year, the year of the Snake.",
               "Some traditions in Chinese astrology instead place the boundary at Lichun, around 4 February, which means the animal for anyone born between January and early February can differ depending on the convention. For everyday use, the lunar new year boundary is the usual one.",
             ],
           },
@@ -4127,21 +4147,21 @@ export const TOOLS: Tool[] = [
         examples: [
           {
             title: "Finding this year's solar date for a lunar birthday",
-            input: "Lunar 12th day of the 3rd month, 1958, ordinary month",
-            result: "The matching solar date and weekday, with ganzhi and zodiac sign",
-            note: "Because the solar date shifts each year, a repeating calendar entry will drift out of sync. It is safer to look it up annually.",
+            input: "Lunar → Solar · 12th day of the 3rd month, 2026 · ordinary month",
+            result: "Solar 28 April 2026, Tuesday · ganzhi 丙午 · zodiac Horse",
+            note: "Enter the year you want to check, not the birth year. The same lunar date falls on Sunday 18 April in 2027, so look it up each year instead of setting a repeating calendar entry.",
           },
           {
             title: "Looking up the lunar date for a solar day",
-            input: "Solar 18 August 2026",
-            result: "The corresponding lunar year, month and day, and whether it is a leap month",
-            note: "The solar-to-lunar direction is what you use to work out which lunar day a holiday or memorial falls on.",
+            input: "Solar → Lunar · 18 August 2026",
+            result: "Lunar 6th day of the 7th month, 2026 (ordinary month) · ganzhi 丙午 · zodiac Horse",
+            note: "Use this direction to work out which lunar day a holiday or memorial falls on. If the result is in a leap month, a 'Leap' badge appears before the month.",
           },
           {
-            title: "Checking a year that has a leap month",
-            input: "Select a year and month that contains an intercalary month",
-            result: "The leap-month toggle becomes available, and the ordinary and leap months map to different solar dates",
-            note: "If the toggle stays disabled, that year and month has no leap month.",
+            title: "A year with a leap month: the 6th month of 2025",
+            input: "Lunar → Solar · 15th day of the 6th month, 2025 · ordinary and leap",
+            result: "Ordinary month: Wednesday 9 July 2025 · leap month: Friday 8 August 2025",
+            note: "If the Leap month option cannot be turned on, that year and month has no leap month.",
           },
         ],
         limitations: [
@@ -4157,17 +4177,17 @@ export const TOOLS: Tool[] = [
         {
           question: "음력 양력 변환기란 어떤 도구인가요?",
           answer:
-            "양력(그레고리력) 날짜를 한국 음력 날짜로, 또는 음력 날짜를 양력 날짜로 변환해주는 도구입니다. 제삿날·생일·명절처럼 음력 기준 날짜를 양력으로 확인하거나, 반대로 양력 날짜가 음력으로 며칠인지 알고 싶을 때 사용합니다.",
+            "음력 생일·제사·명절 같은 음력 날짜를 원하는 해의 양력 날짜로, 양력 날짜를 음력으로 바꾸는 도구입니다. 윤달이 있는 달은 평달과 윤달을 나눠 변환하고, 결과와 함께 그 날짜가 속한 음력 해의 간지와 띠를 보여 줍니다.",
         },
         {
           question: "윤달은 어떻게 처리하나요?",
           answer:
-            "음력 입력 모드에서 특정 달을 선택하면 해당 달에 윤달이 존재할 경우 '윤달' 토글이 활성화됩니다. 윤달을 켜면 해당 윤달의 양력 날짜로 변환합니다. 양력→음력 변환 시에는 결과에 윤달 여부가 자동으로 표시됩니다.",
+            "'음력 → 양력'에서 연도와 월을 고르면, 그해 그 달에 윤달이 있을 때만 '윤달' 선택을 켤 수 있습니다. 켜면 윤달 날짜를 양력으로 바꿉니다. 예를 들어 2025년 음력 6월 15일은 평달이면 양력 7월 9일, 윤달이면 8월 8일입니다. '양력 → 음력'에서는 결과가 윤달에 속하면 날짜에 '윤달' 표시가 붙습니다.",
         },
         {
           question: "올해 음력 생일은 양력으로 며칠인가요?",
           answer:
-            "음력 입력 모드에서 올해 연도와 음력 생일의 월·일을 넣으면 올해 양력 날짜가 나옵니다. 음력 생일은 해마다 양력 날짜가 바뀌므로 매년 다시 확인해야 합니다. 태어난 달이 윤달이었다면 그해에 같은 윤달이 있을 때만 윤달 토글로 변환할 수 있고, 윤달이 없는 해에는 평달 날짜로 지내는 것이 일반적입니다.",
+            "'음력 → 양력'에서 연도에 태어난 해가 아니라 올해를 넣고, 음력 생일의 월·일을 고르면 올해 양력 날짜가 나옵니다. 음력 3월 12일 생일이라면 2026년에는 양력 4월 28일, 2027년에는 4월 18일입니다. 태어난 달이 윤달이었다면 그해에 같은 윤달이 있을 때만 윤달로 변환할 수 있고, 윤달이 없는 해에는 평달 날짜로 지내는 것이 일반적입니다.",
         },
         {
           question: "어느 기간의 날짜까지 변환할 수 있나요?",
@@ -4175,36 +4195,36 @@ export const TOOLS: Tool[] = [
             "1901년 1월 1일부터 2100년 12월 31일까지의 양력 날짜를 지원합니다. 그 범위 안의 음력 날짜도 모두 변환 가능합니다.",
         },
         {
-          question: "입력한 날짜가 서버로 전송되나요?",
+          question: "입력한 날짜가 어딘가에 저장되나요?",
           answer:
-            "아니요. 모든 변환은 브라우저 안에서 처리됩니다. 입력한 날짜는 서버로 전송되거나 저장되지 않습니다.",
+            "아니요. 날짜는 지금 쓰는 기기 안에서 변환하고, 이 사이트의 서버로 보내거나 저장하지 않습니다. 페이지를 새로 열면 오늘 날짜로 돌아갑니다. 사이트가 쓰는 방문 통계(Google Analytics)에도 입력한 날짜는 담기지 않습니다.",
         },
         {
-          question: "갑자(干支)와 띠는 어떤 기준으로 계산되나요?",
+          question: "간지와 띠는 어떤 기준으로 정하나요?",
           answer:
-            "음력 해당 연도를 기준으로 갑자(천간·지지)와 띠를 계산합니다. 양력→음력 변환 결과에 표시되는 갑자·띠는 그 날짜가 속한 음력 연도를 기준으로 합니다.",
+            "그 날짜가 속한 음력 해를 기준으로 하고, 해가 바뀌는 시점은 음력 1월 1일(설날)입니다. 그래서 양력 2026년 1월 20일은 음력으로 2025년 12월 2일이라 을사년, 뱀띠로 나옵니다. 입춘을 해의 경계로 삼는 사주 관습과는 1월~2월 초에 태어난 사람의 띠가 다를 수 있습니다.",
         },
         {
-          question: "음력 날짜를 잘못 입력하면 어떻게 되나요?",
+          question: "일 목록에 30일이 없는 달이 있어요.",
           answer:
-            "존재하지 않는 음력 날짜(예: 실제로 29일까지밖에 없는 달의 30일)를 입력하면 오류 메시지가 표시됩니다. 올바른 날짜를 다시 입력하면 정상 변환됩니다.",
+            "음력 한 달은 29일이나 30일입니다. 이 변환기는 그해 그 달에 실제로 있는 날만 일 목록에 보여 주므로, 29일까지인 달에는 30일이 나오지 않습니다. 월을 바꾸면 고른 날이 그 달의 마지막 날을 넘지 않도록 자동으로 맞춰집니다.",
         },
       ],
       en: [
         {
-          question: "What is a Lunar-Solar Converter?",
+          question: "What is a Lunar Calendar Converter?",
           answer:
-            "It is a tool that converts dates between the Gregorian (solar) calendar and the Korean lunisolar calendar in both directions. Use it to find the Gregorian date of a lunar anniversary or memorial day, or to find the lunar date that corresponds to a given Gregorian date.",
+            "It turns a lunar date such as a birthday, memorial day or holiday into its solar (Gregorian) date for any year, or a solar date into its lunar date. Months that have a leap month are converted separately for the ordinary and leap month, and each result shows the ganzhi year and zodiac animal of the lunar year it falls in.",
         },
         {
-          question: "How are intercalation (leap) months handled?",
+          question: "How are leap months handled?",
           answer:
-            "In lunar-input mode, a leap-month toggle appears when the selected month has an intercalation counterpart in that year. Turning it on converts the intercalation-month date to the correct Gregorian date. In solar-to-lunar mode, the result automatically indicates whether the date falls in an intercalation month.",
+            "In Lunar → Solar, after you pick a year and month, the Leap month option can be turned on only if that month has a leap month in that year. Turn it on to convert the leap-month date. For example, the 15th day of the 6th lunar month of 2025 is 9 July in the ordinary month and 8 August in the leap month. In Solar → Lunar, a 'Leap' badge appears when the result falls in a leap month.",
         },
         {
           question: "How do I find my Korean lunar birthday on this year's calendar?",
           answer:
-            "Switch to lunar input, enter this year with the month and day of your lunar birthday, and the converter returns this year's Gregorian date. A lunar birthday lands on a different solar date every year, so check it again each year. If you were born in a leap month, you can only convert to that leap month in years that have it; in other years the birthday is usually kept on the regular month.",
+            "Choose Lunar → Solar, enter this year rather than your birth year, and pick the month and day of your lunar birthday. A birthday on the 12th day of the 3rd lunar month falls on 28 April in 2026 and 18 April in 2027. If you were born in a leap month, you can only convert to that leap month in years that have it; in other years the birthday is usually kept on the ordinary month.",
         },
         {
           question: "What date range is supported?",
@@ -4212,9 +4232,14 @@ export const TOOLS: Tool[] = [
             "Solar dates from January 1, 1901 to December 31, 2100 are supported, along with all corresponding lunar dates within that range.",
         },
         {
-          question: "Is my data sent to a server?",
+          question: "Are the dates I enter saved anywhere?",
           answer:
-            "No. All conversions run entirely in your browser. The dates you enter are never uploaded or stored.",
+            "No. Dates are converted on the device you are using and are not sent to this site's server or saved. Reopen the page and it goes back to today's date. The visitor statistics the site uses (Google Analytics) do not include the dates you enter either.",
+        },
+        {
+          question: "Which zodiac animal applies to a January birthday?",
+          answer:
+            "The animal follows the lunar year, which starts on the first day of the first lunar month (Seollal). So 20 January 2026 is the 2nd day of the 12th lunar month of 2025 and shows the 乙巳 year, the year of the Snake. Traditions that start the year at Lichun, around 4 February, can give a different animal for January and early February births.",
         },
         {
           question: "What standard does the Korean lunar calendar follow?",
@@ -4226,11 +4251,11 @@ export const TOOLS: Tool[] = [
     og: {
       ko: {
         title: "음력 양력 변환기",
-        subtitle: "양력 ↔ 음력 날짜 즉시 변환 · 1901~2100년 지원",
+        subtitle: "음력 생일·제사 날짜를 양력으로, 윤달과 띠까지",
       },
       en: {
-        title: "Lunar-Solar Converter",
-        subtitle: "Convert between Gregorian and Korean lunar dates instantly",
+        title: "Lunar Calendar Converter",
+        subtitle: "Lunar birthdays to solar dates, with leap months and zodiac",
       },
     },
   },
