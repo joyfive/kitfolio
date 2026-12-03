@@ -44,7 +44,7 @@ export const FOLIO_DICT: Dict = {
     "fb.importBackup": "백업 파일로 전체를 바꿀까요? 지금 저장된 프로필과 문서는 모두 대체됩니다.",
     "fb.importDone": "백업을 불러왔습니다.",
     "fb.importFail": "파일을 읽을 수 없습니다",
-    "fb.privacy": "작성한 내용은 이 브라우저에만 저장됩니다. 다른 기기와 동기화되지 않고 브라우저 데이터를 지우면 사라지니, '전체 백업'이나 'yml 내려받기'로 파일을 받아 두세요.",
+    "fb.privacy": "이 브라우저에만 저장됩니다. 기기를 바꾸거나 데이터를 지우기 전에 '전체 백업'을 받아 두세요.",
     "fb.renderError": "이 값으로는 미리보기를 그릴 수 없습니다. 방금 고친 항목의 형식을 확인하세요.",
     // 섹션
     "fb.sec.target": "지원처",
@@ -217,7 +217,7 @@ export const FOLIO_DICT: Dict = {
     "fb.importBackup": "Replace everything with this backup? Your current profile and documents will be replaced.",
     "fb.importDone": "Backup restored.",
     "fb.importFail": "Could not read the file",
-    "fb.privacy": "Your work is saved in this browser only. It does not sync to other devices and is lost if you clear browser data, so download a file with 'Full backup' or 'Download YAML'.",
+    "fb.privacy": "Saved in this browser only. Download a 'Full backup' before you switch devices or clear browser data.",
     "fb.renderError": "The preview cannot be drawn with this value. Check the format of the field you just changed.",
     "fb.sec.target": "Target company",
     "fb.sec.profile": "Basics",
