@@ -3870,8 +3870,8 @@ export const TOOLS: Tool[] = [
     category: "date-time",
     actions: ["convert"],
     searchTerms: {
-      ko: ["시간을 일로 바꾸기", "몇 주인지 계산", "근무일 환산"],
-      en: ["hours to days", "convert weeks to hours", "workdays from hours"],
+      ko: ["분 시간 변환", "시간 분 변환", "시간 일 환산", "시간 단위 변환기", "시간을 일로 바꾸기", "몇 주인지 계산", "근무일 환산"],
+      en: ["hours to days", "hours to days calculator", "minutes to hours", "convert weeks to hours", "workdays from hours"],
     },
     ico: "h↔d",
     ready: true,
@@ -3880,42 +3880,42 @@ export const TOOLS: Tool[] = [
     relatedTools: ["time-calculator", "flex-work-calculator", "lunar-solar-converter"],
     seo: {
       ko: {
-        title: "시간 단위 변환기 | 분·시간·일·주 환산 계산",
+        title: "분 시간 변환·시간 일 환산 | 8시간 근무일 기준까지",
         description:
-          "시간·분·초·일·주·월·년 단위를 서로 변환합니다. 캘린더 기준(24시간/일)과 근무 기준(8시간/일, 5일/주)을 선택해 프로젝트 기간 산출, 근무시간 단위 환산에 사용하세요. 모든 변환은 브라우저 안에서 이루어집니다.",
-        keywords: ["시간 단위 변환", "시간 일 주 변환기", "시간 변환기", "hours to days", "분 시간 변환", "시간 분 변환", "시간 일 환산", "근무일 환산"],
+          "분·시간·일·주·개월·년을 서로 환산합니다. 캘린더 기준(하루 24시간)과 근무 기준(하루 8시간·주 5일)을 바꿔 가며 200시간이 몇 근무일인지, 2주가 몇 시간인지 바로 확인할 수 있습니다.",
+        keywords: ["분 시간 변환", "시간 분 변환", "시간 일 환산", "시간 단위 변환", "시간 단위 변환기", "시간 일 주 변환기", "근무일 환산", "hours to days"],
       },
       en: {
-        title: "Time Converter | Hours to Days, Weeks and Work Days",
+        title: "Hours to Days Converter | Calendar Days or 8-Hour Workdays",
         description:
-          "Convert between seconds, minutes, hours, days, weeks, months and years instantly. Choose calendar basis (24h/day) or work basis (8h/day, 5d/week) to calculate project durations and work hour conversions. Everything runs in your browser.",
+          "Convert minutes, hours, days, weeks, months and years. Switch between calendar days (24 h) and 8-hour workdays to see how many workdays 200 hours is.",
         keywords: ["time converter", "hours to days converter", "hours to weeks", "time unit converter", "hours days weeks months calculator", "hours to work days", "convert hours to days 8 hour workday"],
       },
     },
     content: {
       ko: {
-        card: "시간·일·주·월·년 단위 즉시 변환. 근무 기준(8h/일)과 캘린더 기준 선택 가능.",
+        card: "분·시간·일·주·개월·년을 서로 환산하고, 하루 8시간 근무 기준으로도 계산합니다.",
         description:
-          "시간·분·초·일·주·월·년 단위를 서로 변환합니다. 캘린더 기준(24시간/일)과 근무 기준(8시간/일, 5일/주)을 선택해 프로젝트 기간 산출, 근무시간 단위 환산에 사용하세요. 모든 변환은 브라우저 안에서 이루어집니다.",
-        howItWorks: ["숫자와 단위 입력", "캘린더/근무 기준 선택", "전체 단위 변환 결과 확인"],
+          "분·시간·일·주·개월·년을 서로 환산합니다. 캘린더 기준(하루 24시간)과 근무 기준(하루 8시간·주 5일)을 바꿔 가며 200시간이 몇 근무일인지, 2주가 몇 시간인지 바로 확인할 수 있습니다.",
+        howItWorks: ["시간 입력: 숫자를 넣고 단위 고르기", "계산 기준: 캘린더 기준 또는 근무 기준 고르기", "변환 결과: 필요한 단위의 값 복사"],
         aeo: {
-          what: "시간 단위 변환기는 초·분·시간·일·주·월·년 단위를 서로 변환하고, 캘린더 기준(24시간/일)과 근무 기준(8시간/일, 5일/주)을 선택해 결과를 동시에 보여주는 도구입니다.",
-          who: "프로젝트 기간을 시간 단위로 환산해야 하는 PM, 근무시간을 일·주 단위로 파악해야 하는 직장인을 위한 도구입니다.",
-          how: "숫자와 단위를 입력하면 모든 단위(초·분·시간·일·주·월·년)로 변환된 결과를 한 화면에 보여줍니다. 캘린더 기준과 근무 기준 중 계산 방식을 선택할 수 있습니다.",
-          why: "프로젝트 견적에서 '200시간이 몇 주인지', 온보딩에서 '2주가 몇 시간인지' 같은 계산을 매번 직접 하지 않고 즉시 확인할 수 있습니다.",
+          what: "시간 단위 변환기는 분·시간·일·주·개월·년을 서로 환산하고, 하루를 24시간(캘린더 기준)이나 8시간(근무 기준)으로 계산해 모든 단위를 한 번에 보여 주는 도구입니다.",
+          who: "프로젝트 견적을 근무일·주 단위로 바꿔야 하는 PM, 교육·온보딩 일정을 시간으로 따져야 하는 직장인을 위한 도구입니다.",
+          how: "숫자와 단위를 넣으면 초·분·시간·일·주·개월·년으로 바꾼 값을 한 화면에 보여 줍니다. 계산 기준을 바꾸면 모든 단위가 그 기준으로 다시 계산됩니다.",
+          why: "200시간이 몇 주인지, 2주가 몇 시간인지 같은 계산을 매번 손으로 하지 않아도 되기 때문입니다.",
         },
         guide: [
           {
             heading: "캘린더 기준과 근무 기준, 같은 '일'이 다른 시간이 되는 이유",
             body: [
-              "\"3일\"이라는 말은 맥락에 따라 완전히 다른 시간을 뜻합니다. 캘린더 기준으로는 1일 = 24시간이라 3일은 72시간이지만, 업무 공수로 말하는 3일(맨데이)은 보통 1일 = 8시간 근무를 뜻해 24시간에 불과합니다. 이 차이를 모르고 프로젝트 견적에 캘린더 기준 일수를 그대로 쓰면 공수를 3배 과대 산정하게 됩니다.",
-              "이 변환기는 두 기준을 나란히 계산해, 지금 다루는 숫자가 '흘러가는 시간'인지 '업무 공수'인지에 맞는 쪽을 바로 골라 쓸 수 있게 합니다.",
+              "\"3일\"은 맥락에 따라 다른 시간입니다. 캘린더 기준으로는 1일 = 24시간이라 3일은 72시간이지만, 업무 공수로 말하는 3일(맨데이)은 보통 하루 8시간 근무라 24시간입니다. 공수 3일을 캘린더 기준으로 시간으로 바꾸면 3배로 부풀려집니다.",
+              "계산 기준을 바꾸면 모든 단위가 그 기준으로 다시 계산됩니다. 흘러간 시간이면 캘린더 기준, 업무 공수면 근무 기준을 고르세요.",
             ],
           },
           {
             heading: "월(month) 변환이 근사값인 이유",
             body: [
-              "1개월은 28일부터 31일까지 달마다 길이가 다르기 때문에, 다른 단위처럼 고정된 환산 비율이 없습니다. 이 도구는 캘린더 기준에서 1개월 = 30.44일(365.25일 ÷ 12), 근무 기준에서 1개월 = 21.75 근무일(연 261 근무일 ÷ 12)이라는 평균값을 씁니다. 특정 달(예: 2월 28일)의 정확한 일수가 아니라 연간 평균에 기반한 근사치입니다.",
+              "1개월은 28일부터 31일까지 달마다 길이가 다르기 때문에, 다른 단위처럼 고정된 환산 비율이 없습니다. 이 도구는 캘린더 기준에서 1개월 = 30.44일(365.25일 ÷ 12), 근무 기준에서 1개월 = 21.75 근무일(연 261 근무일 ÷ 12)이라는 평균값을 씁니다. 연간 평균으로 잡은 근사치라 2월(28일)이나 31일까지 있는 달의 실제 일수와는 차이가 납니다.",
               "분기·반기 단위로 대략적인 기간을 추산할 때는 충분히 쓸 만하지만, 특정 월의 정확한 날짜 수가 필요하면 캘린더를 직접 확인해야 합니다.",
             ],
           },
@@ -3925,51 +3925,51 @@ export const TOOLS: Tool[] = [
             title: "프로젝트 견적의 시간을 근무일로 환산",
             input: "200시간 (근무 기준)",
             result: "25근무일 (5주)",
-            note: "8시간/일, 5일/주 기준으로 나눈 값입니다. 캘린더 기준으로 잘못 계산하면 200시간이 8.3일(24시간/일)로 나와 공수를 크게 과소평가하게 됩니다.",
+            note: "하루 8시간, 주 5일로 나눈 값입니다. 캘린더 기준이면 200시간은 약 8.33일로, 실제 근무일 수보다 훨씬 작게 나옵니다.",
           },
           {
             title: "온보딩 기간을 시간 단위로 확인",
             input: "2주 (근무 기준)",
             result: "80시간 (10근무일)",
-            note: "신규 입사자 온보딩 프로그램이나 교육 일정을 시간 단위 커리큘럼으로 짤 때, 몇 주가 총 몇 시간인지 바로 확인할 수 있습니다.",
+            note: "온보딩이나 교육 일정을 시간 단위 커리큘럼으로 짤 때 몇 주가 총 몇 시간인지 확인합니다.",
           },
           {
             title: "분기 프로젝트 기간을 개월로 추산",
             input: "90일 (캘린더 기준)",
-            result: "약 2.96개월",
-            note: "정확히 3개월이 아닌 이유는 1개월을 30.44일 평균으로 계산하기 때문입니다. 분기 단위 로드맵을 대략적인 개월 수로 표현할 때 씁니다.",
+            result: "약 2.96개월 (화면 표시 2.9569)",
+            note: "1개월을 평균 30.44일로 계산하므로 90일은 3개월보다 조금 짧게 나옵니다. 분기 로드맵을 대략적인 개월 수로 말할 때 씁니다.",
           },
         ],
         limitations: [
           "월(month) 단위는 실제 달력의 날짜 수가 아니라 연간 평균(캘린더 30.44일, 근무 21.75일)에 기반한 근사값입니다. 2월처럼 짧은 달이나 31일까지 있는 달의 실제 일수와는 차이가 납니다.",
           "근무 기준은 1일 8시간·1주 5일·연 261 근무일이라는 일반적인 값을 고정으로 씁니다. 실제 회사의 소정근로시간이나 주 4일제처럼 다른 근무 형태는 반영하지 않습니다.",
-          "공휴일·연차·재량근무처럼 개별 일정에 따라 달라지는 변수는 계산하지 않습니다. 실제 근무일을 정확히 따지려면 유연근무 잔여시간 계산기를 함께 사용하세요.",
+          "공휴일·연차처럼 일정에 따라 달라지는 날은 빼지 않습니다. 특정 달의 실제 영업일로 따지려면 유연근무 잔여시간 계산기를 쓰세요.",
           "단순 단위 환산기입니다. 특정 날짜에서 특정 날짜까지의 실제 캘린더 일수를 세는 기능은 제공하지 않습니다.",
         ],
       },
       en: {
-        card: "Convert hours, days, weeks and months instantly. Switch between calendar and work basis.",
+        card: "Convert minutes, hours, days, weeks and months, on a calendar or 8-hour workday basis.",
         description:
-          "Convert between seconds, minutes, hours, days, weeks, months and years instantly. Choose calendar basis (24h/day) or work basis (8h/day, 5d/week) to calculate project durations and work hour conversions. Everything runs in your browser.",
-        howItWorks: ["Enter a number and pick a unit", "Choose calendar or work basis", "See all unit conversions at once"],
+          "Convert minutes, hours, days, weeks, months and years. Switch between calendar days (24 h) and 8-hour workdays to see how many workdays 200 hours is.",
+        howItWorks: ["Enter time: type a number and pick a unit", "Calculation basis: choose calendar or work", "Conversions: copy the unit you need"],
         aeo: {
-          what: "Time Converter is a tool that converts between seconds, minutes, hours, days, weeks, months and years, with the option to switch between calendar basis (24h/day) and work basis (8h/day, 5d/week).",
-          who: "It is for PMs translating project estimates into hours or weeks, and for office workers who need to convert between time units quickly.",
-          how: "Enter a number and select a unit; the result appears in every other unit simultaneously. Toggle between calendar basis and work basis to match your context.",
-          why: "It saves the mental calculation of questions like 'how many weeks is 200 hours?' or 'how many hours is 2 weeks?' that come up repeatedly in project planning and scheduling.",
+          what: "A Time Converter converts between minutes, hours, days, weeks, months and years, counting a day as 24 hours (calendar) or 8 hours (work), and shows every unit at once.",
+          who: "It is for PMs turning project estimates into workdays or weeks, and for anyone working out how many hours a training or onboarding schedule takes.",
+          how: "Enter a number and pick a unit, and the value appears in seconds, minutes, hours, days, weeks, months and years. Switching the basis recalculates every unit.",
+          why: "It answers questions like how many weeks 200 hours is, or how many hours 2 weeks is, without working them out by hand each time.",
         },
         guide: [
           {
             heading: "Why the same 'day' means different amounts of time",
             body: [
-              "\"Three days\" means very different things depending on context. On a calendar basis, 1 day = 24 hours, so three days is 72 hours; but three person-days of work usually means 8-hour workdays, just 24 hours total. Applying calendar-basis day counts to a project estimate without noticing this triples the effort you think you have.",
-              "This converter computes both bases side by side, so you can pick whichever matches whether you're dealing with elapsed time or work effort.",
+              "\"Three days\" depends on context. On a calendar basis a day is 24 hours, so three days is 72 hours; three person-days of work usually means 8-hour workdays, 24 hours in total. Converting three person-days to hours on a calendar basis triples the number.",
+              "Switching the basis recalculates every unit. Use calendar for elapsed time and work for effort.",
             ],
           },
           {
             heading: "Why month conversions are approximate",
             body: [
-              "A month runs anywhere from 28 to 31 days, so unlike the other units, there's no fixed ratio to convert with. This tool uses annual averages: 1 month = 30.44 days on a calendar basis (365.25 / 12), and 1 month = 21.75 working days on a work basis (261 working days / 12). That's an approximation based on the yearly average, not the exact day count of any specific month (like February's 28).",
+              "A month runs anywhere from 28 to 31 days, so unlike the other units, there's no fixed ratio to convert with. This tool uses annual averages: 1 month = 30.44 days on a calendar basis (365.25 / 12), and 1 month = 21.75 working days on a work basis (261 working days / 12). Because it is a yearly average, it differs from the real length of February (28 days) or a 31-day month.",
               "It's accurate enough for rough quarter- or half-year estimates, but check an actual calendar if you need the precise day count of a particular month.",
             ],
           },
@@ -3979,7 +3979,7 @@ export const TOOLS: Tool[] = [
             title: "Converting a project estimate's hours to working days",
             input: "200 hours (work basis)",
             result: "25 working days (5 weeks)",
-            note: "Divided at 8 hours/day and 5 days/week. Using calendar basis by mistake would give 8.3 days (24 hours/day), badly underestimating the effort.",
+            note: "Divided at 8 hours a day and 5 days a week. On a calendar basis, 200 hours is about 8.33 days, far fewer than the workdays it takes.",
           },
           {
             title: "Checking an onboarding period in hours",
@@ -3990,14 +3990,14 @@ export const TOOLS: Tool[] = [
           {
             title: "Estimating a quarterly project length in months",
             input: "90 days (calendar basis)",
-            result: "About 2.96 months",
-            note: "It isn't exactly 3 months because a month is computed as the 30.44-day average. Handy for expressing a quarterly roadmap as an approximate month count.",
+            result: "About 2.96 months (shown as 2.9569)",
+            note: "A month is counted as the 30.44-day average, so 90 days comes out slightly under 3 months. Useful for describing a quarterly roadmap in rough months.",
           },
         ],
         limitations: [
           "The month unit is an approximation based on the annual average (30.44 calendar days, 21.75 working days), not the actual number of days in a real calendar month. It differs from a short month like February or a 31-day month.",
           "Work basis uses fixed, generic figures: 8 hours a day, 5 days a week, 261 working days a year. It does not reflect a specific company's contracted hours or a 4-day workweek.",
-          "It does not account for schedule-specific variables like public holidays, vacation days, or discretionary work arrangements. For an exact working-day count, pair it with the Flex Work Calculator.",
+          "Public holidays and leave are not taken out. For the actual business days in a given month, use the Flex Work Calculator.",
           "This is a plain unit converter. It does not count the actual calendar days between two specific dates.",
         ],
       },
@@ -4007,7 +4007,7 @@ export const TOOLS: Tool[] = [
         {
           question: "캘린더 기준과 근무 기준의 차이는 무엇인가요?",
           answer:
-            "캘린더 기준은 1일 = 24시간, 1주 = 7일로 계산합니다. 근무 기준은 1일 = 8시간, 1주 = 5일(40시간)로 계산합니다. 프로젝트 공수 산정에는 근무 기준을, 시차 계산이나 일반 시간 변환에는 캘린더 기준을 사용하세요.",
+            "캘린더 기준은 1일 = 24시간, 1주 = 7일로 계산합니다. 근무 기준은 1일 = 8시간, 1주 = 5일(40시간)로 계산합니다. 프로젝트 공수에는 근무 기준을, 흘러간 시간이나 일반 시간 변환에는 캘린더 기준을 쓰세요.",
         },
         {
           question: "월(month) 변환은 어떻게 계산되나요?",
@@ -4020,16 +4020,21 @@ export const TOOLS: Tool[] = [
             "초(seconds), 분(minutes), 시간(hours), 일(days), 주(weeks), 월(months), 년(years) 7개 단위를 지원합니다. 입력 단위로 어느 단위든 선택할 수 있습니다.",
         },
         {
-          question: "입력한 숫자가 서버로 전송되나요?",
+          question: "하루 소정근로시간이 8시간이 아니면 어떻게 하나요?",
           answer:
-            "아니요. 모든 변환은 브라우저 안에서 처리되며 입력한 숫자는 서버로 전송되거나 저장되지 않습니다.",
+            "근무 기준은 하루 8시간·주 5일로 고정돼 있습니다. 하루 7시간 회사라면 시간 단위 결과를 7로 나누어 근무일을 구하세요. 예를 들어 140시간은 하루 7시간 기준 20근무일입니다.",
+        },
+        {
+          question: "입력한 값이 어딘가에 저장되나요?",
+          answer:
+            "아니요. 변환은 이 기기의 브라우저 안에서 끝나고, 입력한 값은 어디로도 보내지 않고 저장하지도 않습니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 입력한 값은 담기지 않습니다.",
         },
       ],
       en: [
         {
           question: "What is the difference between calendar and work basis?",
           answer:
-            "Calendar basis uses 1 day = 24 hours and 1 week = 7 days. Work basis uses 1 day = 8 hours and 1 week = 5 days (40 hours). Use work basis for project effort estimation and calendar basis for time zone math or general time conversions.",
+            "Calendar basis uses 1 day = 24 hours and 1 week = 7 days. Work basis uses 1 day = 8 hours and 1 week = 5 days (40 hours). Use work basis for project effort and calendar basis for elapsed time or general conversions.",
         },
         {
           question: "How is a month calculated?",
@@ -4042,20 +4047,25 @@ export const TOOLS: Tool[] = [
             "Seconds, minutes, hours, days, weeks, months and years: 7 units in total. You can pick any of them as the input unit.",
         },
         {
-          question: "Is anything I enter sent to a server?",
+          question: "What if my workday is not 8 hours?",
           answer:
-            "No. All conversions run in your browser and the numbers you enter are never uploaded or stored.",
+            "Work basis is fixed at 8 hours a day and 5 days a week. For a 7-hour workday, divide the hours result by 7. For example, 140 hours is 20 workdays at 7 hours a day.",
+        },
+        {
+          question: "Is anything I enter saved anywhere?",
+          answer:
+            "No. Conversion happens in your browser on this device, and the values you enter are not sent or saved. The site uses visit statistics (Google Analytics), but your input is not included.",
         },
       ],
     },
     og: {
       ko: {
         title: "시간 단위 변환기",
-        subtitle: "시간·일·주·월·년 단위 즉시 변환, 근무 기준 지원",
+        subtitle: "분·시간·일·주 환산, 하루 8시간 근무 기준까지",
       },
       en: {
         title: "Time Converter",
-        subtitle: "Convert hours, days, weeks and months: with work basis",
+        subtitle: "Hours to days and weeks, on calendar or 8-hour workdays",
       },
     },
   },
