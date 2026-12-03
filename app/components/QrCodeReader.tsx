@@ -16,14 +16,17 @@ import { copyText } from "../lib/clipboard";
 const DICT: Dict = {
   ko: {
     "r.paste": "붙여넣기",
-    "r.upload": "이미지 업로드",
+    "r.upload": "이미지 파일",
     "r.camera": "카메라",
     "guide.pasteExample": "캡처한 QR 이미지를 클립보드에서 읽기",
     "guide.pasteInput": "복사한 회의 자료의 QR 이미지",
     "guide.pasteResult": "이미지 속 QR의 주소 또는 원문 텍스트",
-    "r.pasteHint": "이 영역을 클릭한 뒤 Ctrl+V 또는 Cmd+V 로 QR 이미지를 붙여넣으세요.",
+    "r.pasteHint": "이 영역을 누른 뒤 Ctrl+V(Cmd+V)로 QR 이미지를 붙여 넣으세요.",
     "r.pasteBtn": "클립보드에서 이미지 가져오기",
-    "r.pasteText": "텍스트가 붙여넣어졌습니다. QR 코드 이미지를 붙여넣어 주세요.",
+    "r.pasteText": "텍스트가 붙여 넣어졌습니다. QR 코드 이미지를 붙여 넣어 주세요.",
+    "r.privacyPaste": "붙여 넣은 이미지는 이 기기 안에서만 읽고 어디에도 올라가지 않습니다.",
+    "r.privacyFile": "고른 이미지는 이 기기 안에서만 읽고 어디에도 올라가지 않습니다.",
+    "r.privacyCamera": "카메라 화면은 이 기기에서만 읽고 저장하지 않습니다.",
     "r.dropHint": "이미지를 여기로 끌어다 놓거나 파일을 선택하세요.",
     "r.choose": "이미지 선택",
     "r.formats": "PNG · JPG · WebP",
@@ -39,7 +42,7 @@ const DICT: Dict = {
     "r.copied": "복사됨",
     "r.domain": "도메인",
     "r.external": "외부 링크입니다. 열기 전에 주소를 확인하세요.",
-    "r.idle": "QR 이미지를 붙여넣거나 업로드하거나 카메라를 실행하면 결과가 여기에 표시됩니다.",
+    "r.idle": "QR 이미지를 붙여 넣거나 파일로 고르거나 카메라를 켜면 결과가 여기에 나옵니다.",
     "r.scanning": "QR 코드를 판독하고 있습니다…",
     "r.requesting": "카메라 권한을 요청하고 있습니다…",
     "r.success": "QR 코드를 읽었습니다.",
@@ -48,21 +51,24 @@ const DICT: Dict = {
       "QR 코드를 찾지 못했습니다. QR 코드 전체가 보이도록 이미지를 다시 선택해 주세요. 이미지가 흐리거나 QR 코드가 너무 작으면 판독되지 않을 수 있습니다.",
     "e.format": "지원하지 않는 형식입니다. PNG, JPG, JPEG, WebP 이미지를 사용해 주세요.",
     "e.camera":
-      "카메라를 사용할 수 없습니다. 브라우저 권한을 확인하거나 이미지 업로드를 이용해 주세요.",
+      "카메라를 쓸 수 없습니다. 브라우저의 카메라 권한을 확인하거나 이미지 파일 탭을 이용해 주세요.",
     "e.clipboard":
-      "클립보드에서 이미지를 가져오지 못했습니다. 권한을 확인하거나 Ctrl+V 로 붙여넣어 주세요.",
+      "클립보드에서 이미지를 가져오지 못했습니다. 권한을 확인하거나 Ctrl+V(Cmd+V)로 붙여 넣어 주세요.",
     "e.size": "이미지가 너무 큽니다. 20MB 이하 파일을 사용해 주세요.",
   },
   en: {
     "r.paste": "Paste",
-    "r.upload": "Upload image",
+    "r.upload": "Image file",
     "r.camera": "Camera",
     "guide.pasteExample": "Read a QR screenshot from the clipboard",
     "guide.pasteInput": "A copied QR image from meeting materials",
     "guide.pasteResult": "The URL or text stored in the QR image",
-    "r.pasteHint": "Click this area, then press Ctrl+V or Cmd+V to paste a QR image.",
+    "r.pasteHint": "Click this area, then press Ctrl+V (Cmd+V) to paste a QR image.",
     "r.pasteBtn": "Read image from clipboard",
     "r.pasteText": "You pasted text. Please paste a QR code image instead.",
+    "r.privacyPaste": "Pasted images are read on this device only. Nothing is uploaded.",
+    "r.privacyFile": "Your image is read on this device only. Nothing is uploaded.",
+    "r.privacyCamera": "The camera view is read on this device only and is not saved.",
     "r.dropHint": "Drag an image here, or choose a file.",
     "r.choose": "Choose image",
     "r.formats": "PNG · JPG · WebP",
@@ -78,7 +84,7 @@ const DICT: Dict = {
     "r.copied": "Copied",
     "r.domain": "Domain",
     "r.external": "External link. Check the address before opening.",
-    "r.idle": "Paste or upload a QR image, or start the camera, and the result will appear here.",
+    "r.idle": "Paste a QR image, choose a file or start the camera, and the result appears here.",
     "r.scanning": "Decoding the QR code…",
     "r.requesting": "Requesting camera permission…",
     "r.success": "QR code decoded.",
@@ -87,7 +93,7 @@ const DICT: Dict = {
       "No QR code found. Select the image again so the whole QR code is visible. A blurry or very small QR code may not be readable.",
     "e.format": "Unsupported format. Please use a PNG, JPG, JPEG or WebP image.",
     "e.camera":
-      "The camera is unavailable. Check browser permissions or use image upload instead.",
+      "The camera is unavailable. Check the browser's camera permission or use the Image file tab.",
     "e.clipboard":
       "Couldn't read an image from the clipboard. Check permissions or paste with Ctrl+V.",
     "e.size": "The image is too large. Please use a file under 20MB.",
@@ -396,37 +402,41 @@ export default function QrCodeReader() {
                     {t("r.pasteBtn")}
                   </button>
                 )}
+                <PrivacyNote text={t("r.privacyPaste")} />
               </div>
             )}
 
             {mode === "upload" && (
-              <div
-                className={"qr-drop" + (dragOver ? " is-over" : "")}
-                onDragOver={(e) => {
-                  e.preventDefault();
-                  setDragOver(true);
-                }}
-                onDragLeave={() => setDragOver(false)}
-                onDrop={(e) => {
-                  e.preventDefault();
-                  setDragOver(false);
-                  onFiles(e.dataTransfer.files);
-                }}
-                onClick={() => fileInputRef.current?.click()}
-              >
-                <UploadIcon />
-                <p>{t("r.dropHint")}</p>
-                <span className="qr-formats">{t("r.formats")}</span>
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/png,image/jpeg,image/webp"
-                  hidden
-                  onChange={(e) => {
-                    onFiles(e.target.files);
-                    e.target.value = "";
+              <div className="qr-input-zone">
+                <div
+                  className={"qr-drop" + (dragOver ? " is-over" : "")}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    setDragOver(true);
                   }}
-                />
+                  onDragLeave={() => setDragOver(false)}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    setDragOver(false);
+                    onFiles(e.dataTransfer.files);
+                  }}
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <UploadIcon />
+                  <p>{t("r.dropHint")}</p>
+                  <span className="qr-formats">{t("r.formats")}</span>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    hidden
+                    onChange={(e) => {
+                      onFiles(e.target.files);
+                      e.target.value = "";
+                    }}
+                  />
+                </div>
+                <PrivacyNote text={t("r.privacyFile")} />
               </div>
             )}
 
@@ -478,6 +488,7 @@ export default function QrCodeReader() {
                     </button>
                   )}
                 </div>
+                <PrivacyNote text={t("r.privacyCamera")} />
               </div>
             )}
 
@@ -597,6 +608,19 @@ export default function QrCodeReader() {
       />
       <RelatedTools slug="qr-code-reader" />
     </>
+  );
+}
+
+/** 안심 문구: 이미지를 넣거나 카메라를 켜는 컨트롤 바로 아래 */
+function PrivacyNote({ text }: { text: string }) {
+  return (
+    <p className="privacy">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+        <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+        <path d="M6 8l1.5 1.5L10.5 6.5" />
+      </svg>
+      <span>{text}</span>
+    </p>
   );
 }
 

@@ -1120,136 +1120,145 @@ export const TOOLS: Tool[] = [
     category: "docs-images",
     actions: ["calculate"],
     searchTerms: {
-      ko: ["자소서 글자 수 세기", "공백 제외 글자 수", "바이트 수 확인"],
-      en: ["count characters for a cover letter", "word count without spaces"],
+      ko: ["글자수 세기", "자소서 글자수 세기", "글자수 계산기", "공백 제외 글자수", "공백 포함 글자수", "글자수 바이트 계산", "자소서 글자 수 세기", "바이트 수 확인", "단어 수 세기"],
+      en: ["character counter", "word counter", "count characters without spaces", "count characters for a cover letter", "word count without spaces", "byte counter"],
     },
     ico: "¶",
     ready: true,
     indexable: true,
-    name: { ko: "글자 수·단어 수 카운터", en: "Character Counter" },
+    name: { ko: "글자수 세기", en: "Character Counter" },
     relatedTools: ["resume-builder", "open-graph-preview", "json-formatter"],
     seo: {
       ko: {
-        title: "글자수 세기 | 공백 포함·제외 글자 수와 바이트 계산",
+        title: "글자수 세기 | 자소서 공백 포함·제외, 바이트까지",
         description:
-          "자기소개서, 과제, SNS 글을 붙여넣으면 공백 포함·제외 글자수와 바이트, 단어·문장·줄 수를 실시간으로 셉니다. 자소서 글자수 제한과 X(트위터)·스레드·인스타그램 글자 수 제한도 한 화면에서 확인할 수 있고, 입력한 글은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.",
-        keywords: ["글자 수 세기", "단어 수 카운터", "글자수 제한", "글자수 세기", "공백 포함 글자수", "공백 제외 글자수", "자소서 글자수 세기", "글자수 바이트 계산", "단어 수 세기"],
+          "자기소개서, 과제, SNS 글을 붙여 넣으면 공백 포함·제외 글자 수와 바이트, 단어·문장·줄 수를 바로 셉니다. 자소서 글자수 제한과 X·스레드·인스타그램 같은 SNS 한도를 한 화면에서 맞추고, 붙여 넣은 글은 이 기기 밖으로 나가지 않으며 저장되지도 않습니다.",
+        keywords: ["글자수 세기", "글자 수 세기", "자소서 글자수 세기", "글자수 계산기", "공백 포함 글자수", "공백 제외 글자수", "글자수 바이트 계산", "글자수 제한", "단어 수 세기", "단어 수 카운터"],
       },
       en: {
-        title: "Character Counter | Word Count With and Without Spaces",
+        title: "Character Counter | With and Without Spaces, Words and Bytes",
         description:
-          "Type or paste text and it counts characters, words, sentences, lines and paragraphs in real time. See counts with and without spaces, estimated reading time, and character limits for X, Threads, Instagram and more. Everything runs in your browser.",
+          "Count characters with and without spaces, words, sentences and bytes as you type, and check X, Threads and Instagram limits. Text stays on this device.",
         keywords: ["character counter", "word counter", "letter count", "character count with spaces", "character count without spaces", "korean character counter", "byte counter"],
       },
     },
     content: {
       ko: {
-        card: "글자·단어·문장·줄 수를 실시간 집계. SNS 글자 수 제한 안내 포함.",
+        card: "붙여 넣은 글의 공백 포함·제외 글자 수와 바이트, 단어·문장 수를 바로 셉니다.",
         description:
-          "텍스트를 입력하거나 붙여넣으면 글자·단어·문장·줄·단락 수를 실시간으로 집계합니다. 공백 포함·제외 글자 수와 예상 읽기 시간, 트위터·스레드·인스타그램 등 SNS 글자 수 제한까지 한눈에 확인하세요. 모든 처리는 브라우저 안에서만 이루어집니다.",
-        howItWorks: ["텍스트 입력·붙여넣기", "실시간 집계 확인", "SNS 글자 수 제한 점검"],
+          "자기소개서, 과제, SNS 글을 붙여 넣으면 공백 포함·제외 글자 수와 바이트, 단어·문장·줄 수를 바로 셉니다. 자소서 글자수 제한과 X·스레드·인스타그램 같은 SNS 한도를 한 화면에서 맞추고, 붙여 넣은 글은 이 기기 밖으로 나가지 않으며 저장되지도 않습니다.",
+        howItWorks: [
+          "텍스트 입력: 직접 쓰거나 다른 곳에서 쓴 초안을 붙여 넣기",
+          "글자 수 · 공백 제외 · 바이트: 제출처 기준에 맞는 숫자 보기",
+          "SNS 글자 수 제한: 플랫폼별 남은 분량 확인하기",
+        ],
         aeo: {
-          what: "글자 수·단어 수 카운터는 텍스트의 글자·단어·문장·줄·단락 수를 실시간으로 집계해주는 글쓰기 보조 도구입니다.",
-          who: "자기소개서를 다듬는 취업 준비생, SNS·공지 글을 쓰는 마케터와 직장인 등 글자 수 제한이 있는 글을 쓰는 모두를 위한 도구입니다.",
-          how: "텍스트를 입력하거나 붙여넣으면 즉시 공백 포함·제외 글자 수와 예상 읽기 시간, 주요 SNS별 남은 글자 수를 보여줍니다.",
-          why: "플랫폼별 글자 수 제한을 한 화면에서 확인할 수 있어, 글을 올리기 전에 따로 세어보거나 잘릴 걱정을 할 필요가 없습니다.",
+          what: "글자수 세기는 붙여 넣은 글의 공백 포함·제외 글자 수와 바이트, 단어·문장·줄 수를 바로 세는 도구입니다. 자기소개서 문항의 글자 수 제한이나 SNS 글 길이를 맞출 때 쓰며, 입력한 글은 이 기기 밖으로 나가지 않습니다.",
+          who: "자기소개서·지원서 문항, 과제, SNS 글, 검색 결과 설명문처럼 길이 제한이 있는 글을 쓰는 사람에게 맞습니다.",
+          how: "글을 입력하거나 붙여 넣는 즉시 공백 포함·제외 글자 수, UTF-8 바이트, 단어·문장·줄·단락 수, 예상 읽기·말하기 시간과 SNS별 남은 글자 수를 보여줍니다.",
+          why: "제출처가 공백을 세는지, 바이트로 제한하는지에 맞는 숫자를 한 화면에서 고를 수 있고, 자기소개서 초안 같은 글을 어딘가에 올리지 않고 셀 수 있습니다.",
         },
         guide: [
           {
-            heading: "글자 수는 왜 세어야 할까요",
+            heading: "글자 수는 왜 세어야 하나요",
             body: [
-              "짧은 글일수록 길이 제한이 결과를 좌우합니다. 자기소개서 항목에는 '500자 이내'처럼 명확한 상한이 있고, SNS는 플랫폼마다 허용 글자 수가 다르며, 메타 설명이나 광고 문구는 일정 길이를 넘으면 뒤가 잘려 노출됩니다. 이런 글은 '대충 이 정도'로 쓰면 반드시 다시 손봐야 하므로, 쓰는 동안 실시간으로 길이를 보는 것이 가장 효율적입니다.",
-              "이 카운터는 텍스트를 입력하거나 붙여넣는 즉시 글자·단어·문장·줄·단락 수를 갱신합니다. 공백을 포함한 수와 제외한 수를 함께 보여주기 때문에, '공백 제외 300자'처럼 조건이 붙는 지원서나 과제에도 바로 맞출 수 있습니다.",
+              "짧은 글일수록 길이 제한이 결과를 좌우합니다. 자기소개서 항목에는 '500자 이내'처럼 상한이 있고, SNS는 플랫폼마다 올릴 수 있는 길이가 다르며, 검색 결과 설명문이나 광고 문구는 일정 길이를 넘으면 뒤가 잘려 보입니다. 이런 글은 감으로 쓰면 다시 줄여야 하는 경우가 많아, 쓰는 동안 길이를 보면서 맞추는 편이 빠릅니다.",
+              "이 도구는 글을 입력하거나 붙여 넣는 즉시 글자·단어·문장·줄·단락 수를 다시 셉니다. 공백을 포함한 수와 뺀 수를 함께 보여주므로 '공백 제외 300자'처럼 조건이 붙은 지원서나 과제에도 바로 맞출 수 있습니다.",
             ],
           },
           {
-            heading: "한글·영어·이모지를 어떻게 세나요",
+            heading: "한글·영어·이모지는 어떻게 세나요",
             body: [
-              "글자 수 계산은 언어에 따라 헷갈리기 쉽습니다. 이 도구는 한글 한 글자, 영문 한 글자, 숫자, 문장 부호를 모두 1글자로 세고, 이모지처럼 여러 코드로 이루어진 문자도 눈에 보이는 대로 한 글자로 계산합니다. 단어 수는 공백과 줄바꿈을 기준으로 구분하므로, 영문 글쓰기에서 흔히 요구하는 '단어 수' 기준에도 그대로 활용할 수 있습니다.",
-              "발표 대본이나 영상 스크립트를 준비할 때는 예상 읽기·말하기 시간이 도움이 됩니다. 분당 읽기 속도와 발화 속도를 기준으로 대략적인 소요 시간을 알려주므로, 정해진 시간 안에 들어가는 분량인지 미리 가늠할 수 있습니다.",
+              "한글 한 글자, 영문 한 글자, 숫자, 문장 부호, 공백을 모두 1자로 셉니다. 😀 같은 이모지도 1자지만, 가족 이모지(👨‍👩‍👧)나 국기처럼 여러 문자를 이어 붙인 이모지는 화면에 한 글자로 보여도 2자 이상으로 셉니다. 단어 수는 공백과 줄바꿈으로 나눠 세므로 영문 글쓰기의 단어 수 기준에도 쓸 수 있습니다.",
+              "바이트는 UTF-8 기준이라 한글 한 글자는 3바이트, 영문·숫자·공백은 1바이트입니다. 발표 대본이나 영상 스크립트라면 예상 읽기·말하기 시간도 함께 보세요. 분당 200단어로 읽고 130단어로 말한다고 보고 계산하므로, 정해진 시간 안에 들어가는 분량인지 미리 가늠할 수 있습니다.",
             ],
           },
           {
-            heading: "안전하게, 그리고 바로",
+            heading: "붙여 넣은 글은 이 기기 밖으로 나가지 않습니다",
             body: [
-              "자기소개서 초안이나 미공개 공지처럼 남에게 보이고 싶지 않은 글을 다룰 때가 많습니다. 이 카운터는 모든 집계를 브라우저 안에서만 처리하고, 입력한 텍스트를 서버로 전송하거나 저장하지 않습니다. 탭을 닫으면 내용도 함께 사라지므로 흔적이 남지 않습니다.",
-              "설치나 로그인 없이 페이지를 열면 바로 쓸 수 있어, 글을 쓰다가 길이만 빠르게 확인하고 다시 작업으로 돌아오는 흐름을 끊지 않습니다.",
+              "자기소개서 초안이나 공개 전 공지처럼 남에게 보이고 싶지 않은 글을 셀 때가 많습니다. 이 도구는 모든 집계를 이 기기 안에서 처리하고, 입력한 글을 Kitfolio 서버로 보내거나 저장하지 않습니다. 페이지를 닫거나 새로 고치면 입력한 글도 사라집니다.",
+              "설치나 로그인 없이 열자마자 쓸 수 있어, 글을 쓰다가 길이만 확인하고 바로 돌아가면 됩니다.",
             ],
           },
         ],
-              examples: [
+        examples: [
           {
             title: "메타 디스크립션을 검색 결과에서 잘리지 않게 맞추기",
-            input: "작성한 설명문 초안을 붙여넣기",
-            result: "글자 수·공백 제외 글자 수·단어 수·문장 수·줄 수·바이트가 동시에 갱신됩니다.",
-            note: "검색 결과 스니펫은 대략 150~160자 부근에서 잘립니다. 글자 수를 보면서 문장을 줄이면 중요한 문구가 잘려 나가는 일을 피할 수 있습니다.",
+            input: "작성한 설명문 초안을 붙여 넣기",
+            result: "글자 수·공백 제외 글자 수·단어 수·문장 수·줄 수·바이트가 함께 바뀝니다.",
+            note: "검색 결과 스니펫은 대략 150~160자 부근에서 잘립니다. 글자 수를 보면서 문장을 줄이면 중요한 문구가 잘려 나가지 않습니다.",
           },
           {
-            title: "X(트위터) 280자, Threads 500자 안에 맞추기",
-            input: "게시할 초안 텍스트",
-            result: "SNS 제한 카드에서 플랫폼별 남은 글자 수가 실시간으로 표시되고, 한도를 넘으면 표시가 바뀝니다.",
-            note: "여러 플랫폼에 같은 글을 올릴 때 가장 짧은 한도를 기준으로 먼저 줄이면 재작성을 한 번만 하면 됩니다.",
+            title: "X(트위터) 280자, 스레드 500자 안에 맞추기",
+            input: "올릴 초안 글",
+            result: "SNS 글자 수 제한 카드에 플랫폼별 남은 글자 수가 바로 나오고, 한도를 넘으면 초과로 바뀝니다.",
+            note: "여러 플랫폼에 같은 글을 올릴 때는 가장 짧은 한도에 먼저 맞추면 한 번만 고치면 됩니다.",
           },
           {
             title: "자기소개서 글자 수 제한 확인",
             input: "\"공백 포함 500자 이내\" 조건의 지원서 문항 답변",
-            result: "공백 포함 글자 수와 공백 제외 글자 수가 따로 표시됩니다.",
-            note: "채용 사이트마다 기준이 달라 같은 글이 한쪽에서는 통과하고 다른 쪽에서는 초과가 됩니다. 제출 전에 어느 기준인지 확인하고 해당 숫자를 보세요.",
+            result: "공백 포함 글자 수와 공백 제외 글자 수가 따로 나옵니다.",
+            note: "채용 사이트마다 기준이 달라 같은 글이 한쪽에서는 통과하고 다른 쪽에서는 초과가 됩니다. 제출 전에 어느 기준인지 확인하고 그 숫자를 보세요.",
           },
         ],
         limitations: [
-          "글자 수는 유니코드 코드 포인트가 아니라 자바스크립트 문자열 길이 기준입니다. 이모지나 일부 결합 문자(예: 👨‍👩‍👧, 국기 이모지)는 화면에 한 글자로 보여도 2자 이상으로 집계될 수 있습니다.",
-          "SNS 제한 안내는 참고용 기준값입니다. 각 플랫폼은 링크를 고정 길이로 환산하거나 유료 플랜에 다른 한도를 적용하기도 하므로, 발행 전 해당 플랫폼에서 최종 확인하세요.",
-          "문장 수는 마침표·물음표·느낌표를 기준으로 셉니다. \"Dr.\", \"3.14\", \"등...\" 처럼 마침표가 문장 끝이 아닌 경우에는 실제보다 많게 집계될 수 있습니다.",
-          "바이트 수는 UTF-8 기준입니다. EUC-KR 등 다른 인코딩을 요구하는 레거시 시스템의 한도와는 값이 다릅니다.",
+          "글자 수는 유니코드 코드 포인트 단위로 셉니다. 가족 이모지(👨‍👩‍👧)나 국기 이모지처럼 여러 문자를 이어 붙인 이모지는 화면에 한 글자로 보여도 2자 이상으로 셉니다.",
+          "SNS 한도는 참고용 기준값이고, 이 도구는 모든 문자를 1자로 세어 비교합니다. 플랫폼마다 한글이나 링크를 세는 방식, 유료 플랜의 한도가 다를 수 있으니 올리기 전에 그 플랫폼에서 확인하세요.",
+          "SMS 90도 글자 수로 비교합니다. 문자 메시지는 바이트로 한도를 정하는 경우가 많아 한글이 많은 글은 실제 한도가 더 짧을 수 있으니, 쓰는 문자 서비스의 기준을 확인하세요.",
+          "문장 수는 마침표·물음표·느낌표를 기준으로 셉니다. \"Dr.\", \"3.14\", \"등...\" 처럼 마침표가 문장 끝이 아닌 경우에는 실제보다 많게 셀 수 있습니다.",
+          "바이트 수는 UTF-8 기준입니다. EUC-KR 등 다른 인코딩을 쓰는 오래된 시스템의 한도와는 값이 다릅니다.",
         ],
       },
       en: {
-        card: "Live counts of characters, words, sentences and lines. With social limits.",
+        card: "Counts characters with and without spaces, words, sentences and bytes as you type.",
         description:
-          "Type or paste text and it counts characters, words, sentences, lines and paragraphs in real time. See counts with and without spaces, estimated reading time, and character limits for X, Threads, Instagram and more. Everything runs in your browser.",
-        howItWorks: ["Type or paste your text", "Watch the live counts", "Check social limits"],
+          "Count characters with and without spaces, words, sentences and bytes as you type, and check X, Threads and Instagram limits. Text stays on this device.",
+        howItWorks: [
+          "Text input: type here or paste a draft from elsewhere",
+          "Characters · no spaces · bytes: read the number that matches the destination's rule",
+          "Social media limits: check how much room is left on each platform",
+        ],
         aeo: {
-          what: "Character Counter is a writing aid that counts characters, words, sentences, lines and paragraphs in real time.",
-          who: "It is for job seekers polishing application essays, and for marketers and office workers writing posts with length limits.",
-          how: "Type or paste text and it instantly shows counts with and without spaces, estimated reading time, and remaining characters for major social platforms.",
-          why: "You can check every platform's length limit on one screen, so nothing gets cut off after you post.",
+          what: "Character Counter counts characters with and without spaces, bytes, words, sentences and lines in the text you paste, as you type. Use it to fit an application answer or a social post to a length limit; your text stays on this device.",
+          who: "It suits anyone writing to a length limit: application answers, assignments, social posts or meta descriptions.",
+          how: "As you type or paste, it shows characters with and without spaces, UTF-8 bytes, word, sentence, line and paragraph counts, estimated reading and speaking time, and the room left on major social platforms.",
+          why: "You can read the number that matches the destination's rule, with or without spaces or in bytes, on one screen, and count a draft such as a cover letter without uploading it anywhere.",
         },
         guide: [
           {
             heading: "Why count characters at all?",
             body: [
-              "The shorter the text, the more a length limit shapes the outcome. Application fields cap you at something like 500 characters, social platforms each allow a different amount, and a meta description or ad headline gets truncated once it passes a certain length. Writing these by feel almost always means going back to trim, so watching the length live as you write is the efficient way.",
-              "This counter updates characters, words, sentences, lines, and paragraphs the moment you type or paste. It shows the count both with and without spaces, so you can hit requirements phrased as 'up to 300 characters excluding spaces' without guessing.",
+              "The shorter the text, the more a length limit shapes the outcome. Application fields cap you at something like 500 characters, social platforms each allow a different length, and a meta description or ad headline gets cut off past a certain length. Writing these by feel usually means trimming later, so it is faster to watch the length as you write.",
+              "This counter updates characters, words, sentences, lines and paragraphs the moment you type or paste. It shows the count with and without spaces, so you can meet a rule like 'up to 300 characters excluding spaces' without guessing.",
             ],
           },
           {
-            heading: "How it counts Latin, CJK, and emoji",
+            heading: "How it counts Korean, English and emoji",
             body: [
-              "Counting is easy to get wrong across languages. This tool counts each Korean or Chinese character, each Latin letter, digit, and punctuation mark as one character, and treats an emoji: even one built from several code points: as the single character you actually see. Words are split on spaces and line breaks, so it works for the word-count requirements common in English writing too.",
-              "When you're preparing a talk or a video script, the estimated reading and speaking time helps. Based on a per-minute reading and speaking rate, it gives you a rough duration so you can tell in advance whether your draft fits the time you have.",
+              "Each Korean character, Latin letter, digit, punctuation mark and space counts as one character. A single emoji such as 😀 also counts as one, but emoji built by joining several characters, such as the family emoji (👨‍👩‍👧) or flags, count as two or more even though they look like one. Words are split on spaces and line breaks, so it works for English word-count requirements too.",
+              "Bytes are UTF-8: a Korean character is 3 bytes and a Latin letter, digit or space is 1. For a talk or video script, check the estimated reading and speaking time. It assumes 200 words per minute for reading and 130 for speaking, so you can tell in advance whether a draft fits your time slot.",
             ],
           },
           {
-            heading: "Private, and ready right away",
+            heading: "Your text stays on this device",
             body: [
-              "You're often working with things you'd rather not share yet: a résumé draft, an unpublished announcement. This counter does all of its counting inside your browser and never uploads or stores the text you enter. Close the tab and the content is gone, leaving nothing behind.",
-              "With no install and no login, it's ready the moment the page opens, so you can glance at the length and get straight back to writing without breaking your flow.",
+              "You are often counting things you would rather not share yet: a cover letter draft, an unpublished announcement. This counter does all its counting on this device and does not send the text to Kitfolio servers or save it. Close or reload the page and the text is gone.",
+              "There is nothing to install and no login, so you can check the length and get straight back to writing.",
             ],
           },
         ],
-              examples: [
+        examples: [
           {
             title: "Fitting a meta description so it isn't truncated in search results",
             input: "Paste your draft description",
-            result: "Characters, characters without spaces, words, sentences, lines and bytes all update at once.",
+            result: "Characters, characters without spaces, words, sentences, lines and bytes all update together.",
             note: "Search snippets are typically cut around 150-160 characters. Trimming while watching the count keeps your key phrase from being clipped.",
           },
           {
             title: "Staying under 280 characters on X and 500 on Threads",
             input: "The draft post you want to publish",
-            result: "The social limits card shows the remaining characters per platform in real time and flags anything over the limit.",
-            note: "When cross-posting, trim to the tightest limit first so you only have to rewrite once.",
+            result: "The social limits card shows the characters left on each platform as you type and switches to over past the limit.",
+            note: "When cross-posting, trim to the tightest limit first so you only rewrite once.",
           },
           {
             title: "Checking an application field with a character cap",
@@ -1259,10 +1268,11 @@ export const TOOLS: Tool[] = [
           },
         ],
         limitations: [
-          "The character count uses JavaScript string length, not Unicode code points. Emoji and some combining sequences (family emoji, flags) can count as two or more characters even though they render as one glyph.",
-          "The social limit figures are reference values. Platforms may count links as a fixed length or apply different limits on paid tiers, so confirm on the platform itself before publishing.",
+          "Characters are counted as Unicode code points. Emoji built by joining several characters, such as the family emoji (👨‍👩‍👧) or flags, count as two or more even though they render as one.",
+          "Social limits are reference values, and this tool counts every character as one. Platforms may count Korean text or links differently or give paid plans other limits, so confirm on the platform before posting.",
+          "SMS 90 is also compared by character count. Text messages are often limited in bytes, so text with many Korean characters may hit the real limit sooner; check your messaging service's rule.",
           "Sentences are counted from periods, question marks and exclamation marks. Text containing \"Dr.\", \"3.14\" or ellipses can therefore report more sentences than it really has.",
-          "The byte count is UTF-8. Legacy systems that require another encoding, such as EUC-KR, will have different limits.",
+          "The byte count is UTF-8. Older systems that use another encoding, such as EUC-KR, will have different limits.",
         ],
       },
     },
@@ -1271,7 +1281,7 @@ export const TOOLS: Tool[] = [
         {
           question: "글자 수에 공백이 포함되나요?",
           answer:
-            "공백 포함 글자 수를 기본으로 보여주고, 같은 카드 안에 공백 제외 글자 수도 함께 표시합니다. 한글·이모지도 한 글자 단위로 정확하게 계산합니다.",
+            "공백 포함 글자 수를 크게 보여주고, 바로 아래에 공백 제외 글자 수를 함께 보여줍니다. 한글, 영문, 숫자, 공백, 문장 부호는 모두 1자로 셉니다.",
         },
         {
           question: "자소서 글자수는 공백 포함인가요, 제외인가요?",
@@ -1286,50 +1296,60 @@ export const TOOLS: Tool[] = [
         {
           question: "어떤 SNS 글자 수 제한을 확인할 수 있나요?",
           answer:
-            "X(트위터) 280자, 스레드 500자, 인스타그램 2,200자, 블루스카이 300자, SMS 90자를 기준으로 남은 글자 수를 실시간 게이지로 보여줍니다.",
+            "X(트위터) 280자, 스레드 500자, 인스타그램 2,200자, 블루스카이 300자, SMS 90자를 기준으로 남은 분량을 막대로 보여줍니다. 모든 문자를 1자로 세어 비교하므로, 플랫폼이 한글이나 링크를 다르게 세는 경우 실제 한도와 차이가 날 수 있습니다.",
         },
         {
           question: "입력한 글이 어딘가에 저장되나요?",
           answer:
-            "아니요. 집계는 전부 브라우저 안에서 처리되며 입력한 텍스트는 서버로 전송되거나 저장되지 않습니다. 탭을 닫으면 내용도 사라집니다.",
+            "아니요. 집계는 모두 이 기기 안에서 이루어지며, 입력한 글을 Kitfolio 서버로 보내거나 저장하지 않습니다. 사이트 방문 통계(Google Analytics)에도 입력한 글은 담기지 않습니다. 페이지를 닫거나 새로 고치면 입력한 글도 사라집니다.",
         },
         {
-          question: "예상 읽기 시간은 어떻게 계산하나요?",
+          question: "읽기 시간과 말하기 시간은 어떻게 계산하나요?",
           answer:
-            "분당 200단어 읽기 속도와 분당 130단어 발화 속도를 기준으로 계산합니다. 발표 대본이나 영상 스크립트 길이를 가늠할 때 활용하세요.",
+            "분당 200단어 읽기 속도와 분당 130단어 말하기 속도를 기준으로 계산합니다. 발표 대본이나 영상 스크립트 길이를 가늠할 때 쓰세요.",
         },
       ],
       en: [
         {
           question: "Do the character counts include spaces?",
           answer:
-            "The main number includes spaces, and the count without spaces is shown right below it. Korean characters and emoji are counted accurately as single characters.",
+            "The main number includes spaces, and the count without spaces is shown right below it. Korean characters, Latin letters, digits, spaces and punctuation each count as one character.",
+        },
+        {
+          question: "Does an application character limit include spaces?",
+          answer:
+            "It depends on the site. The same 500-character limit may count spaces on one form and exclude them on another, so check the question's instructions first. This tool shows both numbers side by side, so read the one that matches. If the form limits bytes, check the byte count too.",
+        },
+        {
+          question: "How many bytes is one Korean character?",
+          answer:
+            "This tool counts bytes in UTF-8, so a Korean character is 3 bytes and a Latin letter, digit or space is 1. Some older systems use EUC-KR, where a Korean character is 2 bytes, so check which rule a byte-limited form uses.",
         },
         {
           question: "Which social media limits can I check?",
           answer:
-            "Live gauges show your remaining length against X (Twitter) 280, Threads 500, Instagram 2,200, Bluesky 300 and SMS 90 characters.",
+            "Bars show the room left against X (Twitter) 280, Threads 500, Instagram 2,200, Bluesky 300 and SMS 90 characters. Every character counts as one here, so the result can differ from a platform that counts Korean text or links differently.",
         },
         {
           question: "Is my text stored anywhere?",
           answer:
-            "No. Counting happens entirely in your browser and the text you enter is never uploaded or saved. Close the tab and the text is gone.",
+            "No. Counting happens entirely on this device, and the text is not sent to Kitfolio servers or saved. Site analytics (Google Analytics) does not receive your text either. Close or reload the page and the text is gone.",
         },
         {
-          question: "How is the reading time estimated?",
+          question: "How are read time and speak time estimated?",
           answer:
-            "It assumes a reading speed of 200 words per minute and a speaking speed of 130 words per minute: useful for sizing scripts and presentations.",
+            "They assume 200 words per minute for reading and 130 words per minute for speaking. Use them to size scripts and presentations.",
         },
       ],
     },
     og: {
       ko: {
-        title: "글자 수·단어 수 카운터",
-        subtitle: "글자·단어·문장 실시간 집계와 SNS 글자 수 제한",
+        title: "글자수 세기",
+        subtitle: "공백 포함·제외 글자 수와 바이트, SNS 한도까지",
       },
       en: {
-        title: "Character & Word Counter",
-        subtitle: "Live character, word and sentence counts with social limits",
+        title: "Character Counter",
+        subtitle: "Counts with and without spaces, bytes and social limits",
       },
     },
   },
@@ -2728,8 +2748,8 @@ export const TOOLS: Tool[] = [
     category: "qr",
     actions: ["generate"],
     searchTerms: {
-      ko: ["링크 QR 만들기", "명함 QR 코드", "메뉴판 QR"],
-      en: ["make a QR code for a link", "QR code for business card"],
+      ko: ["QR코드 만들기", "큐알코드 만들기", "QR코드 생성", "무료 QR코드 만들기", "링크 QR 만들기", "청첩장 QR코드", "하트 QR코드", "명함 QR 코드", "메뉴판 QR", "유효기간 없는 QR코드"],
+      en: ["qr code generator", "make a QR code for a link", "free qr code generator", "qr code generator no expiration", "QR code for business card", "heart qr code"],
     },
     ico: "▦",
     ready: true,
@@ -2738,226 +2758,240 @@ export const TOOLS: Tool[] = [
     relatedTools: ["qr-code-reader", "open-graph-preview", "pdf-tools"],
     seo: {
       ko: {
-        title: "QR코드 만들기 | 무료 QR 코드 생성기·디자인 QR",
+        title: "QR코드 만들기 | 유효기간 없는 QR, 하트 모양·SVG까지",
         description:
-          "URL을 입력해 QR 코드를 만들고 사각형, 라운드, 아치형, 하트형 모양과 색상, 인식 품질을 설정하세요. 아치형·하트형은 온전한 QR 코어에 장식을 더한 감성 디자인 QR로, 인식 안정성을 위해 오류 복원을 최고로 고정합니다. 청첩장·인쇄물용 디자인 QR을 브라우저에서 확인한 뒤 PNG 또는 SVG로 다운로드할 수 있으며 입력한 링크는 서버로 전송되지 않습니다.",
-        keywords: ["QR 코드 생성기", "QR 만들기", "링크 QR 코드", "QR 코드 PNG", "QR 코드 SVG", "하트 QR 코드", "하트 QR", "감성 QR 생성", "디자인 QR 생성", "QR 디자인", "디자인 QR", "청첩장 QR 코드", "QR 코드 모양", "QR 코드 색상 변경", "QR코드 만들기", "큐알코드 만들기", "QR코드 생성", "링크 QR코드 만들기"],
+          "청첩장·메뉴판·명함에 넣을 QR코드를 링크만 붙여 넣어 바로 만듭니다. 사각형·라운드·아치형·하트형 모양과 색을 골라 PNG·SVG로 내려받고, 링크를 그대로 담는 QR이라 유효기간이 없습니다. 입력한 링크는 이 기기 밖으로 나가지 않습니다.",
+        keywords: ["QR코드 만들기", "QR 코드 생성기", "큐알코드 만들기", "QR코드 생성", "무료 QR코드 만들기", "링크 QR 코드", "유효기간 없는 QR코드", "QR 코드 PNG", "QR 코드 SVG", "하트 QR 코드", "디자인 QR", "청첩장 QR 코드", "QR 코드 모양", "QR 코드 색상 변경", "링크 QR코드 만들기"],
       },
       en: {
-        title: "Free QR Code Generator | No Sign-Up, Custom Shapes, PNG & SVG",
+        title: "Free QR Code Generator | No Expiration, Heart Shapes, SVG",
         description:
-          "Create a QR code from a URL and customize its color, recognition quality, and overall shape: square, rounded, arch, or heart. Arch and heart are styled codes that add decoration around an intact QR core and lock error correction to maximum for reliable scanning. The result is re-decoded in your browser before you download it as PNG or SVG, and your URL is never sent to a server.",
-        keywords: ["QR code generator", "custom QR code", "QR code PNG", "QR code SVG", "colored QR code", "heart QR code", "styled QR code", "design QR code", "heart shaped QR code", "QR code shape", "free qr code generator", "qr code generator no sign up", "qr code that does not expire", "qr code generator svg"],
+          "Turn a link into a QR code, choose a heart, arch, rounded or square shape, and download PNG or SVG. It never expires and your link stays on this device.",
+        keywords: ["QR code generator", "free qr code generator", "qr code generator no expiration", "qr code that does not expire", "qr code generator no sign up", "custom QR code", "QR code PNG", "QR code SVG", "qr code generator svg", "colored QR code", "heart QR code", "heart shaped QR code", "QR code shape"],
       },
     },
     content: {
       ko: {
-        card: "링크를 QR 코드로 만들고 색상과 모양을 설정해 PNG·SVG로 다운로드합니다.",
+        card: "링크를 QR 코드로 만들고 모양과 색을 골라 PNG·SVG로 내려받습니다.",
         description:
-          "URL을 입력해 QR 코드를 만들고 사각형, 라운드, 아치형, 하트형 모양과 색상, 인식 품질을 설정하세요. 아치형·하트형은 온전한 QR 코어에 장식을 더한 감성 디자인 QR로, 인식 안정성을 위해 오류 복원을 최고로 고정합니다. 청첩장·인쇄물용 디자인 QR을 브라우저에서 확인한 뒤 PNG 또는 SVG로 다운로드할 수 있으며 입력한 링크는 서버로 전송되지 않습니다.",
+          "청첩장·메뉴판·명함에 넣을 QR코드를 링크만 붙여 넣어 바로 만듭니다. 사각형·라운드·아치형·하트형 모양과 색을 골라 PNG·SVG로 내려받고, 링크를 그대로 담는 QR이라 유효기간이 없습니다. 입력한 링크는 이 기기 밖으로 나가지 않습니다.",
         howItWorks: [
-          "QR 코드로 만들 URL을 입력합니다.",
-          "인식 품질, 색상, 셀 모양을 설정합니다.",
-          "판독 확인 후 PNG 또는 SVG로 다운로드합니다.",
+          "링크 (URL): QR로 열릴 주소를 붙여 넣기",
+          "인식 품질: 일반·높음·최고 중 고르기 (아치형·하트형은 최고로 고정)",
+          "모양과 색상: 모양, QR 색상, 배경 색상 정하기",
+          "다운로드: 인식 확인 알림을 본 뒤 PNG 또는 SVG로 받기",
         ],
         aeo: {
-          what: "QR 코드 생성기는 URL을 QR 코드로 변환하고 사각형·라운드·아치형·하트형 등 전체 모양과 색상을 설정할 수 있는 브라우저 도구입니다.",
-          who: "웹 링크를 인쇄물, 문서, 매장 안내, 청첩장·행사 자료 또는 온라인 콘텐츠에 넣어야 하는 사용자를 위한 도구입니다.",
-          how: "URL을 온전한 QR 코어로 만든 뒤, 아치·하트 같은 모양은 코어 주위에 장식 셀을 더해 구성하고, 결과를 브라우저에서 다시 판독해 인식을 확인합니다.",
-          why: "청첩장·인쇄물에 어울리는 감성 디자인 QR을 서버 전송 없이 만들고 PNG·SVG로 바로 내려받을 수 있습니다.",
+          what: "QR 코드 생성기는 링크를 QR 코드로 만들고 모양과 색을 골라 PNG·SVG로 내려받는 도구입니다. 링크를 QR 안에 그대로 담아 유효기간이 없고, 만든 QR은 이 기기에서 다시 읽어 인식되는지 확인합니다.",
+          who: "메뉴판·포스터·명함·청첩장 같은 인쇄물이나 발표 자료에 웹페이지 링크를 넣어야 하는 사람에게 맞습니다.",
+          how: "입력한 링크로 QR 코어를 만들고, 아치형·하트형은 그 코어 둘레에 장식 셀을 더해 모양을 냅니다. 완성한 이미지를 이 기기에서 다시 판독해 링크가 그대로 읽히는지 확인합니다.",
+          why: "가입이나 구독 없이 유효기간 없는 QR을 만들 수 있고, 아직 공개하지 않은 링크도 이 기기 밖으로 보내지 않습니다.",
         },
         guide: [
           {
             heading: "QR 코드는 어디에 쓰나요",
             body: [
-              "QR 코드는 긴 링크를 카메라로 한 번에 열 수 있게 바꿔주는 사각형 코드입니다. 명함이나 전단지에 웹사이트 주소를 적어두면 사람들이 일일이 타이핑해야 하지만, QR 코드를 넣으면 스마트폰 카메라를 갖다 대는 것만으로 바로 페이지가 열립니다. 그래서 매장 메뉴판, 행사 안내, 제품 포장, 청첩장, 발표 슬라이드처럼 종이와 화면을 잇는 자리에 널리 쓰입니다.",
-              "이 생성기는 URL을 입력하면 즉시 QR 코드를 만들고, 색상과 셀 모양, 인식 품질을 원하는 대로 조절할 수 있습니다. 완성한 코드는 인쇄에 적합한 PNG나, 크기를 키워도 깨지지 않는 벡터 형식인 SVG로 내려받을 수 있습니다.",
+              "QR 코드는 링크를 휴대폰 카메라로 바로 열 수 있게 바꾼 사각형 코드입니다. 명함이나 전단지에 주소를 적으면 보는 사람이 한 글자씩 입력해야 하지만, QR 코드는 카메라를 갖다 대면 페이지가 열립니다. 그래서 매장 메뉴판, 행사 안내, 제품 포장, 청첩장, 발표 슬라이드처럼 종이나 화면에서 웹페이지로 이어지는 자리에 씁니다.",
+              "이 생성기는 링크를 입력하는 대로 QR 코드를 그리고, 인식 품질·모양·색을 바꾸면 미리보기도 바로 바뀝니다. 인쇄용은 크기를 키워도 깨지지 않는 SVG로, 화면·문서용은 512~2048px PNG로 내려받습니다.",
             ],
           },
           {
-            heading: "디자인과 인식률의 균형",
+            heading: "모양을 꾸밀수록 인식은 어려워집니다",
             body: [
-              "QR 코드는 색을 바꾸거나 모양을 꾸밀 수 있지만, 지나치게 손대면 스캔이 안 될 수 있습니다. 인식이 잘 되려면 코드의 어두운 부분과 밝은 배경 사이에 충분한 명암 대비가 있어야 하고, 코드 주변에 여백(콰이어트 존)이 남아 있어야 합니다. 배경색을 코드 색과 너무 비슷하게 두거나 여백을 없애면 카메라가 코드를 찾지 못합니다.",
-              "이 도구의 아치형·하트형 같은 감성 디자인 QR은 온전한 QR 코어는 그대로 두고 주변에만 장식을 더하는 방식이며, 인식 안정성을 위해 오류 복원 수준을 최고로 고정합니다. 오류 복원이 높을수록 코드 일부가 로고나 장식에 가려져도 내용을 복원할 수 있습니다. 그래도 인쇄 전에는 반드시 실제 스마트폰으로 스캔해 확인하는 것이 좋습니다.",
+              "QR 코드는 색을 바꾸거나 모양을 꾸밀 수 있지만, 지나치면 카메라가 코드를 읽지 못합니다. 코드의 어두운 점과 밝은 배경 사이에 명암 대비가 충분해야 하고, 코드 둘레에 빈 여백(콰이어트 존)이 남아 있어야 합니다. 배경을 코드 색과 비슷하게 두거나 여백을 잘라내면 인식이 실패합니다.",
+              "아치형·하트형은 읽히는 QR 코어를 그대로 두고 둘레에만 장식을 더하며, 인식 품질을 최고로 고정합니다. 인식 품질이 높을수록 코드 일부가 장식이나 로고에 가려져도 내용을 복원할 수 있습니다. 이 기기에서 판독을 확인했더라도 인쇄 전에는 실제 휴대폰으로 읽어 보세요.",
             ],
           },
           {
-            heading: "링크는 서버로 가지 않습니다",
+            heading: "입력한 링크는 이 기기 밖으로 나가지 않습니다",
             body: [
-              "QR 코드에는 개인 행사 초대 링크나 미공개 페이지 주소처럼 아직 알리고 싶지 않은 URL이 담기기도 합니다. 이 생성기는 코드 생성과 판독 확인을 모두 브라우저 안에서 처리하며, 입력한 링크를 서버에 전송하거나 저장하지 않습니다.",
-              "또한 여기서 만든 QR 코드는 입력한 주소를 직접 담는 정적 코드라, 중간에 다른 서비스를 거치지 않습니다. 즉 그 서비스가 사라져서 코드가 먹통이 될 걱정 없이, 코드가 인쇄된 종이가 남아 있는 한 계속 동작합니다.",
+              "QR 코드에는 초대 링크나 아직 공개하지 않은 페이지 주소가 담기기도 합니다. 이 생성기는 QR 이미지를 만들고 판독을 확인하는 과정을 모두 이 기기 안에서 처리하며, 입력한 링크를 Kitfolio 서버로 보내거나 저장하지 않습니다.",
+              "여기서 만든 QR 코드는 입력한 주소를 직접 담습니다. 중간에 거치는 단축 주소 서비스가 없으니 그 서비스가 사라지거나 구독이 끝나 코드가 멈출 일이 없고, 연결된 페이지가 살아 있는 한 계속 열립니다.",
             ],
           },
         ],
-              examples: [
+        examples: [
           {
-            title: "매장 테이블용 메뉴 링크 QR",
-            input: "메뉴 페이지 URL · 오류 정정 레벨 H · SVG 다운로드",
+            title: "매장 테이블에 둘 메뉴판 QR",
+            input: "메뉴 페이지 링크 · 인식 품질 최고 · SVG 다운로드",
             result: "인쇄해도 깨지지 않는 벡터 QR 파일",
-            note: "인쇄물에는 반드시 SVG를 쓰세요. PNG는 확대하면 가장자리가 뭉개져 인식률이 떨어집니다. 오류 정정 레벨 H는 코드의 약 30%가 손상돼도 읽히므로, 지문이나 음식물이 묻기 쉬운 테이블 QR에 적합합니다.",
+            note: "인쇄물에는 SVG를 쓰세요. PNG는 크게 확대하면 가장자리가 흐려져 인식이 떨어질 수 있습니다. 인식 품질 최고(오류 복원 H)는 코드의 약 30%가 가려져도 읽히므로, 지문이나 음식물이 묻기 쉬운 테이블 QR에 맞습니다.",
           },
           {
             title: "명함에 넣을 작은 QR",
-            input: "짧은 URL · 여백(quiet zone) 유지 · 최소 2cm 크기로 배치",
-            result: "명함 크기에서도 인식되는 QR",
-            note: "URL이 길수록 모듈이 촘촘해져 작게 인쇄하면 읽히지 않습니다. 명함처럼 작은 지면에는 단축 URL을 먼저 만든 뒤 QR로 변환하세요.",
+            input: "짧은 링크 · 둘레 여백 유지 · 2cm 이상 크기로 배치",
+            result: "명함 크기에서도 읽히는 QR",
+            note: "링크가 길수록 점이 촘촘해져 작게 인쇄하면 읽히지 않습니다. 명함처럼 작은 지면에는 짧은 주소를 먼저 만든 뒤 QR로 바꾸세요.",
           },
           {
-            title: "브랜드 컬러를 적용한 QR",
-            input: "전경색 #22499F · 배경 흰색",
-            result: "브랜드 색이 적용되면서도 인식되는 QR",
-            note: "전경색은 배경보다 반드시 어두워야 합니다. 밝은 색을 전경에 쓰거나 명암 대비가 낮으면 카메라가 모듈을 구분하지 못합니다. 색을 바꾼 뒤에는 실제 휴대폰으로 반드시 스캔 테스트를 하세요.",
+            title: "브랜드 색을 입힌 QR",
+            input: "QR 색상 #22499F · 배경 색상 #FFFFFF",
+            result: "브랜드 색을 입히고도 읽히는 QR",
+            note: "QR 색상은 배경보다 어둡게 두세요. 밝은 점에 어두운 배경을 쓰면 읽지 못하는 스캐너가 있고, 대비가 낮으면 카메라가 점을 구분하지 못합니다. 색을 바꾼 뒤에는 실제 휴대폰으로 읽어 보세요.",
           },
         ],
         limitations: [
-          "QR 코드에는 담긴 데이터가 그대로 들어갑니다. 만든 뒤에 링크를 바꿀 수 없으므로, 나중에 목적지를 변경할 가능성이 있다면 리다이렉트 가능한 단축 URL을 먼저 만들고 그 주소로 QR을 생성하세요.",
-          "전경색이 배경보다 밝거나 대비가 부족하면 스캔되지 않습니다. 그라디언트나 사진 위에 얹는 디자인도 인식률을 크게 떨어뜨립니다.",
-          "코드 주변 여백(quiet zone)을 잘라내면 인식이 실패합니다. 다른 그래픽과 붙여 배치할 때 여백을 침범하지 않도록 주의하세요.",
-          "데이터가 길수록 모듈 수가 늘어 같은 크기에서 인식이 어려워집니다. 긴 텍스트나 URL은 인쇄 크기를 키우거나 내용을 줄여야 합니다.",
-          "스캔 성공 여부는 기기 카메라·조명·인쇄 품질에 좌우됩니다. 대량 인쇄 전에 여러 기종으로 테스트하는 과정을 생략하지 마세요.",
+          "http·https 링크만 QR로 만듭니다. 와이파이 접속 정보, 연락처, 일반 텍스트를 담은 QR은 만들 수 없습니다.",
+          "QR 코드에는 링크가 그대로 들어가므로 만든 뒤에 연결 주소를 바꿀 수 없습니다. 나중에 주소가 바뀔 수 있다면 목적지를 바꿀 수 있는 단축 주소를 먼저 만들고 그 주소로 QR을 만드세요.",
+          "QR 색상이 배경보다 밝거나 대비가 낮으면 읽히지 않을 수 있습니다. 그라데이션이나 사진 위에 얹는 디자인도 인식을 크게 떨어뜨립니다.",
+          "코드 둘레 여백(콰이어트 존)을 잘라내면 인식이 실패합니다. 다른 그래픽과 붙여 배치할 때 여백을 남겨 두세요.",
+          "링크가 길수록 점이 촘촘해져 같은 크기에서 읽기 어려워집니다. 링크는 2,048자까지 넣을 수 있고, 길다면 인쇄 크기를 키우거나 짧은 주소를 쓰세요.",
+          "인식 여부는 카메라, 조명, 인쇄 품질에 따라 달라집니다. 많이 인쇄하기 전에 여러 휴대폰으로 읽어 보세요.",
         ],
       },
       en: {
-        card: "Create a QR code from a URL, customize its shape and color, and download PNG or SVG.",
+        card: "Turn a link into a QR code, pick its shape and colors, and download PNG or SVG.",
         description:
-          "Create a QR code from a URL and customize its color, recognition quality, and overall shape: square, rounded, arch, or heart. Arch and heart are styled codes that add decoration around an intact QR core and lock error correction to maximum for reliable scanning. The result is re-decoded in your browser before you download it as PNG or SVG, and your URL is never sent to a server.",
+          "Turn a link into a QR code, choose a heart, arch, rounded or square shape, and download PNG or SVG. It never expires and your link stays on this device.",
         howItWorks: [
-          "Enter the URL you want to encode.",
-          "Choose the recognition quality, colors, and module shape.",
-          "Verify the result and download it as PNG or SVG.",
+          "Link (URL): paste the address the code should open",
+          "Recognition quality: choose Normal, High or Maximum (arch and heart are fixed to Maximum)",
+          "Shape and colors: set the shape, QR color and background color",
+          "Download: once the verified message appears, save as PNG or SVG",
         ],
         aeo: {
-          what: "The QR Code Generator is a browser tool that turns a URL into a QR code and lets you customize its color and overall shape: square, rounded, arch, or heart.",
-          who: "It is for people who need to place web links in documents, printed materials, store signage, invitations, event content, or digital media.",
-          how: "It builds an intact QR core from the URL, forms arch or heart shapes by adding decorative cells around that core, and re-decodes the result in your browser to confirm it scans.",
-          why: "It makes styled QR codes suited to invitations and print without sending the URL to a server, ready to download as PNG or SVG.",
+          what: "The QR Code Generator turns a link into a QR code with the shape and colors you choose, ready to download as PNG or SVG. The link is written into the code itself, so it never expires, and each code is read back on this device to confirm it scans.",
+          who: "It suits anyone putting a web link on a menu, poster, business card, invitation or slide.",
+          how: "It builds a QR core from your link and, for arch and heart, adds decorative cells around that core. It then reads the finished image back on this device to confirm the link decodes unchanged.",
+          why: "You get a QR code that never expires without signing up or subscribing, and links you have not published yet stay on this device.",
         },
         guide: [
           {
             heading: "What QR codes are for",
             body: [
-              "A QR code is a square pattern that turns a long link into something a camera can open in one step. Print a web address on a business card or flyer and people have to type it out; add a QR code and they just point their phone's camera at it to open the page. That's why they show up wherever paper meets screen: store menus, event signage, product packaging, wedding invitations, presentation slides.",
-              "This generator creates a QR code the moment you enter a URL, and lets you adjust the color, module shape, and recognition quality. You can download the finished code as a PNG suited to printing, or as an SVG: a vector format that stays crisp at any size.",
+              "A QR code is a square pattern that lets a phone camera open a link in one step. Print a web address on a business card or flyer and people have to type it out; a QR code opens the page when they point their camera at it. That is why you see them wherever paper or a screen leads to a web page: store menus, event signs, product packaging, wedding invitations, presentation slides.",
+              "This generator draws the code as you type the link, and the preview changes as soon as you adjust recognition quality, shape or colors. Download SVG for print, since it stays sharp at any size, or a 512 to 2048 px PNG for screens and documents.",
             ],
           },
           {
-            heading: "Balancing design and scannability",
+            heading: "More decoration makes a code harder to scan",
             body: [
-              "You can recolor and decorate a QR code, but overdo it and it stops scanning. For reliable reads there needs to be enough contrast between the code's dark modules and the light background, and a margin of empty space (the quiet zone) around it. Make the background too close in color to the code, or crop away the margin, and a camera can't find it.",
-              "This tool's styled shapes like arch and heart keep the QR core intact and add decoration only around it, locking error correction to maximum for reliability. Higher error correction means the code can still be read even when part of it is covered by a logo or ornament. Even so, always scan the code with a real phone before printing.",
+              "You can recolor and decorate a QR code, but overdo it and cameras stop reading it. The dark dots need enough contrast against a light background, and an empty margin (the quiet zone) has to stay around the code. A background close to the code color, or a cropped margin, makes scanning fail.",
+              "Arch and heart keep the readable QR core intact, add decoration only around it, and fix recognition quality at Maximum. Higher recognition quality means the code can still be read when part of it is covered by decoration or a logo. Even after the check on this device, scan the code with a real phone before printing.",
             ],
           },
           {
-            heading: "Your link never leaves the browser",
+            heading: "Your link stays on this device",
             body: [
-              "A QR code sometimes carries a URL you'd rather not publicize yet: a private event invite, an unlisted page. This generator does both the encoding and the scan verification inside your browser and never transmits or stores the link you enter.",
-              "The codes it makes are also static: they embed your address directly rather than routing through another service. That means there's no third party that could shut down and leave your code dead: as long as the printed code exists, it keeps working.",
+              "A QR code sometimes carries a private invite or a page you have not published yet. This generator creates the image and checks that it scans entirely on this device, and it does not send the link to Kitfolio servers or save it.",
+              "The codes made here hold your address directly. No short-link service sits in between, so there is no service that can shut down or subscription that can lapse and stop the code; it keeps opening as long as the linked page is online.",
             ],
           },
         ],
-              examples: [
+        examples: [
           {
-            title: "A menu link QR for restaurant tables",
-            input: "Menu page URL · error correction level H · download as SVG",
-            result: "A vector QR file that stays crisp in print",
-            note: "Always use SVG for print; PNG softens at the edges when scaled up and scans less reliably. Level H stays readable with roughly 30% of the code damaged, which suits table codes that pick up fingerprints and spills.",
+            title: "A menu QR for restaurant tables",
+            input: "Menu page link · recognition quality Maximum · download as SVG",
+            result: "A vector QR file that stays sharp in print",
+            note: "Use SVG for print. A PNG blown up large gets soft edges and can scan less reliably. Maximum quality (error correction level H) still reads with roughly 30% of the code covered, which suits table codes that pick up fingerprints and spills.",
           },
           {
             title: "A small QR for a business card",
-            input: "A short URL · quiet zone preserved · printed at least 2cm across",
+            input: "A short link · quiet zone kept · printed at least 2 cm across",
             result: "A code that still scans at business-card size",
-            note: "Longer URLs pack the modules more densely and fail at small print sizes. For tight layouts, shorten the URL first and then generate the code.",
+            note: "Longer links pack the dots more densely and fail at small print sizes. For a small card, shorten the address first and then make the code.",
           },
           {
             title: "A QR in brand colors",
-            input: "Foreground #22499F on a white background",
+            input: "QR color #22499F · background color #FFFFFF",
             result: "A branded code that still scans",
-            note: "The foreground must be darker than the background. Light foregrounds or low contrast stop the camera separating the modules. After any color change, test with a real phone.",
+            note: "Keep the QR color darker than the background. Some scanners cannot read light dots on a dark background, and low contrast stops the camera telling the dots apart. After changing colors, test with a real phone.",
           },
         ],
         limitations: [
-          "A QR code carries its data literally, so the destination cannot be changed after printing. If the target might move, generate the code against a redirectable short URL instead.",
-          "Codes fail to scan when the foreground is lighter than the background or the contrast is too low. Gradients and photo backdrops behind the modules hurt reliability badly.",
-          "Trimming the quiet zone around the code breaks scanning. Watch the margin when placing the code tight against other graphics.",
-          "More data means more modules, which makes the same physical size harder to read. Long text or URLs need a larger print size or shorter content.",
-          "Whether a scan succeeds depends on the camera, lighting and print quality. Do not skip testing on several devices before a large print run.",
+          "Only http and https links can be turned into a code. Wi-Fi credentials, contact cards and plain text are not supported.",
+          "A QR code holds its link literally, so the destination cannot change after you make it. If the address might move, first create a short link you can redirect and make the code from that.",
+          "Codes may not scan when the QR color is lighter than the background or the contrast is low. Gradients and photos behind the dots hurt scanning badly.",
+          "Cropping the quiet zone around the code breaks scanning. Leave the margin when placing the code tight against other graphics.",
+          "Longer links mean denser dots, which are harder to read at the same size. Links can be up to 2,048 characters; for long ones, print larger or use a short link.",
+          "Whether a scan works depends on the camera, lighting and print quality. Test on several phones before a large print run.",
         ],
       },
     },
     faq: {
       ko: [
         {
-          question: "QR 코드 생성기에 입력한 링크가 서버로 전송되나요?",
+          question: "입력한 링크가 어딘가에 저장되나요?",
           answer:
-            "아니요. QR 코드 생성과 판독 확인은 모두 사용자의 브라우저 안에서 이루어지며 입력한 링크를 서버에 저장하거나 전송하지 않습니다.",
+            "아니요. QR 이미지를 만들고 판독을 확인하는 과정은 모두 이 기기 안에서 이루어지며, 입력한 링크를 Kitfolio 서버로 보내거나 저장하지 않습니다. 사이트 방문 통계(Google Analytics)에도 입력한 링크는 담기지 않습니다.",
         },
         {
           question: "QR 코드의 인식 품질은 무엇인가요?",
           answer:
-            "인식 품질은 QR 코드 일부가 가려지거나 손상되었을 때 내용을 복원할 수 있는 오류 복원 수준입니다. 모양과 색상을 변경할 때는 높음 또는 최고 설정을 권장합니다.",
+            "QR 코드 일부가 가려지거나 손상됐을 때 내용을 복원하는 오류 복원 수준입니다. 일반, 높음, 최고 순으로 더 많이 가려져도 읽히지만 점이 촘촘해집니다. 색이나 모양을 바꿨다면 높음이나 최고를 고르세요.",
         },
         {
           question: "하트형·아치형 QR은 무엇인가요?",
           answer:
-            "감성 디자인을 적용한 디자인 QR로, 인식 안정성을 위해 오류 복원률이 가장 높은 단계로만 생성됩니다. 실제로 스캔되는 QR 코어는 온전하게 유지하고 그 주위에 장식을 더해 모양을 만들지만, 입력한 링크와 생성된 QR의 형태에 따라 인식 오차가 생길 수 있습니다. 디자인 QR을 실제 인쇄물에 출력하기 전 반드시 모바일 카메라로 사전 테스트를 진행해 주세요.",
+            "읽히는 QR 코어를 그대로 두고 둘레에 장식 셀을 더해 하트나 아치 모양을 낸 QR입니다. 잘 읽히도록 인식 품질은 최고로 고정됩니다. 그래도 링크와 모양 조합에 따라 읽기 어려울 수 있으니 인쇄 전에 휴대폰 카메라로 꼭 읽어 보고, 기본 QR보다 조금 크게(약 3cm 이상) 인쇄하세요.",
         },
         {
-          question: "PNG와 SVG 중 어떤 형식을 사용해야 하나요?",
+          question: "PNG와 SVG 중 어떤 형식으로 받아야 하나요?",
           answer:
-            "웹 게시나 일반 문서에는 PNG가 편리하며, 인쇄물이나 크기 조절이 필요한 디자인 작업에는 확대해도 선명한 SVG가 적합합니다.",
+            "웹페이지나 문서에 넣을 때는 PNG가 편하고, 인쇄물이나 디자인 작업에는 확대해도 선명한 SVG가 맞습니다. PNG는 512·1024·2048px 중에서 해상도를 고를 수 있습니다.",
         },
         {
           question: "여기서 만든 QR 코드는 유효기간이 있나요?",
           answer:
-            "없습니다. 링크가 QR 패턴 안에 그대로 들어가고 중간에 리디렉션이나 단축 URL을 거치지 않아, 만료될 계정이나 구독이 없습니다. 연결된 페이지가 살아 있는 한 계속 인식됩니다. 대신 나중에 연결 주소를 바꿀 수는 없으니, 다른 주소가 필요하면 QR 코드를 새로 만드세요.",
+            "없습니다. 링크가 QR 패턴 안에 그대로 들어가고 중간에 단축 주소나 리디렉션을 거치지 않아, 만료될 계정이나 구독이 없습니다. 연결된 페이지가 살아 있는 한 계속 읽힙니다. 대신 나중에 연결 주소를 바꿀 수 없으니, 다른 주소가 필요하면 QR 코드를 새로 만드세요.",
         },
         {
-          question: "만든 QR 코드가 다른 기기에서도 항상 인식되나요?",
+          question: "와이파이 QR코드도 만들 수 있나요?",
           answer:
-            "생성 결과는 현재 브라우저에서 다시 판독해 확인하지만 모든 카메라와 환경의 인식을 보장하지는 않습니다. 실제 사용 전 인쇄물이나 대상 기기에서 추가로 테스트해 주세요.",
+            "아니요. 이 생성기는 http나 https로 시작하는 링크만 QR로 만듭니다. 와이파이 이름과 비밀번호, 연락처, 일반 텍스트를 담는 QR은 지원하지 않습니다.",
+        },
+        {
+          question: "만든 QR 코드가 모든 휴대폰에서 읽히나요?",
+          answer:
+            "이 기기에서 한 번 다시 읽어 확인하지만, 모든 카메라와 환경에서 읽힌다고 보장하지는 않습니다. 인쇄물이나 실제로 보여 줄 화면에서 여러 휴대폰으로 읽어 보세요.",
         },
       ],
       en: [
         {
-          question: "Is the URL entered in the QR Code Generator sent to a server?",
+          question: "Is the link I enter stored anywhere?",
           answer:
-            "No. QR code generation and validation run entirely in your browser. The URL is not uploaded or stored.",
+            "No. Creating the QR image and checking that it scans both happen on this device, and the link is not sent to Kitfolio servers or saved. Site analytics (Google Analytics) does not receive the link either.",
         },
         {
-          question: "What does QR code recognition quality mean?",
+          question: "What does recognition quality mean?",
           answer:
-            "Recognition quality controls the error correction level, which helps recover data when part of the QR code is damaged or obscured. High or maximum quality is recommended for styled QR codes.",
+            "It is the error correction level: how much of the code can be covered or damaged and still be recovered. Normal, High and Maximum tolerate progressively more damage but pack the dots more densely. If you changed the colors or shape, choose High or Maximum.",
         },
         {
           question: "What are the heart and arch QR shapes?",
           answer:
-            "They are design QR codes with a styled shape, generated only at the highest error-correction level for stability. The scannable core stays intact and decoration is added around it, but depending on your link and the resulting shape, recognition can occasionally be off. Always test a design QR with your phone camera before printing it.",
+            "They keep the readable QR core intact and add decorative cells around it to form a heart or arch. Recognition quality is fixed at Maximum so they scan reliably. Some link and shape combinations can still be hard to read, so test with your phone camera before printing, and print them a little larger than a plain code (about 3 cm or more).",
         },
         {
           question: "Should I download PNG or SVG?",
           answer:
-            "PNG is convenient for websites and documents. SVG is better for print and design work because it remains sharp when resized.",
+            "PNG is convenient for web pages and documents. SVG suits print and design work because it stays sharp when enlarged. For PNG you can choose 512, 1024 or 2048 px.",
         },
         {
           question: "Do QR codes made here expire?",
           answer:
-            "No. The link is written directly into the QR pattern, with no redirect or short link in between, so there is no account or subscription that can lapse. The code keeps working as long as the page it points to stays online. The trade-off is that you cannot change the destination later: to point somewhere else, create a new code.",
+            "No. The link is written directly into the QR pattern, with no short link or redirect in between, so there is no account or subscription that can lapse. The code keeps working as long as the linked page stays online. The trade-off is that you cannot change the destination later; to point somewhere else, make a new code.",
         },
         {
-          question: "Will the generated QR code work with every scanner?",
+          question: "Can I make a Wi-Fi QR code?",
           answer:
-            "The tool checks the result in the current browser, but it cannot guarantee recognition by every camera or scanner. Test the final QR code in its actual usage environment.",
+            "No. This generator only encodes links that start with http or https. QR codes for Wi-Fi names and passwords, contact cards or plain text are not supported.",
+        },
+        {
+          question: "Will the QR code work on every phone?",
+          answer:
+            "The tool reads the code back once on this device, but it cannot guarantee every camera and setting. Test the final code on several phones, on the print or screen where people will scan it.",
         },
       ],
     },
     og: {
       ko: {
         title: "QR 코드 생성기",
-        subtitle: "감성 모양과 색상을 설정해 PNG·SVG로 다운로드",
+        subtitle: "하트·아치 모양과 색을 골라 PNG·SVG로 저장, 유효기간 없음",
       },
       en: {
         title: "QR Code Generator",
-        subtitle: "Styled shapes and colors, download as PNG or SVG",
+        subtitle: "Heart and arch shapes, custom colors, PNG or SVG. Never expires",
       },
     },
   },
@@ -2967,8 +3001,8 @@ export const TOOLS: Tool[] = [
     category: "qr",
     actions: ["read"],
     searchTerms: {
-      ko: ["사진 속 QR 읽기", "QR 링크 확인", "카메라로 QR 스캔"],
-      en: ["read QR from image", "scan QR with camera", "check QR link"],
+      ko: ["QR코드 스캔", "QR코드 읽기", "이미지 QR코드 스캔", "사진으로 QR코드 읽기", "사진 속 QR 읽기", "PC에서 QR코드 읽기", "캡처 QR 읽기", "QR 링크 확인", "카메라로 QR 스캔", "큐알코드 스캔"],
+      en: ["scan qr code from image", "qr code reader online", "read QR from image", "read qr code from screenshot", "scan qr code on pc", "scan QR with camera", "check QR link"],
     },
     ico: "◲",
     ready: true,
@@ -2977,212 +3011,226 @@ export const TOOLS: Tool[] = [
     relatedTools: ["qr-code-generator", "open-graph-preview", "image-resizer-cropper"],
     seo: {
       ko: {
-        title: "QR코드 읽기 | 사진·이미지로 QR 스캔하고 링크 확인",
+        title: "QR코드 스캔·읽기 | 사진으로 읽고 열기 전에 주소 확인",
         description:
-          "클립보드에 복사한 QR 이미지나 업로드한 사진, 모바일 또는 PC 카메라로 QR 코드를 읽으세요. URL이 포함된 경우 내용을 먼저 확인하고 안전하게 링크를 열거나 복사할 수 있으며 이미지와 카메라 영상은 서버로 전송되지 않습니다.",
-        keywords: ["QR 코드 읽기", "QR 코드 스캔", "QR 이미지 인식", "QR 코드 업로드", "카메라 QR 코드", "QR 링크 확인", "QR코드 읽기", "사진으로 QR코드 읽기", "QR코드 이미지 스캔", "큐알코드 스캔"],
+          "사진이나 캡처 이미지 속 QR코드를 휴대폰 없이 PC에서도 스캔합니다. 이미지를 붙여 넣거나 파일로 고르거나 카메라로 읽고, 링크는 자동으로 열지 않고 주소와 도메인을 먼저 보여줍니다. 고른 이미지와 카메라 화면은 이 기기 밖으로 나가지 않습니다.",
+        keywords: ["QR코드 스캔", "QR코드 읽기", "QR 코드 읽기", "QR 코드 스캔", "이미지 QR코드 스캔", "사진으로 QR코드 읽기", "PC에서 QR코드 읽기", "캡처 QR 읽기", "QR 이미지 인식", "카메라 QR 코드", "QR 링크 확인", "큐알코드 스캔"],
       },
       en: {
-        title: "Scan QR Code From Image | Upload, Paste or Use Camera",
+        title: "Scan QR Code From Image | Check the Link Before It Opens",
         description:
-          "Read a QR code from a pasted image, uploaded file, or device camera. Review the decoded content before opening or copying a URL. Images and camera video are processed locally in your browser and are not sent to a server.",
-        keywords: ["QR code reader", "QR code scanner", "scan QR from image", "upload QR code", "camera QR scanner", "read QR code online", "scan qr code from image", "read qr code from screenshot", "qr code reader from photo"],
+          "Scan a QR code from a screenshot, photo or camera, no phone app needed. See the full link and domain before anything opens. Images stay on this device.",
+        keywords: ["scan qr code from image", "QR code reader", "qr code reader online", "QR code scanner", "read qr code from screenshot", "qr code reader from photo", "scan qr code on pc", "camera QR scanner", "read QR code online"],
       },
     },
     content: {
       ko: {
-        card: "QR 이미지를 붙여넣거나 업로드하고 카메라로 스캔해 링크와 내용을 확인합니다.",
+        card: "사진·캡처 속 QR 코드를 붙여 넣거나 파일로 고르거나 카메라로 읽어 링크와 내용을 확인합니다.",
         description:
-          "클립보드에 복사한 QR 이미지나 업로드한 사진, 모바일 또는 PC 카메라로 QR 코드를 읽으세요. URL이 포함된 경우 내용을 먼저 확인하고 안전하게 링크를 열거나 복사할 수 있으며 이미지와 카메라 영상은 서버로 전송되지 않습니다.",
+          "사진이나 캡처 이미지 속 QR코드를 휴대폰 없이 PC에서도 스캔합니다. 이미지를 붙여 넣거나 파일로 고르거나 카메라로 읽고, 링크는 자동으로 열지 않고 주소와 도메인을 먼저 보여줍니다. 고른 이미지와 카메라 화면은 이 기기 밖으로 나가지 않습니다.",
         howItWorks: [
-          "QR 이미지를 붙여넣거나 업로드하거나 카메라를 실행합니다.",
-          "브라우저에서 QR 코드 내용을 판독합니다.",
-          "URL을 확인해 열거나 내용을 복사합니다.",
+          "읽는 방법: 붙여넣기·이미지 파일·카메라 중 고르기",
+          "이미지 넣기: 캡처를 붙여 넣거나 파일을 고르면 바로 읽기 (카메라는 QR을 화면 틀에 맞추기)",
+          "판독 결과: QR에 담긴 주소나 원문 텍스트와 도메인 확인하기",
+          "복사하거나 열기: 주소를 확인한 뒤 복사하거나 링크 열기로 새 탭에서 열기",
         ],
         aeo: {
-          what: "QR 코드 읽기는 이미지 또는 카메라 영상에 포함된 QR 코드를 판독하는 브라우저 도구입니다.",
-          who: "사진이나 캡처 이미지 속 QR 코드의 링크 또는 텍스트 내용을 확인해야 하는 사용자를 위한 도구입니다.",
-          how: "붙여넣은 이미지, 업로드 파일 또는 카메라 영상을 브라우저에서 분석하고 판독된 내용을 URL과 일반 텍스트로 구분합니다.",
-          why: "별도 앱을 설치하거나 이미지를 서버에 업로드하지 않고 QR 코드 내용을 확인하고 복사할 수 있습니다.",
+          what: "QR 코드 읽기는 사진·캡처 이미지나 카메라에 비친 QR 코드를 읽어 담긴 링크와 내용을 보여주는 도구입니다. 링크는 자동으로 열지 않고 주소와 도메인을 먼저 보여주며, 이미지와 카메라 화면은 이 기기 밖으로 나가지 않습니다.",
+          who: "휴대폰 없이 PC에서 QR 링크를 열어야 하거나, 메신저로 받은 캡처 속 QR이나 출처를 모르는 포스터의 QR을 열기 전에 확인하려는 사람에게 맞습니다.",
+          how: "붙여 넣은 이미지, 고른 파일, 카메라 영상을 이 기기에서 판독하고, 결과가 http·https 주소이면 링크로, 그 밖의 내용은 원문 텍스트로 나눠 보여줍니다.",
+          why: "앱을 설치하거나 이미지를 어딘가에 올리지 않고 QR 내용을 확인할 수 있고, 링크를 열기 전에 어디로 가는지 볼 수 있습니다.",
         },
         guide: [
           {
-            heading: "QR 코드를 열기 전에 내용을 먼저 확인해야 하는 이유",
+            heading: "QR 코드는 열기 전에 주소부터 확인하세요",
             body: [
-              "스마트폰 카메라 앱은 QR을 인식하자마자 바로 링크를 열도록 유도하는 경우가 많아, 실제로 어떤 도메인으로 이동하는지 보지 못한 채 클릭하게 됩니다. 길거리 포스터나 출처가 불분명한 전단지의 QR처럼 신뢰할 수 없는 곳에서 발견한 코드는 특히 위험합니다.",
-              "이 도구는 판독한 URL과 도메인을 화면에 먼저 보여주고, 사용자가 '링크 열기' 버튼을 직접 눌러야만 새 탭이 열립니다. 의심스러운 도메인이면 열지 않고 그대로 복사만 해서 별도로 확인할 수 있습니다.",
+              "휴대폰 카메라 앱은 QR을 알아보자마자 링크를 열도록 띄우는 경우가 많아, 어느 도메인으로 가는지 보지 못한 채 누르게 됩니다. 길거리 포스터나 출처를 모르는 전단지에 붙은 QR이라면 열기 전에 주소를 보는 편이 안전합니다.",
+              "이 도구는 읽은 주소와 도메인을 먼저 보여주고, 링크 열기 버튼을 직접 눌러야 새 탭이 열립니다. http·https가 아닌 주소에는 열기 버튼을 달지 않고 원문 텍스트로만 보여줍니다. 의심스러우면 열지 말고 복사해서 따로 확인하세요.",
             ],
           },
           {
-            heading: "세 가지 입력 방법: 붙여넣기·업로드·카메라",
+            heading: "세 가지 읽는 방법: 붙여넣기·이미지 파일·카메라",
             body: [
-              "이미 캡처했거나 클립보드에 복사된 QR 이미지는 Ctrl+V(Cmd+V)로 바로 붙여넣어 읽을 수 있고, 저장된 이미지 파일은 업로드로 판독합니다. 인쇄물이나 화면에 떠 있는 QR을 그 자리에서 읽어야 한다면 카메라를 켜서 실시간으로 스캔합니다. 카메라가 여러 개인 기기에서는 전면·후면 카메라를 전환할 수 있습니다.",
-              "세 방법 모두 브라우저 안에서만 이미지를 분석하며, 어떤 경우에도 이미지나 카메라 영상을 서버로 전송하지 않습니다.",
+              "캡처했거나 클립보드에 복사한 QR 이미지는 붙여넣기 탭에서 Ctrl+V(Cmd+V)로 바로 읽고, 저장한 사진이나 메신저로 받은 이미지는 이미지 파일 탭에서 고릅니다. 인쇄물이나 다른 화면에 떠 있는 QR은 카메라 탭에서 읽고, 카메라가 여러 대인 기기에서는 전면·후면을 바꿀 수 있습니다.",
+              "세 방법 모두 이미지와 카메라 화면을 이 기기 안에서만 읽고, Kitfolio 서버로 보내거나 저장하지 않습니다. QR을 읽으면 카메라는 바로 꺼집니다.",
             ],
           },
           {
-            heading: "URL이 아닌 QR도 읽을 수 있습니다",
+            heading: "링크가 아닌 QR도 읽습니다",
             body: [
-              "QR 코드에는 URL 말고도 Wi-Fi 접속 정보, 연락처(vCard), 일반 텍스트 같은 다양한 데이터가 담길 수 있습니다. 이 도구는 판독된 내용을 원문 그대로 보여주고 복사만 지원하며, Wi-Fi에 자동 접속하거나 연락처를 자동으로 저장하는 것 같은 동작은 하지 않습니다. 내용을 확인한 뒤 어떻게 쓸지는 사용자가 직접 판단합니다.",
+              "QR 코드에는 링크 말고도 와이파이 접속 정보, 연락처(vCard), 일반 텍스트가 담길 수 있습니다. 이 도구는 읽은 내용을 원문 그대로 보여주고 복사만 할 수 있게 하며, 와이파이에 자동으로 접속하거나 연락처를 저장하지 않습니다. 내용을 확인한 뒤 어떻게 쓸지는 직접 정하세요.",
             ],
           },
         ],
         examples: [
           {
-            title: "출처가 불분명한 포스터의 QR 안전하게 확인",
-            input: "길거리 포스터를 카메라로 스캔",
-            result: "판독된 도메인 표시, 자동으로 열리지 않음",
-            note: "도메인이 낯설거나 단축 URL이면 열지 않고 그대로 두거나, 텍스트를 복사해 별도로 검색해서 실제 목적지를 확인한 뒤 판단합니다.",
+            title: "출처를 모르는 포스터의 QR 확인",
+            input: "길거리 포스터를 카메라 탭으로 읽기",
+            result: "읽은 주소와 도메인 표시, 자동으로 열리지 않음",
+            note: "도메인이 낯설거나 단축 주소라면 열지 말고, 복사해서 검색해 실제 목적지를 확인한 뒤 정하세요.",
           },
           {
-            title: "스크린샷 속 QR 코드 판독",
-            input: "회의 자료 스크린샷에 포함된 QR 이미지 업로드",
-            result: "이미지 안의 QR을 찾아 링크 또는 텍스트로 판독",
-            note: "카메라로 다시 촬영할 필요 없이, 이미 찍어둔 스크린샷이나 저장된 이미지 파일을 그대로 업로드해 판독합니다.",
+            title: "캡처 이미지 속 QR 읽기",
+            input: "회의 자료 캡처를 이미지 파일 탭에서 고르기",
+            result: "이미지 속 QR을 찾아 링크나 텍스트로 표시",
+            note: "휴대폰으로 다시 찍을 필요 없이, 이미 저장한 캡처나 사진 파일을 그대로 고르면 됩니다.",
           },
           {
-            title: "Wi-Fi 공유 QR에서 비밀번호 확인",
-            input: "카페나 사무실에 붙어 있는 Wi-Fi QR 스캔",
-            result: "SSID·비밀번호가 포함된 원문 텍스트 표시",
-            note: "휴대폰의 QR 자동 연결 기능 없이도 비밀번호만 텍스트로 확인해 다른 기기에 수동으로 입력할 때 유용합니다.",
+            title: "와이파이 공유 QR에서 비밀번호 확인",
+            input: "카페나 사무실에 붙은 와이파이 QR 읽기",
+            result: "네트워크 이름(SSID)과 비밀번호가 담긴 원문 텍스트",
+            note: "QR 자동 연결을 쓸 수 없는 기기에 비밀번호를 직접 입력할 때 씁니다.",
           },
         ],
         limitations: [
-          "판독된 URL의 실제 안전성(악성 사이트 여부 등)은 검사하지 않습니다. 도메인과 원문을 보여줄 뿐이며, 열기 전 최종 판단은 사용자가 해야 합니다.",
-          "심하게 훼손되거나 초점이 맞지 않는 이미지, 해상도가 너무 낮은 QR은 판독에 실패할 수 있습니다. 이 경우 더 선명한 사진을 다시 촬영하거나 업로드해야 합니다.",
-          "이미지 한 장에 QR 코드가 여러 개 있으면 그중 하나만 판독될 수 있습니다. 여러 QR을 각각 확인하려면 코드별로 잘라서 따로 스캔하는 편이 안전합니다.",
-          "카메라 스캔은 HTTPS 환경과 브라우저의 카메라 권한 허용이 필요합니다. 권한을 거부했거나 다른 앱이 카메라를 점유 중이면 실행되지 않습니다.",
+          "읽은 링크가 안전한 사이트인지는 검사하지 않습니다. 주소와 도메인, 원문을 보여줄 뿐이고 열지 말지는 직접 판단해야 합니다.",
+          "심하게 훼손됐거나 초점이 나간 이미지, QR이 너무 작게 찍힌 이미지는 읽지 못할 수 있습니다. 더 선명하게 다시 찍거나 QR 부분을 크게 잘라 고르세요.",
+          "이미지 한 장에 QR 코드가 여러 개 있으면 그중 하나만 읽힐 수 있습니다. 여러 개를 모두 확인하려면 코드별로 잘라서 따로 읽으세요.",
+          "이미지는 PNG·JPG·WebP 형식, 20MB 이하만 읽습니다.",
+          "카메라는 브라우저의 카메라 권한을 허용해야 켜집니다. 권한을 거부했거나 다른 앱이 카메라를 쓰고 있으면 켜지지 않습니다.",
         ],
       },
       en: {
-        card: "Paste or upload a QR image, or scan it with your camera to view its link or text.",
+        card: "Paste a QR image, choose a file or use your camera to see the link or text inside.",
         description:
-          "Read a QR code from a pasted image, uploaded file, or device camera. Review the decoded content before opening or copying a URL. Images and camera video are processed locally in your browser and are not sent to a server.",
+          "Scan a QR code from a screenshot, photo or camera, no phone app needed. See the full link and domain before anything opens. Images stay on this device.",
         howItWorks: [
-          "Paste or upload a QR image, or start the camera.",
-          "Decode the QR code in your browser.",
-          "Review and open the URL or copy the decoded content.",
+          "How to read: choose Paste, Image file or Camera",
+          "Add the image: paste a screenshot or choose a file and decoding starts (for the camera, fit the code in the frame)",
+          "Decoded result: check the link or text in the code and its domain",
+          "Copy or open: after checking the address, copy it or select Open link to open it in a new tab",
         ],
         aeo: {
-          what: "The QR Code Reader is a browser tool that decodes QR codes from images or camera video.",
-          who: "It is for people who need to inspect a link or text stored in a QR code from a photo, screenshot, or live camera.",
-          how: "It analyzes a pasted image, uploaded file, or camera stream in the browser and classifies the decoded result as a URL or plain text.",
-          why: "It reads QR codes without requiring an installed app or uploading images to a server.",
+          what: "The QR Code Reader reads a QR code from a photo, screenshot or camera and shows the link or text inside. Links never open on their own: the address and domain appear first, and images and camera video stay on this device.",
+          who: "It suits anyone who needs to open a QR link on a computer without a phone, or check a code from a chat screenshot or an unfamiliar poster before opening it.",
+          how: "It decodes a pasted image, chosen file or camera feed on this device, shows http and https results as links, and shows anything else as plain text.",
+          why: "You can see what a QR code contains without installing an app or uploading the image anywhere, and you see where a link goes before you open it.",
         },
         guide: [
           {
-            heading: "Why you should check a QR's content before opening it",
+            heading: "Check the address before you open a QR code",
             body: [
-              "A phone's camera app often nudges you to open the link the instant it recognizes a QR code, so you end up tapping through without ever seeing which domain you're actually going to. A code found somewhere untrustworthy, a street poster or an unmarked flyer, is exactly where that matters most.",
-              "This tool shows the decoded URL and domain on screen first, and a new tab only opens when you press \"Open link\" yourself. If the domain looks suspicious, you can leave it unopened and just copy the text to check it separately.",
+              "Phone camera apps often offer to open a link the moment they recognize a QR code, so you tap through without seeing which domain you are going to. For a code on a street poster or a flyer from an unknown source, it is safer to see the address first.",
+              "This tool shows the decoded address and domain first, and a new tab opens only when you select Open link yourself. Anything that is not an http or https address gets no open button and appears only as text. If it looks suspicious, copy it and check it separately instead of opening it.",
             ],
           },
           {
-            heading: "Three ways in: paste, upload, or camera",
+            heading: "Three ways to read: paste, image file or camera",
             body: [
-              "A QR image you've already captured or copied to the clipboard reads instantly with Ctrl+V (Cmd+V); a saved image file decodes through upload. When you need to read a QR that's printed or displayed live in front of you, turn on the camera and scan it in real time. On a device with more than one camera, you can switch between front and back.",
-              "All three methods analyze the image entirely in your browser; none of them ever sends the image or camera video to a server.",
+              "A QR image you captured or copied to the clipboard reads straight away with Ctrl+V (Cmd+V) on the Paste tab; a saved photo or an image someone sent you goes through the Image file tab. For a code printed or shown on another screen, use the Camera tab, and on devices with more than one camera you can switch between front and back.",
+              "All three read the image or camera view on this device only and never send it to Kitfolio servers or save it. The camera turns off as soon as a code is read.",
             ],
           },
           {
-            heading: "It reads QR codes that aren't URLs too",
+            heading: "It reads QR codes that are not links too",
             body: [
-              "A QR code can hold more than a URL: Wi-Fi credentials, a contact card (vCard), or plain text. This tool shows the decoded content exactly as-is and supports copying it, but it does not auto-connect to Wi-Fi or auto-save a contact. What to do with the content once you've seen it is up to you.",
+              "A QR code can hold more than a link: Wi-Fi credentials, a contact card (vCard) or plain text. This tool shows the decoded content exactly as it is and lets you copy it, but it does not join a Wi-Fi network or save a contact. What you do with the content is up to you.",
             ],
           },
         ],
         examples: [
           {
-            title: "Safely checking a QR from an unfamiliar poster",
-            input: "Scanning a street poster with the camera",
-            result: "The decoded domain is shown; nothing opens automatically",
-            note: "If the domain looks unfamiliar or is a shortened URL, leave it unopened, or copy the text and search for it separately to confirm the real destination before deciding.",
+            title: "Checking a QR on an unfamiliar poster",
+            input: "Reading a street poster with the Camera tab",
+            result: "The decoded address and domain are shown; nothing opens automatically",
+            note: "If the domain is unfamiliar or it is a short link, leave it unopened, or copy it and search for it to confirm the real destination before deciding.",
           },
           {
-            title: "Decoding a QR code inside a screenshot",
-            input: "Uploading a screenshot of meeting slides that contains a QR image",
-            result: "Finds the QR within the image and decodes it as a link or text",
-            note: "No need to re-capture with a camera: upload an existing screenshot or saved image file and it decodes directly.",
+            title: "Reading a QR inside a screenshot",
+            input: "Choosing a screenshot of meeting slides on the Image file tab",
+            result: "Finds the QR in the image and shows it as a link or text",
+            note: "No need to photograph it again with a phone: choose the screenshot or photo you already saved.",
           },
           {
-            title: "Reading a password from a Wi-Fi sharing QR",
-            input: "Scanning a Wi-Fi QR posted at a café or office",
-            result: "The raw text containing the SSID and password is shown",
-            note: "Useful for reading just the password as text and typing it into another device manually, without relying on a phone's auto-connect feature.",
+            title: "Getting a password from a Wi-Fi sharing QR",
+            input: "Reading a Wi-Fi QR posted at a café or office",
+            result: "Plain text with the network name (SSID) and password",
+            note: "Useful when you need to type the password into a device that cannot join from a QR code.",
           },
         ],
         limitations: [
-          "It does not check whether a decoded URL is actually safe (malicious sites and so on). It only shows the domain and raw content; the final call on whether to open it is yours.",
-          "A badly damaged, out-of-focus, or very low-resolution QR code may fail to decode. Retake a clearer photo or upload a better image in that case.",
-          "If one image contains several QR codes, only one of them may get decoded. To check multiple codes, it's safer to crop and scan each one separately.",
-          "Camera scanning requires HTTPS and the browser's camera permission. It will not start if permission was denied or another application is currently using the camera.",
+          "It does not check whether a decoded link is safe. It shows the address, domain and raw content, and the decision to open it is yours.",
+          "Badly damaged, out-of-focus images, or images where the QR is very small, may not decode. Take a sharper photo or crop the QR larger and choose it again.",
+          "If one image contains several QR codes, only one of them may be read. To check each one, crop them apart and read them separately.",
+          "Images must be PNG, JPG or WebP and 20 MB or smaller.",
+          "The camera starts only after you allow camera access in the browser. It will not start if permission was denied or another app is using the camera.",
         ],
       },
     },
     faq: {
       ko: [
         {
-          question: "QR 코드 이미지나 카메라 영상이 서버로 전송되나요?",
+          question: "고른 이미지나 카메라 화면이 어딘가에 저장되나요?",
           answer:
-            "아니요. 이미지 판독과 카메라 스캔은 사용자의 브라우저 안에서 처리되며 파일이나 영상은 서버로 전송되지 않습니다.",
+            "아니요. 이미지 판독과 카메라 스캔은 모두 이 기기 안에서 이루어지며, 이미지와 카메라 화면을 Kitfolio 서버로 보내거나 저장하지 않습니다. 사이트 방문 통계(Google Analytics)에도 이미지나 읽은 내용은 담기지 않습니다.",
         },
         {
-          question: "클립보드에 복사한 QR 이미지를 어떻게 읽나요?",
+          question: "휴대폰 없이 PC에서 QR코드를 읽을 수 있나요?",
           answer:
-            "붙여넣기 영역을 선택한 뒤 Ctrl+V 또는 Cmd+V를 누르세요. 지원 브라우저에서는 클립보드에서 이미지 가져오기 버튼도 사용할 수 있습니다.",
+            "네. 메신저나 메일로 받은 QR을 캡처해 붙여넣기 탭에 붙여 넣거나, 저장한 이미지를 이미지 파일 탭에서 고르면 됩니다. 노트북 카메라가 있다면 카메라 탭으로 화면 앞의 QR도 읽을 수 있습니다.",
         },
         {
-          question: "카메라가 실행되지 않는 이유는 무엇인가요?",
+          question: "클립보드에 복사한 QR 이미지는 어떻게 읽나요?",
           answer:
-            "카메라 사용에는 HTTPS 환경과 브라우저 권한이 필요합니다. 권한이 거부되었거나 카메라를 다른 앱에서 사용 중이면 실행되지 않을 수 있습니다.",
+            "붙여넣기 탭을 고르고 Ctrl+V(Mac은 Cmd+V)를 누르세요. 브라우저가 지원하면 클립보드에서 이미지 가져오기 버튼도 보이며, 이 버튼을 누르면 브라우저가 클립보드 접근을 허용할지 물을 수 있습니다.",
         },
         {
-          question: "QR 코드에 URL이 포함되어 있으면 자동으로 이동하나요?",
+          question: "카메라가 켜지지 않는 이유는 무엇인가요?",
           answer:
-            "아니요. 판독된 URL과 도메인을 먼저 표시하고 사용자가 링크 열기 버튼을 눌렀을 때만 새 탭으로 이동합니다.",
+            "카메라를 쓰려면 브라우저에서 카메라 권한을 허용해야 합니다. 권한을 거부했거나 다른 앱이 카메라를 쓰고 있으면 켜지지 않습니다. 그럴 때는 QR을 사진으로 찍어 이미지 파일 탭에서 고르세요.",
         },
         {
-          question: "URL이 아닌 QR 코드도 읽을 수 있나요?",
+          question: "QR 코드에 링크가 있으면 바로 열리나요?",
           answer:
-            "네. 일반 텍스트, Wi-Fi 설정 문자열, 연락처 데이터 등의 내용도 원문으로 표시하고 복사할 수 있습니다. 자동 실행이나 설정 적용은 하지 않습니다.",
+            "아니요. 읽은 주소와 도메인을 먼저 보여주고, 링크 열기 버튼을 눌렀을 때만 새 탭으로 엽니다. http·https가 아닌 주소는 열기 버튼 없이 텍스트로만 보여줍니다.",
+        },
+        {
+          question: "링크가 아닌 QR 코드도 읽을 수 있나요?",
+          answer:
+            "네. 일반 텍스트, 와이파이 설정 문자열, 연락처 데이터도 원문 그대로 보여주고 복사할 수 있습니다. 와이파이 접속이나 연락처 저장 같은 동작은 하지 않습니다.",
         },
       ],
       en: [
         {
-          question: "Are QR images or camera video sent to a server?",
+          question: "Are my images or camera video stored anywhere?",
           answer:
-            "No. Image decoding and camera scanning run locally in your browser. Files and video are not uploaded.",
+            "No. Image decoding and camera scanning both happen on this device, and images and camera video are not sent to Kitfolio servers or saved. Site analytics (Google Analytics) does not receive the images or the decoded content either.",
+        },
+        {
+          question: "Can I read a QR code on a computer without a phone?",
+          answer:
+            "Yes. Take a screenshot of a QR code you received by chat or email and paste it on the Paste tab, or choose a saved image on the Image file tab. If your laptop has a camera, the Camera tab can read a code held in front of it.",
         },
         {
           question: "How do I read a QR image copied to the clipboard?",
           answer:
-            "Focus the paste area and press Ctrl+V or Cmd+V. Supported browsers may also provide a button to read an image directly from the clipboard.",
+            "Choose the Paste tab and press Ctrl+V (Cmd+V on a Mac). If your browser supports it, a Read image from clipboard button also appears; selecting it may prompt the browser to ask for clipboard access.",
         },
         {
           question: "Why does the camera not start?",
           answer:
-            "Camera access requires HTTPS and browser permission. It may also fail if permission was denied or another application is currently using the camera.",
+            "The camera needs permission in your browser. It will not start if permission was denied or another app is using the camera. In that case, take a photo of the QR code and choose it on the Image file tab.",
         },
         {
-          question: "Does the reader automatically open a decoded URL?",
+          question: "Does a link in the QR code open automatically?",
           answer:
-            "No. It displays the URL and domain first. The link opens in a new tab only after you select the open button.",
+            "No. The decoded address and domain appear first, and the link opens in a new tab only after you select Open link. Anything that is not an http or https address appears as text with no open button.",
         },
         {
-          question: "Can the reader decode content other than URLs?",
+          question: "Can it read QR codes that are not links?",
           answer:
-            "Yes. Plain text, Wi-Fi configuration strings, contact data, and other content are displayed as text and can be copied. The tool does not execute them automatically.",
+            "Yes. Plain text, Wi-Fi configuration strings and contact data are shown as they are and can be copied. The tool does not join networks or save contacts.",
         },
       ],
     },
     og: {
       ko: {
         title: "QR 코드 읽기",
-        subtitle: "붙여넣기·업로드·카메라로 QR 코드를 판독",
+        subtitle: "사진·캡처·카메라로 QR을 읽고 열기 전에 주소 확인",
       },
       en: {
         title: "QR Code Reader",
-        subtitle: "Paste, upload, or scan a QR code with your camera",
+        subtitle: "Read a QR from a photo, screenshot or camera and check the link first",
       },
     },
   },
