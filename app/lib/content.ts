@@ -10914,8 +10914,8 @@ export const TOOLS: Tool[] = [
     category: "accessibility",
     actions: ["check"],
     searchTerms: {
-      ko: ["200% 확대 테스트", "줄 간격 접근성", "320px 리플로"],
-      en: ["200% text zoom test", "text spacing check", "320px reflow"],
+      ko: ["텍스트 확대 검사", "200% 확대 테스트", "320px 리플로", "WCAG 리플로 테스트", "웹접근성 텍스트 간격", "줄 간격 접근성", "Tailwind 리플로 테스트"],
+      en: ["text spacing bookmarklet alternative", "wcag reflow test", "wcag 1.4.12 text spacing", "200% text zoom test", "text spacing check", "320px reflow"],
     },
     scope: { ko: "WCAG 2.2", en: "WCAG 2.2" },
     ico: "200%",
@@ -10927,9 +10927,9 @@ export const TOOLS: Tool[] = [
     relatedTools: ["html-accessibility-checker", "css-unit-converter", "color-contrast-checker"],
     seo: {
       ko: {
-        title: "웹접근성 텍스트 확대 검사기 | 200%·간격 테스트",
+        title: "텍스트 확대·간격 검사 | 200%·320px 리플로를 원본과 나란히",
         description:
-          "HTML·CSS는 물론 JSX·TSX와 Tailwind 클래스를 그대로 붙여넣어 웹접근성 텍스트 확대를 검사하세요. 200% 글자 확대, 320px 리플로와 WCAG 텍스트 간격을 원본과 나란히 비교하고 가로 오버플로·고정 영역의 내용 잘림 후보를 확인할 수 있습니다. 입력한 코드는 서버로 전송되지 않고 브라우저에서만 처리됩니다.",
+          "HTML·CSS나 JSX·Tailwind 코드를 붙여 넣으면 200% 글자 확대, 320px 리플로, WCAG 텍스트 간격을 적용한 화면을 원본과 나란히 보여줍니다. 넘치거나 잘리는 요소 후보도 함께 찾습니다. 붙여 넣은 코드는 이 기기 밖으로 나가지 않습니다.",
         keywords: [
           "웹접근성 텍스트 확대",
           "웹접근성 글자 크기",
@@ -10950,9 +10950,9 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        title: "Text Scaling & Spacing Checker | WCAG Reflow Test",
+        title: "Text Scaling & Spacing Checker | Paste Code, Skip the Bookmarklet",
         description:
-          "Paste HTML and CSS, or JSX and TSX with Tailwind classes, to test 200% text resizing, a 320 CSS pixel reflow viewport, and WCAG text spacing overrides side by side. The checker highlights horizontal overflow, clipped text, fixed containers, and nowrap candidates while processing your source locally in the browser without sign-in or upload.",
+          "Paste HTML, CSS or JSX with Tailwind and compare 200% text, 320px reflow and WCAG text spacing against the original. Your code stays on this device.",
         keywords: [
           "text scaling checker",
           "wcag text resize test",
@@ -10960,6 +10960,8 @@ export const TOOLS: Tool[] = [
           "400 percent zoom accessibility",
           "320 css pixel reflow test",
           "wcag reflow checker",
+          "wcag reflow test",
+          "text spacing bookmarklet",
           "text spacing checker",
           "wcag 1.4.12 test",
           "letter spacing accessibility",
@@ -10974,16 +10976,17 @@ export const TOOLS: Tool[] = [
     },
     content: {
       ko: {
-        card: "HTML·CSS와 JSX·TSX·Tailwind에 200% 확대, 320px 리플로, WCAG 간격을 적용해 원본과 나란히 비교합니다.",
+        card: "코드를 붙여 넣으면 200% 확대, 320px 리플로, WCAG 간격을 적용한 화면을 원본과 나란히 보여줍니다.",
         description:
-          "HTML과 CSS는 물론 React 컴포넌트의 JSX·TSX와 Tailwind 클래스에도 200% 텍스트 확대, 320 CSS px 리플로, WCAG 간격값을 적용해 보세요. 원본과 비교하며 고정된 카드, 버튼, 문단과 반응형 레이아웃에서 내용이 사라지는 위치를 찾을 수 있습니다. 컴포넌트 코드는 실행하지 않고 구문만 읽어 마크업으로 바꾸며, Tailwind 스타일도 브라우저 안에서 만듭니다. 붙여넣은 코드는 정제 후 스크립트 없이 격리된 미리보기에서만 렌더링되고, 외부 이미지·웹폰트·stylesheet는 불러오지 않습니다.",
+          "HTML·CSS나 JSX·Tailwind 코드를 붙여 넣으면 200% 글자 확대, 320px 리플로, WCAG 텍스트 간격을 적용한 화면을 원본과 나란히 보여줍니다. 넘치거나 잘리는 요소 후보도 함께 찾습니다. 붙여 넣은 코드는 이 기기 밖으로 나가지 않습니다.",
         howItWorks: [
-          "소스 형식(HTML·텍스트 또는 JSX·TSX) 선택 후 코드와 CSS 입력",
-          "텍스트 200%·리플로 320px·텍스트 간격 중 선택",
-          "원본과 비교하고 오버플로·잘림 후보와 수동 확인 항목 점검",
+          "소스 형식: 마크업은 HTML·텍스트, React 컴포넌트는 JSX·TSX를 고르고 코드와 CSS 붙여 넣기",
+          "검사 프리셋: 텍스트 200%·리플로 320px·텍스트 간격 중 고르기",
+          "미리보기 적용: 원본과 검사 결과를 나란히 보기 (처음이면 예시 불러오기)",
+          "문제 후보: 넘치거나 잘릴 수 있는 요소를 미리보기에서 확인하고 수동 확인 항목 점검하기",
         ],
         aeo: {
-          what: "텍스트 확대·간격 검사기는 HTML·CSS나 JSX·TSX와 Tailwind 클래스에 웹접근성 확대·리플로·간격 조건을 적용해 원본과 비교하는 브라우저 도구입니다.",
+          what: "텍스트 확대·간격 검사기는 붙여 넣은 HTML·CSS나 JSX·Tailwind 코드에 200% 글자 확대, 320px 리플로, WCAG 텍스트 간격을 적용해 원본과 나란히 보여주는 도구입니다. 넘치거나 잘리는 요소 후보를 찾으며, 코드는 실행하지 않고 이 기기 밖으로 나가지 않습니다.",
           who: "200% 글자 확대, 320px 반응형 재배치와 사용자 텍스트 간격 변경을 검수하는 퍼블리셔, React 개발자, 디자이너와 QA 담당자를 위한 도구입니다.",
           how: "JSX는 실행하지 않고 구문만 읽어 마크업으로 바꾸고, 마크업에 쓰인 Tailwind 클래스로 CSS를 만든 뒤, 격리된 preview에 텍스트 200%·320 CSS px viewport·WCAG 간격값을 적용해 오버플로와 잘림 후보를 측정합니다.",
           why: "고정 width·height, 줄바꿈 차단과 좁은 control 때문에 확대 시 정보나 기능이 사라지는 문제를 컴포넌트 단계에서, 배포 전에 찾기 위해 사용합니다.",
@@ -11146,16 +11149,17 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Apply 200% text, 320px reflow and WCAG spacing to HTML, CSS, JSX, TSX and Tailwind classes, side by side with the original.",
+        card: "Paste code to compare 200% text, 320px reflow and WCAG spacing side by side with the original.",
         description:
-          "Apply 200% text resizing, a 320 CSS pixel reflow viewport, or WCAG text spacing values to an HTML and CSS sample, or to a React component written in JSX or TSX with Tailwind classes. Compare the original and test views to find fixed containers, controls, and responsive layouts that lose content. Component code is never executed: only its syntax is read and turned into markup, and Tailwind styles are generated in your browser. Your source is sanitized and rendered only inside an isolated preview with scripts disabled, and external images, fonts and stylesheets are never loaded.",
+          "Paste HTML, CSS or JSX with Tailwind and compare 200% text, 320px reflow and WCAG text spacing against the original. Your code stays on this device.",
         howItWorks: [
-          "Choose the source format (HTML or JSX and TSX) and paste the code plus optional CSS",
-          "Choose 200% text, 320px reflow, or WCAG text spacing",
-          "Compare both previews and inspect overflow, clipping and manual checks",
+          "Source format: choose HTML or text for markup, or JSX or TSX for React components, then paste the code and CSS",
+          "Test preset: choose 200% text, 320px reflow or text spacing",
+          "Build preview: see the original and the test result side by side (try Load sample first)",
+          "Candidates: confirm elements that may overflow or clip in the preview, then work through the manual checks",
         ],
         aeo: {
-          what: "A text scaling and spacing checker applies accessibility resize, reflow, and spacing conditions to HTML and CSS, or to JSX and TSX with Tailwind classes, and compares the result with the original.",
+          what: "The Text Scaling & Spacing Checker applies 200% text, 320px reflow and WCAG text spacing to pasted HTML, CSS or JSX with Tailwind and shows the result next to the original. It flags likely overflow and clipping, never runs the code, and keeps it on this device.",
           who: "It is for HTML authors, React developers, designers, and QA testers reviewing 200% text resize, 320px reflow, and user spacing overrides.",
           how: "It converts JSX syntax into markup without executing it, generates CSS for the Tailwind classes it finds, renders the result in isolated previews, applies one WCAG-related preset, and measures horizontal overflow and likely clipped text.",
           why: "It helps teams find fixed dimensions, blocked wrapping, and narrow controls that can hide content or functionality when text is enlarged or spaced out, while the screen is still a component.",
@@ -11356,9 +11360,9 @@ export const TOOLS: Tool[] = [
             "값을 알 수 없으므로 식 자체를 자리표시자 텍스트로 넣습니다. 빈칸으로 지우면 확대 검사에서 가장 중요한 글자 길이가 사라지기 때문입니다. 자리표시자 길이는 실제 문구와 다르므로 가장 긴 실제 문구로 한 번 더 확인하는 편이 안전합니다. 목록을 그리는 map 은 항목 3개로 반복해 좁은 화면의 줄바꿈을 볼 수 있게 합니다.",
         },
         {
-          question: "입력한 코드가 서버로 전송되나요?",
+          question: "붙여 넣은 코드가 어딘가에 저장되나요?",
           answer:
-            "아닙니다. 정제, JSX 변환, Tailwind CSS 생성, preview 렌더링과 측정이 모두 브라우저에서 이루어집니다. Tailwind 도 CDN 스크립트나 빌드 서버를 부르지 않습니다. 입력 원문, 요소 경로와 화면 문구는 Kitfolio 서버에 저장하거나 분석 이벤트로 전송하지 않습니다.",
+            "아니요. 코드 정리, JSX 변환, Tailwind 스타일 만들기, 미리보기와 측정은 이 기기 안에서 끝납니다. Tailwind도 외부 CDN이나 빌드 서버를 부르지 않고, 미리보기는 외부 이미지·웹폰트·stylesheet를 불러오지 않습니다. 코드와 결과는 Kitfolio 서버로 보내지 않으며 브라우저에도 저장하지 않습니다. 방문 통계(Google Analytics)에는 페이지 방문 같은 사용 정보만 집계되고 코드·요소 경로·화면 문구는 담기지 않습니다.",
         },
       ],
       en: [
@@ -11398,9 +11402,9 @@ export const TOOLS: Tool[] = [
             "Their values are unknown, so the expression source itself becomes placeholder text. Blanking it out would remove the text length that resize testing depends on. Placeholder length differs from real copy, so re-check with your longest real string. A mapped list is repeated as three items so you can see how the row wraps on a narrow screen.",
         },
         {
-          question: "Is my code sent to a server?",
+          question: "Is my code saved anywhere?",
           answer:
-            "No. Sanitization, JSX conversion, Tailwind CSS generation, preview rendering, and measurement all run in your browser, and the Tailwind step contacts no CDN script or build server. The source, element paths, and visible copy are not uploaded to or stored by Kitfolio and are not included in analytics events.",
+            "No. Cleanup, JSX conversion, Tailwind styling, the preview and measurement all happen on this device. The Tailwind step calls no CDN or build server, and the preview loads no external images, web fonts or stylesheets. Your code and results are not sent to Kitfolio servers or saved in the browser, and site analytics (Google Analytics) count usage such as page visits without your code, element paths or visible copy.",
         },
       ],
     },

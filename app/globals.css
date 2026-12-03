@@ -4296,6 +4296,9 @@ textarea.ts-code {
 @media (min-width: 960px) { textarea.ts-code { min-height: 300px; } }
 textarea.ts-code::placeholder { color: var(--color-blue-gray-700); }
 
+/* 안심 문구: 코드 입력창 바로 아래 (시간 도구의 .ts-privacy 와 이름이 겹치지 않게 ts-code-) */
+.privacy.ts-code-privacy { margin: 0; padding: var(--space-2) var(--space-5); background: var(--white); color: var(--color-blue-gray-700); }
+
 .ts-editor-foot {
   display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; padding: var(--space-3) var(--space-3);
    background: var(--color-blue-gray-50);
