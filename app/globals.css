@@ -824,6 +824,8 @@ input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 
    ============================================================ */
 .cc-work { display: grid; gap: var(--space-6); grid-template-columns: 1fr; }
 @media (min-width: 960px){ .cc-work { grid-template-columns: 1.45fr 1fr; align-items: start; } }
+/* 글자수 세기 입력 열: 편집 카드 + 바로 아래 안심 문구 */
+.cc-input { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
 
 /* 인풋: 화이트 박스 */
 .editor-card { background: var(--white); border: 1px solid transparent; border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-card); }

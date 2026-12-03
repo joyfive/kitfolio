@@ -11,24 +11,26 @@ import { useLang, useT, type Dict } from "../lib/i18n";
 const DICT: Dict = {
   ko: {
     "cc.editorLabel": "텍스트 입력",
-    "cc.placeholder": "여기에 텍스트를 입력하거나 붙여넣으세요…",
+    "cc.placeholder": "여기에 글을 쓰거나 붙여 넣으세요…",
+    "cc.privacy": "입력하거나 붙여 넣은 글은 이 기기 밖으로 나가지 않고 저장되지도 않습니다.",
     "cc.chars": "글자 수",
     "cc.noSpace": "(공백 제외)",
     "cc.words": "단어 수",
     "cc.sentences": "문장",
     "cc.lines": "줄",
     "cc.paras": "단락",
-    "cc.readTime": "예상 읽기",
-    "cc.speakTime": "예상 발화",
+    "cc.readTime": "읽기 시간",
+    "cc.speakTime": "말하기 시간",
     "cc.size": "바이트",
     "cc.limitsTitle": "SNS 글자 수 제한",
-    "cc.limitsSub": "현재 글자 수 기준 남은 분량입니다.",
+    "cc.limitsSub": "지금 글자 수(공백 포함)로 남은 분량입니다.",
     "cc.left": "남음",
     "cc.over": "초과",
   },
   en: {
     "cc.editorLabel": "Your text",
     "cc.placeholder": "Type or paste your text here…",
+    "cc.privacy": "What you type or paste stays on this device and is not saved.",
     "cc.chars": "Characters",
     "cc.noSpace": "(no spaces)",
     "cc.words": "Words",
@@ -39,7 +41,7 @@ const DICT: Dict = {
     "cc.speakTime": "Speak time",
     "cc.size": "Bytes",
     "cc.limitsTitle": "Social character limits",
-    "cc.limitsSub": "Remaining length based on current count.",
+    "cc.limitsSub": "Room left based on the current character count (with spaces).",
     "cc.left": "left",
     "cc.over": "over",
   },
@@ -54,9 +56,9 @@ const LIMITS = [
 ];
 
 const SAMPLE_KO =
-  "Kitfolio는 개발자와 디자이너를 위한 가볍고 빠른 웹 도구 모음입니다. 설치도, 가입도 필요 없습니다. 모든 처리는 브라우저 안에서 끝나고, 입력한 내용은 서버로 전송되지 않습니다.\n\n필요한 도구를 골라 바로 쓰세요.";
+  "Kitfolio는 계산·변환·생성·점검에 필요한 작은 웹 도구 모음입니다. 설치도, 가입도 필요 없습니다. 이 칸에 쓴 글은 이 기기 밖으로 나가지 않습니다.\n\n필요한 도구를 찾아, 하던 일을 계속하세요.";
 const SAMPLE_EN =
-  "Kitfolio is a fast, lightweight set of web tools for developers and designers. No install, no sign-up. Everything runs in your browser and what you type is never uploaded.\n\nPick a tool and start right away.";
+  "Kitfolio is a set of small web tools to calculate, convert, create and check. Nothing to install, no sign-up. What you write here stays on this device.\n\nFind the tool. Get back to work.";
 
 function fmt(n: number) {
   return n.toLocaleString();
@@ -129,6 +131,7 @@ export default function CharacterCounter() {
       <PageHead slug="character-counter" />
 
       <div className="cc-work">
+        <div className="cc-input">
           <div className="editor-card">
             <div className="editor-head">
               <span className="lbl">{t("cc.editorLabel")}</span>
@@ -165,6 +168,14 @@ export default function CharacterCounter() {
               onChange={(e) => setText(e.target.value)}
             />
           </div>
+          <p className="privacy">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+              <path d="M6 8l1.5 1.5L10.5 6.5" />
+            </svg>
+            <span>{t("cc.privacy")}</span>
+          </p>
+        </div>
 
           <div className="stats-col">
             <div className="metric-grid">
@@ -243,19 +254,6 @@ export default function CharacterCounter() {
                   );
                 })}
               </div>
-            </div>
-
-            <div className="privacy">
-              <svg
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              >
-                <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
-                <path d="M6 8l1.5 1.5L10.5 6.5" />
-              </svg>
-              <span>{t("common.privacy")}</span>
             </div>
           </div>
       </div>

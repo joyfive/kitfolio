@@ -1120,136 +1120,145 @@ export const TOOLS: Tool[] = [
     category: "docs-images",
     actions: ["calculate"],
     searchTerms: {
-      ko: ["자소서 글자 수 세기", "공백 제외 글자 수", "바이트 수 확인"],
-      en: ["count characters for a cover letter", "word count without spaces"],
+      ko: ["글자수 세기", "자소서 글자수 세기", "글자수 계산기", "공백 제외 글자수", "공백 포함 글자수", "글자수 바이트 계산", "자소서 글자 수 세기", "바이트 수 확인", "단어 수 세기"],
+      en: ["character counter", "word counter", "count characters without spaces", "count characters for a cover letter", "word count without spaces", "byte counter"],
     },
     ico: "¶",
     ready: true,
     indexable: true,
-    name: { ko: "글자 수·단어 수 카운터", en: "Character Counter" },
+    name: { ko: "글자수 세기", en: "Character Counter" },
     relatedTools: ["resume-builder", "open-graph-preview", "json-formatter"],
     seo: {
       ko: {
-        title: "글자수 세기 | 공백 포함·제외 글자 수와 바이트 계산",
+        title: "글자수 세기 | 자소서 공백 포함·제외, 바이트까지",
         description:
-          "자기소개서, 과제, SNS 글을 붙여넣으면 공백 포함·제외 글자수와 바이트, 단어·문장·줄 수를 실시간으로 셉니다. 자소서 글자수 제한과 X(트위터)·스레드·인스타그램 글자 수 제한도 한 화면에서 확인할 수 있고, 입력한 글은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.",
-        keywords: ["글자 수 세기", "단어 수 카운터", "글자수 제한", "글자수 세기", "공백 포함 글자수", "공백 제외 글자수", "자소서 글자수 세기", "글자수 바이트 계산", "단어 수 세기"],
+          "자기소개서, 과제, SNS 글을 붙여 넣으면 공백 포함·제외 글자 수와 바이트, 단어·문장·줄 수를 바로 셉니다. 자소서 글자수 제한과 X·스레드·인스타그램 같은 SNS 한도를 한 화면에서 맞추고, 붙여 넣은 글은 이 기기 밖으로 나가지 않으며 저장되지도 않습니다.",
+        keywords: ["글자수 세기", "글자 수 세기", "자소서 글자수 세기", "글자수 계산기", "공백 포함 글자수", "공백 제외 글자수", "글자수 바이트 계산", "글자수 제한", "단어 수 세기", "단어 수 카운터"],
       },
       en: {
-        title: "Character Counter | Word Count With and Without Spaces",
+        title: "Character Counter | With and Without Spaces, Words and Bytes",
         description:
-          "Type or paste text and it counts characters, words, sentences, lines and paragraphs in real time. See counts with and without spaces, estimated reading time, and character limits for X, Threads, Instagram and more. Everything runs in your browser.",
+          "Count characters with and without spaces, words, sentences and bytes as you type, and check X, Threads and Instagram limits. Text stays on this device.",
         keywords: ["character counter", "word counter", "letter count", "character count with spaces", "character count without spaces", "korean character counter", "byte counter"],
       },
     },
     content: {
       ko: {
-        card: "글자·단어·문장·줄 수를 실시간 집계. SNS 글자 수 제한 안내 포함.",
+        card: "붙여 넣은 글의 공백 포함·제외 글자 수와 바이트, 단어·문장 수를 바로 셉니다.",
         description:
-          "텍스트를 입력하거나 붙여넣으면 글자·단어·문장·줄·단락 수를 실시간으로 집계합니다. 공백 포함·제외 글자 수와 예상 읽기 시간, 트위터·스레드·인스타그램 등 SNS 글자 수 제한까지 한눈에 확인하세요. 모든 처리는 브라우저 안에서만 이루어집니다.",
-        howItWorks: ["텍스트 입력·붙여넣기", "실시간 집계 확인", "SNS 글자 수 제한 점검"],
+          "자기소개서, 과제, SNS 글을 붙여 넣으면 공백 포함·제외 글자 수와 바이트, 단어·문장·줄 수를 바로 셉니다. 자소서 글자수 제한과 X·스레드·인스타그램 같은 SNS 한도를 한 화면에서 맞추고, 붙여 넣은 글은 이 기기 밖으로 나가지 않으며 저장되지도 않습니다.",
+        howItWorks: [
+          "텍스트 입력: 직접 쓰거나 다른 곳에서 쓴 초안을 붙여 넣기",
+          "글자 수 · 공백 제외 · 바이트: 제출처 기준에 맞는 숫자 보기",
+          "SNS 글자 수 제한: 플랫폼별 남은 분량 확인하기",
+        ],
         aeo: {
-          what: "글자 수·단어 수 카운터는 텍스트의 글자·단어·문장·줄·단락 수를 실시간으로 집계해주는 글쓰기 보조 도구입니다.",
-          who: "자기소개서를 다듬는 취업 준비생, SNS·공지 글을 쓰는 마케터와 직장인 등 글자 수 제한이 있는 글을 쓰는 모두를 위한 도구입니다.",
-          how: "텍스트를 입력하거나 붙여넣으면 즉시 공백 포함·제외 글자 수와 예상 읽기 시간, 주요 SNS별 남은 글자 수를 보여줍니다.",
-          why: "플랫폼별 글자 수 제한을 한 화면에서 확인할 수 있어, 글을 올리기 전에 따로 세어보거나 잘릴 걱정을 할 필요가 없습니다.",
+          what: "글자수 세기는 붙여 넣은 글의 공백 포함·제외 글자 수와 바이트, 단어·문장·줄 수를 바로 세는 도구입니다. 자기소개서 문항의 글자 수 제한이나 SNS 글 길이를 맞출 때 쓰며, 입력한 글은 이 기기 밖으로 나가지 않습니다.",
+          who: "자기소개서·지원서 문항, 과제, SNS 글, 검색 결과 설명문처럼 길이 제한이 있는 글을 쓰는 사람에게 맞습니다.",
+          how: "글을 입력하거나 붙여 넣는 즉시 공백 포함·제외 글자 수, UTF-8 바이트, 단어·문장·줄·단락 수, 예상 읽기·말하기 시간과 SNS별 남은 글자 수를 보여줍니다.",
+          why: "제출처가 공백을 세는지, 바이트로 제한하는지에 맞는 숫자를 한 화면에서 고를 수 있고, 자기소개서 초안 같은 글을 어딘가에 올리지 않고 셀 수 있습니다.",
         },
         guide: [
           {
-            heading: "글자 수는 왜 세어야 할까요",
+            heading: "글자 수는 왜 세어야 하나요",
             body: [
-              "짧은 글일수록 길이 제한이 결과를 좌우합니다. 자기소개서 항목에는 '500자 이내'처럼 명확한 상한이 있고, SNS는 플랫폼마다 허용 글자 수가 다르며, 메타 설명이나 광고 문구는 일정 길이를 넘으면 뒤가 잘려 노출됩니다. 이런 글은 '대충 이 정도'로 쓰면 반드시 다시 손봐야 하므로, 쓰는 동안 실시간으로 길이를 보는 것이 가장 효율적입니다.",
-              "이 카운터는 텍스트를 입력하거나 붙여넣는 즉시 글자·단어·문장·줄·단락 수를 갱신합니다. 공백을 포함한 수와 제외한 수를 함께 보여주기 때문에, '공백 제외 300자'처럼 조건이 붙는 지원서나 과제에도 바로 맞출 수 있습니다.",
+              "짧은 글일수록 길이 제한이 결과를 좌우합니다. 자기소개서 항목에는 '500자 이내'처럼 상한이 있고, SNS는 플랫폼마다 올릴 수 있는 길이가 다르며, 검색 결과 설명문이나 광고 문구는 일정 길이를 넘으면 뒤가 잘려 보입니다. 이런 글은 감으로 쓰면 다시 줄여야 하는 경우가 많아, 쓰는 동안 길이를 보면서 맞추는 편이 빠릅니다.",
+              "이 도구는 글을 입력하거나 붙여 넣는 즉시 글자·단어·문장·줄·단락 수를 다시 셉니다. 공백을 포함한 수와 뺀 수를 함께 보여주므로 '공백 제외 300자'처럼 조건이 붙은 지원서나 과제에도 바로 맞출 수 있습니다.",
             ],
           },
           {
-            heading: "한글·영어·이모지를 어떻게 세나요",
+            heading: "한글·영어·이모지는 어떻게 세나요",
             body: [
-              "글자 수 계산은 언어에 따라 헷갈리기 쉽습니다. 이 도구는 한글 한 글자, 영문 한 글자, 숫자, 문장 부호를 모두 1글자로 세고, 이모지처럼 여러 코드로 이루어진 문자도 눈에 보이는 대로 한 글자로 계산합니다. 단어 수는 공백과 줄바꿈을 기준으로 구분하므로, 영문 글쓰기에서 흔히 요구하는 '단어 수' 기준에도 그대로 활용할 수 있습니다.",
-              "발표 대본이나 영상 스크립트를 준비할 때는 예상 읽기·말하기 시간이 도움이 됩니다. 분당 읽기 속도와 발화 속도를 기준으로 대략적인 소요 시간을 알려주므로, 정해진 시간 안에 들어가는 분량인지 미리 가늠할 수 있습니다.",
+              "한글 한 글자, 영문 한 글자, 숫자, 문장 부호, 공백을 모두 1자로 셉니다. 😀 같은 이모지도 1자지만, 가족 이모지(👨‍👩‍👧)나 국기처럼 여러 문자를 이어 붙인 이모지는 화면에 한 글자로 보여도 2자 이상으로 셉니다. 단어 수는 공백과 줄바꿈으로 나눠 세므로 영문 글쓰기의 단어 수 기준에도 쓸 수 있습니다.",
+              "바이트는 UTF-8 기준이라 한글 한 글자는 3바이트, 영문·숫자·공백은 1바이트입니다. 발표 대본이나 영상 스크립트라면 예상 읽기·말하기 시간도 함께 보세요. 분당 200단어로 읽고 130단어로 말한다고 보고 계산하므로, 정해진 시간 안에 들어가는 분량인지 미리 가늠할 수 있습니다.",
             ],
           },
           {
-            heading: "안전하게, 그리고 바로",
+            heading: "붙여 넣은 글은 이 기기 밖으로 나가지 않습니다",
             body: [
-              "자기소개서 초안이나 미공개 공지처럼 남에게 보이고 싶지 않은 글을 다룰 때가 많습니다. 이 카운터는 모든 집계를 브라우저 안에서만 처리하고, 입력한 텍스트를 서버로 전송하거나 저장하지 않습니다. 탭을 닫으면 내용도 함께 사라지므로 흔적이 남지 않습니다.",
-              "설치나 로그인 없이 페이지를 열면 바로 쓸 수 있어, 글을 쓰다가 길이만 빠르게 확인하고 다시 작업으로 돌아오는 흐름을 끊지 않습니다.",
+              "자기소개서 초안이나 공개 전 공지처럼 남에게 보이고 싶지 않은 글을 셀 때가 많습니다. 이 도구는 모든 집계를 이 기기 안에서 처리하고, 입력한 글을 Kitfolio 서버로 보내거나 저장하지 않습니다. 페이지를 닫거나 새로 고치면 입력한 글도 사라집니다.",
+              "설치나 로그인 없이 열자마자 쓸 수 있어, 글을 쓰다가 길이만 확인하고 바로 돌아가면 됩니다.",
             ],
           },
         ],
-              examples: [
+        examples: [
           {
             title: "메타 디스크립션을 검색 결과에서 잘리지 않게 맞추기",
-            input: "작성한 설명문 초안을 붙여넣기",
-            result: "글자 수·공백 제외 글자 수·단어 수·문장 수·줄 수·바이트가 동시에 갱신됩니다.",
-            note: "검색 결과 스니펫은 대략 150~160자 부근에서 잘립니다. 글자 수를 보면서 문장을 줄이면 중요한 문구가 잘려 나가는 일을 피할 수 있습니다.",
+            input: "작성한 설명문 초안을 붙여 넣기",
+            result: "글자 수·공백 제외 글자 수·단어 수·문장 수·줄 수·바이트가 함께 바뀝니다.",
+            note: "검색 결과 스니펫은 대략 150~160자 부근에서 잘립니다. 글자 수를 보면서 문장을 줄이면 중요한 문구가 잘려 나가지 않습니다.",
           },
           {
-            title: "X(트위터) 280자, Threads 500자 안에 맞추기",
-            input: "게시할 초안 텍스트",
-            result: "SNS 제한 카드에서 플랫폼별 남은 글자 수가 실시간으로 표시되고, 한도를 넘으면 표시가 바뀝니다.",
-            note: "여러 플랫폼에 같은 글을 올릴 때 가장 짧은 한도를 기준으로 먼저 줄이면 재작성을 한 번만 하면 됩니다.",
+            title: "X(트위터) 280자, 스레드 500자 안에 맞추기",
+            input: "올릴 초안 글",
+            result: "SNS 글자 수 제한 카드에 플랫폼별 남은 글자 수가 바로 나오고, 한도를 넘으면 초과로 바뀝니다.",
+            note: "여러 플랫폼에 같은 글을 올릴 때는 가장 짧은 한도에 먼저 맞추면 한 번만 고치면 됩니다.",
           },
           {
             title: "자기소개서 글자 수 제한 확인",
             input: "\"공백 포함 500자 이내\" 조건의 지원서 문항 답변",
-            result: "공백 포함 글자 수와 공백 제외 글자 수가 따로 표시됩니다.",
-            note: "채용 사이트마다 기준이 달라 같은 글이 한쪽에서는 통과하고 다른 쪽에서는 초과가 됩니다. 제출 전에 어느 기준인지 확인하고 해당 숫자를 보세요.",
+            result: "공백 포함 글자 수와 공백 제외 글자 수가 따로 나옵니다.",
+            note: "채용 사이트마다 기준이 달라 같은 글이 한쪽에서는 통과하고 다른 쪽에서는 초과가 됩니다. 제출 전에 어느 기준인지 확인하고 그 숫자를 보세요.",
           },
         ],
         limitations: [
-          "글자 수는 유니코드 코드 포인트가 아니라 자바스크립트 문자열 길이 기준입니다. 이모지나 일부 결합 문자(예: 👨‍👩‍👧, 국기 이모지)는 화면에 한 글자로 보여도 2자 이상으로 집계될 수 있습니다.",
-          "SNS 제한 안내는 참고용 기준값입니다. 각 플랫폼은 링크를 고정 길이로 환산하거나 유료 플랜에 다른 한도를 적용하기도 하므로, 발행 전 해당 플랫폼에서 최종 확인하세요.",
-          "문장 수는 마침표·물음표·느낌표를 기준으로 셉니다. \"Dr.\", \"3.14\", \"등...\" 처럼 마침표가 문장 끝이 아닌 경우에는 실제보다 많게 집계될 수 있습니다.",
-          "바이트 수는 UTF-8 기준입니다. EUC-KR 등 다른 인코딩을 요구하는 레거시 시스템의 한도와는 값이 다릅니다.",
+          "글자 수는 유니코드 코드 포인트 단위로 셉니다. 가족 이모지(👨‍👩‍👧)나 국기 이모지처럼 여러 문자를 이어 붙인 이모지는 화면에 한 글자로 보여도 2자 이상으로 셉니다.",
+          "SNS 한도는 참고용 기준값이고, 이 도구는 모든 문자를 1자로 세어 비교합니다. 플랫폼마다 한글이나 링크를 세는 방식, 유료 플랜의 한도가 다를 수 있으니 올리기 전에 그 플랫폼에서 확인하세요.",
+          "SMS 90도 글자 수로 비교합니다. 문자 메시지는 바이트로 한도를 정하는 경우가 많아 한글이 많은 글은 실제 한도가 더 짧을 수 있으니, 쓰는 문자 서비스의 기준을 확인하세요.",
+          "문장 수는 마침표·물음표·느낌표를 기준으로 셉니다. \"Dr.\", \"3.14\", \"등...\" 처럼 마침표가 문장 끝이 아닌 경우에는 실제보다 많게 셀 수 있습니다.",
+          "바이트 수는 UTF-8 기준입니다. EUC-KR 등 다른 인코딩을 쓰는 오래된 시스템의 한도와는 값이 다릅니다.",
         ],
       },
       en: {
-        card: "Live counts of characters, words, sentences and lines. With social limits.",
+        card: "Counts characters with and without spaces, words, sentences and bytes as you type.",
         description:
-          "Type or paste text and it counts characters, words, sentences, lines and paragraphs in real time. See counts with and without spaces, estimated reading time, and character limits for X, Threads, Instagram and more. Everything runs in your browser.",
-        howItWorks: ["Type or paste your text", "Watch the live counts", "Check social limits"],
+          "Count characters with and without spaces, words, sentences and bytes as you type, and check X, Threads and Instagram limits. Text stays on this device.",
+        howItWorks: [
+          "Text input: type here or paste a draft from elsewhere",
+          "Characters · no spaces · bytes: read the number that matches the destination's rule",
+          "Social media limits: check how much room is left on each platform",
+        ],
         aeo: {
-          what: "Character Counter is a writing aid that counts characters, words, sentences, lines and paragraphs in real time.",
-          who: "It is for job seekers polishing application essays, and for marketers and office workers writing posts with length limits.",
-          how: "Type or paste text and it instantly shows counts with and without spaces, estimated reading time, and remaining characters for major social platforms.",
-          why: "You can check every platform's length limit on one screen, so nothing gets cut off after you post.",
+          what: "Character Counter counts characters with and without spaces, bytes, words, sentences and lines in the text you paste, as you type. Use it to fit an application answer or a social post to a length limit; your text stays on this device.",
+          who: "It suits anyone writing to a length limit: application answers, assignments, social posts or meta descriptions.",
+          how: "As you type or paste, it shows characters with and without spaces, UTF-8 bytes, word, sentence, line and paragraph counts, estimated reading and speaking time, and the room left on major social platforms.",
+          why: "You can read the number that matches the destination's rule, with or without spaces or in bytes, on one screen, and count a draft such as a cover letter without uploading it anywhere.",
         },
         guide: [
           {
             heading: "Why count characters at all?",
             body: [
-              "The shorter the text, the more a length limit shapes the outcome. Application fields cap you at something like 500 characters, social platforms each allow a different amount, and a meta description or ad headline gets truncated once it passes a certain length. Writing these by feel almost always means going back to trim, so watching the length live as you write is the efficient way.",
-              "This counter updates characters, words, sentences, lines, and paragraphs the moment you type or paste. It shows the count both with and without spaces, so you can hit requirements phrased as 'up to 300 characters excluding spaces' without guessing.",
+              "The shorter the text, the more a length limit shapes the outcome. Application fields cap you at something like 500 characters, social platforms each allow a different length, and a meta description or ad headline gets cut off past a certain length. Writing these by feel usually means trimming later, so it is faster to watch the length as you write.",
+              "This counter updates characters, words, sentences, lines and paragraphs the moment you type or paste. It shows the count with and without spaces, so you can meet a rule like 'up to 300 characters excluding spaces' without guessing.",
             ],
           },
           {
-            heading: "How it counts Latin, CJK, and emoji",
+            heading: "How it counts Korean, English and emoji",
             body: [
-              "Counting is easy to get wrong across languages. This tool counts each Korean or Chinese character, each Latin letter, digit, and punctuation mark as one character, and treats an emoji: even one built from several code points: as the single character you actually see. Words are split on spaces and line breaks, so it works for the word-count requirements common in English writing too.",
-              "When you're preparing a talk or a video script, the estimated reading and speaking time helps. Based on a per-minute reading and speaking rate, it gives you a rough duration so you can tell in advance whether your draft fits the time you have.",
+              "Each Korean character, Latin letter, digit, punctuation mark and space counts as one character. A single emoji such as 😀 also counts as one, but emoji built by joining several characters, such as the family emoji (👨‍👩‍👧) or flags, count as two or more even though they look like one. Words are split on spaces and line breaks, so it works for English word-count requirements too.",
+              "Bytes are UTF-8: a Korean character is 3 bytes and a Latin letter, digit or space is 1. For a talk or video script, check the estimated reading and speaking time. It assumes 200 words per minute for reading and 130 for speaking, so you can tell in advance whether a draft fits your time slot.",
             ],
           },
           {
-            heading: "Private, and ready right away",
+            heading: "Your text stays on this device",
             body: [
-              "You're often working with things you'd rather not share yet: a résumé draft, an unpublished announcement. This counter does all of its counting inside your browser and never uploads or stores the text you enter. Close the tab and the content is gone, leaving nothing behind.",
-              "With no install and no login, it's ready the moment the page opens, so you can glance at the length and get straight back to writing without breaking your flow.",
+              "You are often counting things you would rather not share yet: a cover letter draft, an unpublished announcement. This counter does all its counting on this device and does not send the text to Kitfolio servers or save it. Close or reload the page and the text is gone.",
+              "There is nothing to install and no login, so you can check the length and get straight back to writing.",
             ],
           },
         ],
-              examples: [
+        examples: [
           {
             title: "Fitting a meta description so it isn't truncated in search results",
             input: "Paste your draft description",
-            result: "Characters, characters without spaces, words, sentences, lines and bytes all update at once.",
+            result: "Characters, characters without spaces, words, sentences, lines and bytes all update together.",
             note: "Search snippets are typically cut around 150-160 characters. Trimming while watching the count keeps your key phrase from being clipped.",
           },
           {
             title: "Staying under 280 characters on X and 500 on Threads",
             input: "The draft post you want to publish",
-            result: "The social limits card shows the remaining characters per platform in real time and flags anything over the limit.",
-            note: "When cross-posting, trim to the tightest limit first so you only have to rewrite once.",
+            result: "The social limits card shows the characters left on each platform as you type and switches to over past the limit.",
+            note: "When cross-posting, trim to the tightest limit first so you only rewrite once.",
           },
           {
             title: "Checking an application field with a character cap",
@@ -1259,10 +1268,11 @@ export const TOOLS: Tool[] = [
           },
         ],
         limitations: [
-          "The character count uses JavaScript string length, not Unicode code points. Emoji and some combining sequences (family emoji, flags) can count as two or more characters even though they render as one glyph.",
-          "The social limit figures are reference values. Platforms may count links as a fixed length or apply different limits on paid tiers, so confirm on the platform itself before publishing.",
+          "Characters are counted as Unicode code points. Emoji built by joining several characters, such as the family emoji (👨‍👩‍👧) or flags, count as two or more even though they render as one.",
+          "Social limits are reference values, and this tool counts every character as one. Platforms may count Korean text or links differently or give paid plans other limits, so confirm on the platform before posting.",
+          "SMS 90 is also compared by character count. Text messages are often limited in bytes, so text with many Korean characters may hit the real limit sooner; check your messaging service's rule.",
           "Sentences are counted from periods, question marks and exclamation marks. Text containing \"Dr.\", \"3.14\" or ellipses can therefore report more sentences than it really has.",
-          "The byte count is UTF-8. Legacy systems that require another encoding, such as EUC-KR, will have different limits.",
+          "The byte count is UTF-8. Older systems that use another encoding, such as EUC-KR, will have different limits.",
         ],
       },
     },
@@ -1271,7 +1281,7 @@ export const TOOLS: Tool[] = [
         {
           question: "글자 수에 공백이 포함되나요?",
           answer:
-            "공백 포함 글자 수를 기본으로 보여주고, 같은 카드 안에 공백 제외 글자 수도 함께 표시합니다. 한글·이모지도 한 글자 단위로 정확하게 계산합니다.",
+            "공백 포함 글자 수를 크게 보여주고, 바로 아래에 공백 제외 글자 수를 함께 보여줍니다. 한글, 영문, 숫자, 공백, 문장 부호는 모두 1자로 셉니다.",
         },
         {
           question: "자소서 글자수는 공백 포함인가요, 제외인가요?",
@@ -1286,50 +1296,60 @@ export const TOOLS: Tool[] = [
         {
           question: "어떤 SNS 글자 수 제한을 확인할 수 있나요?",
           answer:
-            "X(트위터) 280자, 스레드 500자, 인스타그램 2,200자, 블루스카이 300자, SMS 90자를 기준으로 남은 글자 수를 실시간 게이지로 보여줍니다.",
+            "X(트위터) 280자, 스레드 500자, 인스타그램 2,200자, 블루스카이 300자, SMS 90자를 기준으로 남은 분량을 막대로 보여줍니다. 모든 문자를 1자로 세어 비교하므로, 플랫폼이 한글이나 링크를 다르게 세는 경우 실제 한도와 차이가 날 수 있습니다.",
         },
         {
           question: "입력한 글이 어딘가에 저장되나요?",
           answer:
-            "아니요. 집계는 전부 브라우저 안에서 처리되며 입력한 텍스트는 서버로 전송되거나 저장되지 않습니다. 탭을 닫으면 내용도 사라집니다.",
+            "아니요. 집계는 모두 이 기기 안에서 이루어지며, 입력한 글을 Kitfolio 서버로 보내거나 저장하지 않습니다. 사이트 방문 통계(Google Analytics)에도 입력한 글은 담기지 않습니다. 페이지를 닫거나 새로 고치면 입력한 글도 사라집니다.",
         },
         {
-          question: "예상 읽기 시간은 어떻게 계산하나요?",
+          question: "읽기 시간과 말하기 시간은 어떻게 계산하나요?",
           answer:
-            "분당 200단어 읽기 속도와 분당 130단어 발화 속도를 기준으로 계산합니다. 발표 대본이나 영상 스크립트 길이를 가늠할 때 활용하세요.",
+            "분당 200단어 읽기 속도와 분당 130단어 말하기 속도를 기준으로 계산합니다. 발표 대본이나 영상 스크립트 길이를 가늠할 때 쓰세요.",
         },
       ],
       en: [
         {
           question: "Do the character counts include spaces?",
           answer:
-            "The main number includes spaces, and the count without spaces is shown right below it. Korean characters and emoji are counted accurately as single characters.",
+            "The main number includes spaces, and the count without spaces is shown right below it. Korean characters, Latin letters, digits, spaces and punctuation each count as one character.",
+        },
+        {
+          question: "Does an application character limit include spaces?",
+          answer:
+            "It depends on the site. The same 500-character limit may count spaces on one form and exclude them on another, so check the question's instructions first. This tool shows both numbers side by side, so read the one that matches. If the form limits bytes, check the byte count too.",
+        },
+        {
+          question: "How many bytes is one Korean character?",
+          answer:
+            "This tool counts bytes in UTF-8, so a Korean character is 3 bytes and a Latin letter, digit or space is 1. Some older systems use EUC-KR, where a Korean character is 2 bytes, so check which rule a byte-limited form uses.",
         },
         {
           question: "Which social media limits can I check?",
           answer:
-            "Live gauges show your remaining length against X (Twitter) 280, Threads 500, Instagram 2,200, Bluesky 300 and SMS 90 characters.",
+            "Bars show the room left against X (Twitter) 280, Threads 500, Instagram 2,200, Bluesky 300 and SMS 90 characters. Every character counts as one here, so the result can differ from a platform that counts Korean text or links differently.",
         },
         {
           question: "Is my text stored anywhere?",
           answer:
-            "No. Counting happens entirely in your browser and the text you enter is never uploaded or saved. Close the tab and the text is gone.",
+            "No. Counting happens entirely on this device, and the text is not sent to Kitfolio servers or saved. Site analytics (Google Analytics) does not receive your text either. Close or reload the page and the text is gone.",
         },
         {
-          question: "How is the reading time estimated?",
+          question: "How are read time and speak time estimated?",
           answer:
-            "It assumes a reading speed of 200 words per minute and a speaking speed of 130 words per minute: useful for sizing scripts and presentations.",
+            "They assume 200 words per minute for reading and 130 words per minute for speaking. Use them to size scripts and presentations.",
         },
       ],
     },
     og: {
       ko: {
-        title: "글자 수·단어 수 카운터",
-        subtitle: "글자·단어·문장 실시간 집계와 SNS 글자 수 제한",
+        title: "글자수 세기",
+        subtitle: "공백 포함·제외 글자 수와 바이트, SNS 한도까지",
       },
       en: {
-        title: "Character & Word Counter",
-        subtitle: "Live character, word and sentence counts with social limits",
+        title: "Character Counter",
+        subtitle: "Counts with and without spaces, bytes and social limits",
       },
     },
   },

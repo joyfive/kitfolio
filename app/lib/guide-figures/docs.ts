@@ -11,7 +11,7 @@ export const DOCS_FIGURES: GuideFigureMap = {
         { t: "rows", title: "SNS 글자 수 제한", items: [{ label: "X (Twitter) · 280", value: "225 남음", tone: "ok" }, { label: "Instagram · 2,200", value: "2,145 남음", tone: "ok" }], m: 3 },
       ],
       notes: [
-        { title: "텍스트 입력", body: "직접 쓰거나 다른 곳에서 쓴 초안을 붙여 넣으세요. 입력하는 동안 아래 숫자가 계속 갱신됩니다." },
+        { title: "텍스트 입력", body: "직접 쓰거나 다른 곳에서 쓴 초안을 붙여 넣으세요. 입력하는 동안 숫자가 계속 바뀌고, 입력한 글은 이 기기 밖으로 나가지 않습니다." },
         { title: "글자 수 · 공백 제외 · 바이트", body: "제출처가 공백을 세는지, 바이트로 제한하는지 먼저 확인하고 그 기준의 숫자를 보세요. 단어·문장·줄 수도 같은 영역에 있습니다." },
         { title: "SNS 글자 수 제한", body: "플랫폼별 한도에서 남은 분량을 보여줍니다. 한도를 넘으면 초과로 바뀌니 그만큼 줄이면 됩니다." },
       ],
@@ -24,7 +24,7 @@ export const DOCS_FIGURES: GuideFigureMap = {
         { t: "rows", title: "Social media limits", items: [{ label: "X (Twitter) · 280", value: "189 left", tone: "ok" }, { label: "Instagram · 2,200", value: "2,109 left", tone: "ok" }], m: 3 },
       ],
       notes: [
-        { title: "Text input", body: "Type here or paste a draft from elsewhere. The numbers below update as you type." },
+        { title: "Text input", body: "Type here or paste a draft from elsewhere. The numbers update as you type, and your text stays on this device." },
         { title: "Characters · no spaces · bytes", body: "Check whether the destination counts spaces or limits bytes, then read the matching number. Word, sentence and line counts sit in the same area." },
         { title: "Social media limits", body: "Shows how much room is left on each platform. Past the limit the label switches to over, so trim by that amount." },
       ],
