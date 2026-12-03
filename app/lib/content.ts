@@ -3194,8 +3194,8 @@ export const TOOLS: Tool[] = [
     category: "date-time",
     actions: ["convert"],
     searchTerms: {
-      ko: ["한국 시간으로 바꾸기", "서버 로그 시간 변환", "UTC 9시간 차이"],
-      en: ["convert UTC to Korea time", "server log time to KST"],
+      ko: ["UTC 한국시간", "UTC 한국시간 변환", "KST UTC 변환", "UTC 시간 변환", "한국 시간으로 바꾸기", "서버 로그 시간 변환", "UTC 9시간 차이"],
+      en: ["utc to kst", "kst to utc", "convert UTC to Korea time", "server log time to KST"],
     },
     scope: { ko: "UTC+09:00 고정", en: "Fixed UTC+09:00" },
     ico: "+9",
@@ -3207,10 +3207,11 @@ export const TOOLS: Tool[] = [
     relatedTools: ["slack-timestamp-converter", "lunar-solar-converter", "json-formatter"],
     seo: {
       ko: {
-        title: "KST UTC 변환기 | 한국 시간 ↔ UTC 변환 + 코드 예제",
+        title: "UTC 한국시간 변환 (KST) | 날짜 바뀜 표시·변환 코드까지",
         description:
-          "한국 표준시(KST)와 UTC를 양방향으로 변환합니다. API·DB·로그에 찍힌 시각을 붙여넣으면 날짜·시간, ISO 8601 형식, 전날·다음 날 여부를 바로 보여주고, JavaScript·TypeScript·Python·Java·Go·C# 변환 함수와 호출 예제를 함께 제공합니다. 모든 변환은 브라우저 안에서 처리되며 입력값은 서버로 전송되지 않습니다.",
+          "UTC 시각을 한국 시간(KST)으로, 한국 시간을 UTC로 바꿉니다. 로그·API·DB에 찍힌 값을 붙여 넣으면 바뀐 시각과 ISO 8601 문자열, 날짜가 하루 넘어가는지를 보여 줍니다. JavaScript·Python·Java·Go 등 6개 언어의 변환 함수도 함께 복사할 수 있습니다.",
         keywords: [
+          "UTC 한국시간 변환",
           "KST UTC 변환",
           "UTC KST 변환",
           "한국 시간 UTC 변환",
@@ -3222,20 +3223,20 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        title: "KST to UTC Converter | Korea Time to UTC (UTC+9) with Code",
+        title: "UTC to KST Converter (Korea Time) | Day Change and Code",
         description:
-          "Convert Korea Standard Time (KST) to UTC and back. Paste a time from an API, database or log to see the date and time, ISO 8601 format and whether the day changes, along with reusable conversion functions in JavaScript, TypeScript, Python, Java, Go and C#. Everything runs in your browser and nothing you enter is uploaded.",
+          "Convert UTC to Korea time (KST) and back. Paste a log or API time to see the result, its ISO 8601 form and any date change, plus code in six languages.",
         keywords: ["kst to utc", "utc to kst", "korea time to utc", "kst converter", "korea standard time", "utc+9", "iso 8601 converter", "timezone conversion code", "seoul time to utc", "korea time zone converter"],
       },
     },
     content: {
       ko: {
-        card: "한국 시간(KST)과 UTC를 양방향 변환하고, 언어별 변환 함수 코드를 함께 복사합니다.",
+        card: "UTC와 한국 시간을 서로 바꾸고, 날짜가 넘어가는지와 언어별 변환 코드를 함께 보여 줍니다.",
         description:
-          "한국 표준시(KST)와 UTC를 양방향으로 변환합니다. API·DB·로그에 찍힌 시각을 붙여넣으면 날짜·시간, ISO 8601 형식, 전날·다음 날 여부를 바로 보여주고, JavaScript·TypeScript·Python·Java·Go·C# 변환 함수와 호출 예제를 함께 제공합니다. 모든 변환은 브라우저 안에서 처리되며 입력값은 서버로 전송되지 않습니다.",
-        howItWorks: ["변환 방향 선택 후 날짜·시간 입력", "결과 시각·ISO 형식·날짜 변화 확인", "언어 탭에서 변환 함수 복사"],
+          "UTC 시각을 한국 시간(KST)으로, 한국 시간을 UTC로 바꿉니다. 로그·API·DB에 찍힌 값을 붙여 넣으면 바뀐 시각과 ISO 8601 문자열, 날짜가 하루 넘어가는지를 보여 줍니다. JavaScript·Python·Java·Go 등 6개 언어의 변환 함수도 함께 복사할 수 있습니다.",
+        howItWorks: ["변환 방향: UTC → KST 또는 KST → UTC 선택", "날짜·시간: 로그나 API의 시각 붙여 넣기", "변환 결과: 바뀐 시각과 날짜 변화 확인", "언어별 변환 코드: 함수나 전체 예제 복사"],
         aeo: {
-          what: "KST UTC 변환기는 한국 표준시(KST, UTC+09:00)와 협정 세계시(UTC)를 양방향으로 변환하고, 같은 변환을 코드로 옮길 수 있도록 언어별 함수를 함께 제공하는 도구입니다.",
+          what: "KST UTC 변환기는 UTC 시각을 한국 표준시(KST, UTC+09:00)로, 한국 시간을 UTC로 바꾸고 날짜가 하루 넘어가는지 함께 보여 주는 도구입니다. 같은 변환을 JavaScript·TypeScript·Python·Java·Go·C# 함수 코드로도 복사할 수 있습니다.",
           who: "API 응답·DB 값·서버 로그의 UTC 시각을 한국 시간으로 확인해야 하는 개발자·QA·PM을 위한 도구입니다.",
           how: "입력 시간대를 고르고 날짜·시간이나 ISO 8601 문자열을 넣으면 9시간을 더하거나 빼서 결과 시각, ISO 형식, 날짜가 바뀌는지를 바로 보여주고, 그 값을 넣은 호출 예제와 예상 출력을 코드로 생성합니다.",
           why: "9시간 차이를 머릿속으로 계산하다가 날짜가 바뀌는 구간에서 하루를 틀리는 실수를 막고, 확인한 결과를 그대로 코드에 옮길 수 있기 때문입니다.",
@@ -3252,7 +3253,7 @@ export const TOOLS: Tool[] = [
             heading: "시간대 표기와 ISO 8601 읽는 법",
             body: [
               "ISO 8601은 `2026-10-20T12:30:00.000Z`처럼 날짜와 시간을 T로 잇고 끝에 시간대를 붙이는 형식입니다. 끝의 `Z`는 UTC(오프셋 0)를, `+09:00`은 UTC보다 9시간 빠른 시각, 즉 KST를 뜻합니다. 두 문자열 `2026-10-20T12:30:00Z`와 `2026-10-20T21:30:00+09:00`은 표기만 다를 뿐 같은 순간입니다.",
-              "시간대 표기가 없는 `2026-10-20 12:30` 같은 값은 그것만으로는 어느 시간대인지 알 수 없습니다. 이 도구는 이런 입력을 화면에서 고른 입력 시간대로 해석합니다. 반대로 문자열에 `Z`·`UTC`·`+09:00`·`KST` 같은 표기가 있는데 고른 시간대와 다르면, 조용히 한쪽을 택하지 않고 오류로 알려줍니다.",
+              "시간대 표기가 없는 `2026-10-20 12:30` 같은 값은 그것만으로는 어느 시간대인지 알 수 없습니다. 이 도구는 이런 입력을 화면에서 고른 입력 시간대로 해석합니다. 문자열에 `Z`·`UTC`·`+09:00`·`KST` 같은 표기가 있는데 고른 시간대와 다르면 변환하지 않고 오류로 알려 줍니다.",
             ],
           },
           {
@@ -3293,12 +3294,12 @@ export const TOOLS: Tool[] = [
         sources: KST_UTC_SOURCES.map((x) => ({ label: x.label.ko, url: x.url })),
       },
       en: {
-        card: "Convert Korea time (KST) to UTC and back, and copy conversion functions for six languages.",
+        card: "Convert UTC and Korea time both ways, see when the date changes, and copy code in six languages.",
         description:
-          "Convert Korea Standard Time (KST) to UTC and back. Paste a time from an API, database or log to see the date and time, ISO 8601 format and whether the day changes, along with reusable conversion functions in JavaScript, TypeScript, Python, Java, Go and C#. Everything runs in your browser and nothing you enter is uploaded.",
-        howItWorks: ["Pick a direction and enter a date and time", "Check the result, ISO format and day change", "Copy the function from a language tab"],
+          "Convert UTC to Korea time (KST) and back. Paste a log or API time to see the result, its ISO 8601 form and any date change, plus code in six languages.",
+        howItWorks: ["Direction: choose UTC → KST or KST → UTC", "Date & time: paste the time from a log or API", "Result: check the converted time and day change", "Conversion code: copy the function or the full example"],
         aeo: {
-          what: "A KST to UTC Converter converts between Korea Standard Time (KST, UTC+09:00) and Coordinated Universal Time (UTC) in both directions, and provides the same conversion as reusable code in several languages.",
+          what: "A KST ↔ UTC Converter changes UTC times to Korea Standard Time (KST, UTC+09:00) and back, and shows whether the date moves by a day. It also gives the same conversion as reusable code in JavaScript, TypeScript, Python, Java, Go and C#.",
           who: "It is for developers, QA engineers and PMs who need to read UTC times from API responses, database values or server logs in Korea time.",
           how: "Choose the input timezone and enter a date and time or an ISO 8601 string. The tool adds or subtracts nine hours, shows the result, its ISO form and whether the date changes, and generates a call example with the expected output.",
           why: "It prevents off-by-one-day mistakes around midnight when doing the nine-hour shift in your head, and lets you move a checked result straight into code.",
@@ -3315,7 +3316,7 @@ export const TOOLS: Tool[] = [
             heading: "Reading timezone markers and ISO 8601",
             body: [
               "ISO 8601 joins the date and time with a T and ends with a timezone, as in `2026-10-20T12:30:00.000Z`. A trailing `Z` means UTC (offset zero) and `+09:00` means nine hours ahead of UTC, which is KST. `2026-10-20T12:30:00Z` and `2026-10-20T21:30:00+09:00` are the same instant written two ways.",
-              "A value with no marker, such as `2026-10-20 12:30`, does not say which timezone it is in. The tool reads such input in the timezone you picked on screen. If the string does carry a marker like `Z`, `UTC`, `+09:00` or `KST` that disagrees with your pick, the tool reports an error instead of silently choosing one.",
+              "A value with no marker, such as `2026-10-20 12:30`, does not say which timezone it is in. The tool reads such input in the timezone you picked on screen. If the string carries a marker like `Z`, `UTC`, `+09:00` or `KST` that disagrees with your pick, the tool does not convert it and shows an error.",
             ],
           },
           {
@@ -3384,8 +3385,9 @@ export const TOOLS: Tool[] = [
             "항상 UTC+09:00으로 계산합니다. 한국은 1954~1961년에 UTC+08:30을, 1987·1988년 여름에는 서머타임을 쓴 적이 있어 그 시기의 실제 기록과는 다를 수 있습니다.",
         },
         {
-          question: "입력한 값이 서버로 전송되나요?",
-          answer: "아니요. 변환과 코드 생성은 모두 브라우저 안에서 처리되며 입력한 값은 서버로 전송되거나 저장되지 않습니다.",
+          question: "입력한 시각이 어딘가에 저장되나요?",
+          answer:
+            "아니요. 변환과 코드 생성은 이 기기의 브라우저 안에서 끝나고, 입력한 날짜·시간은 어디로도 보내지 않고 저장하지도 않습니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 입력한 값은 담기지 않습니다.",
         },
       ],
       en: [
@@ -3415,19 +3417,20 @@ export const TOOLS: Tool[] = [
             "The tool always uses UTC+09:00. Korea used UTC+08:30 from 1954 to 1961 and daylight saving time in the summers of 1987 and 1988, so results for those periods may differ from records made at the time.",
         },
         {
-          question: "Is anything I enter sent to a server?",
-          answer: "No. Conversion and code generation both run in your browser, and nothing you enter is sent to or stored on a server.",
+          question: "Is the time I enter saved anywhere?",
+          answer:
+            "No. Conversion and code generation happen in your browser on this device, and the date and time you enter are not sent or saved. The site uses visit statistics (Google Analytics), but your input is not included.",
         },
       ],
     },
     og: {
       ko: {
         title: "KST UTC 변환기",
-        subtitle: "한국 시간과 UTC를 양방향 변환하고 코드로 복사",
+        subtitle: "UTC와 한국 시간을 서로 바꾸고 변환 코드까지 복사",
       },
       en: {
         title: "KST ↔ UTC Converter",
-        subtitle: "Convert Korea time and UTC, then copy the code",
+        subtitle: "Convert UTC and Korea time, see the day change, copy the code",
       },
     },
   },

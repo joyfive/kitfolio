@@ -7,7 +7,7 @@ export const TOOL_GUIDE_CONTEXT = {
   "portfolio-builder": ["면접 전에 프로젝트 하나를 케이스로 정리하려면 문제 정의와 결과 숫자부터 적고, 필요한 페이지만 켜서 흐름을 만드세요.", "To prepare one project as a case study before an interview, start with the problem and the result numbers, then switch on only the pages you need."],
   "qr-code-generator": ["안내문이나 포스터에서 웹페이지로 연결하려면 열어야 할 주소부터 입력하세요. 인쇄 전에 내려받은 코드를 휴대폰으로 읽어 보세요.", "Start with the destination URL for a poster or sign. Scan the exported code with a phone before printing."],
   "qr-code-reader": ["메신저로 받은 QR 이미지를 열어야 한다면 이미지 파일이나 클립보드를, 눈앞의 코드를 읽으려면 카메라를 사용하세요.", "Use an image file or the clipboard for a code someone sent you. Use the camera for a code in front of you."],
-  "kst-utc-converter": ["해외 동료에게 한국 시간으로 잡은 일정을 보낼 때는 시각과 함께 날짜가 바뀌는지 확인하세요.", "When sharing a meeting scheduled in Korean time, check the converted date as well as the time."],
+  "kst-utc-converter": ["서버 로그나 API 응답의 UTC 시각을 한국 시간으로 읽을 때는 시각과 함께 날짜가 하루 넘어가는지 확인하세요.", "When reading a UTC time from a server log or API response in Korea time, check whether the date moves by a day as well as the time."],
   "slack-timestamp-converter": ["슬랙 메시지에서 보는 사람의 시간대로 약속 시각을 보여주려면 이벤트 시각을 슬랙 날짜 형식으로 바꾸세요.", "Convert an event time to Slack's date syntax to display it in each reader's time zone."],
   "time-calculator": ["여러 작업의 소요 시간을 더하고 중간 휴식 시간을 빼야 할 때, 각 시간을 별도 줄에 입력하세요.", "Enter each work interval on a separate row to add work time and subtract breaks."],
   "time-converter": ["소요 시간을 다른 단위로 보고할 때 사용합니다. 근무일이 포함되면 하루를 몇 시간으로 계산하는지 먼저 확인하세요.", "Use this to report a duration in a different unit. Check the hours-per-day setting when converting workdays."],
