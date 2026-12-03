@@ -20,6 +20,7 @@ const DICT: Dict = {
     "json.minify": "압축",
     "json.lines": "줄",
     "json.keys": "키",
+    "json.privacy": "붙여 넣은 내용은 이 기기 밖으로 나가지 않고 저장되지도 않습니다.",
   },
   en: {
     "json.indent": "Indent",
@@ -30,6 +31,7 @@ const DICT: Dict = {
     "json.minify": "Minify",
     "json.lines": "lines",
     "json.keys": "keys",
+    "json.privacy": "What you paste stays on this device and is not saved.",
   },
 };
 
@@ -254,6 +256,15 @@ export default function JsonFormatter() {
                       inGutterRef.current.style.transform = `translateY(${-(e.target as HTMLTextAreaElement).scrollTop}px)`;
                   }}
                 />
+              </div>
+              {/* 안심 문구: JSON 을 붙여 넣는 입력창 바로 아래 (copy-rewrite-plan 3-2).
+                  이 컴포넌트에는 저장·trackEvent·fetch 가 없다 (2026-12-03 확인). 복사는 클립보드만. */}
+              <div className="privacy json-privacy">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                  <path d="M6 8l1.5 1.5L10.5 6.5" />
+                </svg>
+                <span>{t("json.privacy")}</span>
               </div>
             </div>
 

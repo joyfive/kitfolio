@@ -5509,6 +5509,8 @@ textarea.ts-code::placeholder { color: var(--color-blue-gray-700); }
 .json-ide .ide-bar :is(.field, .btn-ide:not([aria-pressed="true"])),
 .json-ide .pane-in :is(.pane-tab, .pane-act, .in-gutter) { color: var(--color-blue-gray-700); }
 .json-ide .pane-out .gutter { color: var(--color-blue-gray-300); }
+/* 안심 문구: 입력창 바로 아래 */
+.privacy.json-privacy { flex-shrink: 0; margin: 0; padding: var(--space-2) var(--space-5) var(--space-4); color: var(--color-blue-gray-700); }
 
 /* Tool help: working area first, then steps, troubleshooting and context. */
 .kf-support { display: grid; grid-template-columns: 170px minmax(0, 1fr); grid-template-areas: "nav body"; align-items: start; gap: var(--space-7); margin: var(--space-10) 0; }

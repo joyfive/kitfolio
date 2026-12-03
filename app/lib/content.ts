@@ -8279,8 +8279,8 @@ export const TOOLS: Tool[] = [
     category: "code-web",
     actions: ["edit", "check"],
     searchTerms: {
-      ko: ["JSON 들여쓰기", "JSON 한 줄로 압축", "JSON 문법 오류 찾기"],
-      en: ["pretty print json", "minify json", "find json syntax error"],
+      ko: ["JSON 정렬", "JSON 뷰어", "JSON 유효성 검사", "JSON 보기 좋게", "JSON 들여쓰기", "JSON 한 줄로 압축", "JSON 문법 오류 찾기"],
+      en: ["json formatter", "json validator", "json viewer", "pretty print json", "minify json", "find json syntax error"],
     },
     ico: "{ }",
     ready: true,
@@ -8289,35 +8289,35 @@ export const TOOLS: Tool[] = [
     relatedTools: ["slack-timestamp-converter", "tailwind-palette-generator", "character-counter"],
     seo: {
       ko: {
-        title: "JSON 포매터 | JSON 정렬·뷰어·유효성 검사",
+        title: "JSON 정렬·유효성 검사 | 붙여 넣은 값은 기기 안에서만",
         description:
-          "JSON 문자열을 붙여넣으면 들여쓰기와 색상 강조로 즉시 정리하고, 문법 오류가 있으면 줄·열 위치까지 짚어 유효성을 검사합니다. 한 줄로 압축(minify)할 수도 있어요. 모든 처리는 브라우저 안에서만 이루어집니다.",
+          "JSON을 붙여 넣으면 들여쓰기와 색으로 구분해 보기 좋게 정렬하고, 문법이 틀린 곳이 있으면 알려 줍니다. 한 줄로 압축(minify)할 수도 있습니다. 토큰이나 개인정보가 든 API 응답도 이 기기 밖으로 보내지 않고 정리합니다.",
         keywords: ["JSON 포매터", "JSON 정렬", "JSON 유효성 검사", "JSON 뷰어", "JSON 보기 좋게 정렬", "JSON beautify", "JSON validator", "JSON 압축"],
       },
       en: {
-        title: "JSON Formatter & Validator | Beautify JSON in Your Browser",
+        title: "JSON Formatter & Validator | Your JSON Stays on Your Device",
         description:
-          "Paste a JSON string and it is instantly formatted with indentation and syntax highlighting. Syntax errors are pinpointed by line and column, and you can minify to a single line too. Everything runs entirely in your browser.",
+          "Paste JSON to pretty-print it with indentation and colors, catch syntax errors, or minify it to one line. API responses with tokens stay on your device.",
         keywords: ["json formatter", "json beautifier", "json validator", "json viewer", "json pretty print", "format json online", "json minify"],
       },
     },
     content: {
       ko: {
-        card: "JSON 문자열을 들여쓰기·색상 강조로 포맷팅. 문법 오류 감지와 유효성 검사 포함.",
+        card: "붙여 넣은 JSON을 들여쓰기와 색으로 정렬하고, 문법 오류를 찾거나 한 줄로 압축합니다.",
         description:
-          "JSON 문자열을 붙여넣으면 들여쓰기와 색상 강조로 즉시 정리하고, 문법 오류가 있으면 줄·열 위치까지 짚어 유효성을 검사합니다. 한 줄로 압축(minify)할 수도 있어요. 모든 처리는 브라우저 안에서만 이루어집니다.",
-        howItWorks: ["입력 칸에 JSON 붙여넣기", "자동 포맷 · 유효성 확인", "정리된 결과 복사"],
+          "JSON을 붙여 넣으면 들여쓰기와 색으로 구분해 보기 좋게 정렬하고, 문법이 틀린 곳이 있으면 알려 줍니다. 한 줄로 압축(minify)할 수도 있습니다. 토큰이나 개인정보가 든 API 응답도 이 기기 밖으로 보내지 않고 정리합니다.",
+        howItWorks: ["포맷 · 압축: 정렬할지 한 줄로 줄일지 선택", "입력: 로그나 응답에서 복사한 JSON 붙여 넣기", "결과: 줄·키 수를 확인하고 복사"],
         aeo: {
-          what: "JSON 포매터는 한 줄로 뭉치거나 어지럽게 섞인 JSON 문자열을 들여쓰기와 색상 강조가 적용된 읽기 쉬운 형태로 정리하고, 동시에 문법 오류를 검사해주는 도구입니다.",
+          what: "JSON 포매터는 한 줄로 뭉친 JSON을 들여쓰기와 색으로 구분해 정렬하고, 문법이 틀린 곳을 알려 주는 도구입니다. 한 줄 압축(minify)도 할 수 있고, 붙여 넣은 내용은 이 기기 밖으로 보내지 않습니다.",
           who: "API 응답과 설정 파일을 다루는 개발자, 로그·데이터 페이로드를 확인해야 하는 PM과 데이터 작업자를 위한 도구입니다.",
-          how: "오른쪽 입력 칸에 JSON을 붙여넣으면 브라우저 안에서 즉시 파싱해 왼쪽에 포맷된 결과를 보여줍니다. 오류가 있으면 줄·열 위치를 짚어주고, 들여쓰기 변경과 한 줄 압축(minify)도 지원합니다.",
-          why: "서버 전송 없이 브라우저에서만 동작해 민감한 데이터도 안전하고, 설치·가입 없이 바로 쓸 수 있어 디버깅 시간을 줄여줍니다.",
+          how: "입력 칸에 JSON을 붙여 넣으면 이 기기의 브라우저가 바로 읽어 정렬한 결과를 보여 줍니다. 문법 오류가 있으면 오류 내용과, 알 수 있는 경우 줄·열 위치를 토스트로 알려 주고, 들여쓰기 칸 수 변경과 한 줄 압축(minify)도 할 수 있습니다.",
+          why: "붙여 넣은 내용이 이 기기 밖으로 나가지 않아 토큰이 든 응답도 정리할 수 있고, 설치나 가입 없이 페이지를 열면 바로 쓸 수 있기 때문입니다.",
         },
         guide: [
           {
             heading: "JSON 포매터는 언제 쓰나요?",
             body: [
-              "JSON은 API가 데이터를 주고받는 표준 형식이지만, 실제로 마주치는 JSON은 한 줄로 길게 압축돼 있거나 들여쓰기가 뒤죽박죽인 경우가 많습니다. 이런 문자열은 눈으로 구조를 파악하기 어렵고, 어디서 중괄호가 닫히는지, 어떤 키가 어떤 값에 속하는지 한눈에 들어오지 않습니다. JSON 포매터는 이렇게 뭉친 문자열을 계층에 맞춰 들여쓰고 키·값·문자열·숫자를 색으로 구분해, 데이터의 형태를 즉시 읽을 수 있게 정리합니다.",
+              "JSON은 API가 데이터를 주고받는 표준 형식이지만, 실제로 마주치는 JSON은 한 줄로 길게 압축돼 있거나 들여쓰기가 뒤죽박죽인 경우가 많습니다. 이런 문자열은 눈으로 구조를 파악하기 어렵고, 어디서 중괄호가 닫히는지, 어떤 키가 어떤 값에 속하는지 알아보기 어렵습니다. JSON 포매터는 이렇게 뭉친 문자열을 계층에 맞춰 들여쓰고 키·값·문자열·숫자를 색으로 구분해, 데이터의 형태를 즉시 읽을 수 있게 정리합니다.",
               "가장 흔한 사용 상황은 API 응답 확인입니다. 브라우저 개발자 도구나 서버 로그에서 복사한 응답을 붙여넣으면 어떤 필드가 비어 있는지, 배열에 항목이 몇 개인지, 중첩된 객체가 어떻게 구성됐는지 바로 확인할 수 있습니다. 설정 파일(package.json, tsconfig.json 등)을 손보기 전 구조를 파악하거나, 동료가 채팅으로 보낸 한 줄짜리 JSON을 읽기 좋게 펼칠 때도 유용합니다.",
             ],
           },
@@ -8325,14 +8325,14 @@ export const TOOLS: Tool[] = [
             heading: "포맷팅과 유효성 검사는 다릅니다",
             body: [
               "이 도구는 두 가지 일을 동시에 합니다. 하나는 보기 좋게 정리하는 포맷팅이고, 다른 하나는 문법이 올바른지 확인하는 유효성 검사입니다. JSON은 마지막 항목 뒤에 쉼표를 붙이거나(trailing comma), 키를 큰따옴표 없이 쓰거나, 작은따옴표로 문자열을 감싸면 규칙 위반입니다. 사람 눈에는 사소해 보여도 파서는 이런 실수에서 멈춥니다.",
-              "유효하지 않은 JSON을 붙여넣으면 어느 줄, 어느 열에서 문제가 생겼는지 짚어주므로, 긴 페이로드에서 오타 하나를 찾느라 눈으로 훑을 필요가 없습니다. 반대로 데이터 용량을 줄여야 할 때는 압축(minify) 기능으로 모든 공백과 줄바꿈을 제거해 한 줄로 만들 수 있습니다. 코드에 JSON을 인라인으로 넣거나 네트워크 전송량을 아껴야 할 때 쓰입니다.",
+              "유효하지 않은 JSON을 붙여 넣으면 브라우저가 알려 주는 오류 내용을 토스트로 보여 주고, 위치 정보가 있으면 줄·열로 바꿔 함께 표시합니다. 긴 페이로드에서 오타 하나를 찾을 때 어디부터 보면 되는지 알 수 있습니다. 오류 문구는 브라우저가 만든 영문이고, 브라우저에 따라 위치 없이 문제 부분 앞뒤 글자만 보여 주기도 합니다. 반대로 데이터 용량을 줄여야 할 때는 압축(minify) 기능으로 모든 공백과 줄바꿈을 제거해 한 줄로 만들 수 있습니다. 코드에 JSON을 인라인으로 넣거나 네트워크 전송량을 아껴야 할 때 쓰입니다.",
             ],
           },
           {
-            heading: "안심하고 쓰는 이유",
+            heading: "토큰이 든 응답을 붙여 넣어도 되나요",
             body: [
-              "JSON에는 종종 토큰, 개인정보, 내부 식별자 같은 민감한 값이 담깁니다. 온라인 포매터 중에는 입력을 서버로 보내 처리하는 곳도 있어, 무심코 붙여넣은 데이터가 외부에 남을 수 있습니다. Kitfolio의 JSON 포매터는 파싱·포맷·검증·압축을 전부 브라우저 안에서 처리하며, 입력한 내용을 어떤 서버로도 전송하지 않습니다.",
-              "따라서 사내 API 응답이나 인증 토큰이 포함된 데이터도 걱정 없이 붙여넣을 수 있고, 네트워크가 없는 환경에서도 동작합니다. 설치나 로그인 없이 페이지를 여는 순간 바로 쓸 수 있다는 점도 반복적인 디버깅 작업의 마찰을 크게 줄여줍니다.",
+              "JSON에는 토큰, 개인정보, 내부 식별자 같은 값이 자주 섞여 있습니다. 온라인 포매터 중에는 입력을 서버로 보내 처리하는 곳도 있어, 붙여 넣은 데이터가 다른 곳에 남을 수 있습니다. 이 JSON 포매터는 읽기·정렬·검사·압축을 모두 이 기기의 브라우저 안에서 하고, 붙여 넣은 내용을 어디로도 보내거나 저장하지 않습니다.",
+              "그래서 사내 API 응답이나 인증 토큰이 든 데이터도 붙여 넣을 수 있고, 페이지를 연 뒤에는 인터넷 연결이 끊겨도 동작합니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 붙여 넣은 내용은 담기지 않습니다.",
             ],
           },
         ],
@@ -8346,7 +8346,7 @@ export const TOOLS: Tool[] = [
           {
             title: "파싱이 실패하는데 원인을 못 찾을 때",
             input: "{\"name\":\"kitfolio\",\"tags\":[\"work\",\"tools\",]}",
-            result: "배열 마지막 쉼표 위치를 가리키는 오류 메시지가 표시됩니다.",
+            result: "배열 마지막 쉼표 근처를 가리키는 오류 메시지가 토스트로 표시됩니다. 문구와 위치 표시 방식은 브라우저마다 다릅니다.",
             note: "마지막 요소 뒤의 쉼표(trailing comma)는 JavaScript 객체 리터럴에서는 허용되지만 JSON 표준에서는 오류입니다. 손으로 편집한 설정 파일에서 가장 자주 나오는 실수라, 오류 위치만 알아도 대부분 바로 고칠 수 있습니다.",
           },
           {
@@ -8364,19 +8364,19 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Format JSON with indentation and syntax highlighting. Detects errors and validates.",
+        card: "Pretty-print pasted JSON with indentation and colors, find syntax errors, or minify it to one line.",
         description:
-          "Paste a JSON string and it is instantly formatted with indentation and syntax highlighting. Syntax errors are pinpointed by line and column, and you can minify to a single line too. Everything runs entirely in your browser.",
+          "Paste JSON to pretty-print it with indentation and colors, catch syntax errors, or minify it to one line. API responses with tokens stay on your device.",
         howItWorks: [
-          "Paste JSON on the right",
-          "Auto-format & validate",
-          "Copy the result on the left",
+          "Format or Minify: choose readable lines or one line",
+          "Input: paste JSON from a log or response",
+          "Result: check line and key counts, then copy",
         ],
         aeo: {
-          what: "JSON Formatter is a tool that turns a minified or messy JSON string into a readable, indented and syntax-highlighted document while validating it.",
+          what: "JSON Formatter is a tool that pretty-prints minified JSON with indentation and colors and reports where the syntax is wrong. It can also minify JSON to one line, and what you paste stays on this device.",
           who: "It is for developers working with API responses and config files, and for PMs or data workers who need to inspect JSON logs and payloads.",
-          how: "Paste JSON into the right pane and it is parsed instantly in your browser: the formatted result appears on the left, errors are pinpointed by line and column, and you can switch indentation or minify to one line.",
-          why: "It runs entirely in your browser with no upload, so sensitive data stays safe, and with no install or sign-up, debugging gets faster.",
+          how: "Paste JSON into the input and your browser parses it on this device and shows the formatted result. For a syntax error, a toast shows the error and, when available, the line and column. You can change the indent width or minify to one line.",
+          why: "What you paste never leaves your device, so you can format responses that contain tokens, and the page works without an install or sign-up.",
         },
         guide: [
           {
@@ -8390,14 +8390,14 @@ export const TOOLS: Tool[] = [
             heading: "Formatting and validation are different",
             body: [
               "This tool does two jobs at once: it pretty-prints the data, and it checks that the syntax is valid. JSON forbids a trailing comma after the last item, requires keys to be wrapped in double quotes, and rejects strings wrapped in single quotes. These look trivial to a human, but a parser stops dead on any of them.",
-              "When you paste invalid JSON, the tool points to the exact line and column where the problem is, so you don't have to scan a long payload hunting for a stray character. When you need to shrink the data instead, the minify function strips every space and line break into a single line: handy for inlining JSON in code or trimming what you send over the network.",
+              "When you paste invalid JSON, a toast shows the error your browser reports, converted to a line and column when the browser gives a position. That tells you where to start looking in a long payload. The message comes from the browser, and some browsers show only the characters around the problem instead of a position. When you need to shrink the data instead, the minify function strips every space and line break into a single line: handy for inlining JSON in code or trimming what you send over the network.",
             ],
           },
           {
-            heading: "Why it's safe to use",
+            heading: "Can I paste a response that contains tokens?",
             body: [
-              "JSON frequently carries sensitive values: tokens, personal data, internal identifiers. Some online formatters send your input to a server to process it, which means data you pasted without thinking can end up stored elsewhere. Kitfolio's JSON formatter parses, formats, validates, and minifies entirely in your browser and never transmits your input to any server.",
-              "That means you can paste internal API responses or data containing auth tokens without worry, and it works even with no network connection. Because there's nothing to install and no login, the tool is ready the moment the page opens: which removes a lot of friction from repetitive debugging.",
+              "JSON often carries tokens, personal data and internal identifiers. Some online formatters send your input to a server to process it, so pasted data can end up stored elsewhere. This JSON formatter parses, formats, validates and minifies in the browser on this device, and it does not send or save what you paste.",
+              "So you can paste internal API responses or data with auth tokens, and once the page is open it keeps working without a connection. The site uses visit statistics (Google Analytics), but what you paste is not included.",
             ],
           },
         ],
@@ -8411,7 +8411,7 @@ export const TOOLS: Tool[] = [
           {
             title: "Parsing fails and you can't find the cause",
             input: "{\"name\":\"kitfolio\",\"tags\":[\"work\",\"tools\",]}",
-            result: "An error message pointing at the position of the trailing comma in the array.",
+            result: "A toast shows an error pointing near the trailing comma in the array. The wording and position format depend on the browser.",
             note: "A trailing comma after the last element is legal in a JavaScript object literal but invalid in JSON. It is the most common mistake in hand-edited config files, and knowing the position is usually enough to fix it.",
           },
           {
@@ -8432,14 +8432,14 @@ export const TOOLS: Tool[] = [
     faq: {
       ko: [
         {
-          question: "입력한 JSON이 서버로 전송되나요?",
+          question: "붙여 넣은 JSON이 어딘가에 저장되나요?",
           answer:
-            "아니요. 포맷팅·검증·압축은 전부 브라우저 안에서 JavaScript로 처리됩니다. 붙여넣은 JSON은 서버로 전송되거나 저장되지 않으므로 민감한 데이터도 안심하고 사용할 수 있습니다.",
+            "아니요. 정렬·검사·압축은 이 기기의 브라우저 안에서 끝나고, 붙여 넣은 JSON은 어디로도 보내지 않고 저장하지도 않습니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 붙여 넣은 내용은 담기지 않습니다.",
         },
         {
           question: "JSON 문법 오류는 어떻게 찾아주나요?",
           answer:
-            "유효하지 않은 JSON을 붙여넣으면 오류 내용과 함께 줄·열 위치를 토스트로 알려줍니다. 해당 위치를 수정하면 결과가 실시간으로 다시 검증됩니다.",
+            "유효하지 않은 JSON을 붙여 넣으면 브라우저가 알려 주는 오류 내용을 토스트로 보여 주고, 위치 정보가 있으면 줄·열로 함께 표시합니다. 오류 문구는 영문이며 브라우저마다 다릅니다. 고치는 대로 다시 검사합니다.",
         },
         {
           question: "들여쓰기 간격을 바꾸거나 한 줄로 압축할 수 있나요?",
@@ -8454,14 +8454,14 @@ export const TOOLS: Tool[] = [
       ],
       en: [
         {
-          question: "Is my JSON sent to a server?",
+          question: "Is the JSON I paste saved anywhere?",
           answer:
-            "No. Formatting, validation and minification all happen in your browser with JavaScript. The JSON you paste is never uploaded or stored, so it is safe to use with sensitive data.",
+            "No. Formatting, validation and minification happen in your browser on this device, and the JSON you paste is not sent or saved. The site uses visit statistics (Google Analytics), but your input is not included.",
         },
         {
           question: "How are syntax errors reported?",
           answer:
-            "When you paste invalid JSON, a toast shows the error message along with the line and column. Fix the spot and the result re-validates in real time.",
+            "When you paste invalid JSON, a toast shows the error your browser reports, with the line and column when a position is available. The wording differs by browser. The JSON is checked again as you edit.",
         },
         {
           question: "Can I change the indentation or minify to one line?",
@@ -8477,12 +8477,12 @@ export const TOOLS: Tool[] = [
     },
     og: {
       ko: {
-        title: "JSON 포매터 · 검증기",
-        subtitle: "JSON을 붙여넣으면 포맷·검증·압축까지 한 번에",
+        title: "JSON 포매터",
+        subtitle: "JSON 정렬·오류 확인·압축, 붙여 넣은 값은 기기 안에서만",
       },
       en: {
         title: "JSON Formatter & Validator",
-        subtitle: "Paste JSON to format, validate and minify instantly",
+        subtitle: "Format, validate and minify JSON on your own device",
       },
     },
   },

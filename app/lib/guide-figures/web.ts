@@ -7,7 +7,7 @@ const STOPS = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "90
 export const WEB_FIGURES: GuideFigureMap = {
   "json-formatter": {
     ko: {
-      caption: "한 줄 JSON을 붙여 넣으면 바로 정리되고, 오류가 있으면 위치를 알려줍니다.",
+      caption: "한 줄 JSON을 붙여 넣으면 바로 정리되고, 오류가 있으면 위치를 알려 줍니다.",
       parts: [
         { t: "tabs", items: ["포맷", "압축"], m: 1 },
         { t: "text", label: "입력", value: "{\"id\":1042,\"user\":{\"name\":\"김서연\",\"roles\":[\"admin\",\"editor\"]},\"active\":true}", mono: true, m: 2 },
@@ -15,8 +15,8 @@ export const WEB_FIGURES: GuideFigureMap = {
       ],
       notes: [
         { title: "포맷 · 압축", body: "읽기 쉽게 줄을 나누려면 포맷, 요청 본문처럼 한 줄로 줄이려면 압축을 고르세요. 포맷에서는 들여쓰기 칸 수도 정할 수 있습니다." },
-        { title: "입력", body: "로그나 응답에서 복사한 JSON을 붙여 넣으세요. 입력하는 대로 자동으로 정리되고, 문법 오류가 있으면 몇 번째 줄 몇 번째 글자인지 토스트로 알려줍니다." },
-        { title: "결과", body: "줄 수와 키 개수를 확인하고 결과를 복사하세요. 복사하면 토스트로 알려줍니다. 입력한 내용은 브라우저 밖으로 보내지 않습니다." },
+        { title: "입력", body: "로그나 응답에서 복사한 JSON을 붙여 넣으세요. 입력하는 대로 자동으로 정리되고, 문법 오류가 있으면 브라우저가 알려 주는 오류 내용과, 위치를 알 수 있으면 줄·열을 토스트로 보여 줍니다. 붙여 넣은 내용은 이 기기 밖으로 나가지 않습니다." },
+        { title: "결과", body: "줄 수와 키 개수를 확인하고 결과를 복사하세요. 복사하면 토스트로 알려 줍니다." },
       ],
     },
     en: {
@@ -28,8 +28,8 @@ export const WEB_FIGURES: GuideFigureMap = {
       ],
       notes: [
         { title: "Format or Minify", body: "Choose Format to break JSON into readable lines, or Minify to put a request body on one line. Format also lets you set the indent width." },
-        { title: "Input", body: "Paste JSON copied from a log or response. It is reformatted as you type, and a toast shows the line and column of any syntax error." },
-        { title: "Result", body: "Check the line and key counts, then copy the result. A toast confirms the copy. Nothing you enter leaves your browser." },
+        { title: "Input", body: "Paste JSON copied from a log or response. It is reformatted as you type, and a toast shows the error your browser reports, with its line and column when available. What you paste stays on this device." },
+        { title: "Result", body: "Check the line and key counts, then copy the result. A toast confirms the copy." },
       ],
     },
   },
