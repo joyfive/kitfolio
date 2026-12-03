@@ -198,34 +198,34 @@ export const TIME_WORK_FIGURES: GuideFigureMap = {
 
   "annual-leave-calculator": {
     ko: {
-      caption: "부여 기준을 고르고 입사일과 기준일을 넣으면 쓸 수 있는 연차와 다음 발생일이 나옵니다.",
+      caption: "부여 기준과 재직 상태를 고르고 입사일과 기준일을 넣으면 쓸 수 있는 연차와 다음 발생일이 나옵니다.",
       parts: [
         { t: "tabs", label: "부여 기준", items: ["입사일 기준", "회계연도 기준"], m: 1 },
-        { t: "fields", items: [{ label: "입사일", value: "2025-03-01" }, { label: "기준일", value: "2026-10-01" }], m: 2 },
-        { t: "tabs", label: "재직 상태", items: ["재직 중", "퇴사 예정"], m: 3 },
+        { t: "tabs", label: "재직 상태", items: ["재직 중", "퇴사 예정"], m: 2 },
+        { t: "fields", items: [{ label: "입사일", value: "2025-03-01" }, { label: "기준일", value: "2026-10-01" }], m: 3 },
         { t: "result", label: "지금 쓸 수 있는 연차", value: "15일", sub: "발생 26일 중 소멸·사용 제외", m: 4 },
         { t: "stats", items: [{ label: "다음 발생", value: "2027-03-01 · 15일" }] },
       ],
       notes: [
         { title: "부여 기준", body: "회사가 연차를 입사일마다 주는지, 1월 1일 같은 회계연도에 맞춰 주는지 확인해 고르세요." },
-        { title: "입사일과 기준일", body: "기준일은 연차를 확인하려는 날입니다. 기간은 입사일부터 다시 세며, 1년이 지난 다음 날 연차가 생깁니다." },
-        { title: "재직 상태", body: "퇴사 예정이면 마지막 근무일을 넣습니다. 이때 두 기준의 총 발생을 비교해 정산 차이를 보여줍니다." },
+        { title: "재직 상태", body: "퇴사 예정을 고르면 기준일 칸이 마지막 근무일로 바뀝니다. 회계연도 기준이 입사일 기준보다 적으면 수당으로 정산할 일수를 함께 보여줍니다." },
+        { title: "입사일과 기준일", body: "기준일은 연차를 확인하려는 날입니다. 기간은 입사일부터 다시 세며, 1년 미만에는 매월, 그 뒤에는 1년을 채운 다음 날 연차가 생깁니다. 입력한 날짜와 금액은 이 기기 밖으로 나가지 않고 저장되지도 않습니다." },
         { title: "남은 연차와 발생 내역", body: "지금 쓸 수 있는 일수, 다음 발생일, 소멸된 월 단위 연차를 확인하세요. 1일 통상임금을 넣으면 미사용 수당도 계산합니다." },
       ],
     },
     en: {
-      caption: "Choose the granting basis and enter your dates to see the leave you can use and the next accrual.",
+      caption: "Choose the granting basis and your status, then enter your dates to see the leave you can use and the next accrual.",
       parts: [
         { t: "tabs", label: "Granting basis", items: ["Hire date", "Calendar year"], m: 1 },
-        { t: "fields", items: [{ label: "Start date", value: "2025-03-01" }, { label: "As of", value: "2026-10-01" }], m: 2 },
-        { t: "tabs", label: "Status", items: ["Employed", "Leaving"], m: 3 },
+        { t: "tabs", label: "Status", items: ["Employed", "Leaving"], m: 2 },
+        { t: "fields", items: [{ label: "Start date", value: "2025-03-01" }, { label: "As of", value: "2026-10-01" }], m: 3 },
         { t: "result", label: "Leave you can use now", value: "15 days", sub: "Of 26 earned, after expiry and use", m: 4 },
         { t: "stats", items: [{ label: "Next accrual", value: "2027-03-01 · 15 days" }] },
       ],
       notes: [
         { title: "Granting basis", body: "Check whether your workplace grants leave on each work anniversary or on a fixed date such as 1 January, and choose that." },
-        { title: "Start date and as of", body: "The as-of date is the day you want to check. Periods are counted from the start date, and leave accrues the day after each full year." },
-        { title: "Status", body: "If you are leaving, enter the last working day. The tool then compares the total earned on each basis to show any settlement difference." },
+        { title: "Status", body: "Choose Leaving and the as-of field becomes your last working day. If the calendar-year basis gives less than the hire date basis, the days to settle in pay are shown too." },
+        { title: "Start date and as of", body: "The as-of date is the day you want to check. Periods are counted from the start date: monthly in the first year, then the day after each full year. The dates and amounts you enter stay on this device and are not saved." },
         { title: "Remaining leave and history", body: "Check the days you can use, the next accrual and any monthly leave that expired. Add your daily ordinary wage to estimate pay for unused leave." },
       ],
     },

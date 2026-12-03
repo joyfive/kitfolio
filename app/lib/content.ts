@@ -4461,8 +4461,29 @@ export const TOOLS: Tool[] = [
     category: "work-leave",
     actions: ["calculate"],
     searchTerms: {
-      ko: ["연차 며칠", "연차 소멸일", "퇴사 시 연차 정산"],
-      en: ["how many annual leave days", "leave expiry date", "leave payout on resignation"],
+      ko: [
+        "연차 개수 계산기",
+        "연차 며칠",
+        "회계연도 연차 계산기",
+        "회계년도 연차 계산기",
+        "1년 미만 연차",
+        "연차 발생일",
+        "연차 소멸일",
+        "퇴사 연차 정산",
+        "퇴사 시 연차 정산",
+        "미사용 연차수당 계산",
+        "3년차 연차",
+        "단시간 근로자 연차",
+      ],
+      en: [
+        "how many annual leave days",
+        "first year annual leave",
+        "calendar year annual leave",
+        "leave expiry date",
+        "leave payout on resignation",
+        "unused leave pay",
+        "part-time annual leave",
+      ],
     },
     scope: { ko: "대한민국 근로기준법", en: "South Korea · Labor Standards Act" },
     ico: "15d",
@@ -4473,14 +4494,15 @@ export const TOOLS: Tool[] = [
     relatedTools: ["severance-pay-calculator", "unemployment-benefit-calculator", "flex-work-calculator"],
     seo: {
       ko: {
-        title: "연차 계산기 | 입사일·회계연도 기준 연차 개수와 퇴사 정산",
+        title: "연차 계산기 | 입사일·회계연도 비교와 퇴사 정산까지",
         description:
-          "입사일과 기준일을 넣으면 근로기준법 제60조에 따라 지금까지 생긴 연차와 다음 발생일, 소멸 예정일을 계산합니다. 1년 미만 월 단위 연차와 3년차부터 붙는 가산 연차, 회계연도 기준 비례 연차를 반영하고, 퇴사할 때 입사일 기준과 회계연도 기준의 차이를 정산 일수로 보여줍니다. 모든 계산은 브라우저 안에서만 이루어집니다.",
+          "입사일과 기준일을 넣으면 근로기준법 제60조에 따라 지금까지 생긴 연차 개수와 다음 발생일, 소멸일을 계산합니다. 입사일 기준과 회계연도 기준을 나란히 비교하고, 퇴사할 때 회계연도 기준이 모자라면 수당으로 정산할 일수를 보여줍니다. 입력한 날짜와 금액은 저장하지 않습니다.",
         keywords: [
           "연차 계산기",
-          "연차 개수 계산",
+          "연차 개수 계산기",
+          "회계연도 연차 계산기",
           "1년 미만 연차",
-          "회계연도 연차 계산",
+          "연차 발생일",
           "퇴사 연차 정산",
           "3년차 연차",
           "연차수당 계산",
@@ -4489,11 +4511,12 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        title: "Korea Annual Leave Calculator | Days Earned by Start Date",
+        title: "Korea Annual Leave Calculator | Hire Date vs Calendar Year",
         description:
-          "Enter your start date to see the annual paid leave you have earned under Article 60 of Korea's Labor Standards Act, when the next days accrue and when they expire. It covers monthly leave in the first year, extra days from the third year, pro rata leave on a calendar-year basis and part-time hours, and shows the shortfall to settle when you leave. Everything runs in your browser.",
+          "See the annual leave you have earned in Korea and when it accrues and expires. Compare hire date and calendar-year bases and the shortfall paid on leaving.",
         keywords: [
           "korea annual leave calculator",
+          "korea annual leave calendar year vs hire date",
           "korea annual leave days",
           "labor standards act article 60",
           "korea paid leave first year",
@@ -4504,19 +4527,20 @@ export const TOOLS: Tool[] = [
     },
     content: {
       ko: {
-        card: "입사일로 지금까지 생긴 연차·다음 발생일·소멸일을 계산하고, 회계연도 기준과 퇴사 정산 차이를 비교.",
+        card: "입사일로 지금까지 생긴 연차와 다음 발생일·소멸일을 계산하고, 회계연도 기준과 비교해 퇴사 때 정산할 일수를 보여줍니다.",
         description:
-          "입사일과 기준일을 넣으면 근로기준법 제60조에 따라 지금까지 생긴 연차와 다음 발생일, 소멸 예정일을 계산합니다. 1년 미만 월 단위 연차와 3년차부터 붙는 가산 연차, 회계연도 기준 비례 연차를 반영하고, 퇴사할 때 입사일 기준과 회계연도 기준의 차이를 정산 일수로 보여줍니다. 모든 계산은 브라우저 안에서만 이루어집니다.",
+          "입사일과 기준일을 넣으면 근로기준법 제60조에 따라 지금까지 생긴 연차 개수와 다음 발생일, 소멸일을 계산합니다. 입사일 기준과 회계연도 기준을 나란히 비교하고, 퇴사할 때 회계연도 기준이 모자라면 수당으로 정산할 일수를 보여줍니다. 입력한 날짜와 금액은 저장하지 않습니다.",
         howItWorks: [
-          "입사일 기준 또는 회계연도 기준 선택",
-          "입사일과 기준일(또는 마지막 근무일) 입력",
-          "남은 연차·발생 내역·다음 발생일과 정산 차이 확인",
+          "부여 기준 선택: 입사일 기준 또는 회계연도 기준",
+          "재직 상태 선택: 재직 중 또는 퇴사 예정",
+          "입사일과 기준일(퇴사 예정이면 마지막 근무일) 입력",
+          "남은 연차와 발생 내역, 두 기준의 총 발생 비교 확인",
         ],
         aeo: {
-          what: "연차 계산기는 입사일과 기준일로 근로기준법 제60조에 따라 발생한 연차 유급휴가 일수, 다음 발생일, 소멸 예정일을 계산하고 입사일 기준과 회계연도 기준을 비교하는 도구입니다.",
-          who: "올해 쓸 수 있는 연차를 확인하려는 직장인, 퇴사나 이직 전 남은 연차와 연차수당을 확인하려는 사람, 직원 연차를 부여하는 소규모 회사의 인사·총무 담당자를 위한 도구입니다.",
+          what: "연차 계산기는 입사일로 지금까지 생긴 연차와 다음 발생일·소멸일을 구하고, 회계연도 기준과 비교해 퇴사할 때 정산할 일수를 계산하는 도구입니다. 근로기준법 제60조의 1년 미만 월 단위 연차, 1년을 채운 다음 날 생기는 15일, 2년마다 1일씩 붙는 가산 연차(25일 한도)를 날짜 단위로 셉니다.",
+          who: "올해 쓸 수 있는 연차를 확인하려는 직장인, 퇴사나 이직 전 남은 연차와 연차수당을 확인하려는 사람, 직원 연차를 부여하는 소규모 회사의 인사·총무 담당자가 씁니다.",
           how: "입사 후 1년 미만에는 1개월 개근마다 1일(최대 11일), 1년을 채운 다음 날 15일, 그 뒤 2년마다 1일을 더해 25일까지 계산합니다. 기간은 민법 제160조에 따라 입사일에서 다시 세고, 회계연도 기준은 15 × 입사 연도 재직일수 ÷ 365 로 비례 연차를 계산합니다.",
-          why: "연차는 기간을 채운 다음 날 재직해야 생기고 1년 미만 연차는 입사 1년이 되면 소멸하는 등 날짜 규칙이 까다롭습니다. 회사가 회계연도 기준으로 부여했다면 퇴사할 때 부족한 일수를 수당으로 정산받아야 하므로, 휴가 계획과 퇴사 전 확인에 씁니다.",
+          why: "정확히 1년 일하고 퇴사하면 15일이 생기지 않고, 1년 미만에 생긴 11일은 입사 1년이 되는 날까지만 쓸 수 있어 하루 차이로 일수가 달라집니다. 회사가 회계연도 기준으로 부여했다면 퇴사할 때 모자란 일수를 수당으로 정산받아야 하므로, 휴가 계획과 퇴사 전 확인에 씁니다.",
         },
         guide: [
           {
@@ -4533,7 +4557,7 @@ export const TOOLS: Tool[] = [
             body: [
               "연차는 사람마다 입사일을 기준으로 계산하는 것이 원칙입니다. 다만 노사가 합의하면 관리 편의를 위해 매년 1월 1일에 전 직원 연차를 한꺼번에 부여하는 회계연도 기준을 쓸 수 있습니다.",
               "회계연도 기준에서 연도 중에 입사한 사람은 다음 해 1월 1일에 15일 × 입사 연도 재직일수 ÷ 365 만큼을 비례해서 받고, 1년 미만 월 단위 연차는 이와 별도로 계속 생깁니다. 7월 1일 입사자라면 입사 연도에 184일을 일했으므로 다음 해 1월 1일에 약 7.56일을 받습니다.",
-              "회계연도 기준으로 받은 연차가 퇴사할 때 입사일 기준으로 계산한 연차보다 적으면, 회사는 부족한 일수만큼 수당으로 보상해야 합니다(고용노동부 2018년 설명자료). 계산기의 '두 기준의 총 발생 비교'와 퇴사 예정 모드가 이 차이를 보여줍니다.",
+              "회계연도 기준으로 받은 연차가 퇴사할 때 입사일 기준으로 계산한 연차보다 적으면, 회사는 부족한 일수만큼 수당으로 보상해야 합니다(고용노동부 2018년 설명자료). 재직 상태를 '퇴사 예정'으로 바꾸고 마지막 근무일을 넣으면, 계산기의 '두 기준의 총 발생 비교'가 정산할 일수를 보여줍니다.",
             ],
           },
           {
@@ -4567,6 +4591,12 @@ export const TOOLS: Tool[] = [
             note: "15 × 184 ÷ 365 = 7.56일입니다. 소수점은 회사 규정에 따라 처리하되 근로자에게 불리하지 않게 해야 합니다.",
           },
           {
+            title: "회계연도 기준으로 받다가 퇴사하는 경우",
+            input: "회계연도 기준 · 입사일 2025-07-01 · 퇴사 예정 · 마지막 근무일 2026-12-31",
+            result: "회계연도 기준 18.56일 · 입사일 기준 26일 · 정산할 차이 7.44일",
+            note: "입사일 기준이면 2026-07-01에 15일이 생기지만, 회계연도 기준의 다음 15일은 2027-01-01에 생겨 퇴사 전에 받지 못합니다. 모자란 7.44일은 수당으로 정산합니다.",
+          },
+          {
             title: "1년 계약이 끝나 퇴사하는 경우",
             input: "입사일 기준 · 입사일 2025-03-01 · 퇴사 예정 · 마지막 근무일 2026-02-28",
             result: "발생 11일 · 15일은 발생하지 않음",
@@ -4575,7 +4605,7 @@ export const TOOLS: Tool[] = [
           {
             title: "근속 10년차와 주 20시간 단시간 근로자",
             input: "입사일 2016-03-02 · 기준일 2026-03-02 · 주 40시간 / 같은 조건에서 주 20시간",
-            result: "근속 10년 정기 연차 19일(가산 4일) / 단시간 근로자는 15일 기준 60시간 단위로 계산",
+            result: "근속 10년 정기 연차 19일(가산 4일) / 주 20시간이면 같은 19일이 76시간",
             note: "단시간 근로자는 통상 근로자 연차일수 × (소정근로시간 ÷ 통상 근로자 소정근로시간) × 8시간으로 시간 단위 연차를 받고, 1시간 미만은 1시간으로 봅니다.",
           },
         ],
@@ -4590,19 +4620,20 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Annual leave earned from your start date in Korea, the next accrual and expiry, and the calendar-year shortfall when you leave.",
+        card: "Annual leave earned from your start date in Korea, the next accrual and expiry, and the calendar-year shortfall to settle when you leave.",
         description:
-          "Enter your start date to see the annual paid leave you have earned under Article 60 of Korea's Labor Standards Act, when the next days accrue and when they expire. It covers monthly leave in the first year, extra days from the third year, pro rata leave on a calendar-year basis and part-time hours, and shows the shortfall to settle when you leave. Everything runs in your browser.",
+          "See the annual leave you have earned in Korea and when it accrues and expires. Compare hire date and calendar-year bases and the shortfall paid on leaving.",
         howItWorks: [
-          "Choose the hire date or calendar-year basis",
-          "Enter your start date and an as-of date (or last working day)",
-          "See remaining leave, accrual history, the next accrual and any shortfall",
+          "Choose the granting basis: hire date or calendar year",
+          "Choose your status: employed or leaving",
+          "Enter your start date and an as-of date (or your last working day if leaving)",
+          "Read the remaining leave, the accrual history and the total earned on each basis",
         ],
         aeo: {
-          what: "A Korea Annual Leave Calculator works out the annual paid leave earned under Article 60 of Korea's Labor Standards Act from a start date, along with the next accrual date and expiry dates, and compares the hire date and calendar-year bases.",
-          who: "It is for employees in Korea checking how much leave they can take this year, people checking remaining leave and leave pay before resigning, and HR or office staff at small companies who grant leave.",
+          what: "A Korea Annual Leave Calculator shows the leave earned from your start date, the next accrual and expiry, and the calendar-year shortfall to settle when you leave. It counts Article 60 of the Labor Standards Act by date: monthly days in the first year, 15 days the day after a full year, and 1 more day every 2 years up to 25.",
+          who: "Employees in Korea checking how much leave they can take this year, people checking remaining leave and leave pay before resigning, and HR or office staff at small companies who grant leave.",
           how: "In the first year it adds 1 day per fully attended month (up to 11), then 15 days the day after one year is completed, plus 1 more day every 2 years up to 25. Periods are counted on the calendar from the start date under Article 160 of the Civil Act, and the calendar-year basis gives pro rata leave of 15 × days worked in the start year ÷ 365.",
-          why: "Leave only accrues if you are still employed the day after a period ends, and first-year leave expires on your first anniversary, so the date rules are easy to get wrong. If your employer grants leave by calendar year, any shortfall against the hire date basis must be paid out when you leave.",
+          why: "Working exactly one year and leaving does not earn the 15 days, and the 11 first-year days can only be used until your first anniversary, so one day can change the count. If your employer grants leave by calendar year, any shortfall against the hire date basis must be paid out when you leave.",
         },
         guide: [
           {
@@ -4619,7 +4650,7 @@ export const TOOLS: Tool[] = [
             body: [
               "Leave is calculated from each employee's start date by default. With agreement from employees, an employer may instead grant everyone's leave on 1 January each year for simpler administration.",
               "On the calendar-year basis, someone who joined mid-year receives 15 days × days worked in the start year ÷ 365 on the following 1 January, while first-year monthly leave keeps accruing separately. A 1 July starter worked 184 days in the start year, so receives about 7.56 days on 1 January.",
-              "If calendar-year leave adds up to less than hire date leave when you leave, the employer must pay out the shortfall (Ministry of Employment and Labor guide, 2018). The comparison and the leaving mode in the calculator show that difference.",
+              "If calendar-year leave adds up to less than hire date leave when you leave, the employer must pay out the shortfall (Ministry of Employment and Labor guide, 2018). Set your status to 'Leaving' and enter your last working day, and the calculator's 'Total earned on each basis' shows the days to settle.",
             ],
           },
           {
@@ -4653,6 +4684,12 @@ export const TOOLS: Tool[] = [
             note: "15 × 184 ÷ 365 = 7.56 days. The employer's rules decide the rounding, but it must not leave the employee worse off.",
           },
           {
+            title: "Leaving while on the calendar-year basis",
+            input: "Calendar-year basis · start 2025-07-01 · leaving · last working day 2026-12-31",
+            result: "Calendar year 18.56 days · hire date 26 days · 7.44 days to settle",
+            note: "On the hire date basis 15 days accrue on 2026-07-01, but the next calendar-year 15 days only arrive on 2027-01-01, after you have left. The missing 7.44 days are paid out.",
+          },
+          {
             title: "Leaving when a one-year contract ends",
             input: "Hire date basis · start 2025-03-01 · leaving · last working day 2026-02-28",
             result: "11 days earned · the 15 days do not accrue",
@@ -4661,7 +4698,7 @@ export const TOOLS: Tool[] = [
           {
             title: "Ten years of service, and a 20-hour part-timer",
             input: "Start 2016-03-02 · as of 2026-03-02 · 40 hours a week / same dates at 20 hours a week",
-            result: "19 days for year 10 (4 extra) / the part-timer's 15 days become 60 hours",
+            result: "19 days for year 10 (4 extra) / at 20 hours a week the same 19 days become 76 hours",
             note: "Part-time workers receive leave in hours: full-time days × (contracted hours ÷ full-time hours) × 8, with any part of an hour counted as a full hour.",
           },
         ],
@@ -4696,7 +4733,7 @@ export const TOOLS: Tool[] = [
         {
           question: "회사가 회계연도 기준으로 연차를 주면 손해인가요?",
           answer:
-            "연도 중 입사자는 첫해에 비례 연차를 받아 시기에 따라 적어 보일 수 있습니다. 하지만 퇴사할 때 회계연도 기준으로 받은 연차가 입사일 기준보다 적으면 회사는 부족한 일수를 수당으로 보상해야 합니다. 계산기의 두 기준 비교에서 차이를 확인할 수 있습니다.",
+            "연도 중 입사자는 첫해에 비례 연차를 받아 시기에 따라 적어 보일 수 있습니다. 퇴사할 때 회계연도 기준으로 받은 연차가 입사일 기준보다 적으면 회사는 부족한 일수를 수당으로 보상해야 합니다. 예를 들어 2025년 7월 1일에 입사해 2026년 12월 31일까지 일하면 입사일 기준 26일, 회계연도 기준 18.56일이라 7.44일을 수당으로 정산합니다. 계산기에서 '퇴사 예정'을 고르면 이 차이가 바로 나옵니다.",
         },
         {
           question: "못 쓴 연차는 수당으로 받을 수 있나요?",
@@ -4709,9 +4746,9 @@ export const TOOLS: Tool[] = [
             "상시 근로자 4명 이하 사업장에는 연차 규정이 적용되지 않습니다. 4주 평균 주 15시간 미만으로 일하는 경우도 적용되지 않습니다. 주 15시간 이상인 단시간 근로자는 통상 근로자 연차를 소정근로시간 비율로 줄여 시간 단위로 받습니다.",
         },
         {
-          question: "입력한 날짜가 서버로 전송되나요?",
+          question: "입력한 날짜와 임금이 어딘가에 저장되나요?",
           answer:
-            "아니요. 모든 계산은 브라우저 안에서만 이루어지며, 입력한 날짜와 금액은 서버로 전송되거나 저장되지 않습니다.",
+            "아니요. 날짜와 금액은 지금 쓰는 기기 안에서만 계산하고, 이 사이트의 서버로 보내거나 저장하지 않습니다. 페이지를 새로 열면 입사일은 비고 기준일은 오늘 날짜로 돌아갑니다. 사이트가 쓰는 방문 통계(Google Analytics)에도 입력한 날짜와 금액은 담기지 않습니다.",
         },
       ],
       en: [
@@ -4733,7 +4770,7 @@ export const TOOLS: Tool[] = [
         {
           question: "Am I worse off if my employer uses the calendar year?",
           answer:
-            "Mid-year starters receive pro rata leave in the first year, so the balance can look lower at times. But if calendar-year leave adds up to less than hire date leave when you leave, the employer must pay out the shortfall. The comparison in the calculator shows the difference.",
+            "Mid-year starters receive pro rata leave in the first year, so the balance can look lower at times. If calendar-year leave adds up to less than hire date leave when you leave, the employer must pay out the shortfall. For example, someone who starts on 1 July 2025 and works until 31 December 2026 has 26 days on the hire date basis and 18.56 on the calendar-year basis, so 7.44 days are paid out. Choose 'Leaving' in the calculator to see this difference.",
         },
         {
           question: "Is unused leave paid out?",
@@ -4746,9 +4783,9 @@ export const TOOLS: Tool[] = [
             "Annual leave rules do not apply at workplaces with 4 or fewer regular employees, or to people working under 15 hours a week on a 4-week average. Part-timers working 15 hours or more receive full-time leave scaled by their hours, counted in hours.",
         },
         {
-          question: "Are the dates I enter sent to a server?",
+          question: "Are the dates and wage I enter saved anywhere?",
           answer:
-            "No. Every calculation runs in your browser, and nothing you enter is sent to or stored on a server.",
+            "No. The dates and amounts are calculated on the device you are using and are not sent to this site's server or saved. Reopen the page and the start date is empty again, with the as-of date set to today. The visitor statistics the site uses (Google Analytics) do not include the dates or amounts you enter either.",
         },
       ],
     },
