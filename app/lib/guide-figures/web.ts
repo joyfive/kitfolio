@@ -191,9 +191,9 @@ export const WEB_FIGURES: GuideFigureMap = {
       caption: "Add an image, title and description to compare how each platform crops and displays the card.",
       parts: [
         { t: "tabs", label: "Image source", items: ["Upload image", "Image URL", "Source code"], m: 1 },
-        { t: "fields", items: [{ label: "Title", value: "Kitfolio | Small tools for modern knowledge workers" }, { label: "Display domain", value: "kitfolio.app" }], m: 2 },
+        { t: "fields", items: [{ label: "Title", value: "Kitfolio | Small web tools to calculate, convert, create and check" }, { label: "Display domain", value: "kitfolio.app" }], m: 2 },
         { t: "chips", items: ["KakaoTalk", "Facebook", "X", "LinkedIn", "Naver Blog"], active: [1], m: 3 },
-        { t: "preview", background: "linear-gradient(135deg, #2d5dc8, #899ff3)", caption: "Kitfolio | Small tools for modern knowledge…", ratio: "1.91 / 1", m: 4 },
+        { t: "preview", background: "linear-gradient(135deg, #2d5dc8, #899ff3)", caption: "Kitfolio | Small web tools to calculate, convert…", ratio: "1.91 / 1", m: 4 },
       ],
       notes: [
         { title: "Image source", body: "Upload the OG image, enter a direct image file URL, or paste supported image source code. It does not analyze web page addresses." },

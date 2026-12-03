@@ -9467,8 +9467,8 @@ export const TOOLS: Tool[] = [
     category: "code-web",
     actions: ["check"],
     searchTerms: {
-      ko: ["카톡 링크 미리보기", "공유 썸네일 확인", "OG 이미지 크기"],
-      en: ["link preview check", "share thumbnail test", "og image size"],
+      ko: ["카카오톡 링크 미리보기", "OG 이미지 확인", "오픈그래프 미리보기", "카톡 링크 미리보기", "공유 썸네일 확인", "OG 이미지 크기"],
+      en: ["open graph preview", "og image checker", "link preview check", "share thumbnail test", "og image size"],
     },
     ico: "◧",
     ready: true,
@@ -9477,10 +9477,11 @@ export const TOOLS: Tool[] = [
     relatedTools: ["css-gradient", "tailwind-palette-generator", "character-counter"],
     seo: {
       ko: {
-        title: "OG 미리보기 테스트 | 카카오톡·Facebook·X 공유 카드 확인",
+        title: "OG 미리보기 테스트 | 카카오톡·X 등 7개 플랫폼 카드 비교",
         description:
-          "OG 이미지 파일, 이미지 URL 또는 SVG·HTML/CSS 코드를 입력하고 제목과 설명이 카카오톡, Facebook, X, Threads, LinkedIn, 네이버 블로그, Notion에서 어떻게 보이는지 비교하세요. 모든 처리는 브라우저에서 진행되며 이미지 파일은 서버로 전송되지 않습니다.",
+          "OG 이미지와 제목·설명이 카카오톡·Facebook·X·Threads·LinkedIn·네이버 블로그·Notion 링크 카드에서 어떻게 잘리는지 한 화면에서 비교합니다. 이미지는 파일·이미지 URL·SVG·HTML 코드로 넣을 수 있고, 고른 파일은 이 기기 밖으로 올라가지 않습니다.",
         keywords: [
+          "OG 이미지 확인",
           "OG 미리보기",
           "OG 이미지 테스트",
           "오픈그래프 미리보기",
@@ -9491,24 +9492,25 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        title: "Open Graph Preview | Check Link Previews for X, Facebook, KakaoTalk",
+        title: "Open Graph Preview Tester | 7 Platforms Including KakaoTalk",
         description:
-          "Preview an Open Graph image, title, and description across KakaoTalk, Facebook, X, Threads, LinkedIn, Naver Blog, and Notion. Upload an image, enter an image URL, or render SVG and HTML/CSS code directly in your browser without sending files to a server.",
-        keywords: ["Open Graph preview", "OG image tester", "social media preview", "link card preview", "Facebook link preview", "X card preview", "LinkedIn post preview", "og image preview", "kakaotalk link preview"],
+          "See how your OG image, title and description look on KakaoTalk, Facebook, X, Threads, LinkedIn, Naver Blog and Notion. Your image stays on your device.",
+        keywords: ["Open Graph preview", "og image checker", "OG image tester", "social media preview", "link card preview", "Facebook link preview", "X card preview", "LinkedIn post preview", "og image preview", "kakaotalk link preview"],
       },
     },
     content: {
       ko: {
-        card: "OG 이미지와 제목·설명이 주요 플랫폼에서 어떻게 보이는지 비교합니다.",
+        card: "OG 이미지와 제목·설명이 카카오톡·X 등 7개 플랫폼 링크 카드에서 어떻게 보이는지 비교합니다.",
         description:
-          "이미지 파일, 이미지 URL 또는 생성 코드를 입력하고 카카오톡, Facebook, X, Threads, LinkedIn, 네이버 블로그, Notion의 링크 카드 형태를 한 화면에서 비교하세요. 플랫폼별 이미지 크롭과 제목·설명 노출 형태를 배포 전에 확인할 수 있으며, 모든 처리는 브라우저 안에서 이루어집니다.",
+          "OG 이미지와 제목·설명이 카카오톡·Facebook·X·Threads·LinkedIn·네이버 블로그·Notion 링크 카드에서 어떻게 잘리는지 한 화면에서 비교합니다. 이미지는 파일·이미지 URL·SVG·HTML 코드로 넣을 수 있고, 고른 파일은 이 기기 밖으로 올라가지 않습니다.",
         howItWorks: [
-          "이미지 첨부, 이미지 URL 또는 생성 코드 중 하나를 선택합니다.",
-          "제목과 설명, 표시 도메인을 입력합니다.",
-          "플랫폼별 이미지 크롭과 텍스트 노출 형태를 비교합니다.",
+          "이미지 소스: 파일·이미지 URL·생성 코드 중 선택",
+          "제목 · 설명 · 도메인: 카드에 보일 문구 입력",
+          "플랫폼: 전체 비교 또는 하나 골라 보기",
+          "미리보기와 경고: 잘리는 곳과 경고 확인",
         ],
         aeo: {
-          what: "OG 미리보기 테스트는 이미지와 메타 텍스트가 주요 플랫폼의 링크 카드에서 어떻게 보이는지 시뮬레이션하는 도구입니다.",
+          what: "OG 미리보기 테스트는 OG 이미지와 제목·설명이 카카오톡·X 등 7개 플랫폼의 링크 카드에서 어떻게 보이는지 미리 비교하는 도구입니다. 페이지 주소를 크롤링하지 않고, 직접 넣은 이미지와 문구로 카드 모양을 시뮬레이션합니다.",
           who: "웹페이지, 콘텐츠, 캠페인 또는 프로덕트의 공유 이미지를 검수하는 PM, 디자이너와 개발자를 위한 도구입니다.",
           how: "이미지 파일, 이미지 URL 또는 SVG·HTML/CSS 코드를 입력하고 제목과 설명을 추가하면 플랫폼별 프리뷰를 생성합니다.",
           why: "페이지를 배포하기 전에 이미지 크롭, 해상도, 제목과 설명의 잘림 가능성을 확인할 수 있습니다.",
@@ -9532,7 +9534,7 @@ export const TOOLS: Tool[] = [
             heading: "미리보기가 실제와 다를 때",
             body: [
               "이 도구는 각 플랫폼의 레이아웃 규칙을 재현한 시뮬레이션입니다. 실제 카드는 플랫폼이 URL을 크롤링해 만들기 때문에, 태그를 고쳤는데도 예전 이미지가 계속 뜨는 일이 자주 생깁니다. 대부분 플랫폼이 OG 정보를 캐시하기 때문입니다.",
-              "이럴 때는 각 플랫폼의 디버거(페이스북 공유 디버거, X 카드 밸리데이터, 카카오 개발자 도구 등)에서 캐시를 갱신해야 합니다. 또한 로그인이 필요한 페이지나 robots.txt로 크롤러를 막은 페이지는 아예 카드가 생성되지 않습니다.",
+              "이럴 때는 페이스북 공유 디버거나 카카오 개발자센터의 캐시 초기화처럼 플랫폼이 제공하는 도구에서 캐시를 갱신해야 합니다. 또한 로그인이 필요한 페이지나 robots.txt로 크롤러를 막은 페이지는 아예 카드가 생성되지 않습니다.",
             ],
           },
         ],
@@ -9564,16 +9566,17 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Compare how an Open Graph image, title, and description appear across major platforms.",
+        card: "Compare how an OG image, title and description look in link cards on seven platforms, including KakaoTalk and X.",
         description:
-          "Upload an image, enter an image URL, or render SVG and HTML/CSS code to compare link card layouts across KakaoTalk, Facebook, X, Threads, LinkedIn, Naver Blog, and Notion. Spot image cropping and truncated titles or descriptions before you publish: everything runs in your browser.",
+          "See how your OG image, title and description look on KakaoTalk, Facebook, X, Threads, LinkedIn, Naver Blog and Notion. Your image stays on your device.",
         howItWorks: [
-          "Upload an image, enter an image URL, or paste supported image source code.",
-          "Enter the title, description, and display domain.",
-          "Compare image crops and text layouts across platforms.",
+          "Image source: choose a file, an image URL or source code",
+          "Title, description, domain: enter the text shown on the card",
+          "Platform: compare all at once or pick one",
+          "Preview and warnings: check crops and warnings",
         ],
         aeo: {
-          what: "The Open Graph Preview Tester simulates how an image and metadata text may appear in link cards across major platforms.",
+          what: "Open Graph Preview Tester is a tool that compares how an OG image, title and description look in link cards on seven platforms, including KakaoTalk and X. It does not crawl page URLs; it simulates the cards from the image and text you enter.",
           who: "It is designed for product managers, designers, and developers reviewing social sharing assets.",
           how: "The tool accepts an uploaded image, a direct image URL, or SVG and HTML/CSS code, then applies the content to platform-specific preview layouts.",
           why: "It helps identify image cropping, low resolution, and truncated titles or descriptions before a page is published.",
@@ -9597,14 +9600,14 @@ export const TOOLS: Tool[] = [
             heading: "When the preview and reality disagree",
             body: [
               "This is a simulation of each platform's layout rules. Real cards are built by the platform crawling your URL, which is why an old image often keeps appearing after you have already fixed the tags: most platforms cache OG data.",
-              "The fix is to refresh the cache in that platform's own debugger, such as the Facebook Sharing Debugger, the X Card Validator, or Kakao's developer tools. Pages behind a login, or blocked from crawlers in robots.txt, will not produce a card at all.",
+              "The fix is to refresh the cache with a tool the platform provides, such as the Facebook Sharing Debugger or the cache reset in Kakao Developers. Pages behind a login, or blocked from crawlers in robots.txt, will not produce a card at all.",
             ],
           },
         ],
         examples: [
           {
             title: "Tuning a title against the tightest layout",
-            input: "Title: \"Kitfolio | Small tools for modern knowledge workers: calculators, generators, utilities\"",
+            input: "Title: \"Kitfolio | Small web tools to calculate, convert, create and check: calculators, generators, utilities\"",
             result: "Two lines on KakaoTalk and Facebook, with the tail cut off on narrower cards",
             note: "Leading with the brand name means the brand name is all that survives truncation. Putting the page subject first and the brand last is safer.",
           },
@@ -9657,9 +9660,9 @@ export const TOOLS: Tool[] = [
             "지원하지 않습니다. MVP에서는 SVG와 정적 HTML/CSS 코드만 렌더링하며 JavaScript, React, TSX, Next.js ImageResponse 코드는 실행하지 않습니다.",
         },
         {
-          question: "첨부한 이미지와 입력 내용이 서버에 저장되나요?",
+          question: "첨부한 이미지와 입력 내용이 어딘가에 저장되나요?",
           answer:
-            "아닙니다. 이미지와 입력 내용은 서버로 전송되거나 저장되지 않으며 모든 처리는 현재 브라우저 안에서 진행됩니다.",
+            "아니요. 첨부한 이미지와 입력한 제목·설명은 이 기기의 브라우저 안에서만 쓰이고, 어디로도 올리거나 저장하지 않습니다. 이미지 URL을 넣거나 코드에 외부 이미지가 있으면 브라우저가 그 주소에서 이미지를 직접 불러옵니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 첨부한 이미지나 입력 내용은 담기지 않습니다.",
         },
       ],
       en: [
@@ -9689,20 +9692,20 @@ export const TOOLS: Tool[] = [
             "No. The MVP supports SVG and static HTML/CSS only. It does not execute JavaScript, React, TSX, npm packages, or Next.js ImageResponse code.",
         },
         {
-          question: "Are uploaded images or entered content stored?",
+          question: "Are my image and text saved anywhere?",
           answer:
-            "No. Images and entered content are processed in the browser and are not uploaded to or stored on a server.",
+            "No. The image you add and the title and description you enter are used only in the browser on this device, and nothing is uploaded or saved. With an image URL, or code that references an external image, the browser loads that image straight from its address. The site uses visit statistics (Google Analytics), but your image and text are not included.",
         },
       ],
     },
     og: {
       ko: {
         title: "OG 미리보기 테스트",
-        subtitle: "카카오톡·Facebook·X 등 주요 플랫폼의 링크 카드를 비교하세요.",
+        subtitle: "카카오톡·X 등 7개 플랫폼에서 링크 카드가 어떻게 잘리는지 비교",
       },
       en: {
         title: "Open Graph Preview Tester",
-        subtitle: "Compare link cards across major sharing platforms.",
+        subtitle: "See how your link card crops on seven platforms, KakaoTalk included",
       },
     },
   },

@@ -49,7 +49,7 @@ const DICT: Dict = {
     "og.simNotice":
       "플랫폼별 미리보기는 대표적인 링크 카드 형태를 기준으로 한 시뮬레이션입니다. 실제 노출 결과는 앱 버전, 기기 및 캐시 상태에 따라 달라질 수 있습니다.",
     "og.privacy":
-      "첨부한 이미지와 입력한 내용은 서버로 전송되거나 저장되지 않습니다. 모든 미리보기는 브라우저에서 처리됩니다.",
+      "고른 이미지와 입력한 내용은 이 기기 밖으로 나가지 않고 저장되지도 않습니다. 이미지 URL이나 코드 속 외부 이미지는 그 주소에서 직접 불러옵니다.",
     "og.chars": "자",
     "og.errBadType": "PNG, JPG 또는 WebP 이미지 파일을 첨부해 주세요.",
     "og.errTooLarge": "10MB 이하의 이미지를 첨부해 주세요.",
@@ -104,7 +104,7 @@ const DICT: Dict = {
     "og.simNotice":
       "Platform previews simulate common link card layouts. Actual results may vary by app version, device, and cache status.",
     "og.privacy":
-      "Uploaded images and entered content are not sent to or stored on a server. All previews are processed in your browser.",
+      "Your image and text stay on this device and are not saved. An image URL, or an external image in your code, is loaded straight from its address.",
     "og.chars": "chars",
     "og.errBadType": "Attach a PNG, JPG, or WebP image file.",
     "og.errTooLarge": "Attach an image of 10MB or less.",
@@ -554,6 +554,17 @@ export default function OpenGraphPreview() {
             )}
           </div>
 
+          {/* 안심 문구: 이미지를 고르는 입력 바로 아래 (copy-rewrite-plan 3-2).
+              저장·trackEvent·fetch 없음. 이미지 URL 은 브라우저가 그 주소에서 직접 불러오고,
+              HTML 코드의 외부 이미지는 html-to-image 가 불러온다 (2026-12-03 확인). */}
+          <div className="privacy og-privacy">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+              <path d="M6 8l1.5 1.5L10.5 6.5" />
+            </svg>
+            <span>{t("og.privacy")}</span>
+          </div>
+
           {/* 텍스트 입력 */}
           <div className="og-text-fields">
             <div className="field-group">
@@ -636,7 +647,6 @@ export default function OpenGraphPreview() {
 
           {/* 경고 */}
 
-          <p className="og-privacy">{t("og.privacy")}</p>
         </div>
 
         {/* 프리뷰 패널 */}
