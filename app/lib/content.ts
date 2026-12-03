@@ -11425,8 +11425,8 @@ export const TOOLS: Tool[] = [
     category: "accessibility",
     actions: ["generate", "check"],
     searchTerms: {
-      ko: ["웹접근성 점검표", "인증 심사 체크리스트", "KWCAG 항목"],
-      en: ["web accessibility checklist", "KWCAG checklist"],
+      ko: ["웹접근성 체크리스트", "웹접근성 점검표", "KWCAG 2.2 검사항목", "KWCAG 항목", "WCAG 2.2 체크리스트", "웹접근성 인증 준비", "인증 심사 체크리스트", "웹접근성 체크리스트 엑셀"],
+      en: ["wcag 2.2 checklist", "wcag 2.2 aa checklist", "web accessibility checklist", "wcag checklist excel", "KWCAG checklist"],
     },
     scope: { ko: "KWCAG 2.2 · WCAG 2.2", en: "KWCAG 2.2 · WCAG 2.2" },
     ico: "☑",
@@ -11443,9 +11443,9 @@ export const TOOLS: Tool[] = [
     ],
     seo: {
       ko: {
-        title: "웹접근성 체크리스트 빌더 | KWCAG·WCAG 2.2 검사항목",
+        title: "웹접근성 체크리스트 | KWCAG·WCAG 2.2 항목을 담당별로 관리",
         description:
-          "KWCAG 2.2 33개 검사항목 또는 WCAG 2.2 Level A·AA 기준을 고르고 서비스 기능에 맞는 웹접근성 체크리스트를 만드세요. 기획·디자인·퍼블리싱 역할과 검토 상태, 메모, 근거 URL을 브라우저에 저장하고 Markdown·CSV로 내보낼 수 있습니다. 로그인과 업로드 없이 전부 브라우저에서 처리됩니다.",
+          "KWCAG 2.2 33개 검사항목이나 WCAG 2.2 A·AA 기준으로 서비스 기능에 맞는 웹접근성 체크리스트를 만듭니다. 항목마다 기획·디자인·퍼블리싱 담당, 검토 상태, 메모, 근거 URL을 기록하고 Markdown·CSV로 내보냅니다. 작성한 내용은 이 브라우저에만 저장됩니다.",
         keywords: [
           "웹접근성 체크리스트",
           "KWCAG 2.2 검사항목",
@@ -11458,15 +11458,18 @@ export const TOOLS: Tool[] = [
           "WCAG AA 체크리스트",
           "접근성 검수 체크리스트",
           "웹접근성 33개 항목",
+          "웹접근성 체크리스트 엑셀",
         ],
       },
       en: {
-        title: "Web Accessibility Checklist Builder | WCAG 2.2",
+        title: "WCAG 2.2 Accessibility Checklist | Track by Role, Export CSV",
         description:
-          "Choose WCAG 2.2 Level A or AA, or the 33 KWCAG 2.2 requirements, and generate an accessibility checklist that matches the features your product actually has. Assign planning, design, and development roles, track review status, notes, and evidence in your browser, and export the result as Markdown or CSV. No sign-in and no upload.",
+          "Build a WCAG 2.2 or KWCAG 2.2 checklist for your product's features, track owner, status and evidence, and export Markdown or CSV. Saved in this browser only.",
         keywords: [
           "web accessibility checklist",
           "wcag 2.2 checklist",
+          "wcag 2.2 aa checklist",
+          "wcag checklist excel",
           "accessibility qa checklist",
           "accessibility audit checklist",
           "wcag aa checklist",
@@ -11480,16 +11483,17 @@ export const TOOLS: Tool[] = [
     },
     content: {
       ko: {
-        card: "KWCAG·WCAG 2.2 항목으로 프로젝트용 체크리스트를 만들고 역할·상태·근거를 관리합니다.",
+        card: "KWCAG·WCAG 2.2 항목으로 프로젝트 체크리스트를 만들고 담당·상태·근거를 기록합니다.",
         description:
-          "적용 기준과 목표 레벨, 테스트 환경, 서비스가 가진 기능을 선택하면 기획·디자인·퍼블리싱 담당이 함께 관리할 수 있는 접근성 검토 목록을 만듭니다. 항목마다 실무 질문과 확인 방법, 완료 근거 예시를 제공하고 상태·메모·근거 URL을 기록할 수 있습니다. 결과는 이 브라우저에만 저장되며 Markdown 또는 CSV로 내보내 전달합니다.",
+          "KWCAG 2.2 33개 검사항목이나 WCAG 2.2 A·AA 기준으로 서비스 기능에 맞는 웹접근성 체크리스트를 만듭니다. 항목마다 기획·디자인·퍼블리싱 담당, 검토 상태, 메모, 근거 URL을 기록하고 Markdown·CSV로 내보냅니다. 작성한 내용은 이 브라우저에만 저장됩니다.",
         howItWorks: [
-          "기준·목표 레벨·테스트 환경과 서비스 기능 선택",
-          "항목별 상태·메모·근거 URL 기록과 역할·축 필터",
-          "Markdown 복사·다운로드 또는 CSV 다운로드",
+          "체크리스트 만들기: 프로젝트명·적용 기준·목표 레벨·테스트 환경·운영 유형 고르기",
+          "서비스 기능: 입력 폼·동영상·인증 같은 기능이 있는지 답해 관련 없는 항목 걸러 보기",
+          "항목별 상태: 통과·이슈·검토 중·해당 없음과 메모·근거 URL 기록하기 (이 브라우저에 자동 저장)",
+          "내보내기: Markdown으로 복사·다운로드하거나 CSV로 받아 이슈 트래커나 시트로 옮기기",
         ],
         aeo: {
-          what: "웹접근성 체크리스트 빌더는 KWCAG 2.2 또는 WCAG 2.2 기준을 프로젝트에서 실행할 수 있는 검토 항목으로 구성하고, 역할·진행 상태·메모·근거를 관리해 Markdown이나 CSV로 내보내는 브라우저 도구입니다.",
+          what: "웹접근성 체크리스트 빌더는 KWCAG 2.2나 WCAG 2.2 기준을 서비스 기능에 맞는 검토 항목으로 만들고, 항목마다 담당·상태·근거를 기록해 Markdown이나 CSV로 내보내는 도구입니다. 작성한 내용은 이 브라우저에만 저장됩니다.",
           who: "프로젝트 착수부터 출시 전 QA까지 접근성 업무를 나눠야 하는 PM, 서비스 기획자, 디자이너, 퍼블리셔, 프론트엔드 개발자와 QA 담당자에게 적합합니다.",
           how: "적용 기준, WCAG 목표 레벨, 테스트 환경과 서비스 기능을 선택하면 항목이 생성됩니다. 각 항목에서 상태와 메모·근거를 기록하고 역할이나 검사 축으로 필터링한 뒤 문서로 내보냅니다.",
           why: "기준 번호만 있는 긴 목록을 역할과 실행 단계에 맞게 바꾸고, 프로젝트에 없는 기능을 해당 없음 후보로 확인하며, 검토 이력과 이슈를 한 형식으로 전달할 수 있기 때문입니다.",
@@ -11629,16 +11633,17 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Turn KWCAG or WCAG 2.2 requirements into a project checklist with roles, status and evidence.",
+        card: "Turn KWCAG or WCAG 2.2 requirements into a project checklist and track owner, status and evidence.",
         description:
-          "Pick a standard, a WCAG target level, a test environment, and the features your product actually has, then get a review list that planning, design, and development can share. Every item carries a practical question, how to check it, and what evidence to record, alongside a status, a note, and an evidence URL. Everything stays in this browser and exports as Markdown or CSV.",
+          "Build a WCAG 2.2 or KWCAG 2.2 checklist for your product's features, track owner, status and evidence, and export Markdown or CSV. Saved in this browser only.",
         howItWorks: [
-          "Choose the standard, target level, environment and product features",
-          "Record status, notes and evidence, and filter by role or axis",
-          "Copy or download Markdown, or download CSV",
+          "Build a checklist: choose the project name, standard, target level, test environment and organization type",
+          "Product features: answer whether you have forms, video, authentication and so on to set aside unrelated items",
+          "Status per item: record passed, issue, in review or not applicable with notes and evidence URLs (saved automatically in this browser)",
+          "Export: copy or download Markdown, or download CSV for an issue tracker or sheet",
         ],
         aeo: {
-          what: "A web accessibility checklist builder is a browser tool that turns KWCAG 2.2 or WCAG 2.2 requirements into project review tasks, tracks roles, status, notes, and evidence, and exports the checklist as Markdown or CSV.",
+          what: "The Web Accessibility Checklist Builder turns KWCAG 2.2 or WCAG 2.2 requirements into review items for your product's features and tracks owner, status and evidence for export to Markdown or CSV. Your work is saved in this browser only.",
           who: "It is designed for product managers, designers, front-end developers, publishers, and QA specialists coordinating accessibility work from planning through release review.",
           how: "Choose a standard, WCAG target level, test environment, and the features present in your product. Review the generated items, record status and evidence, filter the list, and export it.",
           why: "It converts standards into actionable, role-based tasks, highlights likely non-applicable items without hiding them, preserves local progress, and creates a consistent handoff document.",
@@ -11796,7 +11801,7 @@ export const TOOLS: Tool[] = [
         {
           question: "체크리스트 데이터는 어디에 저장되나요?",
           answer:
-            "현재 브라우저의 로컬 저장소에만 저장되고 서버로 전송되지 않습니다. 프로젝트명, 메모, 근거 URL은 분석 이벤트에도 포함하지 않습니다. 브라우저 데이터를 삭제하거나 다른 기기를 사용하면 복원되지 않으므로 중요한 결과는 Markdown 또는 CSV로 내려받으세요.",
+            "지금 쓰는 브라우저에만 저장되고 Kitfolio 서버로 보내지 않습니다. 방문 통계(Google Analytics)에는 고른 기준·목표 레벨·테스트 환경·운영 유형, 항목 수·이슈 수, 내보낸 형식 같은 사용 정보만 집계되고 프로젝트명·메모·근거 URL은 담기지 않습니다. 브라우저 데이터를 지우거나 다른 기기에서 열면 복원되지 않으므로 중요한 결과는 Markdown이나 CSV로 내려받으세요.",
         },
         {
           question: "모든 항목을 통과로 표시하면 웹 접근성 인증을 받을 수 있나요?",
@@ -11828,7 +11833,7 @@ export const TOOLS: Tool[] = [
         {
           question: "Where is my checklist data stored?",
           answer:
-            "It stays in local browser storage and is not sent to a server. The project name, notes, and evidence URLs are never included in analytics either. Export important work as Markdown or CSV, because clearing browser data or changing devices will remove access to the saved state.",
+            "Only in the browser you are using. It is not sent to Kitfolio servers. Site analytics (Google Analytics) count usage such as the chosen standard, target level, environment and organization type, item and issue counts and export format, and never include your project name, notes or evidence URLs. Clearing browser data or switching devices loses the saved state, so export important work as Markdown or CSV.",
         },
         {
           question: "Does a completed checklist prove accessibility certification?",
