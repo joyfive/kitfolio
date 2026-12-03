@@ -2981,8 +2981,8 @@ export const TOOLS: Tool[] = [
     category: "qr",
     actions: ["read"],
     searchTerms: {
-      ko: ["사진 속 QR 읽기", "QR 링크 확인", "카메라로 QR 스캔"],
-      en: ["read QR from image", "scan QR with camera", "check QR link"],
+      ko: ["QR코드 스캔", "QR코드 읽기", "이미지 QR코드 스캔", "사진으로 QR코드 읽기", "사진 속 QR 읽기", "PC에서 QR코드 읽기", "캡처 QR 읽기", "QR 링크 확인", "카메라로 QR 스캔", "큐알코드 스캔"],
+      en: ["scan qr code from image", "qr code reader online", "read QR from image", "read qr code from screenshot", "scan qr code on pc", "scan QR with camera", "check QR link"],
     },
     ico: "◲",
     ready: true,
@@ -2991,212 +2991,226 @@ export const TOOLS: Tool[] = [
     relatedTools: ["qr-code-generator", "open-graph-preview", "image-resizer-cropper"],
     seo: {
       ko: {
-        title: "QR코드 읽기 | 사진·이미지로 QR 스캔하고 링크 확인",
+        title: "QR코드 스캔·읽기 | 사진으로 읽고 열기 전에 주소 확인",
         description:
-          "클립보드에 복사한 QR 이미지나 업로드한 사진, 모바일 또는 PC 카메라로 QR 코드를 읽으세요. URL이 포함된 경우 내용을 먼저 확인하고 안전하게 링크를 열거나 복사할 수 있으며 이미지와 카메라 영상은 서버로 전송되지 않습니다.",
-        keywords: ["QR 코드 읽기", "QR 코드 스캔", "QR 이미지 인식", "QR 코드 업로드", "카메라 QR 코드", "QR 링크 확인", "QR코드 읽기", "사진으로 QR코드 읽기", "QR코드 이미지 스캔", "큐알코드 스캔"],
+          "사진이나 캡처 이미지 속 QR코드를 휴대폰 없이 PC에서도 스캔합니다. 이미지를 붙여 넣거나 파일로 고르거나 카메라로 읽고, 링크는 자동으로 열지 않고 주소와 도메인을 먼저 보여줍니다. 고른 이미지와 카메라 화면은 이 기기 밖으로 나가지 않습니다.",
+        keywords: ["QR코드 스캔", "QR코드 읽기", "QR 코드 읽기", "QR 코드 스캔", "이미지 QR코드 스캔", "사진으로 QR코드 읽기", "PC에서 QR코드 읽기", "캡처 QR 읽기", "QR 이미지 인식", "카메라 QR 코드", "QR 링크 확인", "큐알코드 스캔"],
       },
       en: {
-        title: "Scan QR Code From Image | Upload, Paste or Use Camera",
+        title: "Scan QR Code From Image | Check the Link Before It Opens",
         description:
-          "Read a QR code from a pasted image, uploaded file, or device camera. Review the decoded content before opening or copying a URL. Images and camera video are processed locally in your browser and are not sent to a server.",
-        keywords: ["QR code reader", "QR code scanner", "scan QR from image", "upload QR code", "camera QR scanner", "read QR code online", "scan qr code from image", "read qr code from screenshot", "qr code reader from photo"],
+          "Scan a QR code from a screenshot, photo or camera, no phone app needed. See the full link and domain before anything opens. Images stay on this device.",
+        keywords: ["scan qr code from image", "QR code reader", "qr code reader online", "QR code scanner", "read qr code from screenshot", "qr code reader from photo", "scan qr code on pc", "camera QR scanner", "read QR code online"],
       },
     },
     content: {
       ko: {
-        card: "QR 이미지를 붙여넣거나 업로드하고 카메라로 스캔해 링크와 내용을 확인합니다.",
+        card: "사진·캡처 속 QR 코드를 붙여 넣거나 파일로 고르거나 카메라로 읽어 링크와 내용을 확인합니다.",
         description:
-          "클립보드에 복사한 QR 이미지나 업로드한 사진, 모바일 또는 PC 카메라로 QR 코드를 읽으세요. URL이 포함된 경우 내용을 먼저 확인하고 안전하게 링크를 열거나 복사할 수 있으며 이미지와 카메라 영상은 서버로 전송되지 않습니다.",
+          "사진이나 캡처 이미지 속 QR코드를 휴대폰 없이 PC에서도 스캔합니다. 이미지를 붙여 넣거나 파일로 고르거나 카메라로 읽고, 링크는 자동으로 열지 않고 주소와 도메인을 먼저 보여줍니다. 고른 이미지와 카메라 화면은 이 기기 밖으로 나가지 않습니다.",
         howItWorks: [
-          "QR 이미지를 붙여넣거나 업로드하거나 카메라를 실행합니다.",
-          "브라우저에서 QR 코드 내용을 판독합니다.",
-          "URL을 확인해 열거나 내용을 복사합니다.",
+          "읽는 방법: 붙여넣기·이미지 파일·카메라 중 고르기",
+          "이미지 넣기: 캡처를 붙여 넣거나 파일을 고르면 바로 읽기 (카메라는 QR을 화면 틀에 맞추기)",
+          "판독 결과: QR에 담긴 주소나 원문 텍스트와 도메인 확인하기",
+          "복사하거나 열기: 주소를 확인한 뒤 복사하거나 링크 열기로 새 탭에서 열기",
         ],
         aeo: {
-          what: "QR 코드 읽기는 이미지 또는 카메라 영상에 포함된 QR 코드를 판독하는 브라우저 도구입니다.",
-          who: "사진이나 캡처 이미지 속 QR 코드의 링크 또는 텍스트 내용을 확인해야 하는 사용자를 위한 도구입니다.",
-          how: "붙여넣은 이미지, 업로드 파일 또는 카메라 영상을 브라우저에서 분석하고 판독된 내용을 URL과 일반 텍스트로 구분합니다.",
-          why: "별도 앱을 설치하거나 이미지를 서버에 업로드하지 않고 QR 코드 내용을 확인하고 복사할 수 있습니다.",
+          what: "QR 코드 읽기는 사진·캡처 이미지나 카메라에 비친 QR 코드를 읽어 담긴 링크와 내용을 보여주는 도구입니다. 링크는 자동으로 열지 않고 주소와 도메인을 먼저 보여주며, 이미지와 카메라 화면은 이 기기 밖으로 나가지 않습니다.",
+          who: "휴대폰 없이 PC에서 QR 링크를 열어야 하거나, 메신저로 받은 캡처 속 QR이나 출처를 모르는 포스터의 QR을 열기 전에 확인하려는 사람에게 맞습니다.",
+          how: "붙여 넣은 이미지, 고른 파일, 카메라 영상을 이 기기에서 판독하고, 결과가 http·https 주소이면 링크로, 그 밖의 내용은 원문 텍스트로 나눠 보여줍니다.",
+          why: "앱을 설치하거나 이미지를 어딘가에 올리지 않고 QR 내용을 확인할 수 있고, 링크를 열기 전에 어디로 가는지 볼 수 있습니다.",
         },
         guide: [
           {
-            heading: "QR 코드를 열기 전에 내용을 먼저 확인해야 하는 이유",
+            heading: "QR 코드는 열기 전에 주소부터 확인하세요",
             body: [
-              "스마트폰 카메라 앱은 QR을 인식하자마자 바로 링크를 열도록 유도하는 경우가 많아, 실제로 어떤 도메인으로 이동하는지 보지 못한 채 클릭하게 됩니다. 길거리 포스터나 출처가 불분명한 전단지의 QR처럼 신뢰할 수 없는 곳에서 발견한 코드는 특히 위험합니다.",
-              "이 도구는 판독한 URL과 도메인을 화면에 먼저 보여주고, 사용자가 '링크 열기' 버튼을 직접 눌러야만 새 탭이 열립니다. 의심스러운 도메인이면 열지 않고 그대로 복사만 해서 별도로 확인할 수 있습니다.",
+              "휴대폰 카메라 앱은 QR을 알아보자마자 링크를 열도록 띄우는 경우가 많아, 어느 도메인으로 가는지 보지 못한 채 누르게 됩니다. 길거리 포스터나 출처를 모르는 전단지에 붙은 QR이라면 열기 전에 주소를 보는 편이 안전합니다.",
+              "이 도구는 읽은 주소와 도메인을 먼저 보여주고, 링크 열기 버튼을 직접 눌러야 새 탭이 열립니다. http·https가 아닌 주소에는 열기 버튼을 달지 않고 원문 텍스트로만 보여줍니다. 의심스러우면 열지 말고 복사해서 따로 확인하세요.",
             ],
           },
           {
-            heading: "세 가지 입력 방법: 붙여넣기·업로드·카메라",
+            heading: "세 가지 읽는 방법: 붙여넣기·이미지 파일·카메라",
             body: [
-              "이미 캡처했거나 클립보드에 복사된 QR 이미지는 Ctrl+V(Cmd+V)로 바로 붙여넣어 읽을 수 있고, 저장된 이미지 파일은 업로드로 판독합니다. 인쇄물이나 화면에 떠 있는 QR을 그 자리에서 읽어야 한다면 카메라를 켜서 실시간으로 스캔합니다. 카메라가 여러 개인 기기에서는 전면·후면 카메라를 전환할 수 있습니다.",
-              "세 방법 모두 브라우저 안에서만 이미지를 분석하며, 어떤 경우에도 이미지나 카메라 영상을 서버로 전송하지 않습니다.",
+              "캡처했거나 클립보드에 복사한 QR 이미지는 붙여넣기 탭에서 Ctrl+V(Cmd+V)로 바로 읽고, 저장한 사진이나 메신저로 받은 이미지는 이미지 파일 탭에서 고릅니다. 인쇄물이나 다른 화면에 떠 있는 QR은 카메라 탭에서 읽고, 카메라가 여러 대인 기기에서는 전면·후면을 바꿀 수 있습니다.",
+              "세 방법 모두 이미지와 카메라 화면을 이 기기 안에서만 읽고, Kitfolio 서버로 보내거나 저장하지 않습니다. QR을 읽으면 카메라는 바로 꺼집니다.",
             ],
           },
           {
-            heading: "URL이 아닌 QR도 읽을 수 있습니다",
+            heading: "링크가 아닌 QR도 읽습니다",
             body: [
-              "QR 코드에는 URL 말고도 Wi-Fi 접속 정보, 연락처(vCard), 일반 텍스트 같은 다양한 데이터가 담길 수 있습니다. 이 도구는 판독된 내용을 원문 그대로 보여주고 복사만 지원하며, Wi-Fi에 자동 접속하거나 연락처를 자동으로 저장하는 것 같은 동작은 하지 않습니다. 내용을 확인한 뒤 어떻게 쓸지는 사용자가 직접 판단합니다.",
+              "QR 코드에는 링크 말고도 와이파이 접속 정보, 연락처(vCard), 일반 텍스트가 담길 수 있습니다. 이 도구는 읽은 내용을 원문 그대로 보여주고 복사만 할 수 있게 하며, 와이파이에 자동으로 접속하거나 연락처를 저장하지 않습니다. 내용을 확인한 뒤 어떻게 쓸지는 직접 정하세요.",
             ],
           },
         ],
         examples: [
           {
-            title: "출처가 불분명한 포스터의 QR 안전하게 확인",
-            input: "길거리 포스터를 카메라로 스캔",
-            result: "판독된 도메인 표시, 자동으로 열리지 않음",
-            note: "도메인이 낯설거나 단축 URL이면 열지 않고 그대로 두거나, 텍스트를 복사해 별도로 검색해서 실제 목적지를 확인한 뒤 판단합니다.",
+            title: "출처를 모르는 포스터의 QR 확인",
+            input: "길거리 포스터를 카메라 탭으로 읽기",
+            result: "읽은 주소와 도메인 표시, 자동으로 열리지 않음",
+            note: "도메인이 낯설거나 단축 주소라면 열지 말고, 복사해서 검색해 실제 목적지를 확인한 뒤 정하세요.",
           },
           {
-            title: "스크린샷 속 QR 코드 판독",
-            input: "회의 자료 스크린샷에 포함된 QR 이미지 업로드",
-            result: "이미지 안의 QR을 찾아 링크 또는 텍스트로 판독",
-            note: "카메라로 다시 촬영할 필요 없이, 이미 찍어둔 스크린샷이나 저장된 이미지 파일을 그대로 업로드해 판독합니다.",
+            title: "캡처 이미지 속 QR 읽기",
+            input: "회의 자료 캡처를 이미지 파일 탭에서 고르기",
+            result: "이미지 속 QR을 찾아 링크나 텍스트로 표시",
+            note: "휴대폰으로 다시 찍을 필요 없이, 이미 저장한 캡처나 사진 파일을 그대로 고르면 됩니다.",
           },
           {
-            title: "Wi-Fi 공유 QR에서 비밀번호 확인",
-            input: "카페나 사무실에 붙어 있는 Wi-Fi QR 스캔",
-            result: "SSID·비밀번호가 포함된 원문 텍스트 표시",
-            note: "휴대폰의 QR 자동 연결 기능 없이도 비밀번호만 텍스트로 확인해 다른 기기에 수동으로 입력할 때 유용합니다.",
+            title: "와이파이 공유 QR에서 비밀번호 확인",
+            input: "카페나 사무실에 붙은 와이파이 QR 읽기",
+            result: "네트워크 이름(SSID)과 비밀번호가 담긴 원문 텍스트",
+            note: "QR 자동 연결을 쓸 수 없는 기기에 비밀번호를 직접 입력할 때 씁니다.",
           },
         ],
         limitations: [
-          "판독된 URL의 실제 안전성(악성 사이트 여부 등)은 검사하지 않습니다. 도메인과 원문을 보여줄 뿐이며, 열기 전 최종 판단은 사용자가 해야 합니다.",
-          "심하게 훼손되거나 초점이 맞지 않는 이미지, 해상도가 너무 낮은 QR은 판독에 실패할 수 있습니다. 이 경우 더 선명한 사진을 다시 촬영하거나 업로드해야 합니다.",
-          "이미지 한 장에 QR 코드가 여러 개 있으면 그중 하나만 판독될 수 있습니다. 여러 QR을 각각 확인하려면 코드별로 잘라서 따로 스캔하는 편이 안전합니다.",
-          "카메라 스캔은 HTTPS 환경과 브라우저의 카메라 권한 허용이 필요합니다. 권한을 거부했거나 다른 앱이 카메라를 점유 중이면 실행되지 않습니다.",
+          "읽은 링크가 안전한 사이트인지는 검사하지 않습니다. 주소와 도메인, 원문을 보여줄 뿐이고 열지 말지는 직접 판단해야 합니다.",
+          "심하게 훼손됐거나 초점이 나간 이미지, QR이 너무 작게 찍힌 이미지는 읽지 못할 수 있습니다. 더 선명하게 다시 찍거나 QR 부분을 크게 잘라 고르세요.",
+          "이미지 한 장에 QR 코드가 여러 개 있으면 그중 하나만 읽힐 수 있습니다. 여러 개를 모두 확인하려면 코드별로 잘라서 따로 읽으세요.",
+          "이미지는 PNG·JPG·WebP 형식, 20MB 이하만 읽습니다.",
+          "카메라는 브라우저의 카메라 권한을 허용해야 켜집니다. 권한을 거부했거나 다른 앱이 카메라를 쓰고 있으면 켜지지 않습니다.",
         ],
       },
       en: {
-        card: "Paste or upload a QR image, or scan it with your camera to view its link or text.",
+        card: "Paste a QR image, choose a file or use your camera to see the link or text inside.",
         description:
-          "Read a QR code from a pasted image, uploaded file, or device camera. Review the decoded content before opening or copying a URL. Images and camera video are processed locally in your browser and are not sent to a server.",
+          "Scan a QR code from a screenshot, photo or camera, no phone app needed. See the full link and domain before anything opens. Images stay on this device.",
         howItWorks: [
-          "Paste or upload a QR image, or start the camera.",
-          "Decode the QR code in your browser.",
-          "Review and open the URL or copy the decoded content.",
+          "How to read: choose Paste, Image file or Camera",
+          "Add the image: paste a screenshot or choose a file and decoding starts (for the camera, fit the code in the frame)",
+          "Decoded result: check the link or text in the code and its domain",
+          "Copy or open: after checking the address, copy it or select Open link to open it in a new tab",
         ],
         aeo: {
-          what: "The QR Code Reader is a browser tool that decodes QR codes from images or camera video.",
-          who: "It is for people who need to inspect a link or text stored in a QR code from a photo, screenshot, or live camera.",
-          how: "It analyzes a pasted image, uploaded file, or camera stream in the browser and classifies the decoded result as a URL or plain text.",
-          why: "It reads QR codes without requiring an installed app or uploading images to a server.",
+          what: "The QR Code Reader reads a QR code from a photo, screenshot or camera and shows the link or text inside. Links never open on their own: the address and domain appear first, and images and camera video stay on this device.",
+          who: "It suits anyone who needs to open a QR link on a computer without a phone, or check a code from a chat screenshot or an unfamiliar poster before opening it.",
+          how: "It decodes a pasted image, chosen file or camera feed on this device, shows http and https results as links, and shows anything else as plain text.",
+          why: "You can see what a QR code contains without installing an app or uploading the image anywhere, and you see where a link goes before you open it.",
         },
         guide: [
           {
-            heading: "Why you should check a QR's content before opening it",
+            heading: "Check the address before you open a QR code",
             body: [
-              "A phone's camera app often nudges you to open the link the instant it recognizes a QR code, so you end up tapping through without ever seeing which domain you're actually going to. A code found somewhere untrustworthy, a street poster or an unmarked flyer, is exactly where that matters most.",
-              "This tool shows the decoded URL and domain on screen first, and a new tab only opens when you press \"Open link\" yourself. If the domain looks suspicious, you can leave it unopened and just copy the text to check it separately.",
+              "Phone camera apps often offer to open a link the moment they recognize a QR code, so you tap through without seeing which domain you are going to. For a code on a street poster or a flyer from an unknown source, it is safer to see the address first.",
+              "This tool shows the decoded address and domain first, and a new tab opens only when you select Open link yourself. Anything that is not an http or https address gets no open button and appears only as text. If it looks suspicious, copy it and check it separately instead of opening it.",
             ],
           },
           {
-            heading: "Three ways in: paste, upload, or camera",
+            heading: "Three ways to read: paste, image file or camera",
             body: [
-              "A QR image you've already captured or copied to the clipboard reads instantly with Ctrl+V (Cmd+V); a saved image file decodes through upload. When you need to read a QR that's printed or displayed live in front of you, turn on the camera and scan it in real time. On a device with more than one camera, you can switch between front and back.",
-              "All three methods analyze the image entirely in your browser; none of them ever sends the image or camera video to a server.",
+              "A QR image you captured or copied to the clipboard reads straight away with Ctrl+V (Cmd+V) on the Paste tab; a saved photo or an image someone sent you goes through the Image file tab. For a code printed or shown on another screen, use the Camera tab, and on devices with more than one camera you can switch between front and back.",
+              "All three read the image or camera view on this device only and never send it to Kitfolio servers or save it. The camera turns off as soon as a code is read.",
             ],
           },
           {
-            heading: "It reads QR codes that aren't URLs too",
+            heading: "It reads QR codes that are not links too",
             body: [
-              "A QR code can hold more than a URL: Wi-Fi credentials, a contact card (vCard), or plain text. This tool shows the decoded content exactly as-is and supports copying it, but it does not auto-connect to Wi-Fi or auto-save a contact. What to do with the content once you've seen it is up to you.",
+              "A QR code can hold more than a link: Wi-Fi credentials, a contact card (vCard) or plain text. This tool shows the decoded content exactly as it is and lets you copy it, but it does not join a Wi-Fi network or save a contact. What you do with the content is up to you.",
             ],
           },
         ],
         examples: [
           {
-            title: "Safely checking a QR from an unfamiliar poster",
-            input: "Scanning a street poster with the camera",
-            result: "The decoded domain is shown; nothing opens automatically",
-            note: "If the domain looks unfamiliar or is a shortened URL, leave it unopened, or copy the text and search for it separately to confirm the real destination before deciding.",
+            title: "Checking a QR on an unfamiliar poster",
+            input: "Reading a street poster with the Camera tab",
+            result: "The decoded address and domain are shown; nothing opens automatically",
+            note: "If the domain is unfamiliar or it is a short link, leave it unopened, or copy it and search for it to confirm the real destination before deciding.",
           },
           {
-            title: "Decoding a QR code inside a screenshot",
-            input: "Uploading a screenshot of meeting slides that contains a QR image",
-            result: "Finds the QR within the image and decodes it as a link or text",
-            note: "No need to re-capture with a camera: upload an existing screenshot or saved image file and it decodes directly.",
+            title: "Reading a QR inside a screenshot",
+            input: "Choosing a screenshot of meeting slides on the Image file tab",
+            result: "Finds the QR in the image and shows it as a link or text",
+            note: "No need to photograph it again with a phone: choose the screenshot or photo you already saved.",
           },
           {
-            title: "Reading a password from a Wi-Fi sharing QR",
-            input: "Scanning a Wi-Fi QR posted at a café or office",
-            result: "The raw text containing the SSID and password is shown",
-            note: "Useful for reading just the password as text and typing it into another device manually, without relying on a phone's auto-connect feature.",
+            title: "Getting a password from a Wi-Fi sharing QR",
+            input: "Reading a Wi-Fi QR posted at a café or office",
+            result: "Plain text with the network name (SSID) and password",
+            note: "Useful when you need to type the password into a device that cannot join from a QR code.",
           },
         ],
         limitations: [
-          "It does not check whether a decoded URL is actually safe (malicious sites and so on). It only shows the domain and raw content; the final call on whether to open it is yours.",
-          "A badly damaged, out-of-focus, or very low-resolution QR code may fail to decode. Retake a clearer photo or upload a better image in that case.",
-          "If one image contains several QR codes, only one of them may get decoded. To check multiple codes, it's safer to crop and scan each one separately.",
-          "Camera scanning requires HTTPS and the browser's camera permission. It will not start if permission was denied or another application is currently using the camera.",
+          "It does not check whether a decoded link is safe. It shows the address, domain and raw content, and the decision to open it is yours.",
+          "Badly damaged, out-of-focus images, or images where the QR is very small, may not decode. Take a sharper photo or crop the QR larger and choose it again.",
+          "If one image contains several QR codes, only one of them may be read. To check each one, crop them apart and read them separately.",
+          "Images must be PNG, JPG or WebP and 20 MB or smaller.",
+          "The camera starts only after you allow camera access in the browser. It will not start if permission was denied or another app is using the camera.",
         ],
       },
     },
     faq: {
       ko: [
         {
-          question: "QR 코드 이미지나 카메라 영상이 서버로 전송되나요?",
+          question: "고른 이미지나 카메라 화면이 어딘가에 저장되나요?",
           answer:
-            "아니요. 이미지 판독과 카메라 스캔은 사용자의 브라우저 안에서 처리되며 파일이나 영상은 서버로 전송되지 않습니다.",
+            "아니요. 이미지 판독과 카메라 스캔은 모두 이 기기 안에서 이루어지며, 이미지와 카메라 화면을 Kitfolio 서버로 보내거나 저장하지 않습니다. 사이트 방문 통계(Google Analytics)에도 이미지나 읽은 내용은 담기지 않습니다.",
         },
         {
-          question: "클립보드에 복사한 QR 이미지를 어떻게 읽나요?",
+          question: "휴대폰 없이 PC에서 QR코드를 읽을 수 있나요?",
           answer:
-            "붙여넣기 영역을 선택한 뒤 Ctrl+V 또는 Cmd+V를 누르세요. 지원 브라우저에서는 클립보드에서 이미지 가져오기 버튼도 사용할 수 있습니다.",
+            "네. 메신저나 메일로 받은 QR을 캡처해 붙여넣기 탭에 붙여 넣거나, 저장한 이미지를 이미지 파일 탭에서 고르면 됩니다. 노트북 카메라가 있다면 카메라 탭으로 화면 앞의 QR도 읽을 수 있습니다.",
         },
         {
-          question: "카메라가 실행되지 않는 이유는 무엇인가요?",
+          question: "클립보드에 복사한 QR 이미지는 어떻게 읽나요?",
           answer:
-            "카메라 사용에는 HTTPS 환경과 브라우저 권한이 필요합니다. 권한이 거부되었거나 카메라를 다른 앱에서 사용 중이면 실행되지 않을 수 있습니다.",
+            "붙여넣기 탭을 고르고 Ctrl+V(Mac은 Cmd+V)를 누르세요. 브라우저가 지원하면 클립보드에서 이미지 가져오기 버튼도 보이며, 이 버튼을 누르면 브라우저가 클립보드 접근을 허용할지 물을 수 있습니다.",
         },
         {
-          question: "QR 코드에 URL이 포함되어 있으면 자동으로 이동하나요?",
+          question: "카메라가 켜지지 않는 이유는 무엇인가요?",
           answer:
-            "아니요. 판독된 URL과 도메인을 먼저 표시하고 사용자가 링크 열기 버튼을 눌렀을 때만 새 탭으로 이동합니다.",
+            "카메라를 쓰려면 브라우저에서 카메라 권한을 허용해야 합니다. 권한을 거부했거나 다른 앱이 카메라를 쓰고 있으면 켜지지 않습니다. 그럴 때는 QR을 사진으로 찍어 이미지 파일 탭에서 고르세요.",
         },
         {
-          question: "URL이 아닌 QR 코드도 읽을 수 있나요?",
+          question: "QR 코드에 링크가 있으면 바로 열리나요?",
           answer:
-            "네. 일반 텍스트, Wi-Fi 설정 문자열, 연락처 데이터 등의 내용도 원문으로 표시하고 복사할 수 있습니다. 자동 실행이나 설정 적용은 하지 않습니다.",
+            "아니요. 읽은 주소와 도메인을 먼저 보여주고, 링크 열기 버튼을 눌렀을 때만 새 탭으로 엽니다. http·https가 아닌 주소는 열기 버튼 없이 텍스트로만 보여줍니다.",
+        },
+        {
+          question: "링크가 아닌 QR 코드도 읽을 수 있나요?",
+          answer:
+            "네. 일반 텍스트, 와이파이 설정 문자열, 연락처 데이터도 원문 그대로 보여주고 복사할 수 있습니다. 와이파이 접속이나 연락처 저장 같은 동작은 하지 않습니다.",
         },
       ],
       en: [
         {
-          question: "Are QR images or camera video sent to a server?",
+          question: "Are my images or camera video stored anywhere?",
           answer:
-            "No. Image decoding and camera scanning run locally in your browser. Files and video are not uploaded.",
+            "No. Image decoding and camera scanning both happen on this device, and images and camera video are not sent to Kitfolio servers or saved. Site analytics (Google Analytics) does not receive the images or the decoded content either.",
+        },
+        {
+          question: "Can I read a QR code on a computer without a phone?",
+          answer:
+            "Yes. Take a screenshot of a QR code you received by chat or email and paste it on the Paste tab, or choose a saved image on the Image file tab. If your laptop has a camera, the Camera tab can read a code held in front of it.",
         },
         {
           question: "How do I read a QR image copied to the clipboard?",
           answer:
-            "Focus the paste area and press Ctrl+V or Cmd+V. Supported browsers may also provide a button to read an image directly from the clipboard.",
+            "Choose the Paste tab and press Ctrl+V (Cmd+V on a Mac). If your browser supports it, a Read image from clipboard button also appears; selecting it may prompt the browser to ask for clipboard access.",
         },
         {
           question: "Why does the camera not start?",
           answer:
-            "Camera access requires HTTPS and browser permission. It may also fail if permission was denied or another application is currently using the camera.",
+            "The camera needs permission in your browser. It will not start if permission was denied or another app is using the camera. In that case, take a photo of the QR code and choose it on the Image file tab.",
         },
         {
-          question: "Does the reader automatically open a decoded URL?",
+          question: "Does a link in the QR code open automatically?",
           answer:
-            "No. It displays the URL and domain first. The link opens in a new tab only after you select the open button.",
+            "No. The decoded address and domain appear first, and the link opens in a new tab only after you select Open link. Anything that is not an http or https address appears as text with no open button.",
         },
         {
-          question: "Can the reader decode content other than URLs?",
+          question: "Can it read QR codes that are not links?",
           answer:
-            "Yes. Plain text, Wi-Fi configuration strings, contact data, and other content are displayed as text and can be copied. The tool does not execute them automatically.",
+            "Yes. Plain text, Wi-Fi configuration strings and contact data are shown as they are and can be copied. The tool does not join networks or save contacts.",
         },
       ],
     },
     og: {
       ko: {
         title: "QR 코드 읽기",
-        subtitle: "붙여넣기·업로드·카메라로 QR 코드를 판독",
+        subtitle: "사진·캡처·카메라로 QR을 읽고 열기 전에 주소 확인",
       },
       en: {
         title: "QR Code Reader",
-        subtitle: "Paste, upload, or scan a QR code with your camera",
+        subtitle: "Read a QR from a photo, screenshot or camera and check the link first",
       },
     },
   },
