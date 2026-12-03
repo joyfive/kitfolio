@@ -175,7 +175,7 @@ export const PAY_FIGURES: GuideFigureMap = {
 
   "unemployment-benefit-calculator": {
     ko: {
-      caption: "마지막 근무일과 임금, 가입기간을 넣으면 1일 금액·총액과 신청 기한이 나옵니다.",
+      caption: "마지막 근무일과 임금, 가입기간을 넣으면 하루 금액·총액과 다 받기 위한 마지막 신청일이 나옵니다.",
       parts: [
         { t: "fields", items: [{ label: "마지막 근무일", value: "2026-10-31" }, { label: "1일 소정근로시간", value: "8", unit: "시간" }], m: 1 },
         { t: "field", label: "이직 사유", value: "권고사직 · 해고 · 계약 만료 · 폐업", select: true, m: 2 },
@@ -185,13 +185,13 @@ export const PAY_FIGURES: GuideFigureMap = {
       ],
       notes: [
         { title: "이직 정보", body: "마지막으로 출근한 날과 하루 소정근로시간을 넣으세요. 하루 금액의 하한이 근로시간에 따라 달라집니다." },
-        { title: "이직 사유", body: "고른 사유는 판정이 아니라 안내용입니다. 단순 자진퇴사를 고르면 원칙적으로 대상이 아니라는 경고가 나옵니다." },
-        { title: "가입기간과 임금", body: "고용보험 총 피보험기간과 50세 이상 여부가 받을 일수를 정하고, 퇴직 전 3개월 임금이 1일 금액을 정합니다." },
-        { title: "수급액과 신청 기한", body: "1일 금액이 상한·하한 중 어디에 걸렸는지 함께 표시됩니다. 수급기간 12개월을 넘기지 않으려면 마지막 신청일 전에 신청하세요." },
+        { title: "이직 사유 선택", body: "고른 사유로 수급 자격을 판정하지 않고 확인할 점만 안내합니다. 단순 자진퇴사를 고르면 원칙적으로 대상이 아니라는 경고가 나옵니다." },
+        { title: "가입기간과 임금", body: "고용보험 총 피보험기간과 50세 이상 여부가 받는 일수를 정하고, 퇴직 전 3개월 임금이 하루 금액을 정합니다. 입력한 임금과 날짜는 이 기기 밖으로 나가지 않고 저장되지도 않습니다." },
+        { title: "수급액과 신청 기한", body: "하루 금액이 하한·임금 비례·상한 중 어디에 해당하는지 함께 표시됩니다. 마지막 신청일보다 늦게 신청하면 12개월 수급기간이 먼저 끝나 그만큼 받지 못합니다." },
       ],
     },
     en: {
-      caption: "Enter your last working day, pay and insured period to see the daily amount, the total and the deadline to apply.",
+      caption: "Enter your last working day, pay and insured period to see the daily amount, the total and the last day to apply to get every day.",
       parts: [
         { t: "fields", items: [{ label: "Last working day", value: "2026-10-31" }, { label: "Daily contracted hours", value: "8", unit: "hrs" }], m: 1 },
         { t: "field", label: "Reason for leaving", value: "Recommended resignation · dismissal · contract end · closure", select: true, m: 2 },
@@ -201,9 +201,9 @@ export const PAY_FIGURES: GuideFigureMap = {
       ],
       notes: [
         { title: "Leaving details", body: "Enter the last day you worked and your contracted daily hours. The floor for the daily amount depends on those hours." },
-        { title: "Reason for leaving", body: "The reason is used for guidance, not a ruling. Choosing voluntary resignation shows a warning that it generally does not qualify." },
-        { title: "Insured period and pay", body: "Your total insured period and whether you are 50 or over set the number of days. Pay for the last three months sets the daily amount." },
-        { title: "Benefit and deadline", body: "The result shows whether the cap or floor applied. Apply before the last day shown so the 12 month benefit period does not cut days off." },
+        { title: "Choose the reason for leaving", body: "The reason does not decide eligibility; it only changes what to check. Choosing voluntary resignation shows a warning that it generally does not qualify." },
+        { title: "Insured period and pay", body: "Your total insured period and whether you are 50 or over set the number of days. Pay for the last three months sets the daily amount. The pay and dates you enter stay on this device and are not saved." },
+        { title: "Benefit and deadline", body: "The result shows whether the floor, a pay-based amount or the cap applied. Apply later than the last day shown and the 12-month benefit period ends first, cutting off the days left." },
       ],
     },
   },

@@ -6352,8 +6352,29 @@ export const TOOLS: Tool[] = [
     category: "pay-tax",
     actions: ["calculate"],
     searchTerms: {
-      ko: ["실업급여 얼마", "구직급여 신청 마감", "실업급여 기간"],
-      en: ["how much unemployment benefit", "jobseeker allowance deadline"],
+      ko: [
+        "2026년 실업급여 계산기",
+        "실업급여 얼마",
+        "실업급여 기간",
+        "실업급여 기간 계산",
+        "실업급여 몇 개월",
+        "실업급여 상한액",
+        "실업급여 하한액",
+        "실업급여 조건",
+        "실업급여 신청 기한",
+        "구직급여 신청 마감",
+        "구직급여 계산",
+        "권고사직 실업급여",
+        "조기재취업수당 계산",
+      ],
+      en: [
+        "how much unemployment benefit",
+        "korea unemployment benefit 2026",
+        "korea unemployment benefit days",
+        "unemployment benefit application deadline",
+        "jobseeker allowance deadline",
+        "early reemployment allowance",
+      ],
     },
     scope: { ko: "대한민국 고용보험법 · 2026년 기준", en: "South Korea · Employment Insurance Act · 2026" },
     ico: "60%",
@@ -6364,11 +6385,13 @@ export const TOOLS: Tool[] = [
     relatedTools: ["severance-pay-calculator", "annual-leave-calculator", "salary-calculator"],
     seo: {
       ko: {
-        title: "실업급여 계산기 | 2026 상한액·하한액 반영 구직급여 금액과 수급 기간",
+        title: "실업급여 계산기 | 2026년 금액·기간과 신청 마감일까지",
         description:
-          "퇴직 전 3개월 임금과 이직일 당시 나이, 고용보험 가입기간을 넣으면 고용보험법에 따라 구직급여 1일 금액과 받을 수 있는 일수, 총액을 계산합니다. 2026년 상한액 68,100원과 하한액 66,048원을 적용하고, 수급기간 12개월 안에 다 받으려면 언제까지 신청해야 하는지와 조기재취업수당까지 보여줍니다. 모든 계산은 브라우저 안에서만 이루어집니다.",
+          "퇴직 전 3개월 임금과 나이, 고용보험 가입기간으로 2026년 실업급여 하루 금액과 받는 기간, 총액을 계산합니다. 12개월 수급기간 안에 다 받으려면 언제까지 신청해야 하는지와 조기재취업수당도 보여줍니다. 입력한 임금은 저장하지 않습니다.",
         keywords: [
           "실업급여 계산기",
+          "2026년 실업급여 계산기",
+          "실업급여 기간 계산",
           "구직급여 계산",
           "실업급여 상한액",
           "실업급여 하한액",
@@ -6380,9 +6403,9 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        title: "Korea Unemployment Benefit Calculator | Daily Amount and Days",
+        title: "Korea Unemployment Benefit Calculator | Amount, Days, Deadline",
         description:
-          "Enter your last three months of pay, your age on the day you left and how long you were insured to estimate Korea's job-seeking (unemployment) benefit under the Employment Insurance Act: the daily amount, the number of days and the total. It applies the 2026 cap of KRW 68,100 and floor of KRW 66,048, shows the last day to apply to receive every day within the 12-month benefit period, and estimates the early reemployment allowance. Everything runs in your browser.",
+          "Estimate Korea's 2026 unemployment benefit: the daily amount, days and total, the last day to apply to get every day, and the early reemployment allowance.",
         keywords: [
           "korea unemployment benefit calculator",
           "korea job seeking benefit",
@@ -6396,19 +6419,20 @@ export const TOOLS: Tool[] = [
     },
     content: {
       ko: {
-        card: "퇴직 전 임금·나이·가입기간으로 구직급여 1일 금액과 총액, 다 받기 위한 신청 마감일을 계산합니다.",
+        card: "퇴직 전 임금·나이·가입기간으로 실업급여 하루 금액과 총액을 계산하고, 다 받기 위한 마지막 신청일을 알려줍니다.",
         description:
-          "퇴직 전 3개월 임금과 이직일 당시 나이, 고용보험 가입기간을 넣으면 고용보험법에 따라 구직급여 1일 금액과 받을 수 있는 일수, 총액을 계산합니다. 2026년 상한액 68,100원과 하한액 66,048원을 적용하고, 수급기간 12개월 안에 다 받으려면 언제까지 신청해야 하는지와 조기재취업수당까지 보여줍니다. 모든 계산은 브라우저 안에서만 이루어집니다.",
+          "퇴직 전 3개월 임금과 나이, 고용보험 가입기간으로 2026년 실업급여 하루 금액과 받는 기간, 총액을 계산합니다. 12개월 수급기간 안에 다 받으려면 언제까지 신청해야 하는지와 조기재취업수당도 보여줍니다. 입력한 임금은 저장하지 않습니다.",
         howItWorks: [
-          "마지막 근무일과 퇴직 전 3개월 임금을 입력",
-          "고용보험 가입기간·나이·이직 사유를 선택",
-          "1일 금액·일수·총액과 신청 마감일을 확인",
+          "이직 정보: 마지막 근무일과 1일 소정근로시간 입력",
+          "이직 사유 선택: 권고사직·계약 만료, 정당한 사유가 있는 자진퇴사, 단순 자진퇴사",
+          "가입기간과 임금: 총 피보험기간·50세 이상 여부와 퇴직 전 3개월 임금 입력",
+          "수급액과 신청 기한: 하루 금액·받는 일수·총액과 마지막 신청일 확인",
         ],
         aeo: {
-          what: "실업급여 계산기는 고용보험법에 따라 구직급여 1일 금액(구직급여일액)과 소정급여일수, 예상 총 수급액을 계산하고, 수급기간 안에 다 받기 위한 신청 마감일을 알려주는 도구입니다.",
+          what: "실업급여 계산기는 퇴직 전 임금·나이·가입기간으로 실업급여 하루 금액과 총액을 구하고, 다 받기 위한 마지막 신청일을 알려주는 도구입니다. 고용보험법에 따라 퇴직 전 평균임금의 60%에 2026년 상한 68,100원과 하한 66,048원(하루 8시간 기준)을 적용하고, [별표 1]로 120~270일의 소정급여일수를 정합니다.",
           who: "퇴사나 계약 만료를 앞둔 직장인, 권고사직 조건을 비교하는 사람, 이직 준비자, 퇴사자에게 실업급여를 안내하는 소규모 회사 담당자가 씁니다.",
           how: "퇴직 전 3개월 평균임금의 60%를 1일 금액으로 하되 2026년 이직자는 하루 68,100원을 넘지 않고, 최저임금 × 1일 소정근로시간 × 80%(8시간 기준 66,048원)보다 적지 않게 맞춥니다. 받을 수 있는 일수는 이직일 당시 나이(50세 기준)와 피보험기간으로 [별표 1]에서 120~270일 중 정합니다.",
-          why: "2026년에는 하한과 상한의 차이가 2,052원뿐이라 대부분 하한 또는 상한을 받고, 이직일 다음 날부터 12개월이 지나면 남은 일수가 있어도 지급이 끝납니다. 퇴사 전 생활비를 계획하고 신청 시기를 놓치지 않으려고 씁니다.",
+          why: "2026년에는 하한과 상한의 차이가 2,052원뿐이라, 하루 8시간 근로자는 1일 평균임금이 110,080원~113,500원 사이일 때만 임금에 비례한 금액을 받고 나머지는 하한이나 상한을 받습니다. 이직일 다음 날부터 12개월이 지나면 남은 일수가 있어도 지급이 끝나므로, 퇴사 전 생활비를 계획하고 신청 시기를 놓치지 않으려고 씁니다.",
         },
         guide: [
           {
@@ -6454,8 +6478,8 @@ export const TOOLS: Tool[] = [
           {
             heading: "논의 중인 제도 개편",
             body: [
-              "2026년 9월 고용보험위원회에 구직급여를 무급휴일을 뺀 주 6일 기준으로 지급하고, 상한액을 하한액에 연동하는 개편안이 보고되었습니다. 총 지급액과 소정급여일수는 그대로지만 매달 받는 금액이 줄고 받는 달력 기간이 늘어나는 방식입니다.",
-              "개편은 법령 개정과 시행일 확정이 남아 있어 계산기는 현행 기준으로만 계산합니다. 시행일이 정해지면 그 날 이후 이직자에게 새 기준을 적용하도록 갱신합니다.",
+              "2026년 9월 고용보험위원회에 구직급여를 무급휴일을 뺀 주 6일 기준으로 지급하고, 상한액을 하한액에 연동하는 개편안이 보고되었습니다. 보고된 안대로라면 소정급여일수는 같고, 매달 받는 금액이 줄어드는 대신 받는 달력 기간이 길어집니다.",
+              "개편안은 법령 개정과 시행일 확정이 남아 있어 최종 내용이 달라질 수 있습니다. 계산기는 현행 기준으로만 계산하고, 시행일이 정해지면 그 날 이후 이직자에게 새 기준을 적용하도록 갱신합니다.",
             ],
           },
         ],
@@ -6463,13 +6487,13 @@ export const TOOLS: Tool[] = [
           {
             title: "월 300만 원 · 35세 · 4년 2개월 근무 · 권고사직",
             input: "마지막 근무일 2026-10-31 · 3개월 임금 9,000,000원 · 1일 8시간 · 피보험기간 4년 2개월 · 50세 미만",
-            result: "1일 66,048원(하한 적용) · 180일 · 총 11,888,640원 · 월 환산 1,849,344원 · 신청 마감 권장 2027-04-28",
+            result: "1일 66,048원(하한 적용) · 180일 · 총 11,888,640원 · 월 환산 1,849,344원 · 다 받기 위한 마지막 신청일 2027-04-28",
             note: "평균임금은 9,000,000 ÷ 92일 = 97,826원이고 60%는 58,695원이라 하한 66,048원이 적용됩니다.",
           },
           {
             title: "월 400만 원 · 52세 · 12년 근무 · 계약 만료",
             input: "마지막 근무일 2026-10-31 · 3개월 임금 12,000,000원 · 피보험기간 12년 · 50세 이상",
-            result: "1일 68,100원(상한 적용) · 270일 · 총 18,387,000원 · 신청 마감 권장 2027-01-28 (이직 다음 날부터 88일)",
+            result: "1일 68,100원(상한 적용) · 270일 · 총 18,387,000원 · 다 받기 위한 마지막 신청일 2027-01-28 (이직 다음 날부터 88일 여유)",
             note: "수급기간은 2026-11-01 ~ 2027-10-31 입니다. 270일과 대기기간 7일을 받으려면 늦어도 2027년 1월 28일에는 신청해야 합니다.",
           },
           {
@@ -6496,19 +6520,20 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Korea's job-seeking benefit from your last pay, age and insured period: daily amount, total and the last day to apply.",
+        card: "Korea's unemployment benefit from your last pay, age and insured period: the daily amount, the total and the last day to apply to get every day.",
         description:
-          "Enter your last three months of pay, your age on the day you left and how long you were insured to estimate Korea's job-seeking (unemployment) benefit under the Employment Insurance Act: the daily amount, the number of days and the total. It applies the 2026 cap of KRW 68,100 and floor of KRW 66,048, shows the last day to apply to receive every day within the 12-month benefit period, and estimates the early reemployment allowance. Everything runs in your browser.",
+          "Estimate Korea's 2026 unemployment benefit: the daily amount, days and total, the last day to apply to get every day, and the early reemployment allowance.",
         howItWorks: [
-          "Enter your last working day and pay for the last three months",
-          "Choose your insured period, age group and reason for leaving",
-          "See the daily amount, days, total and the last day to apply",
+          "Leaving details: enter your last working day and daily contracted hours",
+          "Choose the reason for leaving: recommended resignation or contract end, resignation with a justified reason, or voluntary resignation",
+          "Insured period and pay: enter your total insured period, whether you are 50 or over, and pay for the last three months",
+          "Benefit and deadline: read the daily amount, days, total and the last day to apply",
         ],
         aeo: {
-          what: "A Korea Unemployment Benefit Calculator estimates the daily job-seeking benefit, the number of benefit days and the total under Korea's Employment Insurance Act, and shows the last day to apply to receive every day within the benefit period.",
-          who: "It is for employees in Korea who are resigning or reaching the end of a contract, people comparing a recommended resignation offer, job seekers, and staff at small companies who explain the benefit to departing employees.",
+          what: "A Korea Unemployment Benefit Calculator works out the daily benefit and total from your last pay, age and insured period, and shows the last day to apply to get every day. Under the Employment Insurance Act it takes 60% of the average wage, applies the 2026 cap of KRW 68,100 and floor of KRW 66,048 (8 hours a day), and sets 120 to 270 benefit days from Annex 1.",
+          who: "Employees in Korea who are resigning or reaching the end of a contract, people comparing a recommended resignation offer, job seekers, and staff at small companies who explain the benefit to departing employees.",
           how: "The daily amount is 60% of the average daily wage over the last three months, capped at KRW 68,100 for people who left on or after 1 January 2026 and never below minimum wage × daily contracted hours × 80% (KRW 66,048 for 8 hours). The number of days, 120 to 270, comes from Annex 1 by age on the leaving date (50 or over) and insured period.",
-          why: "In 2026 the floor and cap are only KRW 2,052 apart, so most people get one or the other, and payment stops 12 months after the day after leaving even if days remain. People use it to plan living costs before leaving and to avoid applying too late.",
+          why: "In 2026 the floor and cap are only KRW 2,052 apart, so an 8-hour worker gets a pay-based amount only with an average daily wage between KRW 110,080 and 113,500; everyone else gets the floor or the cap. Payment stops 12 months after the day after leaving even if days remain, so people use it to plan living costs before leaving and to avoid applying too late.",
         },
         guide: [
           {
@@ -6554,8 +6579,8 @@ export const TOOLS: Tool[] = [
           {
             heading: "Reforms under discussion",
             body: [
-              "In September 2026 a reform plan was reported to Korea's Employment Insurance Committee: pay the benefit on a 6-day week that excludes the unpaid day off, and link the cap to the floor. The total and the number of benefit days stay the same, but each month pays less and the payments stretch over a longer period.",
-              "The reform still needs legislation and a start date, so the calculator uses the current rules only. It will be updated to apply the new rules to people who leave after the start date.",
+              "In September 2026 a reform plan was reported to Korea's Employment Insurance Committee: pay the benefit on a 6-day week that excludes the unpaid day off, and link the cap to the floor. As reported, the number of benefit days stays the same, but each month pays less and the payments stretch over a longer period.",
+              "The reform still needs legislation and a start date, and the final rules may differ. The calculator uses the current rules only and will be updated to apply the new rules to people who leave after the start date.",
             ],
           },
         ],
@@ -6563,13 +6588,13 @@ export const TOOLS: Tool[] = [
           {
             title: "KRW 3 million a month · age 35 · 4 years 2 months · recommended resignation",
             input: "Last working day 2026-10-31 · 3-month pay KRW 9,000,000 · 8 hours a day · insured 4 years 2 months · under 50",
-            result: "KRW 66,048 a day (floor) · 180 days · total KRW 11,888,640 · about KRW 1,849,344 a month · apply by 2027-04-28",
+            result: "KRW 66,048 a day (floor) · 180 days · total KRW 11,888,640 · about KRW 1,849,344 a month · last day to apply and receive every day 2027-04-28",
             note: "The average daily wage is 9,000,000 ÷ 92 days = KRW 97,826 and 60% of it is KRW 58,695, so the floor of KRW 66,048 applies.",
           },
           {
             title: "KRW 4 million a month · age 52 · 12 years · contract ended",
             input: "Last working day 2026-10-31 · 3-month pay KRW 12,000,000 · insured 12 years · 50 or over",
-            result: "KRW 68,100 a day (cap) · 270 days · total KRW 18,387,000 · apply by 2027-01-28 (88 days after the day after leaving)",
+            result: "KRW 68,100 a day (cap) · 270 days · total KRW 18,387,000 · last day to apply and receive every day 2027-01-28 (88 days of slack after the day you leave)",
             note: "The benefit period runs from 2026-11-01 to 2027-10-31. To fit 270 days plus the 7-day wait, apply by 28 January 2027 at the latest.",
           },
           {
@@ -6604,6 +6629,11 @@ export const TOOLS: Tool[] = [
             "2026년 1월 1일 이후 이직자는 하루 최대 68,100원(기초일액 상한 113,500원 × 60%), 최소 66,048원(최저임금 10,320원 × 8시간 × 80%)입니다. 1일 소정근로시간이 8시간보다 짧으면 하한도 비례해서 낮아지지만, 4시간보다 짧아도 4시간으로 봅니다.",
         },
         {
+          question: "실업급여는 몇 개월 동안 받나요?",
+          answer:
+            "120일에서 270일, 약 4개월에서 9개월입니다. 이직일 당시 나이와 고용보험 가입기간으로 정해지며, 50세 미만은 가입기간 1년 미만 120일부터 10년 이상 240일까지, 50세 이상과 장애인은 120일부터 270일까지입니다. 다만 이직일 다음 날부터 12개월이 지나면 남은 일수가 있어도 지급이 끝납니다.",
+        },
+        {
           question: "자진퇴사해도 실업급여를 받을 수 있나요?",
           answer:
             "원칙적으로 받을 수 없습니다. 다만 임금 체불, 통근이 어려워진 이사, 질병, 직장 내 괴롭힘처럼 고용보험법 시행규칙 [별표 2]가 정한 정당한 사유가 있으면 받을 수 있고, 고용센터가 사유를 확인해 결정합니다.",
@@ -6624,9 +6654,9 @@ export const TOOLS: Tool[] = [
             "재취업하면 구직급여는 끝나지만, 실업 신고일부터 14일이 지난 뒤 소정급여일수의 절반 이상을 남기고 재취업해 12개월 이상 계속 일하면 남은 금액의 절반을 조기재취업수당으로 받을 수 있습니다. 14일 요건은 대기기간 7일과 별개입니다.",
         },
         {
-          question: "입력한 임금이 서버로 전송되나요?",
+          question: "입력한 임금과 생년월일이 어딘가에 저장되나요?",
           answer:
-            "아니요. 모든 계산은 브라우저 안에서만 이루어지며, 입력한 날짜와 금액은 서버로 전송되거나 저장되지 않습니다.",
+            "아니요. 임금과 날짜는 지금 쓰는 기기 안에서만 계산하고, 이 사이트의 서버로 보내거나 저장하지 않습니다. 페이지를 새로 열면 모든 칸이 처음 상태로 돌아갑니다. 사이트가 쓰는 방문 통계(Google Analytics)에도 입력한 임금과 날짜는 담기지 않습니다.",
         },
       ],
       en: [
@@ -6634,6 +6664,11 @@ export const TOOLS: Tool[] = [
           question: "What are the maximum and minimum daily unemployment benefits in Korea in 2026?",
           answer:
             "For people who left on or after 1 January 2026, the maximum is KRW 68,100 a day (base cap KRW 113,500 × 60%) and the minimum is KRW 66,048 (minimum wage KRW 10,320 × 8 hours × 80%). The floor is lower for daily contracted hours under 8, but never below the 4-hour level.",
+        },
+        {
+          question: "How long is the unemployment benefit paid in Korea?",
+          answer:
+            "From 120 to 270 days, roughly four to nine months. It depends on your age on the leaving date and your insured period: under 50, from 120 days for under 1 year to 240 days for 10 years or more; aged 50 or over or with a disability, from 120 to 270 days. Payment still stops 12 months after the day after leaving, even if days remain.",
         },
         {
           question: "Can I get the benefit if I resign voluntarily?",
@@ -6656,16 +6691,16 @@ export const TOOLS: Tool[] = [
             "The benefit stops, but if the new job starts more than 14 days after you registered as unemployed, with at least half of your benefit days left, and you stay for 12 months or more, you can receive half of the remaining amount as an early reemployment allowance. The 14-day rule is separate from the 7-day waiting period.",
         },
         {
-          question: "Is the pay I enter sent to a server?",
+          question: "Are the pay and date of birth I enter saved anywhere?",
           answer:
-            "No. Every calculation runs in your browser, and nothing you enter is sent to or stored on a server.",
+            "No. Your pay and dates are calculated on the device you are using and are not sent to this site's server or saved. Reopen the page and every field goes back to its starting value. The visitor statistics the site uses (Google Analytics) do not include the pay or dates you enter either.",
         },
       ],
     },
     og: {
       ko: {
         title: "실업급여 계산기",
-        subtitle: "2026 상한·하한 반영 1일 금액과 신청 마감일",
+        subtitle: "2026년 하루 금액·받는 기간과 마지막 신청일",
       },
       en: {
         title: "Korea Unemployment Benefit Calculator",
