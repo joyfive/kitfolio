@@ -6959,40 +6959,61 @@ export const TOOLS: Tool[] = [
     category: "ads-growth",
     actions: ["calculate"],
     searchTerms: {
-      ko: ["ROAS 계산", "광고 전환당 비용", "클릭률 계산"],
-      en: ["calculate ROAS", "cost per acquisition", "click through rate"],
+      ko: [
+        "ROAS 계산기",
+        "ROAS 계산",
+        "ROAS 계산 방법",
+        "광고 수익률",
+        "손익분기 ROAS",
+        "허용 광고비",
+        "광고 전환당 비용",
+        "CPA 계산",
+        "CPC 계산",
+        "CPM 계산기",
+        "클릭률 계산",
+      ],
+      en: [
+        "roas calculator",
+        "calculate ROAS",
+        "break even roas",
+        "cost per acquisition",
+        "cpa calculator",
+        "cpm calculator",
+        "click through rate",
+      ],
     },
     ico: "ADS",
     ready: true,
     indexable: true,
-    name: { ko: "광고 지표 계산기", en: "Ad Metrics Calculator" },
+    name: { ko: "ROAS 계산기 (광고 지표)", en: "ROAS Calculator (Ad Metrics)" },
     relatedTools: ["ad-budget-pacing-calculator", "funnel-conversion-calculator", "vat-calculator"],
     seo: {
       ko: {
-        title: "ROAS 계산기 | 광고 지표 CPA·CPC·CPM·CTR 계산·역산",
+        title: "ROAS 계산기 | 손익분기 ROAS·역산, CPA·CPM까지",
         description:
-          "탭을 전환해 ROAS·CPA·CPC·CPM·CTR 다섯 개 광고 지표를 한 페이지에서 계산합니다. 정계산은 물론 목표 매출·허용 광고비·예상 전환(클릭·노출) 수·필요 예산까지 역산합니다. 매출총이익률 입력 시 손익분기 ROAS도 함께 계산되며, 모든 계산은 브라우저에서만 처리됩니다.",
-        keywords: ["광고 지표 계산기", "ROAS 계산기", "CPA 계산기", "CPC 계산기", "CPM 계산기", "CTR 계산기", "광고 수익률 계산", "손익분기 ROAS", "return on ad spend calculator", "ROAS 계산 방법", "광고 수익률 계산기"],
+          "광고비와 광고 매출로 ROAS를 계산합니다. 매출총이익률을 넣으면 손익분기 ROAS를, 목표 ROAS를 넣으면 필요한 매출이나 쓸 수 있는 광고비를 거꾸로 구합니다. 같은 화면의 탭에서 CPA·CPC·CPM·CTR을 계산하고, 예산으로 얻을 전환·클릭·노출 수도 구합니다.",
+        keywords: ["ROAS 계산기", "ROAS 계산 방법", "손익분기 ROAS", "광고 수익률 계산기", "광고 지표 계산기", "CPA 계산기", "CPC 계산기", "CPM 계산기", "CTR 계산기", "허용 광고비 계산", "return on ad spend calculator"],
       },
       en: {
-        title: "ROAS Calculator | CPA, CPC, CPM and CTR Calculator",
+        title: "ROAS Calculator | Break-Even ROAS, Target Budget, CPA and CPM",
         description:
-          "Switch tabs to calculate ROAS, CPA, CPC, CPM, and CTR, five ad metrics, on one page. Beyond the direct calculation, reverse-calculate target revenue, allowable budget, expected conversions (clicks, impressions), or the required budget. Add a gross margin percentage to see break-even ROAS. Every calculation runs in your browser.",
-        keywords: ["ad metrics calculator", "ROAS calculator", "CPA calculator", "CPC calculator", "CPM calculator", "CTR calculator", "return on ad spend calculator", "break even ROAS", "advertising ROI calculator", "roas formula", "how to calculate roas"],
+          "Calculate ROAS from ad spend and revenue, break-even ROAS from your margin, and the revenue or budget a target ROAS needs. CPA, CPC, CPM and CTR tabs too.",
+        keywords: ["ROAS calculator", "break even ROAS calculator", "how to calculate roas", "roas formula", "return on ad spend calculator", "ad metrics calculator", "CPA calculator", "CPC calculator", "CPM calculator", "CTR calculator", "advertising ROI calculator"],
       },
     },
     content: {
       ko: {
-        card: "ROAS·CPA·CPC·CPM·CTR을 탭 전환으로 즉시 계산. 역산 모드로 목표 매출·예상 전환·필요 예산까지.",
+        card: "광고비와 매출로 ROAS를 구하고, 목표 ROAS에서 쓸 수 있는 광고비를 거꾸로 계산합니다. CPA·CPC·CPM·CTR도 탭으로 계산합니다.",
         description:
-          "탭을 전환해 ROAS·CPA·CPC·CPM·CTR 다섯 개 광고 지표를 한 페이지에서 계산합니다. 정계산은 물론 목표 매출·허용 광고비·예상 전환(클릭·노출) 수·필요 예산까지 역산합니다. 매출총이익률 입력 시 손익분기 ROAS도 함께 계산되며, 모든 계산은 브라우저에서만 처리됩니다.",
+          "광고비와 광고 매출로 ROAS를 계산합니다. 매출총이익률을 넣으면 손익분기 ROAS를, 목표 ROAS를 넣으면 필요한 매출이나 쓸 수 있는 광고비를 거꾸로 구합니다. 같은 화면의 탭에서 CPA·CPC·CPM·CTR을 계산하고, 예산으로 얻을 전환·클릭·노출 수도 구합니다.",
         howItWorks: [
-          "상단 탭에서 지표(ROAS·CPA·CPC·CPM·CTR) 선택",
-          "계산 모드(정계산 또는 역산)와 값 입력",
-          "결과와 계산식 확인 및 복사",
+          "지표 탭: ROAS·CPA·CPC·CPM·CTR 중 확인할 지표 고르기",
+          "계산 모드: 지표를 구할지, 목표에서 매출·예산·전환 수를 거꾸로 구할지 고르기",
+          "값 입력: 같은 기간에 집계한 광고비·매출·전환·클릭·노출 수 넣기",
+          "결과와 공식: 결과와 계산 공식을 확인하고 복사하기",
         ],
         aeo: {
-          what: "광고 지표 계산기는 ROAS(광고 수익률)·CPA(전환당 비용)·CPC(클릭당 비용)·CPM(1,000회 노출당 비용)·CTR(클릭률) 다섯 개 광고 지표를 한 페이지에서 계산하는 통합 도구입니다. 각 지표는 정계산뿐 아니라 목표값에서 필요 예산·예상 전환(클릭·노출) 수를 역산하는 모드도 지원합니다.",
+          what: "ROAS 계산기 (광고 지표)는 광고비와 광고 매출로 ROAS를 구하고, 목표 ROAS에서 필요한 매출이나 쓸 수 있는 광고비를 거꾸로 계산하는 도구입니다. 같은 화면의 탭에서 CPA(전환당 비용)·CPC(클릭당 비용)·CPM(1,000회 노출당 비용)·CTR(클릭률)도 계산하며, 매출총이익률을 넣으면 손익분기 ROAS를 함께 보여 줍니다.",
           who: "광고 성과를 추적하는 마케터, 디지털 광고를 운영하는 소상공인, 캠페인 예산을 계획하는 PM을 위한 도구입니다.",
           how: "상단 탭에서 지표를 고르고 계산 모드(정계산 또는 역산)를 선택해 값을 입력하면 브라우저 안에서 즉시 결과를 보여줍니다. 지표마다 입력 필드와 공식이 다릅니다.",
           why: "노출→클릭→전환→매출로 이어지는 광고 퍼널의 각 단계를 서로 다른 도구를 오가지 않고 한 페이지에서 확인하고, 목표값에서 예산·전환 수를 역산해 캠페인을 계획할 수 있습니다.",
@@ -7080,9 +7101,9 @@ export const TOOLS: Tool[] = [
           },
           {
             title: "손익분기 ROAS로 흑자 여부 판단",
-            input: "기여이익률 25% (ROAS 탭)",
+            input: "매출총이익률 25% (ROAS 탭)",
             result: "손익분기 ROAS 400%",
-            note: "손익분기 ROAS = 100 ÷ 기여이익률입니다. 마진이 25%면 400%를 넘어야 본전이므로, 첫 번째 예시의 420%는 겨우 흑자 구간입니다.",
+            note: "손익분기 ROAS = 100 ÷ 이익률입니다. 이익률이 25%면 ROAS 400%가 본전이므로, 첫 번째 예시의 420%는 겨우 흑자 구간입니다. 배송비·결제 수수료까지 뺀 기여이익률을 넣으면 더 엄격한 기준이 나옵니다.",
           },
         ],
         limitations: [
@@ -7094,16 +7115,17 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Calculate ROAS, CPA, CPC, CPM and CTR by tab. Reverse modes for target revenue, expected conversions, and required budget.",
+        card: "Get ROAS from ad spend and revenue, or work back from a target ROAS to the budget you can spend. CPA, CPC, CPM and CTR have their own tabs.",
         description:
-          "Switch tabs to calculate ROAS, CPA, CPC, CPM, and CTR, five ad metrics, on one page. Beyond the direct calculation, reverse-calculate target revenue, allowable budget, expected conversions (clicks, impressions), or the required budget. Add a gross margin percentage to see break-even ROAS. Every calculation runs in your browser.",
+          "Calculate ROAS from ad spend and revenue, break-even ROAS from your margin, and the revenue or budget a target ROAS needs. CPA, CPC, CPM and CTR tabs too.",
         howItWorks: [
-          "Pick a metric from the tabs (ROAS, CPA, CPC, CPM, CTR)",
-          "Choose a calculation mode (direct or reverse) and enter values",
-          "See the result and formula, and copy it",
+          "Metric tabs: pick ROAS, CPA, CPC, CPM or CTR",
+          "Calculation mode: get the metric, or work back from a target to revenue, budget or conversions",
+          "Enter values: spend, revenue, conversions, clicks or impressions from the same period",
+          "Result and formula: read the result with its formula and copy it",
         ],
         aeo: {
-          what: "Ad Metrics Calculator is a unified tool that computes five advertising metrics on one page: ROAS (return on ad spend), CPA (cost per acquisition), CPC (cost per click), CPM (cost per 1,000 impressions), and CTR (click-through rate). Each metric supports both a direct calculation and reverse modes that derive the required budget or expected conversions (clicks, impressions) from a target.",
+          what: "ROAS Calculator (Ad Metrics) is a tool that calculates ROAS from ad spend and revenue, or works back from a target ROAS to the revenue or budget it needs. Tabs on the same page calculate CPA (cost per acquisition), CPC (cost per click), CPM (cost per 1,000 impressions) and CTR (click-through rate), and a gross margin adds the break-even ROAS.",
           who: "It is for marketers tracking ad performance, small business owners running digital ads, and PMs planning campaign budgets.",
           how: "Pick a metric from the tabs, choose a calculation mode (direct or reverse), and enter the values it needs; the result appears instantly in your browser. Each metric has its own inputs and formula.",
           why: "It lets you check every stage of the impression-to-click-to-conversion-to-revenue funnel on one page instead of hopping between tools, and reverse-calculate budget or expected conversions from a target to plan a campaign.",
@@ -7191,9 +7213,9 @@ export const TOOLS: Tool[] = [
           },
           {
             title: "Using break-even ROAS to judge profitability",
-            input: "Contribution margin 25% (ROAS tab)",
+            input: "Gross margin 25% (ROAS tab)",
             result: "Break-even ROAS 400%",
-            note: "Break-even ROAS = 100 / contribution margin. At a 25% margin you need to clear 400% just to break even, so the 420% in the first example is barely profitable.",
+            note: "Break-even ROAS = 100 / margin. At a 25% margin you need to clear 400% just to break even, so the 420% in the first example is barely profitable. Entering a contribution margin, after shipping and payment fees, gives a stricter bar.",
           },
         ],
         limitations: [
@@ -7230,7 +7252,7 @@ export const TOOLS: Tool[] = [
         {
           question: "탭을 바꾸면 계산 모드와 값이 초기화되나요?",
           answer:
-            "네. 지표마다 입력 필드 구성과 기본값이 달라 탭을 바꾸면 계산 모드(A/B/C)와 입력값이 그 지표의 기본값으로 초기화됩니다. 통화 설정은 유지됩니다.",
+            "네. 지표마다 입력 칸과 기본값이 달라 탭을 바꾸면 계산 모드는 첫 번째(ROAS 계산·CPA 계산 등)로, 입력값은 그 지표의 기본값으로 돌아갑니다. 고른 통화는 그대로 유지됩니다.",
         },
         {
           question: "CTR 탭에서 클릭 수가 노출 수보다 많다는 경고가 뜨는 이유는 무엇인가요?",
@@ -7238,9 +7260,9 @@ export const TOOLS: Tool[] = [
             "클릭 수가 노출 수를 넘는 것은 정상적인 상황이 아닙니다. 서로 다른 트래킹 도구의 중복 집계나 측정 기준(예: 고유 클릭 vs 전체 클릭) 불일치로 흔히 발생하니, 데이터 소스를 다시 확인하세요.",
         },
         {
-          question: "입력한 광고비와 매출 데이터가 서버로 전송되나요?",
+          question: "입력한 광고비와 매출이 어딘가에 저장되나요?",
           answer:
-            "아니요. 모든 계산은 브라우저에서만 처리됩니다. 입력한 데이터는 어떤 서버에도 전송되거나 저장되지 않습니다.",
+            "아니요. 계산은 모두 이 기기 안에서 이루어지며, 입력한 숫자를 Kitfolio 서버로 보내거나 저장하지 않습니다. 사이트 방문 통계(Google Analytics)에도 입력한 숫자는 담기지 않습니다. 페이지를 닫거나 새로 고치면 기본값으로 돌아갑니다.",
         },
       ],
       en: [
@@ -7267,7 +7289,7 @@ export const TOOLS: Tool[] = [
         {
           question: "Does switching tabs reset the calculation mode and values?",
           answer:
-            "Yes. Each metric has its own set of fields and defaults, so switching tabs resets the calculation mode (A/B/C) and inputs to that metric's defaults. Your currency setting is kept.",
+            "Yes. Each metric has its own fields and defaults, so switching tabs returns the calculation mode to the first one (Calculate ROAS, Calculate CPA and so on) and the inputs to that metric's defaults. The currency you picked is kept.",
         },
         {
           question: "Why does the CTR tab warn that clicks exceed impressions?",
@@ -7275,15 +7297,15 @@ export const TOOLS: Tool[] = [
             "Clicks outnumbering impressions isn't a normal state. It usually comes from duplicate counting across tracking tools or a mismatch in measurement definitions (say, unique clicks vs. all clicks), so double-check the data source.",
         },
         {
-          question: "Is my ad spend and revenue data sent to a server?",
+          question: "Are the spend and revenue figures I enter saved anywhere?",
           answer:
-            "No. Every calculation runs entirely in your browser. The budget and spend figures you enter are never uploaded or stored.",
+            "No. Every calculation happens on this device, and the numbers you enter are not sent to Kitfolio or stored. The site uses visit statistics (Google Analytics), but the numbers you enter are not included. Closing or reloading the page brings back the defaults.",
         },
       ],
     },
     og: {
-      ko: { title: "광고 지표 계산기", subtitle: "ROAS·CPA·CPC·CPM·CTR을 한 페이지에서 계산" },
-      en: { title: "Ad Metrics Calculator", subtitle: "ROAS, CPA, CPC, CPM and CTR in one place" },
+      ko: { title: "ROAS 계산기 (광고 지표)", subtitle: "손익분기 ROAS·허용 광고비 역산, CPA·CPC·CPM·CTR까지" },
+      en: { title: "ROAS Calculator (Ad Metrics)", subtitle: "Break-even ROAS, target budget, plus CPA, CPC, CPM and CTR" },
     },
   },
   {
@@ -7382,7 +7404,7 @@ export const TOOLS: Tool[] = [
         limitations: [
           "평일만 집행 기준을 선택해도 공휴일은 자동으로 제외되지 않습니다. 공휴일에 집행을 멈추는 캠페인이라면 시작일·종료일을 수동으로 조정하거나 결과를 참고치로만 써야 합니다.",
           "예상 최종 지출액은 남은 기간에도 지금까지와 비슷한 페이스로 집행된다는 가정에 기반합니다. 실제로는 요일별·주차별 변동, 예산 소진으로 인한 자동 중단 등으로 달라질 수 있습니다.",
-          "이 도구는 예산 소진 속도만 봅니다. ROAS·CPA 같은 성과 효율은 반영하지 않으므로, 예산을 다 썼다고 캠페인이 잘 되고 있다는 뜻은 아닙니다. 성과는 광고 지표 계산기로 별도 확인하세요.",
+          "이 도구는 예산 소진 속도만 봅니다. ROAS·CPA 같은 성과 효율은 반영하지 않으므로, 예산을 다 썼다고 캠페인이 잘 되고 있다는 뜻은 아닙니다. 성과는 ROAS 계산기 (광고 지표)로 따로 확인하세요.",
           "플랫폼(구글 광고·메타 광고 등)이 자체적으로 적용하는 일예산 변동 허용치(하루 최대 2배까지 집행 가능한 정책 등)는 반영하지 않습니다. 실제 플랫폼 리포트의 소진액과 다를 수 있습니다.",
         ],
       },
@@ -7440,7 +7462,7 @@ export const TOOLS: Tool[] = [
         limitations: [
           "Selecting weekday-only pacing does not automatically exclude public holidays. If a campaign pauses on holidays too, adjust the dates manually or treat the result as a rough guide.",
           "Projected final spend assumes the remaining period runs at a similar pace to what's happened so far. Day-of-week or week-to-week variance and automatic pauses from exhausted budgets can change the actual outcome.",
-          "This tool only looks at spend velocity. It does not factor in performance metrics like ROAS or CPA, so spending on pace doesn't mean the campaign is performing well. Check performance separately with the Ad Metrics Calculator.",
+          "This tool only looks at spend velocity. It does not factor in performance metrics like ROAS or CPA, so spending on pace doesn't mean the campaign is performing well. Check performance separately with the ROAS Calculator (Ad Metrics).",
           "It does not account for a platform's own daily-budget overspend allowance (policies that let Google Ads or Meta Ads spend up to double a daily budget on a given day). Actual platform reports may differ from this result.",
         ],
       },
