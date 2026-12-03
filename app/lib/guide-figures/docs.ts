@@ -165,33 +165,33 @@ export const DOCS_FIGURES: GuideFigureMap = {
 
   "image-optimizer": {
     ko: {
-      caption: "이미지를 추가하고 출력 포맷과 품질을 정한 뒤 용량을 비교합니다.",
+      caption: "사진을 추가하고 저장 형식과 품질을 고른 뒤 용량 줄이기를 누르면 원본과 결과 용량이 나란히 나옵니다.",
       parts: [
-        { t: "drop", title: "이미지를 여기에 놓으세요", hint: "또는 파일 선택 · PNG · JPG · WebP", m: 1 },
-        { t: "tabs", label: "출력 포맷", items: ["WebP", "JPG", "PNG"], m: 2 },
+        { t: "drop", title: "사진을 여기에 놓으세요", hint: "또는 파일 선택 · PNG · JPG · WebP", m: 1 },
+        { t: "tabs", label: "저장 형식", items: ["WebP", "JPG", "PNG"], m: 2 },
         { t: "slider", label: "품질", value: "80", pct: 80, m: 3 },
-        { t: "rows", items: [{ label: "hero.png · 원본", value: "1.84 MB" }, { label: "결과 · WebP", value: "212 KB" }, { label: "절감", value: "−88%", tone: "ok" }], m: 4 },
+        { t: "rows", items: [{ label: "hero.png · 원본", value: "1.84 MB" }, { label: "결과 · WebP", value: "214 KB" }, { label: "절감", value: "1.63 MB · 88.6%", tone: "ok" }], m: 4 },
       ],
       notes: [
-        { title: "이미지 추가", body: "PNG·JPG·WebP 파일을 끌어다 놓거나 고르세요. 여러 장을 한 번에 넣을 수 있고, 이미지는 서버로 올라가지 않습니다." },
-        { title: "출력 포맷", body: "웹에 올릴 사진은 WebP나 JPG가 보통 가장 가볍습니다. PNG는 픽셀을 그대로 두고 무손실로 다시 저장합니다." },
-        { title: "품질", body: "숫자를 낮출수록 용량이 줄지만 경계가 뭉개질 수 있습니다. 80 안팎에서 시작해 결과를 보고 조절하세요." },
-        { title: "용량 비교와 다운로드", body: "이미지 최적화를 실행하면 원본과 결과 용량, 절감률이 나옵니다. 한 장씩 받거나 전체를 ZIP으로 받으세요." },
+        { title: "사진 추가", body: "PNG·JPG·WebP 파일을 끌어다 놓거나 고르세요. 한 번에 30장까지 넣을 수 있고, 고른 사진은 이 기기 안에서만 처리됩니다." },
+        { title: "저장 형식", body: "웹이나 제출용 사진은 WebP나 JPG로 저장할 때 보통 가장 가볍습니다. 로고처럼 투명 배경이 필요하면 WebP나 PNG를 고르세요. JPG는 투명한 곳을 흰색으로 채웁니다." },
+        { title: "품질", body: "숫자를 낮출수록 용량이 줄고, 너무 낮추면 경계가 뭉개집니다. 기본값 80에서 시작해 결과를 보고 조절하세요. PNG에는 품질 설정이 없습니다." },
+        { title: "용량 비교와 다운로드", body: "용량 줄이기를 누르면 원본과 결과 용량, 줄어든 양이 나옵니다. 픽셀 크기는 그대로입니다. 한 장씩 받거나 두 장 이상이면 ZIP으로 한 번에 받으세요." },
       ],
     },
     en: {
-      caption: "Add images, pick an output format and quality, then compare file sizes.",
+      caption: "Add images, pick a format and quality, then select Compress images to see the original and new sizes side by side.",
       parts: [
         { t: "drop", title: "Drop images here", hint: "or choose files · PNG · JPG · WebP", m: 1 },
         { t: "tabs", label: "Output format", items: ["WebP", "JPG", "PNG"], m: 2 },
         { t: "slider", label: "Quality", value: "80", pct: 80, m: 3 },
-        { t: "rows", items: [{ label: "hero.png · original", value: "1.84 MB" }, { label: "Result · WebP", value: "212 KB" }, { label: "Saved", value: "−88%", tone: "ok" }], m: 4 },
+        { t: "rows", items: [{ label: "hero.png · Original", value: "1.84 MB" }, { label: "Compressed · WebP", value: "214 KB" }, { label: "Saved", value: "1.63 MB · 88.6%", tone: "ok" }], m: 4 },
       ],
       notes: [
-        { title: "Add images", body: "Drop or choose PNG, JPG or WebP files. You can add several at once, and nothing is uploaded." },
-        { title: "Output format", body: "WebP or JPG is usually lightest for photos on the web. PNG keeps every pixel and saves losslessly." },
-        { title: "Quality", body: "Lower numbers make smaller files but can soften edges. Start around 80 and adjust after checking the result." },
-        { title: "Compare and download", body: "Run Optimize images to see the original size, the result and the saving. Download one file or everything as a ZIP." },
+        { title: "Add images", body: "Drop or choose PNG, JPG or WebP files, up to 30 at a time. Your images are processed on this device only." },
+        { title: "Output format", body: "WebP or JPG is usually lightest for photos on the web or for a submission form. Pick WebP or PNG when you need a transparent background, because JPG fills transparent areas with white." },
+        { title: "Quality", body: "Lower numbers make smaller files, and going too low softens edges. Start at the default of 80 and adjust after checking the result. PNG has no quality setting." },
+        { title: "Compare and download", body: "Select Compress images to see the original size, the new size and the saving. Pixel dimensions do not change. Download one file, or everything as a ZIP once two or more are done." },
       ],
     },
   },
