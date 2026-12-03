@@ -16,6 +16,7 @@ const DICT: Dict = {
     "tv.basisCalendarSub": "24시간/일 · 7일/주",
     "tv.basisWorkSub": "8시간/일 · 5일/주",
     "tv.resultsTitle": "변환 결과",
+    "tv.privacy": "입력한 값은 이 기기 밖으로 나가지 않고 저장되지도 않습니다.",
     "tv.units.seconds": "초",
     "tv.units.minutes": "분",
     "tv.units.hours": "시간",
@@ -34,6 +35,7 @@ const DICT: Dict = {
     "tv.basisCalendarSub": "24h/day · 7d/week",
     "tv.basisWorkSub": "8h/day · 5d/week",
     "tv.resultsTitle": "Conversions",
+    "tv.privacy": "The values you enter stay on this device and are not saved.",
     "tv.units.seconds": "Seconds",
     "tv.units.minutes": "Minutes",
     "tv.units.hours": "Hours",
@@ -143,6 +145,15 @@ export default function TimeConverter() {
               </select>
             </div>
 
+            {/* 안심 문구: 값을 넣는 입력란 바로 아래 (copy-rewrite-plan 3-2) */}
+            <div className="privacy tv-privacy">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                <path d="M6 8l1.5 1.5L10.5 6.5" />
+              </svg>
+              <span>{t("tv.privacy")}</span>
+            </div>
+
             {/* basis segmented control */}
             <div>
               <div className="tv-basis-label">{t("tv.basisLabel")}</div>
@@ -200,19 +211,6 @@ export default function TimeConverter() {
                     : "tv.note.work",
                 )}
               </span>
-            </div>
-
-            <div className="privacy">
-              <svg
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              >
-                <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
-                <path d="M6 8l1.5 1.5L10.5 6.5" />
-              </svg>
-              <span>{t("common.privacy")}</span>
             </div>
           </div>
         </div>

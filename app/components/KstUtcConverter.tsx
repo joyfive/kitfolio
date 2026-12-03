@@ -30,6 +30,7 @@ const DICT: Dict = {
     "in.ph": "예: 2026-10-20 18:30:00",
     "in.assume": "시간대 표기가 없으면 {zone}로 해석합니다.",
     "in.formats": "인식하는 형식",
+    "in.privacy": "입력한 날짜·시간은 이 기기 밖으로 나가지 않고 저장되지도 않습니다.",
     "out.panel": "변환 결과",
     "row.datetime": "날짜·시간",
     "row.zone": "시간대",
@@ -62,6 +63,7 @@ const DICT: Dict = {
     "in.ph": "e.g. 2026-10-20 18:30:00",
     "in.assume": "Input without a timezone is read as {zone}.",
     "in.formats": "Recognized formats",
+    "in.privacy": "The date and time you enter stay on this device and are not saved.",
     "out.panel": "Result",
     "row.datetime": "Date & time",
     "row.zone": "Timezone",
@@ -208,6 +210,14 @@ export default function KstUtcConverter() {
               <p id="ku-assume" className="ku-assume">
                 {t("in.assume").replace("{zone}", from)}
               </p>
+              {/* 안심 문구: 시각을 넣는 입력란 바로 아래 (copy-rewrite-plan 3-2) */}
+              <div className="privacy">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                  <path d="M6 8l1.5 1.5L10.5 6.5" />
+                </svg>
+                <span>{t("in.privacy")}</span>
+              </div>
               <div className="ku-formats">
                 <span className="ku-formats-lbl">{t("in.formats")}</span>
                 <ul>
@@ -216,7 +226,6 @@ export default function KstUtcConverter() {
                   ))}
                 </ul>
               </div>
-              <p className="ku-privacy">{t("common.privacy")}</p>
             </div>
           </div>
 

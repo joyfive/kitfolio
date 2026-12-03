@@ -22,6 +22,7 @@ const DICT: Dict = {
     "fw.half": "반차",
     "fw.hour": "시간차",
     "fw.worked": "현재 누적 근무시간",
+    "fw.privacy": "입력한 근무시간과 휴가는 이 기기 밖으로 나가지 않고 저장되지도 않습니다.",
     "fw.excludeHol": "공휴일 제외",
     "fw.includeToday": "남은 영업일에 오늘 포함",
     "fw.format": "표시",
@@ -65,6 +66,7 @@ const DICT: Dict = {
     "fw.half": "Half-day",
     "fw.hour": "Hourly",
     "fw.worked": "Hours worked so far",
+    "fw.privacy": "The hours and leave you enter stay on this device and are not saved.",
     "fw.excludeHol": "Exclude public holidays",
     "fw.includeToday": "Count today as a remaining day",
     "fw.format": "Format",
@@ -326,6 +328,15 @@ export default function FlexWorkCalculator() {
               </div>
             </div>
 
+            {/* 안심 문구: 근무시간을 넣는 입력란 바로 아래 (copy-rewrite-plan 3-2) */}
+            <div className="privacy">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                <path d="M6 8l1.5 1.5L10.5 6.5" />
+              </svg>
+              <span>{t("fw.privacy")}</span>
+            </div>
+
             <div className="fw-checks">
               <label className="fw-check">
                 <input
@@ -458,14 +469,6 @@ export default function FlexWorkCalculator() {
                 <span>{holNote}</span>
               </p>
             )}
-          </div>
-
-          <div className="privacy">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
-              <path d="M6 8l1.5 1.5L10.5 6.5" />
-            </svg>
-            <span>{t("common.privacy")}</span>
           </div>
         </div>
       </div>

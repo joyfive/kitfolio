@@ -3242,8 +3242,8 @@ export const TOOLS: Tool[] = [
     category: "date-time",
     actions: ["convert"],
     searchTerms: {
-      ko: ["한국 시간으로 바꾸기", "서버 로그 시간 변환", "UTC 9시간 차이"],
-      en: ["convert UTC to Korea time", "server log time to KST"],
+      ko: ["UTC 한국시간", "UTC 한국시간 변환", "KST UTC 변환", "UTC 시간 변환", "한국 시간으로 바꾸기", "서버 로그 시간 변환", "UTC 9시간 차이"],
+      en: ["utc to kst", "kst to utc", "convert UTC to Korea time", "server log time to KST"],
     },
     scope: { ko: "UTC+09:00 고정", en: "Fixed UTC+09:00" },
     ico: "+9",
@@ -3255,10 +3255,11 @@ export const TOOLS: Tool[] = [
     relatedTools: ["slack-timestamp-converter", "lunar-solar-converter", "json-formatter"],
     seo: {
       ko: {
-        title: "KST UTC 변환기 | 한국 시간 ↔ UTC 변환 + 코드 예제",
+        title: "UTC 한국시간 변환 (KST) | 날짜 바뀜 표시·변환 코드까지",
         description:
-          "한국 표준시(KST)와 UTC를 양방향으로 변환합니다. API·DB·로그에 찍힌 시각을 붙여넣으면 날짜·시간, ISO 8601 형식, 전날·다음 날 여부를 바로 보여주고, JavaScript·TypeScript·Python·Java·Go·C# 변환 함수와 호출 예제를 함께 제공합니다. 모든 변환은 브라우저 안에서 처리되며 입력값은 서버로 전송되지 않습니다.",
+          "UTC 시각을 한국 시간(KST)으로, 한국 시간을 UTC로 바꿉니다. 로그·API·DB에 찍힌 값을 붙여 넣으면 바뀐 시각과 ISO 8601 문자열, 날짜가 하루 넘어가는지를 보여 줍니다. JavaScript·Python·Java·Go 등 6개 언어의 변환 함수도 함께 복사할 수 있습니다.",
         keywords: [
+          "UTC 한국시간 변환",
           "KST UTC 변환",
           "UTC KST 변환",
           "한국 시간 UTC 변환",
@@ -3270,20 +3271,20 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        title: "KST to UTC Converter | Korea Time to UTC (UTC+9) with Code",
+        title: "UTC to KST Converter (Korea Time) | Day Change and Code",
         description:
-          "Convert Korea Standard Time (KST) to UTC and back. Paste a time from an API, database or log to see the date and time, ISO 8601 format and whether the day changes, along with reusable conversion functions in JavaScript, TypeScript, Python, Java, Go and C#. Everything runs in your browser and nothing you enter is uploaded.",
+          "Convert UTC to Korea time (KST) and back. Paste a log or API time to see the result, its ISO 8601 form and any date change, plus code in six languages.",
         keywords: ["kst to utc", "utc to kst", "korea time to utc", "kst converter", "korea standard time", "utc+9", "iso 8601 converter", "timezone conversion code", "seoul time to utc", "korea time zone converter"],
       },
     },
     content: {
       ko: {
-        card: "한국 시간(KST)과 UTC를 양방향 변환하고, 언어별 변환 함수 코드를 함께 복사합니다.",
+        card: "UTC와 한국 시간을 서로 바꾸고, 날짜가 넘어가는지와 언어별 변환 코드를 함께 보여 줍니다.",
         description:
-          "한국 표준시(KST)와 UTC를 양방향으로 변환합니다. API·DB·로그에 찍힌 시각을 붙여넣으면 날짜·시간, ISO 8601 형식, 전날·다음 날 여부를 바로 보여주고, JavaScript·TypeScript·Python·Java·Go·C# 변환 함수와 호출 예제를 함께 제공합니다. 모든 변환은 브라우저 안에서 처리되며 입력값은 서버로 전송되지 않습니다.",
-        howItWorks: ["변환 방향 선택 후 날짜·시간 입력", "결과 시각·ISO 형식·날짜 변화 확인", "언어 탭에서 변환 함수 복사"],
+          "UTC 시각을 한국 시간(KST)으로, 한국 시간을 UTC로 바꿉니다. 로그·API·DB에 찍힌 값을 붙여 넣으면 바뀐 시각과 ISO 8601 문자열, 날짜가 하루 넘어가는지를 보여 줍니다. JavaScript·Python·Java·Go 등 6개 언어의 변환 함수도 함께 복사할 수 있습니다.",
+        howItWorks: ["변환 방향: UTC → KST 또는 KST → UTC 선택", "날짜·시간: 로그나 API의 시각 붙여 넣기", "변환 결과: 바뀐 시각과 날짜 변화 확인", "언어별 변환 코드: 함수나 전체 예제 복사"],
         aeo: {
-          what: "KST UTC 변환기는 한국 표준시(KST, UTC+09:00)와 협정 세계시(UTC)를 양방향으로 변환하고, 같은 변환을 코드로 옮길 수 있도록 언어별 함수를 함께 제공하는 도구입니다.",
+          what: "KST UTC 변환기는 UTC 시각을 한국 표준시(KST, UTC+09:00)로, 한국 시간을 UTC로 바꾸고 날짜가 하루 넘어가는지 함께 보여 주는 도구입니다. 같은 변환을 JavaScript·TypeScript·Python·Java·Go·C# 함수 코드로도 복사할 수 있습니다.",
           who: "API 응답·DB 값·서버 로그의 UTC 시각을 한국 시간으로 확인해야 하는 개발자·QA·PM을 위한 도구입니다.",
           how: "입력 시간대를 고르고 날짜·시간이나 ISO 8601 문자열을 넣으면 9시간을 더하거나 빼서 결과 시각, ISO 형식, 날짜가 바뀌는지를 바로 보여주고, 그 값을 넣은 호출 예제와 예상 출력을 코드로 생성합니다.",
           why: "9시간 차이를 머릿속으로 계산하다가 날짜가 바뀌는 구간에서 하루를 틀리는 실수를 막고, 확인한 결과를 그대로 코드에 옮길 수 있기 때문입니다.",
@@ -3300,7 +3301,7 @@ export const TOOLS: Tool[] = [
             heading: "시간대 표기와 ISO 8601 읽는 법",
             body: [
               "ISO 8601은 `2026-10-20T12:30:00.000Z`처럼 날짜와 시간을 T로 잇고 끝에 시간대를 붙이는 형식입니다. 끝의 `Z`는 UTC(오프셋 0)를, `+09:00`은 UTC보다 9시간 빠른 시각, 즉 KST를 뜻합니다. 두 문자열 `2026-10-20T12:30:00Z`와 `2026-10-20T21:30:00+09:00`은 표기만 다를 뿐 같은 순간입니다.",
-              "시간대 표기가 없는 `2026-10-20 12:30` 같은 값은 그것만으로는 어느 시간대인지 알 수 없습니다. 이 도구는 이런 입력을 화면에서 고른 입력 시간대로 해석합니다. 반대로 문자열에 `Z`·`UTC`·`+09:00`·`KST` 같은 표기가 있는데 고른 시간대와 다르면, 조용히 한쪽을 택하지 않고 오류로 알려줍니다.",
+              "시간대 표기가 없는 `2026-10-20 12:30` 같은 값은 그것만으로는 어느 시간대인지 알 수 없습니다. 이 도구는 이런 입력을 화면에서 고른 입력 시간대로 해석합니다. 문자열에 `Z`·`UTC`·`+09:00`·`KST` 같은 표기가 있는데 고른 시간대와 다르면 변환하지 않고 오류로 알려 줍니다.",
             ],
           },
           {
@@ -3341,12 +3342,12 @@ export const TOOLS: Tool[] = [
         sources: KST_UTC_SOURCES.map((x) => ({ label: x.label.ko, url: x.url })),
       },
       en: {
-        card: "Convert Korea time (KST) to UTC and back, and copy conversion functions for six languages.",
+        card: "Convert UTC and Korea time both ways, see when the date changes, and copy code in six languages.",
         description:
-          "Convert Korea Standard Time (KST) to UTC and back. Paste a time from an API, database or log to see the date and time, ISO 8601 format and whether the day changes, along with reusable conversion functions in JavaScript, TypeScript, Python, Java, Go and C#. Everything runs in your browser and nothing you enter is uploaded.",
-        howItWorks: ["Pick a direction and enter a date and time", "Check the result, ISO format and day change", "Copy the function from a language tab"],
+          "Convert UTC to Korea time (KST) and back. Paste a log or API time to see the result, its ISO 8601 form and any date change, plus code in six languages.",
+        howItWorks: ["Direction: choose UTC → KST or KST → UTC", "Date & time: paste the time from a log or API", "Result: check the converted time and day change", "Conversion code: copy the function or the full example"],
         aeo: {
-          what: "A KST to UTC Converter converts between Korea Standard Time (KST, UTC+09:00) and Coordinated Universal Time (UTC) in both directions, and provides the same conversion as reusable code in several languages.",
+          what: "A KST ↔ UTC Converter changes UTC times to Korea Standard Time (KST, UTC+09:00) and back, and shows whether the date moves by a day. It also gives the same conversion as reusable code in JavaScript, TypeScript, Python, Java, Go and C#.",
           who: "It is for developers, QA engineers and PMs who need to read UTC times from API responses, database values or server logs in Korea time.",
           how: "Choose the input timezone and enter a date and time or an ISO 8601 string. The tool adds or subtracts nine hours, shows the result, its ISO form and whether the date changes, and generates a call example with the expected output.",
           why: "It prevents off-by-one-day mistakes around midnight when doing the nine-hour shift in your head, and lets you move a checked result straight into code.",
@@ -3363,7 +3364,7 @@ export const TOOLS: Tool[] = [
             heading: "Reading timezone markers and ISO 8601",
             body: [
               "ISO 8601 joins the date and time with a T and ends with a timezone, as in `2026-10-20T12:30:00.000Z`. A trailing `Z` means UTC (offset zero) and `+09:00` means nine hours ahead of UTC, which is KST. `2026-10-20T12:30:00Z` and `2026-10-20T21:30:00+09:00` are the same instant written two ways.",
-              "A value with no marker, such as `2026-10-20 12:30`, does not say which timezone it is in. The tool reads such input in the timezone you picked on screen. If the string does carry a marker like `Z`, `UTC`, `+09:00` or `KST` that disagrees with your pick, the tool reports an error instead of silently choosing one.",
+              "A value with no marker, such as `2026-10-20 12:30`, does not say which timezone it is in. The tool reads such input in the timezone you picked on screen. If the string carries a marker like `Z`, `UTC`, `+09:00` or `KST` that disagrees with your pick, the tool does not convert it and shows an error.",
             ],
           },
           {
@@ -3432,8 +3433,9 @@ export const TOOLS: Tool[] = [
             "항상 UTC+09:00으로 계산합니다. 한국은 1954~1961년에 UTC+08:30을, 1987·1988년 여름에는 서머타임을 쓴 적이 있어 그 시기의 실제 기록과는 다를 수 있습니다.",
         },
         {
-          question: "입력한 값이 서버로 전송되나요?",
-          answer: "아니요. 변환과 코드 생성은 모두 브라우저 안에서 처리되며 입력한 값은 서버로 전송되거나 저장되지 않습니다.",
+          question: "입력한 시각이 어딘가에 저장되나요?",
+          answer:
+            "아니요. 변환과 코드 생성은 이 기기의 브라우저 안에서 끝나고, 입력한 날짜·시간은 어디로도 보내지 않고 저장하지도 않습니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 입력한 값은 담기지 않습니다.",
         },
       ],
       en: [
@@ -3463,19 +3465,20 @@ export const TOOLS: Tool[] = [
             "The tool always uses UTC+09:00. Korea used UTC+08:30 from 1954 to 1961 and daylight saving time in the summers of 1987 and 1988, so results for those periods may differ from records made at the time.",
         },
         {
-          question: "Is anything I enter sent to a server?",
-          answer: "No. Conversion and code generation both run in your browser, and nothing you enter is sent to or stored on a server.",
+          question: "Is the time I enter saved anywhere?",
+          answer:
+            "No. Conversion and code generation happen in your browser on this device, and the date and time you enter are not sent or saved. The site uses visit statistics (Google Analytics), but your input is not included.",
         },
       ],
     },
     og: {
       ko: {
         title: "KST UTC 변환기",
-        subtitle: "한국 시간과 UTC를 양방향 변환하고 코드로 복사",
+        subtitle: "UTC와 한국 시간을 서로 바꾸고 변환 코드까지 복사",
       },
       en: {
         title: "KST ↔ UTC Converter",
-        subtitle: "Convert Korea time and UTC, then copy the code",
+        subtitle: "Convert UTC and Korea time, see the day change, copy the code",
       },
     },
   },
@@ -3485,8 +3488,8 @@ export const TOOLS: Tool[] = [
     category: "date-time",
     actions: ["convert", "generate"],
     searchTerms: {
-      ko: ["유닉스 시간 날짜로", "슬랙 날짜 표시 만들기", "epoch 변환"],
-      en: ["unix time to date", "slack date token", "epoch converter"],
+      ko: ["타임스탬프 변환", "유닉스 타임스탬프 변환", "유닉스 시간 날짜로", "epoch 변환", "슬랙 타임스탬프", "슬랙 날짜 표시 만들기"],
+      en: ["unix timestamp converter", "epoch converter", "unix time to date", "slack timestamp", "slack date token"],
     },
     ico: "ts",
     ready: true,
@@ -3495,139 +3498,141 @@ export const TOOLS: Tool[] = [
     relatedTools: ["kst-utc-converter", "slack-message-builder", "lunar-solar-converter"],
     seo: {
       ko: {
-        title: "타임스탬프 변환기 | Unix 시간 ↔ 날짜·슬랙 date 구문",
+        title: "타임스탬프 변환기 | Unix 시간 ↔ 날짜, 슬랙 날짜 구문까지",
         description:
-          "Slack에서 쓰는 Unix 타임스탬프를 읽기 쉬운 날짜·시간으로 변환합니다. UTC·로컬 타임존·상대 시간 표시와 Slack date 구문 생성을 지원합니다.",
-        keywords: ["슬랙 타임스탬프", "유닉스 타임스탬프", "타임스탬프 변환", "슬랙 날짜", "unix time 변환", "타임스탬프 변환기", "유닉스 시간 변환", "epoch 변환", "timestamp 날짜 변환"],
+          "Unix 타임스탬프(epoch)를 UTC와 내 시간대의 날짜·시간으로 바꿉니다. 초·밀리초 단위와 Slack 메시지의 ts 값을 자동으로 구분하고, 읽는 사람마다 자기 시간대로 보이는 Slack 날짜 구문도 만들어 줍니다.",
+        keywords: ["타임스탬프 변환", "타임스탬프 변환기", "유닉스 타임스탬프", "유닉스 타임스탬프 변환", "유닉스 시간 변환", "epoch 변환", "timestamp 날짜 변환", "unix time 변환", "슬랙 타임스탬프", "슬랙 날짜"],
       },
       en: {
-        title: "Slack Timestamp Converter | Unix Epoch to Date and Slack Date Format",
+        title: "Unix Timestamp Converter | Epoch to Date and Slack Date Syntax",
         description:
-          "Convert Slack Unix timestamps into readable dates and times. Supports UTC, local timezone, relative time, and Slack date syntax generation.",
-        keywords: ["slack timestamp", "unix timestamp", "timestamp converter", "slack date format", "unix time to date", "epoch converter", "unix timestamp to date", "epoch to date", "slack date formatting"],
+          "Convert Unix timestamps (epoch) to dates in UTC and your time zone. Detects seconds, milliseconds and Slack ts values, and builds Slack date syntax.",
+        keywords: ["unix timestamp converter", "epoch converter", "unix timestamp to date", "epoch to date", "unix time to date", "timestamp converter", "slack timestamp", "slack date format", "slack date formatting"],
       },
     },
     content: {
       ko: {
-        card: "Unix 타임스탬프 ↔ 날짜 ↔ Slack date 구문 양방향 변환. 현재 타임스탬프 실시간 표시.",
+        card: "Unix 타임스탬프를 날짜로, 날짜를 타임스탬프와 Slack 날짜 구문으로 바꿉니다.",
         description:
-          "Slack에서 쓰는 Unix 타임스탬프를 읽기 쉬운 날짜·시간으로 변환합니다. UTC·로컬 타임존·상대 시간 표시와 Slack date 구문 생성을 지원합니다.",
-        howItWorks: ["타임스탬프 또는 날짜 입력", "자동 변환 결과 확인", "원하는 형식 복사"],
+          "Unix 타임스탬프(epoch)를 UTC와 내 시간대의 날짜·시간으로 바꿉니다. 초·밀리초 단위와 Slack 메시지의 ts 값을 자동으로 구분하고, 읽는 사람마다 자기 시간대로 보이는 Slack 날짜 구문도 만들어 줍니다.",
+        howItWorks: ["입력: 타임스탬프나 날짜 붙여 넣기", "변환 결과: UTC·내 시간대·상대 시간 확인", "Slack 구문: 원하는 형식을 복사해 메시지에 붙이기"],
         aeo: {
-          what: "슬랙 타임스탬프 변환기는 Slack에서 쓰는 Unix 타임스탬프를 사람이 읽을 수 있는 날짜·시간으로 바꾸고, Slack date 구문까지 생성해주는 변환 도구입니다.",
-          who: "Slack API·웹훅을 다루는 개발자, 타임존이 다른 글로벌 팀에 시간 공지를 보내는 PM을 위한 도구입니다.",
-          how: "타임스탬프나 날짜를 입력하면 형식을 자동으로 감지해 UTC·로컬 시간·상대 시간과 Slack <!date> 구문으로 한 번에 변환합니다.",
-          why: "타임존 계산 실수를 막아주고, 받는 사람의 시간대에 맞춰 표시되는 Slack 구문을 클릭 한 번으로 만들 수 있습니다.",
+          what: "슬랙 타임스탬프 변환기는 Unix 타임스탬프를 UTC와 내 시간대의 날짜·시간으로 바꾸고, 읽는 사람마다 자기 시간대로 보이는 Slack 날짜 구문을 만들어 주는 도구입니다. 날짜·시간을 넣으면 거꾸로 Unix 타임스탬프를 구할 수 있습니다.",
+          who: "Slack API·웹훅을 다루는 개발자, 시간대가 다른 팀에 회의·배포 시각을 공지하는 PM을 위한 도구입니다.",
+          how: "타임스탬프나 날짜를 입력하면 형식을 자동으로 감지해 UTC·내 시간대·상대 시간과 Slack <!date> 구문으로 한 번에 변환합니다.",
+          why: "시간대를 머릿속으로 계산하다 생기는 실수를 줄이고, 읽는 사람마다 자기 시간대로 보이는 Slack 구문을 바로 복사할 수 있기 때문입니다.",
         },
         guide: [
           {
             heading: "Slack이 Unix 타임스탬프를 쓰는 이유",
             body: [
-              "Slack API와 웹훅 응답의 `ts` 필드는 사람이 읽는 날짜가 아니라 1970년 1월 1일 자정(UTC)부터 흐른 초를 나타내는 Unix 타임스탬프입니다. 예를 들어 메시지 객체의 `\"ts\": \"1718071200.123456\"`처럼 소수부에 마이크로초까지 붙어 나오기도 합니다. 서버·로그·API 사이에서는 타임존 표기 없이 값을 주고받을 수 있어 이 형식을 쓰지만, 로그를 눈으로 확인하거나 디버깅할 때는 바로 읽을 수가 없습니다.",
-              "이 변환기는 이런 원시 타임스탬프를 붙여넣으면 UTC·로컬 시간·상대 시간(예: 3시간 전)으로 동시에 보여줘, 로그에 찍힌 시각이 실제로 언제인지 바로 확인할 수 있게 합니다.",
+              "Slack API와 웹훅 응답의 `ts` 필드는 1970년 1월 1일 자정(UTC)부터 흐른 초를 센 Unix 타임스탬프입니다. 메시지 객체에는 `\"ts\": \"1718071200.123456\"`처럼 소수점 아래 여섯 자리가 붙어 나옵니다. 시간대 표기 없이 숫자 하나로 주고받을 수 있어 서버·로그·API가 이 형식을 쓰지만, 로그를 보며 디버깅할 때는 언제인지 바로 읽히지 않습니다.",
+              "이런 값을 붙여 넣으면 UTC, 이 브라우저의 시간대, 지금으로부터 얼마나 지났는지(예: 3 hours ago)를 함께 보여 줍니다. 소수점 아래 자리는 버리고 초 단위로 읽습니다.",
             ],
           },
           {
-            heading: "Slack date 구문으로 타임존 문제를 없애는 법",
+            heading: "Slack 날짜 구문으로 시간대 혼동 줄이기",
             body: [
-              "여러 시간대에 흩어진 팀에 회의나 배포 시각을 공지할 때, 고정된 텍스트로 \"오후 3시\"라고 쓰면 어느 타임존 기준인지 매번 오해가 생깁니다. Slack의 `<!date^...>` 구문은 다릅니다: 메시지 안에 Unix 타임스탬프와 표시 형식을 심어두면, Slack이 그 메시지를 읽는 사람의 로컬 타임존에 맞춰 자동으로 다시 표시합니다.",
-              "이 도구는 같은 시각을 `{date_short_pretty} at {time}`, `{date_long_pretty} at {time_secs}`처럼 자주 쓰는 형식별로 미리 만들어 보여주므로, 원하는 형식을 그대로 복사해 메시지에 붙여넣기만 하면 됩니다.",
+              "여러 시간대에 흩어진 팀에 회의나 배포 시각을 \"오후 3시\"라고 적으면 어느 시간대 기준인지 매번 되묻게 됩니다. Slack의 `<!date^...>` 구문은 메시지 안에 Unix 타임스탬프와 표시 형식을 넣어 두는 방식이라, Slack이 읽는 사람의 시간대에 맞춰 시각을 다시 보여 줍니다.",
+              "이 도구는 같은 시각으로 날짜와 시간(`{date_short_pretty} at {time}`), 날짜만, 시간만, 긴 날짜와 초(`{date_long_pretty} at {time_secs}`) 네 가지 구문을 만듭니다. `|` 뒤에는 구문을 지원하지 않는 화면에서 대신 보일 UTC 기준 날짜(예: Jun 11, 2024)가 들어갑니다.",
             ],
           },
           {
-            heading: "입력 형식을 자동으로 구분합니다",
+            heading: "입력 형식은 자동으로 구분합니다",
             body: [
-              "Unix 초·밀리초·마이크로초 타임스탬프는 자릿수만 다를 뿐 겉보기엔 비슷한 숫자라 헷갈리기 쉽습니다(10자리 vs 13자리 vs 16자리). 이 도구는 입력값의 자릿수를 보고 세 형식을 자동으로 구분하며, ISO 8601 같은 일반 날짜·시간 문자열이나 이미 만들어진 `<!date^...>` Slack 구문을 붙여넣어도 그대로 인식합니다.",
-              "그래서 Slack 메시지에 이미 박혀 있는 구문을 역으로 붙여넣어 원래 시각이 언제였는지 확인하는 용도로도 쓸 수 있습니다.",
+              "숫자만 넣으면 자릿수로 단위를 구분합니다. 12자리 이하는 초, 13자리 이상은 밀리초로 읽고, `1718071200.123456`처럼 소수점이 있으면 초로 읽습니다. ISO 8601 같은 날짜·시간 문자열이나 이미 만든 `<!date^...>` 구문을 붙여 넣어도 알아봅니다.",
+              "그래서 Slack 메시지에 들어 있는 구문을 그대로 붙여 넣어 원래 시각을 확인할 수 있습니다. 16자리 마이크로초 정수는 밀리초로 잘못 읽으므로 앞 10자리만 넣으세요.",
             ],
           },
         ],
         examples: [
           {
-            title: "Slack API 응답의 ts 필드 해석",
+            title: "Slack API 응답의 ts 값 읽기",
             input: "1718071200.123456 (Slack 메시지 객체의 ts 필드)",
-            result: "2024-06-11 02:00:00 UTC · 소수부는 마이크로초",
-            note: "Slack API 응답을 로그로 찍어보면 ts 필드가 이런 형식으로 나옵니다. 소수점 아래 자리는 초 미만 정밀도이며, 그대로 붙여넣으면 자동으로 인식됩니다.",
+            result: "2024-06-11 02:00:00 UTC (한국 시간 오전 11시)",
+            note: "로그에 찍힌 ts 값을 그대로 붙여 넣으면 됩니다. 소수점 아래 자리는 버리고 초 단위로 읽습니다.",
           },
           {
-            title: "글로벌 팀 공지에 쓸 Slack 구문 만들기",
-            input: "2026-06-11T15:00:00 (한국 시간 기준 회의 시각)",
-            result: "<!date^1749621600^{date_short_pretty} at {time}|Jun 11, 2026 3:00 PM> 형식의 구문",
-            note: "이 구문을 메시지에 붙여넣으면, 뉴욕에 있는 동료에게는 뉴욕 시간으로, 서울에 있는 동료에게는 서울 시간으로 각자 다르게 표시됩니다.",
+            title: "시간대가 다른 팀 공지에 쓸 Slack 구문 만들기",
+            input: "2026-06-11T15:00:00+09:00 (한국 시간 오후 3시 회의)",
+            result: "<!date^1781157600^{date_short_pretty} at {time}|Jun 11, 2026>",
+            note: "메시지에 붙이면 서울 동료에게는 오후 3시, 뉴욕 동료에게는 같은 날 오전 2시로 보입니다. 시간대 표기(+09:00)를 빼면 이 브라우저의 시간대로 읽습니다.",
           },
           {
             title: "초 단위와 밀리초 단위 타임스탬프 구분하기",
-            input: "1718071200 (10자리, 초) vs 1718071200000 (13자리, 밀리초)",
+            input: "1718071200 (10자리, 초) · 1718071200000 (13자리, 밀리초)",
             result: "둘 다 같은 시각(2024-06-11 02:00:00 UTC)으로 변환",
-            note: "JavaScript의 Date.now()는 밀리초를, 대부분의 서버 로그는 초를 씁니다. 자릿수를 세지 않아도 도구가 자동으로 구분해 같은 결과를 냅니다.",
+            note: "JavaScript의 Date.now()는 밀리초를, 많은 서버 로그는 초를 씁니다. 자릿수를 세지 않아도 도구가 단위를 구분해 같은 결과를 냅니다.",
           },
         ],
         limitations: [
-          "Slack 구문 미리보기는 근사치입니다. 실제 렌더링 결과(요일 표기, 12/24시간제 등)는 메시지를 읽는 사람의 Slack 클라이언트 언어·지역 설정에 따라 달라지며, 최종 확인은 실제 Slack에서 해야 합니다.",
-          "초·밀리초·마이크로초 판별은 입력값의 자릿수를 보는 휴리스틱입니다. 극단적으로 과거이거나 미래인 날짜의 초 단위 타임스탬프는 밀리초로 잘못 판별될 수 있습니다.",
-          "상대 시간(예: 3시간 전)은 이 페이지를 보는 기기의 시스템 시계를 기준으로 계산됩니다. 기기 시간이 실제 시간과 어긋나 있으면 상대 시간도 함께 어긋납니다.",
-          "로컬 시간은 브라우저에 설정된 타임존만 보여줍니다. UTC 외에 제3의 타임존을 지정해 미리 보는 기능은 제공하지 않습니다.",
+          "Slack 구문 미리보기는 근사치입니다. 실제 표시(요일 표기, 12·24시간제 등)는 읽는 사람의 Slack 언어·지역 설정에 따라 달라지므로 최종 모습은 Slack에서 확인하세요.",
+          "단위는 자릿수로 판별합니다. 13자리 이상은 밀리초로 읽기 때문에 16자리 마이크로초 정수(예: 1718071200123456)는 잘못 변환됩니다. 앞 10자리만 넣거나 1718071200.123456처럼 소수점 형식으로 넣으세요.",
+          "시간대 표기가 없는 날짜·시간(예: 2026-06-11T15:00:00)은 이 브라우저의 시간대로 읽습니다. 다른 시간대의 시각이라면 +09:00 같은 오프셋을 붙여 넣으세요.",
+          "상대 시간(예: 3 hours ago)은 이 기기의 시스템 시계를 기준으로 계산합니다. 기기 시간이 틀려 있으면 상대 시간도 함께 틀립니다.",
+          "내 시간대는 브라우저에 설정된 시간대만 보여 줍니다. UTC 외에 다른 시간대를 골라 미리 보는 기능은 없습니다.",
         ],
       },
       en: {
-        card: "Convert Unix timestamps to dates and Slack date syntax. Live current timestamp.",
+        card: "Turn Unix timestamps into dates, and dates into timestamps and Slack date syntax.",
         description:
-          "Convert Slack Unix timestamps into readable dates and times. Supports UTC, local timezone, relative time, and Slack date syntax generation.",
-        howItWorks: ["Paste timestamp or date", "See converted results", "Copy the format you need"],
+          "Convert Unix timestamps (epoch) to dates in UTC and your time zone. Detects seconds, milliseconds and Slack ts values, and builds Slack date syntax.",
+        howItWorks: ["Input: paste a timestamp or date", "Output: check UTC, your time zone and relative time", "Slack syntax: copy the format you want into a message"],
         aeo: {
-          what: "A Slack Timestamp Converter converts Unix timestamps used by Slack into human-readable dates and times, and generates Slack's <!date> syntax.",
-          who: "It is for developers working with the Slack API and webhooks, and for PMs announcing times to teams across timezones.",
-          how: "Enter a timestamp or date and the format is auto-detected, then converted to UTC, your local time, relative time and Slack date syntax all at once.",
-          why: "It prevents timezone mistakes and produces Slack syntax that renders in each reader's own timezone with a single click.",
+          what: "A Slack Timestamp Converter turns Unix timestamps into dates and times in UTC and your time zone, and builds Slack date syntax that each reader sees in their own time zone. Enter a date and time to get the Unix timestamp back.",
+          who: "It is for developers working with the Slack API and webhooks, and for PMs announcing meeting or deploy times to teams across time zones.",
+          how: "Enter a timestamp or date and the format is detected automatically, then shown in UTC, your local time, relative time and Slack <!date> syntax at once.",
+          why: "It cuts the mistakes that come from doing time zone math in your head, and gives you Slack syntax that shows each reader their own local time.",
         },
         guide: [
           {
             heading: "Why Slack uses Unix timestamps",
             body: [
-              "The `ts` field in Slack API and webhook responses isn't a human-readable date: it's a Unix timestamp, the number of seconds since midnight UTC on January 1, 1970. A message object might show `\"ts\": \"1718071200.123456\"`, with microsecond precision after the decimal point. Servers, logs, and APIs pass this format around because it needs no timezone notation, but you can't read it at a glance when you're staring at a log or debugging.",
-              "Paste a raw timestamp like that into this converter and it shows UTC, your local time, and relative time (like \"3 hours ago\") side by side, so you can immediately tell what a logged moment actually was.",
+              "The `ts` field in Slack API and webhook responses is a Unix timestamp: the number of seconds since midnight UTC on January 1, 1970. A message object shows it with six digits after the decimal point, as in `\"ts\": \"1718071200.123456\"`. Servers, logs and APIs pass this format around because a single number needs no time zone marker, but you can't tell when it was at a glance while debugging.",
+              "Paste a value like that and the tool shows UTC, your browser's time zone and how long ago it was (such as \"3 hours ago\") side by side. Digits after the decimal point are dropped and the value is read in whole seconds.",
             ],
           },
           {
-            heading: "Eliminating timezone confusion with Slack date syntax",
+            heading: "Avoiding time zone confusion with Slack date syntax",
             body: [
-              "When you announce a meeting or deploy time to a team spread across timezones, writing a fixed \"3 PM\" invites confusion about whose 3 PM you mean. Slack's `<!date^...>` syntax solves this differently: embed a Unix timestamp and a display format in the message, and Slack re-renders it in each reader's own local timezone automatically.",
-              "This tool pre-builds the same instant in commonly used formats, like `{date_short_pretty} at {time}` and `{date_long_pretty} at {time_secs}`, so you can copy whichever one you need straight into your message.",
+              "When you announce a meeting or deploy time to a team spread across time zones, a fixed \"3 PM\" leaves people asking whose 3 PM. Slack's `<!date^...>` syntax embeds a Unix timestamp and a display format in the message, and Slack shows the time in each reader's own time zone.",
+              "The tool builds four versions for the same instant: date and time (`{date_short_pretty} at {time}`), date only, time only, and long date with seconds (`{date_long_pretty} at {time_secs}`). The text after `|` is the UTC date (such as Jun 11, 2024) shown where the syntax is not supported.",
             ],
           },
           {
-            heading: "It auto-detects the input format",
+            heading: "The input format is detected automatically",
             body: [
-              "Unix timestamps in seconds, milliseconds, and microseconds look like similar numbers at a glance and are easy to mix up (10 digits vs. 13 vs. 16). This tool reads the digit count and tells the three apart automatically, and it also recognizes plain date-time strings like ISO 8601 or an already-built `<!date^...>` Slack syntax pasted back in.",
-              "That means you can paste a syntax already embedded in a Slack message to check exactly what moment it originally referred to.",
+              "For plain numbers the tool uses the digit count: 12 digits or fewer are read as seconds, 13 or more as milliseconds, and a value with a decimal point like `1718071200.123456` as seconds. It also recognizes date-time strings such as ISO 8601 and an existing `<!date^...>` token.",
+              "That means you can paste a token from a Slack message to check the moment it refers to. A 16-digit microsecond integer is misread as milliseconds, so enter only the first 10 digits.",
             ],
           },
         ],
         examples: [
           {
-            title: "Reading the ts field from a Slack API response",
+            title: "Reading the ts value from a Slack API response",
             input: "1718071200.123456 (the ts field of a Slack message object)",
-            result: "2024-06-11 02:00:00 UTC, with sub-second precision",
-            note: "Logging a Slack API response shows the ts field in this shape. The digits after the decimal are sub-second precision, and pasting the value as-is is recognized automatically.",
+            result: "2024-06-11 02:00:00 UTC (11:00 AM in Korea)",
+            note: "Paste the ts value from your log as it is. Digits after the decimal point are dropped and the value is read in whole seconds.",
           },
           {
-            title: "Building Slack syntax for a global team announcement",
-            input: "2026-06-11T15:00:00 (a meeting time in Korea Standard Time)",
-            result: "A syntax like <!date^1749621600^{date_short_pretty} at {time}|Jun 11, 2026 3:00 PM>",
-            note: "Paste this into a message and a colleague in New York sees New York time while one in Seoul sees Seoul time, each rendered locally.",
+            title: "Building Slack syntax for a team in several time zones",
+            input: "2026-06-11T15:00:00+09:00 (a 3 PM meeting in Korea time)",
+            result: "<!date^1781157600^{date_short_pretty} at {time}|Jun 11, 2026>",
+            note: "Paste it into a message and a colleague in Seoul sees 3:00 PM while one in New York sees 2:00 AM the same day. Without the +09:00 offset, the time is read in your browser's time zone.",
           },
           {
             title: "Telling second and millisecond timestamps apart",
-            input: "1718071200 (10 digits, seconds) vs. 1718071200000 (13 digits, milliseconds)",
+            input: "1718071200 (10 digits, seconds) · 1718071200000 (13 digits, milliseconds)",
             result: "Both convert to the same instant (2024-06-11 02:00:00 UTC)",
-            note: "JavaScript's Date.now() returns milliseconds while most server logs use seconds. You don't have to count digits yourself; the tool tells them apart and lands on the same result.",
+            note: "JavaScript's Date.now() returns milliseconds while many server logs use seconds. You don't have to count digits: the tool tells the units apart and gives the same result.",
           },
         ],
         limitations: [
-          "The Slack syntax preview is an approximation. The actual rendering (weekday format, 12- vs 24-hour clock, and so on) depends on each reader's Slack client language and locale settings, so verify the final look inside Slack itself.",
-          "Detecting seconds vs. milliseconds vs. microseconds is a heuristic based on digit count. A seconds-based timestamp for an extremely distant past or future date can be misread as milliseconds.",
-          "Relative time (like \"3 hours ago\") is computed from the system clock of the device viewing this page. If that clock is off, the relative time will be off too.",
-          "Local time only reflects the timezone set in your browser. There is no way to preview an arbitrary third timezone.",
+          "The Slack syntax preview is an approximation. The actual display (weekday format, 12- or 24-hour clock and so on) depends on each reader's Slack language and region settings, so check the final look in Slack.",
+          "Units are detected by digit count. Values of 13 digits or more are read as milliseconds, so a 16-digit microsecond integer (such as 1718071200123456) converts incorrectly. Enter only the first 10 digits or use the decimal form 1718071200.123456.",
+          "A date and time without a time zone marker (such as 2026-06-11T15:00:00) is read in your browser's time zone. For a time in another zone, include an offset such as +09:00.",
+          "Relative time (such as \"3 hours ago\") is calculated from this device's system clock. If that clock is wrong, the relative time is wrong too.",
+          "Local time shows only the time zone set in your browser. You cannot pick another time zone to preview besides UTC.",
         ],
       },
     },
@@ -3636,53 +3641,65 @@ export const TOOLS: Tool[] = [
         {
           question: "어떤 입력 형식을 인식하나요?",
           answer:
-            "Unix 초·밀리초·마이크로초 타임스탬프, ISO 8601 같은 일반 날짜·시간 문자열, 그리고 <!date^...> Slack date 구문을 자동으로 감지해 변환합니다.",
+            "Unix 초·밀리초 타임스탬프, 1718071200.123456 같은 Slack ts 값, ISO 8601 같은 날짜·시간 문자열, <!date^...> Slack 구문을 자동으로 알아봅니다. 16자리 마이크로초 정수는 앞 10자리만 넣으세요.",
         },
         {
-          question: "Slack date 구문은 어디에 쓰나요?",
+          question: "Slack 날짜 구문은 어디에 쓰나요?",
           answer:
-            "변환 결과의 Slack 구문을 메시지에 붙여넣으면, 받는 사람의 타임존과 언어 설정에 맞춰 날짜·시간이 자동으로 표시됩니다. 타임존이 다른 글로벌 팀 공지에 유용합니다.",
+            "메시지에 붙여 넣으면 Slack이 읽는 사람의 시간대와 언어 설정에 맞춰 날짜·시간을 보여 줍니다. 시간대가 다른 동료에게 회의나 배포 시각을 공지할 때 씁니다.",
         },
         {
-          question: "타임존은 어떻게 처리되나요?",
+          question: "시간대는 어떻게 처리되나요?",
           answer:
-            "같은 시각을 UTC와 현재 브라우저의 로컬 타임존으로 동시에 보여주고, 지금 시점 기준의 상대 시간(예: 3시간 전)도 함께 표시합니다.",
+            "같은 시각을 UTC와 이 브라우저의 시간대로 나란히 보여 주고, 지금 기준 상대 시간(예: 3 hours ago)도 함께 표시합니다. 시간대 표기가 없는 날짜·시간을 넣으면 이 브라우저의 시간대로 읽습니다.",
         },
         {
-          question: "입력한 값이 서버로 전송되나요?",
-          answer: "아니요. 모든 변환은 브라우저 안에서 처리되며 입력한 값은 서버로 전송되지 않습니다.",
+          question: "날짜를 Unix 타임스탬프로 바꿀 수도 있나요?",
+          answer:
+            "네. 2026-06-11T15:00:00+09:00 같은 날짜·시간을 넣으면 변환 결과의 Unix (초) 줄에 1781157600처럼 초 단위 타임스탬프가 나옵니다. 화면 위쪽의 현재 타임스탬프도 바로 복사할 수 있습니다.",
+        },
+        {
+          question: "입력한 값이 어딘가에 저장되나요?",
+          answer:
+            "아니요. 변환은 이 기기의 브라우저 안에서 끝나고, 입력한 타임스탬프와 날짜는 어디로도 보내지 않고 저장하지도 않습니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 입력한 값은 담기지 않습니다.",
         },
       ],
       en: [
         {
           question: "Which input formats are recognized?",
           answer:
-            "Unix timestamps in seconds, milliseconds or microseconds, common date-time strings such as ISO 8601, and Slack's <!date^...> syntax are all auto-detected and converted.",
+            "Unix timestamps in seconds or milliseconds, Slack ts values such as 1718071200.123456, date-time strings such as ISO 8601, and Slack's <!date^...> syntax are detected automatically. For a 16-digit microsecond integer, enter only the first 10 digits.",
         },
         {
           question: "What is the Slack date syntax for?",
           answer:
-            "Paste the generated Slack syntax into a message and Slack renders the date and time in each reader's own timezone and locale: handy for announcements across global teams.",
+            "Paste it into a message and Slack shows the date and time in each reader's own time zone and language. Use it to announce meeting or deploy times to colleagues in other time zones.",
         },
         {
-          question: "How are timezones handled?",
+          question: "How are time zones handled?",
           answer:
-            "The same instant is shown in UTC and in your browser's local timezone side by side, along with a live relative time such as “3 hours ago”.",
+            "The same instant is shown in UTC and in your browser's time zone side by side, along with a relative time such as \"3 hours ago\". A date and time without a time zone marker is read in your browser's time zone.",
         },
         {
-          question: "Is anything I enter sent to a server?",
-          answer: "No. Every conversion happens inside your browser and the values you enter are never uploaded.",
+          question: "Can I convert a date to a Unix timestamp?",
+          answer:
+            "Yes. Enter a date and time such as 2026-06-11T15:00:00+09:00 and the Unix (seconds) row shows the timestamp, here 1781157600. The current timestamp at the top of the tool can be copied too.",
+        },
+        {
+          question: "Is anything I enter saved anywhere?",
+          answer:
+            "No. Conversion happens in your browser on this device, and the timestamps and dates you enter are not sent or saved. The site uses visit statistics (Google Analytics), but your input is not included.",
         },
       ],
     },
     og: {
       ko: {
         title: "슬랙 타임스탬프 변환기",
-        subtitle: "Slack Unix Timestamp를 읽기 쉬운 날짜로 변환",
+        subtitle: "Unix 타임스탬프를 날짜로, 날짜를 Slack 날짜 구문으로",
       },
       en: {
         title: "Slack Timestamp Converter",
-        subtitle: "Convert Slack Unix Timestamps into readable dates",
+        subtitle: "Unix timestamps to dates, dates to Slack date syntax",
       },
     },
   },
@@ -3692,8 +3709,8 @@ export const TOOLS: Tool[] = [
     category: "date-time",
     actions: ["calculate"],
     searchTerms: {
-      ko: ["근무시간 합계", "시간 더하기", "청구 시간 계산"],
-      en: ["add up hours", "timesheet total", "billable hours"],
+      ko: ["시간 계산기", "시간 더하기 계산기", "시간 빼기 계산기", "시간 더하기", "시간 합계", "소수점 시간 변환", "청구 시간 계산"],
+      en: ["time calculator", "hours calculator", "add up hours", "timesheet total", "billable hours", "decimal hours"],
     },
     ico: "±h",
     ready: true,
@@ -3702,50 +3719,50 @@ export const TOOLS: Tool[] = [
     relatedTools: ["time-converter", "flex-work-calculator", "slack-timestamp-converter"],
     seo: {
       ko: {
-        title: "시간 계산기 | 시간 더하기 빼기·근무시간 합산",
+        title: "시간 계산기 | 시간 더하기 빼기, 소수점 시간·총 분까지",
         description:
-          "여러 시간 블록을 더하거나 빼서 총 근무시간을 계산합니다. 타임시트 작성, 청구 시간 합산, 초과·조기퇴근 계산에 사용하세요. 결과를 시:분:초, 소수점 시간, 분, 초로 한 번에 확인할 수 있습니다. 모든 계산은 브라우저 안에서만 이루어집니다.",
-        keywords: ["시간 더하기 계산기", "시간 빼기 계산기", "근무시간 합산", "타임시트 계산기", "시간 계산", "시간 계산기", "시간 합계 계산", "분 더하기 계산기"],
+          "시·분·초로 적은 시간을 여러 줄 더하고 빼서 합계를 구합니다. 오전·오후 근무를 합치거나 휴게시간을 빼고, 결과를 시:분:초, 소수점 시간(1.50h), 총 분, 총 초로 바로 복사할 수 있습니다.",
+        keywords: ["시간 계산기", "시간 더하기 계산기", "시간 빼기 계산기", "시간 계산", "시간 합계 계산", "분 더하기 계산기", "소수점 시간", "타임시트 계산기"],
       },
       en: {
-        title: "Hours and Minutes Calculator | Add and Subtract Time, Decimal Hours",
+        title: "Time Calculator | Add Hours and Minutes, Get Decimal Hours",
         description:
-          "Add or subtract multiple time blocks to calculate total work hours. Perfect for timesheets, billing hours, overtime and break calculations. Results shown in H:M:S, decimal hours, minutes and seconds all at once. Everything runs in your browser.",
-        keywords: ["time calculator", "add subtract hours minutes", "timesheet calculator", "hours minutes calculator", "work hours calculator", "hours and minutes calculator", "decimal hours calculator", "timesheet hours calculator"],
+          "Add and subtract hours, minutes and seconds across rows. Total shifts, take out breaks, and copy the result as H:M:S, decimal hours, minutes or seconds.",
+        keywords: ["time calculator", "hours calculator", "hours and minutes calculator", "add subtract hours minutes", "decimal hours calculator", "timesheet calculator", "timesheet hours calculator"],
       },
     },
     content: {
       ko: {
-        card: "시간 블록을 자유롭게 더하고 빼서 총 근무시간 계산. 타임시트·청구 시간에 유용.",
+        card: "시·분·초를 여러 줄 더하고 빼서 합계를 구하고, 소수점 시간·총 분으로도 복사합니다.",
         description:
-          "여러 시간 블록을 더하거나 빼서 총 근무시간을 계산합니다. 타임시트 작성, 청구 시간 합산, 초과·조기퇴근 계산에 사용하세요. 결과를 시:분:초, 소수점 시간, 분, 초로 한 번에 확인할 수 있습니다. 모든 계산은 브라우저 안에서만 이루어집니다.",
-        howItWorks: ["시간 블록 입력(+/- 선택)", "항목 추가·삭제로 조정", "합계 결과 확인 및 복사"],
+          "시·분·초로 적은 시간을 여러 줄 더하고 빼서 합계를 구합니다. 오전·오후 근무를 합치거나 휴게시간을 빼고, 결과를 시:분:초, 소수점 시간(1.50h), 총 분, 총 초로 바로 복사할 수 있습니다.",
+        howItWorks: ["시간 블록: 한 줄에 시·분·초를 넣고 +·− 고르기", "항목 추가: 줄을 늘리거나 지우기", "합계: 시:분:초로 확인", "다른 형식: 소수점 시간·총 분·총 초 복사"],
         aeo: {
-          what: "시간 더하기 빼기 계산기는 여러 시간값(시·분·초)을 더하거나 빼서 총 합계를 시:분:초, 소수점 시간, 총 분, 총 초 형식으로 보여주는 계산 도구입니다.",
-          who: "타임시트를 작성하는 프리랜서, 청구 시간을 집계하는 PM, 출퇴근 시간이나 휴게 시간을 계산해야 하는 직장인을 위한 도구입니다.",
-          how: "시간 블록(시·분·초)을 입력하고 각 항목에 더하기(+) 또는 빼기(-) 연산자를 선택하면, 실시간으로 총 합계를 계산해 여러 형식으로 보여줍니다. 항목을 자유롭게 추가하거나 삭제할 수 있습니다.",
-          why: "머릿속에서 시간을 계산하다 실수하는 일 없이, 여러 근무 블록의 합계를 정확하게 구할 수 있고 청구 시간이나 타임시트 작성 시간을 줄여줍니다.",
+          what: "시간 더하기 빼기 계산기는 시·분·초로 적은 시간을 여러 줄 더하고 빼서 합계를 시:분:초, 소수점 시간, 총 분, 총 초로 보여 주는 도구입니다.",
+          who: "타임시트를 작성하는 프리랜서, 청구 시간을 집계하는 PM, 휴게시간을 뺀 근무시간을 확인하려는 직장인을 위한 도구입니다.",
+          how: "줄마다 시·분·초를 넣고 더하기(+) 또는 빼기(−)를 고르면 합계를 바로 계산해 여러 형식으로 보여 줍니다. 줄은 필요한 만큼 늘리거나 지울 수 있습니다.",
+          why: "60분 자리올림을 손으로 계산하다 틀리는 일을 막고, 타임시트나 인보이스에 필요한 형식의 숫자를 바로 복사할 수 있기 때문입니다.",
         },
         guide: [
           {
             heading: "시:분:초는 60진법이라 암산이 자주 틀립니다",
             body: [
-              "시간은 10진법이 아니라 60진법입니다. 1시간 45분에 40분을 더하면 1시간 85분이 아니라 2시간 25분이어야 하는데, 여러 블록을 손으로 더하다 보면 이런 자리올림을 놓치기 쉽습니다. 특히 오전·오후 근무를 나눠 기록했거나 휴게시간을 뺀 실근무시간을 따로 계산해야 할 때, 블록이 3~4개만 넘어가도 암산 오류가 잦아집니다.",
-              "이 계산기는 각 시간 블록에 +/- 부호만 정해주면 60진법 자리올림을 자동으로 처리해 정확한 합계를 냅니다.",
+              "시간은 60진법입니다. 1시간 45분에 40분을 더하면 2시간 25분인데, 여러 블록을 손으로 더하다 보면 1시간 85분처럼 자리올림을 놓치기 쉽습니다. 오전·오후 근무를 나눠 기록했거나 휴게시간을 빼야 할 때는 블록이 3~4개만 돼도 암산이 자주 틀립니다.",
+              "이 계산기는 줄마다 +·− 부호만 정하면 60분·60초 자리올림을 알아서 처리합니다.",
             ],
           },
           {
             heading: "형식을 바꿔가며 결과를 확인하는 이유",
             body: [
-              "같은 합계를 시:분:초, 소수점 시간, 총 분, 총 초로 동시에 보여주는 이유는 쓰임새가 다르기 때문입니다. 타임시트에는 시:분:초가, 시급 계산이나 인보이스에는 1시간 30분 = 1.5h처럼 소수점 시간이 필요합니다. 회의 시간을 분 단위로 예약 시스템에 입력해야 할 때는 총 분이 바로 쓰기 편합니다.",
-              "매번 단위를 손으로 환산하는 대신, 필요한 형식을 그 자리에서 골라 복사하면 됩니다.",
+              "같은 합계를 시:분:초, 소수점 시간, 총 분, 총 초로 함께 보여 주는 이유는 쓰는 곳이 다르기 때문입니다. 타임시트에는 시:분:초가, 시급 계산이나 인보이스에는 1시간 30분 = 1.50h 같은 소수점 시간이 필요합니다. 회의 시간을 분 단위로 예약 시스템에 넣을 때는 총 분이 편합니다.",
+              "소수점 시간은 소수 둘째 자리까지 반올림해 보여 줍니다. 필요한 형식 옆의 복사 버튼을 누르면 그 값만 복사됩니다.",
             ],
           },
           {
             heading: "빼기 항목으로 초과·부족 근무를 확인하는 법",
             body: [
-              "더하기(+) 항목만 쓰면 단순 합산 계산기지만, 빼기(-) 항목을 섞으면 목표 시간 대비 초과·부족분을 계산하는 용도로도 쓸 수 있습니다. 예를 들어 하루 8시간을 더하기로 넣고 실제 근무를 마친 시각까지의 시간을 빼기로 넣으면, 남은 근무 시간(또는 이미 초과한 시간)이 바로 나옵니다.",
-              "뺄 항목이 더할 항목보다 크면 합계가 음수로 표시되어, 조기 퇴근인지 초과 근무인지도 부호로 바로 구분됩니다.",
+              "빼기(−) 줄을 섞으면 목표 시간과 실제 시간의 차이를 구할 수 있습니다. 하루 목표 8시간을 더하기로, 지금까지 일한 시간을 빼기로 넣으면 남은 시간이 나옵니다.",
+              "뺀 시간이 더 크면 합계 앞에 −가 붙습니다. 결과가 −면 목표보다 더 일한 것이고, +면 아직 남은 시간입니다.",
             ],
           },
         ],
@@ -3753,60 +3770,60 @@ export const TOOLS: Tool[] = [
           {
             title: "오전·오후로 나눠 기록한 근무시간 합산",
             input: "오전 4시간 15분(+) · 오후 3시간 50분(+)",
-            result: "8시간 5분 (8.083h · 485분)",
-            note: "분 단위가 60을 넘는 자리올림(15+50=65분 → 1시간 5분)을 자동으로 처리합니다. 손으로 더하면 놓치기 쉬운 부분입니다.",
+            result: "8:05:00 (8.08h · 485분)",
+            note: "15분 + 50분 = 65분은 1시간 5분으로 자리올림됩니다. 손으로 더하면 놓치기 쉬운 부분입니다.",
           },
           {
             title: "휴게시간을 뺀 실근무시간 계산",
             input: "출근~퇴근 9시간(+) · 점심 휴게 1시간(-)",
-            result: "8시간 (8.0h)",
-            note: "전체 재실 시간에서 휴게시간을 빼는 방식으로, 급여 계산 기준이 되는 실근무시간을 구합니다.",
+            result: "8:00:00 (8.00h)",
+            note: "회사에 있던 전체 시간에서 휴게시간을 빼면 실제로 일한 시간이 나옵니다.",
           },
           {
             title: "목표 근무시간 대비 초과분 확인",
             input: "목표 8시간(+) · 실제 근무 9시간 20분(-)",
-            result: "−1시간 20분",
-            note: "결과가 음수면 목표보다 더 일했다는 뜻입니다. 부호만 보면 초과인지 부족인지 바로 판단할 수 있어 주간 근무시간 정산에 씁니다.",
+            result: "−1:20:00 (−1.33h)",
+            note: "결과가 −면 목표보다 그만큼 더 일했다는 뜻입니다. 부호로 초과인지 부족인지 구분할 수 있습니다.",
           },
         ],
         limitations: [
-          "이 도구는 시간의 '길이'(duration)를 더하고 빼는 계산기입니다. 특정 시각(예: 오후 3시)에 몇 시간을 더해 몇 시가 되는지 구하는 시각 계산과는 다릅니다.",
-          "날짜 경계를 넘는 계산(예: 자정을 넘겨 다음 날까지 근무)은 시·분·초 값만으로 처리하므로, 날짜가 바뀌는 지점을 직접 반영해 입력해야 합니다.",
-          "표준 근무 정책(연장·야간·휴일 근로수당 배율 등)은 계산하지 않습니다. 이 도구는 시간의 합계만 구하며, 급여 산정이 필요하면 연봉 실수령액 계산기를 함께 사용하세요.",
-          "입력한 항목은 새로고침하거나 탭을 닫으면 저장되지 않습니다. 여러 날짜의 근무시간을 누적 기록하려면 결과를 별도로 옮겨 적어야 합니다.",
+          "시간의 길이를 더하고 빼는 계산기입니다. 오후 3시에서 5시간 뒤가 몇 시인지 같은 시각 계산이나, 출근·퇴근 시각을 넣어 근무시간을 구하는 기능은 없습니다. 출퇴근 사이의 시간을 직접 구해 한 줄로 넣으세요.",
+          "자정을 넘기는 근무도 시·분·초 길이로만 다룹니다. 밤 10시부터 다음 날 새벽 2시까지라면 4시간으로 넣으세요.",
+          "연장·야간·휴일 근로수당 배율은 계산하지 않습니다. 이 도구는 시간의 합계만 구합니다.",
+          "입력한 항목은 새로고침하거나 탭을 닫으면 사라집니다. 여러 날의 시간을 쌓아 기록하려면 결과를 따로 옮겨 적어야 합니다.",
         ],
       },
       en: {
-        card: "Add and subtract time blocks to total up work hours. Built for timesheets and billing.",
+        card: "Add and subtract hours and minutes across rows, then copy the total as decimal hours or minutes.",
         description:
-          "Add or subtract multiple time blocks to calculate total work hours. Perfect for timesheets, billing hours, overtime and break calculations. Results shown in H:M:S, decimal hours, minutes and seconds all at once. Everything runs in your browser.",
-        howItWorks: ["Enter time blocks with + or −", "Add or remove rows freely", "Copy the total in any format"],
+          "Add and subtract hours, minutes and seconds across rows. Total shifts, take out breaks, and copy the result as H:M:S, decimal hours, minutes or seconds.",
+        howItWorks: ["Time blocks: enter hours, minutes and seconds per row and pick + or −", "Add row: add or remove rows", "Total: read the result as H:M:S", "Other formats: copy decimal hours, total minutes or total seconds"],
         aeo: {
-          what: "Time Calculator is a tool that adds or subtracts multiple time values (hours, minutes, seconds) and displays the total as H:M:S, decimal hours, total minutes and total seconds.",
-          who: "It is for freelancers filling out timesheets, PMs tallying billable hours, and office workers calculating shifts, breaks or overtime.",
-          how: "Enter each time block in hours, minutes and seconds, choose + or − for each row, and the running total updates instantly in multiple formats. Add or remove rows as needed.",
-          why: "It eliminates mental arithmetic errors when summing multiple time blocks, making timesheet entry and billing calculations faster and more accurate.",
+          what: "A Time Calculator adds and subtracts hours, minutes and seconds across several rows and shows the total as H:M:S, decimal hours, total minutes and total seconds.",
+          who: "It is for freelancers filling out timesheets, PMs tallying billable hours, and anyone checking work time after taking out breaks.",
+          how: "Enter hours, minutes and seconds on each row and choose + or −. The total updates as you type and appears in several formats. Add or remove rows as needed.",
+          why: "It avoids the carry mistakes that come from adding minutes by hand, and gives you the number in the format your timesheet or invoice expects.",
         },
         guide: [
           {
             heading: "H:M:S is base 60, and mental math slips on it",
             body: [
-              "Time isn't base 10; it's base 60. Adding 40 minutes to 1 hour 45 minutes should give 2 hours 25 minutes, not 1 hour 85 minutes, but that carry is easy to miss once you're adding several blocks by hand. Once you're past three or four rows, splitting morning and afternoon shifts or subtracting a break from total time on-site, mental math errors creep in fast.",
-              "This calculator only needs a + or − sign per block; it handles the base-60 carrying automatically and lands on an exact total.",
+              "Time is base 60. Adding 40 minutes to 1 hour 45 minutes gives 2 hours 25 minutes, but when you add several blocks by hand it is easy to end up with 1 hour 85 minutes. With morning and afternoon shifts logged separately or a break to take out, three or four rows are enough for mental math to slip.",
+              "Set a + or − sign on each row and the calculator carries minutes and seconds over 60 for you.",
             ],
           },
           {
             heading: "Why the same total is shown in several formats",
             body: [
-              "The same total appears as H:M:S, decimal hours, total minutes, and total seconds because each suits a different use. A timesheet wants H:M:S; an hourly rate calculation or invoice wants decimal hours, where 1 hour 30 minutes becomes 1.5h. Entering a meeting length into a booking system in minutes is easiest with the total-minutes figure.",
-              "Instead of converting units by hand each time, pick whichever format you need and copy it straight from the result.",
+              "The same total appears as H:M:S, decimal hours, total minutes and total seconds because each is used somewhere different. A timesheet wants H:M:S; an hourly rate or invoice wants decimal hours, where 1 hour 30 minutes is 1.50h. Total minutes is easiest when a booking system asks for a meeting length in minutes.",
+              "Decimal hours are rounded to two places. The copy button next to each format copies just that value.",
             ],
           },
           {
             heading: "Using subtraction to check overtime or a shortfall",
             body: [
-              "With only + rows, this is a plain adder, but mixing in − rows turns it into a way to check actual time against a target. Add your target (say, 8 hours) as a + row and subtract the time you actually worked, and what's left (or how much you went over) comes out directly.",
-              "When the subtracted rows outweigh the added ones, the total goes negative, so the sign alone tells you whether you left early or worked overtime.",
+              "Mixing in − rows gives you the gap between a target and actual time. Enter a daily target of 8 hours as + and the time worked so far as −, and the total is what is left.",
+              "If the subtracted time is larger, the total gets a − sign. A negative total means you worked that much more than the target; a positive one is time still to go.",
             ],
           },
         ],
@@ -3814,27 +3831,27 @@ export const TOOLS: Tool[] = [
           {
             title: "Totaling a shift logged as morning and afternoon blocks",
             input: "Morning 4h 15m (+), afternoon 3h 50m (+)",
-            result: "8h 5m (8.083h, 485 minutes)",
-            note: "The carry when minutes pass 60 (15 + 50 = 65 minutes, i.e. 1h 5m) is handled automatically: exactly the kind of thing that's easy to miss adding by hand.",
+            result: "8:05:00 (8.08h, 485m)",
+            note: "15 + 50 = 65 minutes carries over to 1h 5m, the step that is easy to miss when adding by hand.",
           },
           {
             title: "Calculating actual worked time minus a break",
             input: "Clock-in to clock-out 9h (+), lunch break 1h (−)",
-            result: "8h (8.0h)",
-            note: "Subtracting the break from total time on-site gives the actual worked time that pay is usually based on.",
+            result: "8:00:00 (8.00h)",
+            note: "Taking the break out of the total time on site gives the time actually worked.",
           },
           {
             title: "Checking overtime against a target shift length",
             input: "Target 8h (+), actual worked 9h 20m (−)",
-            result: "−1h 20m",
-            note: "A negative result means more was worked than the target. The sign alone tells you overtime from a shortfall, handy for a weekly hours reconciliation.",
+            result: "−1:20:00 (−1.33h)",
+            note: "A negative result means 1h 20m more than the target was worked. The sign tells overtime from a shortfall.",
           },
         ],
         limitations: [
-          "This tool adds and subtracts durations (lengths of time). It is not a clock-time calculator that answers \"what time is it 5 hours after 3 PM\".",
-          "Calculations that cross a date boundary (a shift that runs past midnight into the next day) are handled purely as hour/minute/second values, so you need to account for the date change yourself in what you enter.",
-          "It does not apply labor policy multipliers (overtime, night-shift, or holiday pay rates). This tool only totals durations; pair it with the Salary Calculator if you need an actual pay figure.",
-          "Entries are not saved across a page reload or a closed tab. To track hours across multiple days, copy each result out somewhere else.",
+          "It adds and subtracts lengths of time. It does not answer clock questions such as \"what time is 5 hours after 3 PM\", and it has no clock-in and clock-out fields. Work out the time between them and enter it as one row.",
+          "A shift past midnight is handled as a length only. From 10 PM to 2 AM the next day, enter 4 hours.",
+          "It does not apply overtime, night or holiday pay multipliers. It only totals time.",
+          "Entries disappear when you reload or close the tab. To keep hours across several days, copy each result somewhere else.",
         ],
       },
     },
@@ -3843,12 +3860,12 @@ export const TOOLS: Tool[] = [
         {
           question: "소수점 시간 형식은 어디에 쓰나요?",
           answer:
-            "청구 시간(billable hours) 계산에 주로 쓰입니다. 예를 들어 1시간 30분은 1.5h로 표시됩니다. 프리랜서 인보이스나 시급 계산 시 편리하게 활용하세요.",
+            "시급 계산이나 인보이스의 청구 시간에 씁니다. 1시간 30분은 1.50h, 8시간 5분은 8.08h로 표시되며 소수 둘째 자리까지 반올림합니다.",
         },
         {
-          question: "시간이 음수(마이너스)가 될 수 있나요?",
+          question: "결과가 마이너스가 될 수 있나요?",
           answer:
-            "네. 빼기(-) 항목이 더하기(+) 항목보다 크면 결과가 음수로 표시됩니다. 예를 들어 초과 근무한 시간보다 조기 퇴근 시간이 많으면 마이너스로 나타납니다.",
+            "네. 빼기(−) 줄의 합이 더하기(+) 줄의 합보다 크면 결과 앞에 −가 붙습니다. 목표 8시간에서 실제 근무 9시간 20분을 빼면 −1:20:00으로, 목표보다 1시간 20분 더 일했다는 뜻입니다.",
         },
         {
           question: "초(seconds)도 입력할 수 있나요?",
@@ -3856,21 +3873,21 @@ export const TOOLS: Tool[] = [
             "네. 각 시간 블록에 시·분·초를 모두 입력할 수 있습니다. 초 단위가 필요 없는 경우 0으로 두면 됩니다.",
         },
         {
-          question: "입력한 데이터가 서버로 전송되나요?",
+          question: "입력한 시간이 어딘가에 저장되나요?",
           answer:
-            "아니요. 모든 계산은 브라우저 안에서 처리되며 입력한 데이터는 서버로 전송되거나 저장되지 않습니다. 탭을 닫으면 입력값도 사라집니다.",
+            "아니요. 계산은 이 기기의 브라우저 안에서 끝나고, 입력한 시간은 어디로도 보내지 않고 저장하지도 않습니다. 탭을 닫으면 입력값도 사라집니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 입력한 값은 담기지 않습니다.",
         },
       ],
       en: [
         {
           question: "What is the decimal hours format used for?",
           answer:
-            "Decimal hours are mainly used for billing calculations. For example, 1 hour 30 minutes is shown as 1.5h: handy for freelance invoices and hourly rate calculations.",
+            "For hourly rates and billable hours on invoices. 1 hour 30 minutes shows as 1.50h and 8 hours 5 minutes as 8.08h, rounded to two decimal places.",
         },
         {
           question: "Can the total go negative?",
           answer:
-            "Yes. If the subtracted time exceeds the added time the result goes negative. This is useful when calculating whether you left early versus overtime.",
+            "Yes. If the − rows add up to more than the + rows, the total gets a − sign. Subtracting 9h 20m worked from an 8-hour target gives −1:20:00, meaning 1h 20m more than the target.",
         },
         {
           question: "Can I include seconds in a time block?",
@@ -3878,20 +3895,20 @@ export const TOOLS: Tool[] = [
             "Yes. Each row accepts hours, minutes and seconds. If you don't need seconds, just leave them at 0.",
         },
         {
-          question: "Is anything I enter sent to a server?",
+          question: "Is the time I enter saved anywhere?",
           answer:
-            "No. Every calculation runs in your browser and the data you enter is never uploaded or stored. Close the tab and your inputs are gone.",
+            "No. Calculation happens in your browser on this device, and the times you enter are not sent or saved. Close the tab and they are gone. The site uses visit statistics (Google Analytics), but your input is not included.",
         },
       ],
     },
     og: {
       ko: {
         title: "시간 더하기 빼기 계산기",
-        subtitle: "시간 블록을 더하고 빼서 총 근무시간을 계산",
+        subtitle: "시·분·초를 더하고 빼서 합계와 소수점 시간 구하기",
       },
       en: {
         title: "Time Calculator",
-        subtitle: "Add and subtract time blocks to get the total",
+        subtitle: "Add and subtract hours and minutes, get decimal hours",
       },
     },
   },
@@ -3901,8 +3918,8 @@ export const TOOLS: Tool[] = [
     category: "date-time",
     actions: ["convert"],
     searchTerms: {
-      ko: ["시간을 일로 바꾸기", "몇 주인지 계산", "근무일 환산"],
-      en: ["hours to days", "convert weeks to hours", "workdays from hours"],
+      ko: ["분 시간 변환", "시간 분 변환", "시간 일 환산", "시간 단위 변환기", "시간을 일로 바꾸기", "몇 주인지 계산", "근무일 환산"],
+      en: ["hours to days", "hours to days calculator", "minutes to hours", "convert weeks to hours", "workdays from hours"],
     },
     ico: "h↔d",
     ready: true,
@@ -3911,42 +3928,42 @@ export const TOOLS: Tool[] = [
     relatedTools: ["time-calculator", "flex-work-calculator", "lunar-solar-converter"],
     seo: {
       ko: {
-        title: "시간 단위 변환기 | 분·시간·일·주 환산 계산",
+        title: "분 시간 변환·시간 일 환산 | 8시간 근무일 기준까지",
         description:
-          "시간·분·초·일·주·월·년 단위를 서로 변환합니다. 캘린더 기준(24시간/일)과 근무 기준(8시간/일, 5일/주)을 선택해 프로젝트 기간 산출, 근무시간 단위 환산에 사용하세요. 모든 변환은 브라우저 안에서 이루어집니다.",
-        keywords: ["시간 단위 변환", "시간 일 주 변환기", "시간 변환기", "hours to days", "분 시간 변환", "시간 분 변환", "시간 일 환산", "근무일 환산"],
+          "분·시간·일·주·개월·년을 서로 환산합니다. 캘린더 기준(하루 24시간)과 근무 기준(하루 8시간·주 5일)을 바꿔 가며 200시간이 몇 근무일인지, 2주가 몇 시간인지 바로 확인할 수 있습니다.",
+        keywords: ["분 시간 변환", "시간 분 변환", "시간 일 환산", "시간 단위 변환", "시간 단위 변환기", "시간 일 주 변환기", "근무일 환산", "hours to days"],
       },
       en: {
-        title: "Time Converter | Hours to Days, Weeks and Work Days",
+        title: "Hours to Days Converter | Calendar Days or 8-Hour Workdays",
         description:
-          "Convert between seconds, minutes, hours, days, weeks, months and years instantly. Choose calendar basis (24h/day) or work basis (8h/day, 5d/week) to calculate project durations and work hour conversions. Everything runs in your browser.",
+          "Convert minutes, hours, days, weeks, months and years. Switch between calendar days (24 h) and 8-hour workdays to see how many workdays 200 hours is.",
         keywords: ["time converter", "hours to days converter", "hours to weeks", "time unit converter", "hours days weeks months calculator", "hours to work days", "convert hours to days 8 hour workday"],
       },
     },
     content: {
       ko: {
-        card: "시간·일·주·월·년 단위 즉시 변환. 근무 기준(8h/일)과 캘린더 기준 선택 가능.",
+        card: "분·시간·일·주·개월·년을 서로 환산하고, 하루 8시간 근무 기준으로도 계산합니다.",
         description:
-          "시간·분·초·일·주·월·년 단위를 서로 변환합니다. 캘린더 기준(24시간/일)과 근무 기준(8시간/일, 5일/주)을 선택해 프로젝트 기간 산출, 근무시간 단위 환산에 사용하세요. 모든 변환은 브라우저 안에서 이루어집니다.",
-        howItWorks: ["숫자와 단위 입력", "캘린더/근무 기준 선택", "전체 단위 변환 결과 확인"],
+          "분·시간·일·주·개월·년을 서로 환산합니다. 캘린더 기준(하루 24시간)과 근무 기준(하루 8시간·주 5일)을 바꿔 가며 200시간이 몇 근무일인지, 2주가 몇 시간인지 바로 확인할 수 있습니다.",
+        howItWorks: ["시간 입력: 숫자를 넣고 단위 고르기", "계산 기준: 캘린더 기준 또는 근무 기준 고르기", "변환 결과: 필요한 단위의 값 복사"],
         aeo: {
-          what: "시간 단위 변환기는 초·분·시간·일·주·월·년 단위를 서로 변환하고, 캘린더 기준(24시간/일)과 근무 기준(8시간/일, 5일/주)을 선택해 결과를 동시에 보여주는 도구입니다.",
-          who: "프로젝트 기간을 시간 단위로 환산해야 하는 PM, 근무시간을 일·주 단위로 파악해야 하는 직장인을 위한 도구입니다.",
-          how: "숫자와 단위를 입력하면 모든 단위(초·분·시간·일·주·월·년)로 변환된 결과를 한 화면에 보여줍니다. 캘린더 기준과 근무 기준 중 계산 방식을 선택할 수 있습니다.",
-          why: "프로젝트 견적에서 '200시간이 몇 주인지', 온보딩에서 '2주가 몇 시간인지' 같은 계산을 매번 직접 하지 않고 즉시 확인할 수 있습니다.",
+          what: "시간 단위 변환기는 분·시간·일·주·개월·년을 서로 환산하고, 하루를 24시간(캘린더 기준)이나 8시간(근무 기준)으로 계산해 모든 단위를 한 번에 보여 주는 도구입니다.",
+          who: "프로젝트 견적을 근무일·주 단위로 바꿔야 하는 PM, 교육·온보딩 일정을 시간으로 따져야 하는 직장인을 위한 도구입니다.",
+          how: "숫자와 단위를 넣으면 초·분·시간·일·주·개월·년으로 바꾼 값을 한 화면에 보여 줍니다. 계산 기준을 바꾸면 모든 단위가 그 기준으로 다시 계산됩니다.",
+          why: "200시간이 몇 주인지, 2주가 몇 시간인지 같은 계산을 매번 손으로 하지 않아도 되기 때문입니다.",
         },
         guide: [
           {
             heading: "캘린더 기준과 근무 기준, 같은 '일'이 다른 시간이 되는 이유",
             body: [
-              "\"3일\"이라는 말은 맥락에 따라 완전히 다른 시간을 뜻합니다. 캘린더 기준으로는 1일 = 24시간이라 3일은 72시간이지만, 업무 공수로 말하는 3일(맨데이)은 보통 1일 = 8시간 근무를 뜻해 24시간에 불과합니다. 이 차이를 모르고 프로젝트 견적에 캘린더 기준 일수를 그대로 쓰면 공수를 3배 과대 산정하게 됩니다.",
-              "이 변환기는 두 기준을 나란히 계산해, 지금 다루는 숫자가 '흘러가는 시간'인지 '업무 공수'인지에 맞는 쪽을 바로 골라 쓸 수 있게 합니다.",
+              "\"3일\"은 맥락에 따라 다른 시간입니다. 캘린더 기준으로는 1일 = 24시간이라 3일은 72시간이지만, 업무 공수로 말하는 3일(맨데이)은 보통 하루 8시간 근무라 24시간입니다. 공수 3일을 캘린더 기준으로 시간으로 바꾸면 3배로 부풀려집니다.",
+              "계산 기준을 바꾸면 모든 단위가 그 기준으로 다시 계산됩니다. 흘러간 시간이면 캘린더 기준, 업무 공수면 근무 기준을 고르세요.",
             ],
           },
           {
             heading: "월(month) 변환이 근사값인 이유",
             body: [
-              "1개월은 28일부터 31일까지 달마다 길이가 다르기 때문에, 다른 단위처럼 고정된 환산 비율이 없습니다. 이 도구는 캘린더 기준에서 1개월 = 30.44일(365.25일 ÷ 12), 근무 기준에서 1개월 = 21.75 근무일(연 261 근무일 ÷ 12)이라는 평균값을 씁니다. 특정 달(예: 2월 28일)의 정확한 일수가 아니라 연간 평균에 기반한 근사치입니다.",
+              "1개월은 28일부터 31일까지 달마다 길이가 다르기 때문에, 다른 단위처럼 고정된 환산 비율이 없습니다. 이 도구는 캘린더 기준에서 1개월 = 30.44일(365.25일 ÷ 12), 근무 기준에서 1개월 = 21.75 근무일(연 261 근무일 ÷ 12)이라는 평균값을 씁니다. 연간 평균으로 잡은 근사치라 2월(28일)이나 31일까지 있는 달의 실제 일수와는 차이가 납니다.",
               "분기·반기 단위로 대략적인 기간을 추산할 때는 충분히 쓸 만하지만, 특정 월의 정확한 날짜 수가 필요하면 캘린더를 직접 확인해야 합니다.",
             ],
           },
@@ -3956,51 +3973,51 @@ export const TOOLS: Tool[] = [
             title: "프로젝트 견적의 시간을 근무일로 환산",
             input: "200시간 (근무 기준)",
             result: "25근무일 (5주)",
-            note: "8시간/일, 5일/주 기준으로 나눈 값입니다. 캘린더 기준으로 잘못 계산하면 200시간이 8.3일(24시간/일)로 나와 공수를 크게 과소평가하게 됩니다.",
+            note: "하루 8시간, 주 5일로 나눈 값입니다. 캘린더 기준이면 200시간은 약 8.33일로, 실제 근무일 수보다 훨씬 작게 나옵니다.",
           },
           {
             title: "온보딩 기간을 시간 단위로 확인",
             input: "2주 (근무 기준)",
             result: "80시간 (10근무일)",
-            note: "신규 입사자 온보딩 프로그램이나 교육 일정을 시간 단위 커리큘럼으로 짤 때, 몇 주가 총 몇 시간인지 바로 확인할 수 있습니다.",
+            note: "온보딩이나 교육 일정을 시간 단위 커리큘럼으로 짤 때 몇 주가 총 몇 시간인지 확인합니다.",
           },
           {
             title: "분기 프로젝트 기간을 개월로 추산",
             input: "90일 (캘린더 기준)",
-            result: "약 2.96개월",
-            note: "정확히 3개월이 아닌 이유는 1개월을 30.44일 평균으로 계산하기 때문입니다. 분기 단위 로드맵을 대략적인 개월 수로 표현할 때 씁니다.",
+            result: "약 2.96개월 (화면 표시 2.9569)",
+            note: "1개월을 평균 30.44일로 계산하므로 90일은 3개월보다 조금 짧게 나옵니다. 분기 로드맵을 대략적인 개월 수로 말할 때 씁니다.",
           },
         ],
         limitations: [
           "월(month) 단위는 실제 달력의 날짜 수가 아니라 연간 평균(캘린더 30.44일, 근무 21.75일)에 기반한 근사값입니다. 2월처럼 짧은 달이나 31일까지 있는 달의 실제 일수와는 차이가 납니다.",
           "근무 기준은 1일 8시간·1주 5일·연 261 근무일이라는 일반적인 값을 고정으로 씁니다. 실제 회사의 소정근로시간이나 주 4일제처럼 다른 근무 형태는 반영하지 않습니다.",
-          "공휴일·연차·재량근무처럼 개별 일정에 따라 달라지는 변수는 계산하지 않습니다. 실제 근무일을 정확히 따지려면 유연근무 잔여시간 계산기를 함께 사용하세요.",
+          "공휴일·연차처럼 일정에 따라 달라지는 날은 빼지 않습니다. 특정 달의 실제 영업일로 따지려면 유연근무 잔여시간 계산기를 쓰세요.",
           "단순 단위 환산기입니다. 특정 날짜에서 특정 날짜까지의 실제 캘린더 일수를 세는 기능은 제공하지 않습니다.",
         ],
       },
       en: {
-        card: "Convert hours, days, weeks and months instantly. Switch between calendar and work basis.",
+        card: "Convert minutes, hours, days, weeks and months, on a calendar or 8-hour workday basis.",
         description:
-          "Convert between seconds, minutes, hours, days, weeks, months and years instantly. Choose calendar basis (24h/day) or work basis (8h/day, 5d/week) to calculate project durations and work hour conversions. Everything runs in your browser.",
-        howItWorks: ["Enter a number and pick a unit", "Choose calendar or work basis", "See all unit conversions at once"],
+          "Convert minutes, hours, days, weeks, months and years. Switch between calendar days (24 h) and 8-hour workdays to see how many workdays 200 hours is.",
+        howItWorks: ["Enter time: type a number and pick a unit", "Calculation basis: choose calendar or work", "Conversions: copy the unit you need"],
         aeo: {
-          what: "Time Converter is a tool that converts between seconds, minutes, hours, days, weeks, months and years, with the option to switch between calendar basis (24h/day) and work basis (8h/day, 5d/week).",
-          who: "It is for PMs translating project estimates into hours or weeks, and for office workers who need to convert between time units quickly.",
-          how: "Enter a number and select a unit; the result appears in every other unit simultaneously. Toggle between calendar basis and work basis to match your context.",
-          why: "It saves the mental calculation of questions like 'how many weeks is 200 hours?' or 'how many hours is 2 weeks?' that come up repeatedly in project planning and scheduling.",
+          what: "A Time Converter converts between minutes, hours, days, weeks, months and years, counting a day as 24 hours (calendar) or 8 hours (work), and shows every unit at once.",
+          who: "It is for PMs turning project estimates into workdays or weeks, and for anyone working out how many hours a training or onboarding schedule takes.",
+          how: "Enter a number and pick a unit, and the value appears in seconds, minutes, hours, days, weeks, months and years. Switching the basis recalculates every unit.",
+          why: "It answers questions like how many weeks 200 hours is, or how many hours 2 weeks is, without working them out by hand each time.",
         },
         guide: [
           {
             heading: "Why the same 'day' means different amounts of time",
             body: [
-              "\"Three days\" means very different things depending on context. On a calendar basis, 1 day = 24 hours, so three days is 72 hours; but three person-days of work usually means 8-hour workdays, just 24 hours total. Applying calendar-basis day counts to a project estimate without noticing this triples the effort you think you have.",
-              "This converter computes both bases side by side, so you can pick whichever matches whether you're dealing with elapsed time or work effort.",
+              "\"Three days\" depends on context. On a calendar basis a day is 24 hours, so three days is 72 hours; three person-days of work usually means 8-hour workdays, 24 hours in total. Converting three person-days to hours on a calendar basis triples the number.",
+              "Switching the basis recalculates every unit. Use calendar for elapsed time and work for effort.",
             ],
           },
           {
             heading: "Why month conversions are approximate",
             body: [
-              "A month runs anywhere from 28 to 31 days, so unlike the other units, there's no fixed ratio to convert with. This tool uses annual averages: 1 month = 30.44 days on a calendar basis (365.25 / 12), and 1 month = 21.75 working days on a work basis (261 working days / 12). That's an approximation based on the yearly average, not the exact day count of any specific month (like February's 28).",
+              "A month runs anywhere from 28 to 31 days, so unlike the other units, there's no fixed ratio to convert with. This tool uses annual averages: 1 month = 30.44 days on a calendar basis (365.25 / 12), and 1 month = 21.75 working days on a work basis (261 working days / 12). Because it is a yearly average, it differs from the real length of February (28 days) or a 31-day month.",
               "It's accurate enough for rough quarter- or half-year estimates, but check an actual calendar if you need the precise day count of a particular month.",
             ],
           },
@@ -4010,7 +4027,7 @@ export const TOOLS: Tool[] = [
             title: "Converting a project estimate's hours to working days",
             input: "200 hours (work basis)",
             result: "25 working days (5 weeks)",
-            note: "Divided at 8 hours/day and 5 days/week. Using calendar basis by mistake would give 8.3 days (24 hours/day), badly underestimating the effort.",
+            note: "Divided at 8 hours a day and 5 days a week. On a calendar basis, 200 hours is about 8.33 days, far fewer than the workdays it takes.",
           },
           {
             title: "Checking an onboarding period in hours",
@@ -4021,14 +4038,14 @@ export const TOOLS: Tool[] = [
           {
             title: "Estimating a quarterly project length in months",
             input: "90 days (calendar basis)",
-            result: "About 2.96 months",
-            note: "It isn't exactly 3 months because a month is computed as the 30.44-day average. Handy for expressing a quarterly roadmap as an approximate month count.",
+            result: "About 2.96 months (shown as 2.9569)",
+            note: "A month is counted as the 30.44-day average, so 90 days comes out slightly under 3 months. Useful for describing a quarterly roadmap in rough months.",
           },
         ],
         limitations: [
           "The month unit is an approximation based on the annual average (30.44 calendar days, 21.75 working days), not the actual number of days in a real calendar month. It differs from a short month like February or a 31-day month.",
           "Work basis uses fixed, generic figures: 8 hours a day, 5 days a week, 261 working days a year. It does not reflect a specific company's contracted hours or a 4-day workweek.",
-          "It does not account for schedule-specific variables like public holidays, vacation days, or discretionary work arrangements. For an exact working-day count, pair it with the Flex Work Calculator.",
+          "Public holidays and leave are not taken out. For the actual business days in a given month, use the Flex Work Calculator.",
           "This is a plain unit converter. It does not count the actual calendar days between two specific dates.",
         ],
       },
@@ -4038,7 +4055,7 @@ export const TOOLS: Tool[] = [
         {
           question: "캘린더 기준과 근무 기준의 차이는 무엇인가요?",
           answer:
-            "캘린더 기준은 1일 = 24시간, 1주 = 7일로 계산합니다. 근무 기준은 1일 = 8시간, 1주 = 5일(40시간)로 계산합니다. 프로젝트 공수 산정에는 근무 기준을, 시차 계산이나 일반 시간 변환에는 캘린더 기준을 사용하세요.",
+            "캘린더 기준은 1일 = 24시간, 1주 = 7일로 계산합니다. 근무 기준은 1일 = 8시간, 1주 = 5일(40시간)로 계산합니다. 프로젝트 공수에는 근무 기준을, 흘러간 시간이나 일반 시간 변환에는 캘린더 기준을 쓰세요.",
         },
         {
           question: "월(month) 변환은 어떻게 계산되나요?",
@@ -4051,16 +4068,21 @@ export const TOOLS: Tool[] = [
             "초(seconds), 분(minutes), 시간(hours), 일(days), 주(weeks), 월(months), 년(years) 7개 단위를 지원합니다. 입력 단위로 어느 단위든 선택할 수 있습니다.",
         },
         {
-          question: "입력한 숫자가 서버로 전송되나요?",
+          question: "하루 소정근로시간이 8시간이 아니면 어떻게 하나요?",
           answer:
-            "아니요. 모든 변환은 브라우저 안에서 처리되며 입력한 숫자는 서버로 전송되거나 저장되지 않습니다.",
+            "근무 기준은 하루 8시간·주 5일로 고정돼 있습니다. 하루 7시간 회사라면 시간 단위 결과를 7로 나누어 근무일을 구하세요. 예를 들어 140시간은 하루 7시간 기준 20근무일입니다.",
+        },
+        {
+          question: "입력한 값이 어딘가에 저장되나요?",
+          answer:
+            "아니요. 변환은 이 기기의 브라우저 안에서 끝나고, 입력한 값은 어디로도 보내지 않고 저장하지도 않습니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 입력한 값은 담기지 않습니다.",
         },
       ],
       en: [
         {
           question: "What is the difference between calendar and work basis?",
           answer:
-            "Calendar basis uses 1 day = 24 hours and 1 week = 7 days. Work basis uses 1 day = 8 hours and 1 week = 5 days (40 hours). Use work basis for project effort estimation and calendar basis for time zone math or general time conversions.",
+            "Calendar basis uses 1 day = 24 hours and 1 week = 7 days. Work basis uses 1 day = 8 hours and 1 week = 5 days (40 hours). Use work basis for project effort and calendar basis for elapsed time or general conversions.",
         },
         {
           question: "How is a month calculated?",
@@ -4073,20 +4095,25 @@ export const TOOLS: Tool[] = [
             "Seconds, minutes, hours, days, weeks, months and years: 7 units in total. You can pick any of them as the input unit.",
         },
         {
-          question: "Is anything I enter sent to a server?",
+          question: "What if my workday is not 8 hours?",
           answer:
-            "No. All conversions run in your browser and the numbers you enter are never uploaded or stored.",
+            "Work basis is fixed at 8 hours a day and 5 days a week. For a 7-hour workday, divide the hours result by 7. For example, 140 hours is 20 workdays at 7 hours a day.",
+        },
+        {
+          question: "Is anything I enter saved anywhere?",
+          answer:
+            "No. Conversion happens in your browser on this device, and the values you enter are not sent or saved. The site uses visit statistics (Google Analytics), but your input is not included.",
         },
       ],
     },
     og: {
       ko: {
         title: "시간 단위 변환기",
-        subtitle: "시간·일·주·월·년 단위 즉시 변환, 근무 기준 지원",
+        subtitle: "분·시간·일·주 환산, 하루 8시간 근무 기준까지",
       },
       en: {
         title: "Time Converter",
-        subtitle: "Convert hours, days, weeks and months: with work basis",
+        subtitle: "Hours to days and weeks, on calendar or 8-hour workdays",
       },
     },
   },
@@ -4374,8 +4401,8 @@ export const TOOLS: Tool[] = [
     category: "work-leave",
     actions: ["calculate"],
     searchTerms: {
-      ko: ["이번 달 남은 근무시간", "하루 몇 시간 일해야", "월 소정근로시간"],
-      en: ["remaining work hours this month", "hours per day needed"],
+      ko: ["유연근무 계산기", "선택근무제 계산기", "남은 근무시간 계산기", "이번 달 남은 근무시간", "하루 몇 시간 일해야", "월 소정근로시간"],
+      en: ["flexible working hours calculator", "flex work calculator", "hours left this month", "remaining work hours this month", "hours per day needed"],
     },
     ico: "Σh",
     ready: true,
@@ -4384,40 +4411,41 @@ export const TOOLS: Tool[] = [
     relatedTools: ["time-calculator", "annual-leave-calculator", "salary-calculator"],
     seo: {
       ko: {
-        title: "유연근무 계산기 | 남은 근무시간·하루 평균 필요시간",
+        title: "유연근무 계산기 | 남은 근무시간·하루 평균, 공휴일 반영",
         description:
-          "이번 달 목표 근무시간과 남은 근무시간, 남은 영업일, 하루 평균 필요 근무시간을 한 번에 계산합니다. 연차·반차·시간차를 차감하고 공휴일을 자동 반영해, 지금 페이스면 시간이 남는지 부족한지 바로 확인하세요. 모든 계산은 브라우저 안에서만 이루어집니다.",
-        keywords: ["유연근무 계산기", "남은 근무시간 계산기", "근무시간 계산기", "유연근무제", "목표 근무시간", "월 근무시간 계산", "월 근로시간 계산", "선택근무제 계산기", "근무시간 채우기 계산"],
+          "유연근무제에서 이번 달 남은 근무시간과 하루 평균 필요시간을 계산합니다. 주말·공휴일을 뺀 영업일로 월 목표를 잡고 연차·반차·시간차를 빼서, 정시 근무로 채우면 시간이 남는지 모자라는지 보여 줍니다.",
+        keywords: ["유연근무 계산기", "남은 근무시간 계산기", "선택근무제 계산기", "유연근무제", "목표 근무시간", "월 근무시간 계산", "월 근로시간 계산", "근무시간 채우기 계산"],
       },
       en: {
-        title: "Flexible Working Hours Calculator | Remaining Hours This Month",
+        title: "Flexible Working Hours Calculator | Hours Left This Month",
         description:
-          "Calculate this month's target hours, remaining hours, remaining business days and the daily average you need under a flexible work schedule. It deducts annual, half-day and hourly leave, factors in public holidays, and shows whether you're ahead or behind. Everything runs in your browser.",
-        keywords: ["flex work calculator", "remaining work hours calculator", "flexible work hours calculator", "monthly target hours", "work hours calculator", "flexible working hours calculator", "hours left this month calculator"],
+          "Work out the hours left this month on a flexible schedule and the daily average you need. Korean public holidays and your leave come off the target first.",
+        keywords: ["flexible working hours calculator", "flex work calculator", "flexible work hours calculator", "remaining work hours calculator", "hours left this month calculator", "monthly target hours"],
       },
     },
     content: {
       ko: {
-        card: "유연근무 목표·남은 근무시간과 하루 평균 필요시간을 계산. 휴가 차감·공휴일 반영.",
+        card: "휴가와 공휴일을 빼고 이번 달 남은 근무시간과 하루 평균 필요시간을 계산합니다.",
         description:
-          "이번 달 목표 근무시간과 남은 근무시간, 남은 영업일, 하루 평균 필요 근무시간을 한 번에 계산합니다. 연차·반차·시간차를 소정근로시간 기준으로 차감하고 주말과 공휴일을 영업일에서 빼, 지금 페이스면 시간이 남는지 부족한지 바로 보여줍니다. 모든 계산은 브라우저 안에서만 이루어집니다.",
+          "유연근무제에서 이번 달 남은 근무시간과 하루 평균 필요시간을 계산합니다. 주말·공휴일을 뺀 영업일로 월 목표를 잡고 연차·반차·시간차를 빼서, 정시 근무로 채우면 시간이 남는지 모자라는지 보여 줍니다.",
         howItWorks: [
-          "연·월·소정근로시간 입력",
-          "사용한 휴가·누적 근무시간 입력",
-          "하루 평균·여유/부족 확인",
+          "근무 조건: 연·월과 1일 소정근로시간 입력",
+          "사용한 휴가: 연차·반차·시간차 입력",
+          "현재 누적 근무시간: 근태 시스템의 이번 달 합계 입력",
+          "하루 평균과 여유·부족 확인",
         ],
         aeo: {
-          what: "유연근무 잔여시간 계산기는 유연근무제에서 이번 달 목표 근무시간 대비 남은 근무시간, 남은 영업일, 그리고 남은 기간 하루 평균 필요 근무시간을 계산해주는 도구입니다.",
-          who: "선택적 근로시간제·시차출퇴근제 등 유연근무제를 쓰는 직장인과, 월 단위로 근무시간을 직접 관리해야 하는 PM·개발자·디자이너를 위한 도구입니다.",
-          how: "연도·월·1일 소정근로시간을 입력하면 주말과 공휴일을 뺀 영업일로 월 목표시간을 구하고, 연차·반차·시간차를 차감해 실제 목표를 계산합니다. 현재 누적 근무시간을 넣으면 남은 목표를 남은 영업일로 나눠 하루 평균 필요시간과 여유·부족을 보여줍니다.",
-          why: "매달 엑셀이나 수기로 반복하던 계산을 30초 만에 끝낼 수 있고, 공휴일과 휴가까지 반영해 '하루에 몇 시간씩 일해야 하는지'를 정확히 알려주기 때문입니다.",
+          what: "유연근무 잔여시간 계산기는 이번 달 목표 근무시간에서 쓴 휴가와 일한 시간을 빼고, 남은 영업일마다 하루 몇 시간씩 일해야 하는지 계산하는 도구입니다. 영업일에서 주말과 대한민국 공휴일을 빼고 목표를 잡습니다.",
+          who: "선택적 근로시간제·시차출퇴근제처럼 한 달 근무시간을 스스로 맞춰야 하는 직장인을 위한 도구입니다.",
+          how: "연도·월·1일 소정근로시간을 넣으면 주말과 공휴일을 뺀 영업일로 월 목표시간을 구하고, 연차·반차·시간차를 빼 실제 목표를 계산합니다. 현재 누적 근무시간을 넣으면 남은 목표를 남은 영업일로 나눠 하루 평균 필요시간과 여유·부족을 보여 줍니다.",
+          why: "매달 엑셀이나 손으로 하던 계산을 공휴일과 휴가까지 넣어 한 화면에서 끝낼 수 있기 때문입니다.",
         },
               guide: [
           {
-            heading: "유연근무에서 진짜 어려운 건 계산이 아니라 페이스 조절",
+            heading: "유연근무는 월 중간에 남은 시간을 확인해야 합니다",
             body: [
-              "선택적 근로시간제나 시차출퇴근제를 쓰면 하루 몇 시간을 일할지는 자유롭지만, 정산 단위(보통 한 달) 안에서 총 근무시간은 맞춰야 합니다. 문제는 이 총량이 매달 다르다는 점입니다. 영업일이 20일인 달과 22일인 달은 목표가 16시간이나 차이 나고, 여기에 공휴일과 연차가 겹치면 감으로 계산하기 어려워집니다.",
-              "그래서 대부분 월말에 가서야 시간이 모자란 걸 발견하고 며칠을 몰아서 일하게 됩니다. 이 계산기는 그 반대를 위한 도구입니다. 월 중간 아무 때나 열어서 \"남은 영업일 동안 하루 평균 몇 시간씩 일하면 되는가\"를 확인하면, 마지막 주에 몰아치는 상황을 미리 피할 수 있습니다.",
+              "선택적 근로시간제나 시차출퇴근제를 쓰면 하루 몇 시간을 일할지는 자유롭지만, 정산 단위(보통 한 달) 안에서 총 근무시간은 맞춰야 합니다. 이 총량은 매달 다릅니다. 영업일이 20일인 달과 22일인 달은 하루 8시간 기준으로 목표가 16시간 차이 나고, 공휴일과 연차가 겹치면 감으로 계산하기 어려워집니다.",
+              "그래서 월말에 가서야 시간이 모자란 걸 알고 며칠을 몰아서 일하게 되기 쉽습니다. 월 중간에 이 계산기로 남은 영업일 동안 하루 평균 몇 시간씩 일하면 되는지 확인해 두면, 마지막 주에 몰아치는 일을 줄일 수 있습니다.",
             ],
           },
           {
@@ -4431,59 +4459,60 @@ export const TOOLS: Tool[] = [
           {
             heading: "결과를 읽는 법",
             body: [
-              "하루 평균 필요시간이 소정근로시간보다 크면 남은 기간에 더 일해야 한다는 뜻이고, 작으면 여유가 있다는 뜻입니다. 이 숫자가 10시간을 넘기 시작하면 한 달 안에 만회하기 어려운 구간이므로, 남은 연차 사용 계획을 조정하거나 관리자와 정산 방식을 상의하는 편이 현실적입니다.",
-              "반대로 여유가 크게 남았다면 초과분이 이월되는지 확인하세요. 회사마다 정산 규정이 달라 초과 근무시간이 다음 달로 넘어가기도 하고, 그달에 소멸하기도 합니다. 이 계산기는 목표 대비 현재 위치만 보여줄 뿐 회사의 정산 규정까지는 알 수 없습니다.",
+              "하루 평균 필요시간이 소정근로시간보다 크면 남은 기간에 더 일해야 하고, 작으면 여유가 있습니다. 하루 10시간을 넘기 시작하면 남은 날로 채우기 빠듯하므로, 남은 연차 계획을 조정하거나 관리자와 정산 방식을 상의해 보세요.",
+              "여유가 크게 남았다면 초과분이 이월되는지 확인하세요. 회사마다 정산 규정이 달라 초과 근무시간이 다음 달로 넘어가기도 하고 그달에 소멸하기도 합니다. 이 계산기는 목표 대비 현재 위치만 보여 주며 회사의 정산 규정은 반영하지 않습니다.",
             ],
           },
         ],
         examples: [
           {
             title: "월 중간에 페이스 점검",
-            input: "1일 소정근로 8시간 · 이번 달 영업일 21일 · 연차 1일 사용 · 현재까지 72시간 근무 · 남은 영업일 11일",
+            input: "2026년 11월 · 1일 소정근로 8시간 · 영업일 21일 · 연차 1일 사용 · 현재까지 72시간 근무 · 남은 영업일 11일",
             result: "목표 160시간(168 − 8), 남은 88시간, 하루 평균 8시간",
-            note: "정확히 소정근로시간과 같으면 지금 페이스를 유지하면 된다는 뜻입니다. 이 숫자가 8을 넘으면 이미 뒤처진 것이고, 밑돌면 여유가 있는 것입니다.",
+            note: "하루 평균이 소정근로시간과 같으면 지금 페이스를 유지하면 됩니다. 8을 넘으면 이미 뒤처진 것이고, 밑돌면 여유가 있는 것입니다.",
           },
           {
             title: "연휴가 낀 달의 목표 확인",
-            input: "추석 연휴가 포함된 달 · 공휴일 제외 옵션 켬",
-            result: "연휴 일수만큼 영업일이 줄어 목표 시간도 함께 감소",
-            note: "공휴일을 빼지 않으면 목표가 실제보다 20시간 넘게 부풀려집니다. 연휴가 있는 달에 \"이상하게 시간이 남는다\"고 느꼈다면 이 옵션을 확인해 보세요.",
+            input: "2026년 9월(추석 연휴) · 1일 소정근로 8시간 · 공휴일 제외 켬",
+            result: "영업일 19일, 월 기본 목표 152시간",
+            note: "공휴일 제외를 끄면 영업일 22일, 176시간으로 목표가 24시간 부풀려집니다. 연휴가 있는 달에 목표가 이상하게 크다면 이 옵션을 확인해 보세요.",
           },
           {
             title: "주 35시간제 회사에서 사용",
-            input: "1일 소정근로시간을 7시간으로 변경 · 반차 1회 사용",
-            result: "월 목표가 7시간 기준으로 재계산되고, 반차는 3.5시간만 차감",
-            note: "소정근로시간 입력 하나만 바꾸면 목표·연차·반차 계산이 모두 그 기준을 따릅니다.",
+            input: "2026년 11월 · 1일 소정근로 7시간 · 반차 1회 사용",
+            result: "월 기본 목표 147시간(21일 × 7), 반차 3.5시간 차감, 목표 143.5시간",
+            note: "소정근로시간 하나만 바꾸면 목표·연차·반차 계산이 모두 그 기준을 따릅니다.",
           },
         ],
         limitations: [
           "공휴일 데이터는 2025~2027년 대한민국 공휴일만 지원합니다. 그 밖의 연도나 다른 국가의 공휴일, 회사 창립기념일 같은 개별 휴무일은 반영되지 않으므로 직접 시간차로 차감해야 합니다.",
-          "연장·야간·휴일근로 가산(각각 통상임금의 50% 가산)은 계산하지 않습니다. 이 도구는 시간 총량만 다루며 임금 정산 도구가 아닙니다.",
-          "정산 단위를 한 달로 가정합니다. 3개월·6개월 단위 탄력근로제를 쓰는 회사라면 월별 결과를 그대로 적용할 수 없습니다.",
+          "연장·야간·휴일근로 가산수당은 계산하지 않습니다. 이 도구는 시간 총량만 다룹니다.",
+          "정산기간을 한 달로 가정합니다. 정산기간이 3개월인 선택근무제나 3개월·6개월 단위 탄력적 근로시간제라면 월별 결과를 그대로 적용할 수 없습니다.",
           "회사의 실제 근태 기록과 대조하지 않습니다. 누적 근무시간은 직접 입력한 값이므로, 근태 시스템 수치와 다르면 결과도 함께 어긋납니다.",
         ],
       },
       en: {
-        card: "Target vs. remaining hours and the daily average you need under flex work. Leave & holidays included.",
+        card: "Hours left this month and the daily average you need, with leave and holidays taken out.",
         description:
-          "Calculate this month's target hours, remaining hours, remaining business days and the daily average you need under a flexible work schedule. It deducts annual, half-day and hourly leave against your standard daily hours and removes weekends and public holidays from the business days, so you instantly see whether you're ahead or behind. Everything runs in your browser.",
+          "Work out the hours left this month on a flexible schedule and the daily average you need. Korean public holidays and your leave come off the target first.",
         howItWorks: [
-          "Enter year, month & daily hours",
-          "Add leave used & hours worked",
-          "See the daily average & balance",
+          "Your schedule: enter the year, month and daily hours",
+          "Leave used: enter full-day, half-day and hourly leave",
+          "Hours worked so far: enter this month's total from your time tracking",
+          "Check the daily average and balance",
         ],
         aeo: {
-          what: "A Flex Work Calculator works out, under a flexible work schedule, how many hours you still need this month, how many business days remain, and the daily average required to hit your target.",
-          who: "It is for office workers on flexible or flextime schedules, and for PMs, developers and designers who track their own monthly hours.",
+          what: "A Flex Work Calculator takes this month's target hours, subtracts the leave you used and the hours you worked, and shows how many hours a day you need on each remaining business day. Weekends and Korean public holidays are removed from the business days first.",
+          who: "It is for employees on flexible or flextime schedules who have to make up a monthly total of hours themselves.",
           how: "Enter the year, month and your standard daily hours; it builds the monthly target from business days (weekends and public holidays removed), then deducts annual, half-day and hourly leave. Add your hours worked so far and it divides the remaining target by the remaining business days to show the daily average and your surplus or deficit.",
-          why: "It replaces the spreadsheet math people redo every month, finishing in about 30 seconds while accounting for holidays and leave so you know exactly how many hours a day to work.",
+          why: "It does the monthly spreadsheet math, holidays and leave included, on one screen.",
         },
               guide: [
           {
-            heading: "The hard part of flex work is pacing, not arithmetic",
+            heading: "On flex time, check the hours left mid-month",
             body: [
-              "Under a flexible or flextime schedule you choose how long to work each day, but the total still has to land within the settlement period, usually a month. The catch is that the total moves every month. A 20-business-day month and a 22-day month differ by 16 hours, and once holidays and leave overlap it stops being something you can hold in your head.",
-              "That is why people usually notice the shortfall at month end and cram several long days to catch up. This calculator exists for the opposite habit: open it mid-month, see how many hours a day you need across the remaining business days, and adjust before the last week turns into a scramble.",
+              "Under a flexible or flextime schedule you choose how long to work each day, but the total still has to land within the settlement period, usually a month. That total changes every month. A 20-business-day month and a 22-day month differ by 16 hours at 8 hours a day, and once holidays and leave overlap it is hard to keep in your head.",
+              "So the shortfall often shows up at month end, followed by several long days to catch up. Check mid-month how many hours a day you need across the remaining business days, and the last week is less likely to turn into a scramble.",
             ],
           },
           {
@@ -4497,35 +4526,35 @@ export const TOOLS: Tool[] = [
           {
             heading: "Reading the result",
             body: [
-              "If the required daily average is higher than your standard daily hours, you are behind; lower means you have slack. Once that number climbs past ten hours it is rarely recoverable inside the month, so the practical move is to adjust remaining leave plans or talk to your manager about the settlement.",
-              "If you have a large surplus instead, check whether it carries over. Company rules differ: some roll excess hours into the next period, others let them expire. This tool shows only your position against the target; it does not know your employer's settlement policy.",
+              "If the required daily average is higher than your standard daily hours, you are behind; lower means you have slack. Past ten hours a day, the remaining days get tight, so consider adjusting your leave plans or talking to your manager about the settlement.",
+              "If you have a large surplus, check whether it carries over. Company rules differ: some roll excess hours into the next period, others let them expire. This tool shows only your position against the target and does not apply your employer's settlement policy.",
             ],
           },
         ],
         examples: [
           {
             title: "A mid-month pace check",
-            input: "8 standard hours · 21 business days · 1 day of annual leave used · 72 hours worked · 11 business days left",
+            input: "November 2026 · 8 standard hours · 21 business days · 1 day of annual leave used · 72 hours worked · 11 business days left",
             result: "Target 160 hours (168 − 8), 88 remaining, 8 hours per day",
-            note: "Landing exactly on your standard hours means the current pace is right. Above 8 you are already behind; below it you have room.",
+            note: "When the daily average equals your standard hours, keep the current pace. Above 8 you are already behind; below it you have room.",
           },
           {
             title: "Checking the target in a month with a long holiday",
-            input: "A month containing the Chuseok holidays, with the holiday option on",
-            result: "Business days drop by the holiday length and the target falls with them",
-            note: "Leaving holidays in inflates the target by more than 20 hours. If a holiday month ever felt oddly easy to finish, this setting is usually why.",
+            input: "September 2026 (Chuseok holidays) · 8 standard hours · holiday option on",
+            result: "19 business days, base target 152 hours",
+            note: "With the holiday option off it counts 22 business days and 176 hours, inflating the target by 24 hours. If a holiday month's target looks too high, check this option.",
           },
           {
             title: "Using it at a company on a 35-hour week",
-            input: "Standard daily hours set to 7 · one half-day of leave",
-            result: "The monthly target is rebuilt on 7 hours and the half-day deducts only 3.5 hours",
-            note: "Changing that single field makes the target, annual leave and half-day maths all follow the same basis.",
+            input: "November 2026 · 7 standard hours · one half-day of leave",
+            result: "Base target 147 hours (21 days × 7), half-day deducts 3.5 hours, target 143.5 hours",
+            note: "Changing that one field makes the target, annual leave and half-day maths all follow the same basis.",
           },
         ],
         limitations: [
           "Holiday data covers Korean public holidays for 2025-2027 only. Other years, other countries, and company-specific days off such as a founding anniversary are not included and have to be entered as hourly leave.",
-          "It does not calculate overtime, night or holiday premiums (each a 50% uplift on ordinary wages under Korean law). This tool deals in hours, not pay.",
-          "It assumes a one-month settlement period. Companies running three- or six-month flexible schemes cannot apply the monthly result directly.",
+          "It does not calculate overtime, night or holiday pay premiums. This tool deals in hours only.",
+          "It assumes a one-month settlement period. With a three-month selective hours scheme or a three- or six-month flexible hours scheme, the monthly result does not apply directly.",
           "It never checks your employer's attendance system. Hours worked is whatever you type, so if that differs from the official record the result differs too.",
         ],
       },
@@ -4535,7 +4564,7 @@ export const TOOLS: Tool[] = [
         {
           question: "공휴일은 어떻게 반영되나요?",
           answer:
-            "‘공휴일 제외’ 옵션을 켜면 대한민국 공휴일(설날·추석·대체공휴일 포함)을 영업일에서 자동으로 빼고 계산합니다. 토요일 근무 등 공휴일을 따로 챙겨야 하는 경우 옵션을 꺼서 주말만 제외할 수도 있습니다. 현재 2025~2027년 공휴일을 지원합니다.",
+            "‘공휴일 제외’ 옵션을 켜면 대한민국 공휴일(설날·추석·대체공휴일 포함)을 영업일에서 빼고 계산합니다. 공휴일에도 출근하는 회사라면 옵션을 꺼서 주말만 빼세요. 공휴일 데이터는 2025~2027년만 있어, 그 밖의 연도는 주말만 빼고 화면에 그 사실을 표시합니다.",
         },
         {
           question: "연차·반차·시간차는 어떻게 차감되나요?",
@@ -4548,16 +4577,16 @@ export const TOOLS: Tool[] = [
             "오늘 날짜를 기준으로, 이번 달 남은 영업일을 셉니다. ‘오늘 포함’ 옵션으로 오늘을 남은 영업일에 넣을지 뺄지 선택할 수 있어요. 과거 달을 선택하면 남은 영업일은 0이 되고, 미래 달은 그 달 전체 영업일을 보여줍니다.",
         },
         {
-          question: "입력한 근무시간이 서버로 전송되나요?",
+          question: "입력한 근무시간이 어딘가에 저장되나요?",
           answer:
-            "아니요. 모든 계산은 브라우저 안에서 JavaScript로 처리되며, 입력한 근무 정보는 서버로 전송되거나 저장되지 않습니다. 탭을 닫으면 입력값도 사라집니다.",
+            "아니요. 계산은 이 기기의 브라우저 안에서 끝나고, 입력한 근무시간과 휴가는 어디로도 보내지 않고 저장하지도 않습니다. 탭을 닫으면 입력값도 사라집니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 입력한 값은 담기지 않습니다.",
         },
       ],
       en: [
         {
           question: "How are public holidays handled?",
           answer:
-            "With “Exclude public holidays” on, Korean public holidays (including Seollal, Chuseok and substitute holidays) are removed from the business days automatically. If you work on holidays: say on Saturdays: turn it off to exclude weekends only. Holidays for 2025-2027 are currently supported.",
+            "With “Exclude public holidays” on, Korean public holidays (including Seollal, Chuseok and substitute holidays) are removed from the business days. If your workplace runs on public holidays, turn it off to remove weekends only. Holiday data covers 2025-2027; for other years only weekends are removed and the screen says so.",
         },
         {
           question: "How is annual, half-day and hourly leave deducted?",
@@ -4570,20 +4599,20 @@ export const TOOLS: Tool[] = [
             "They are counted from today through the end of the selected month. The “Count today” option lets you include or exclude today. Pick a past month and remaining days is 0; pick a future month and it shows that month's full business days.",
         },
         {
-          question: "Are the hours I enter sent to a server?",
+          question: "Are the hours I enter saved anywhere?",
           answer:
-            "No. Every calculation runs in your browser with JavaScript, and no work data is uploaded or stored. Close the tab and your inputs are gone.",
+            "No. Calculation happens in your browser on this device, and the hours and leave you enter are not sent or saved. Close the tab and they are gone. The site uses visit statistics (Google Analytics), but your input is not included.",
         },
       ],
     },
     og: {
       ko: {
         title: "유연근무 잔여시간 계산기",
-        subtitle: "남은 목표 · 하루 평균 · 여유/부족을 한 번에",
+        subtitle: "이번 달 남은 근무시간과 하루 평균, 휴가·공휴일 반영",
       },
       en: {
         title: "Flex Work Calculator",
-        subtitle: "Remaining target, daily average and balance at a glance",
+        subtitle: "Hours left this month and the daily average you need",
       },
     },
   },

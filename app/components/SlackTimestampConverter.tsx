@@ -25,19 +25,20 @@ const DICT: Dict = {
     "in.ph2": "예: 1718071200 · 1718071200.123 · 2026-06-11T15:00:00\n또는 <!date^...> Slack 구문",
     "out.panel": "변환 결과",
     "row.utc": "UTC",
-    "row.local": "Local",
-    "row.readable": "Readable",
-    "row.relative": "Relative",
+    "row.local": "내 시간대",
+    "row.readable": "읽기 쉬운 날짜",
+    "row.relative": "상대 시간",
     "row.unix": "Unix (초)",
     "row.slack": "Slack 구문",
     "now.label": "현재 타임스탬프",
     "err.empty": "타임스탬프 또는 날짜를 입력하세요",
-    "kind.unix-s": "Unix seconds",
-    "kind.unix-ms": "Unix ms",
-    "kind.unix-us": "Unix μs",
-    "kind.datetime": "DateTime",
-    "kind.slack": "Slack syntax",
-    "kind.invalid": "Invalid",
+    "in.privacy": "입력한 타임스탬프와 날짜는 이 기기 밖으로 나가지 않고 저장되지도 않습니다.",
+    "kind.unix-s": "Unix 초",
+    "kind.unix-ms": "Unix 밀리초",
+    "kind.unix-us": "Unix 초 (소수점)",
+    "kind.datetime": "날짜·시간",
+    "kind.slack": "Slack 구문",
+    "kind.invalid": "인식 못 함",
   },
   en: {
     "in.panel": "Input",
@@ -53,9 +54,10 @@ const DICT: Dict = {
     "row.slack": "Slack syntax",
     "now.label": "Current Timestamp",
     "err.empty": "Enter a timestamp or date to convert",
+    "in.privacy": "The timestamps and dates you enter stay on this device and are not saved.",
     "kind.unix-s": "Unix seconds",
     "kind.unix-ms": "Unix ms",
-    "kind.unix-us": "Unix μs",
+    "kind.unix-us": "Unix seconds (decimal)",
     "kind.datetime": "DateTime",
     "kind.slack": "Slack syntax",
     "kind.invalid": "Invalid",
@@ -167,6 +169,14 @@ export default function SlackTimestampConverter() {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder={`${t("in.ph")}\n\n${t("in.ph2")}`}
                 />
+              </div>
+              {/* 안심 문구: 값을 붙여 넣는 입력창 바로 아래 (copy-rewrite-plan 3-2) */}
+              <div className="privacy ts-privacy">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                  <path d="M6 8l1.5 1.5L10.5 6.5" />
+                </svg>
+                <span>{t("in.privacy")}</span>
               </div>
             </div>
 
