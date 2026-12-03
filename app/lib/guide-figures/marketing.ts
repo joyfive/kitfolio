@@ -78,14 +78,14 @@ export const MARKETING_FIGURES: GuideFigureMap = {
       parts: [
         { t: "tabs", label: "모드", items: ["현재 퍼널 분석", "목표 역산"], m: 1 },
         { t: "rows", items: [{ label: "방문", value: "10,000" }, { label: "장바구니", value: "2,000" }, { label: "결제시작", value: "800" }, { label: "구매", value: "500" }], m: 2 },
-        { t: "result", label: "전체 전환율", value: "5%", m: 3 },
-        { t: "rows", items: [{ label: "최저 전환율 구간", value: "방문 → 장바구니 20%", tone: "bad" }, { label: "결제시작 → 구매", value: "62.5%" }], m: 4 },
+        { t: "result", label: "전체 전환율", value: "5.00%", m: 3 },
+        { t: "rows", title: "전환율", items: [{ label: "방문", value: "20.0%", tone: "bad" }, { label: "장바구니", value: "40.0%" }, { label: "결제시작", value: "62.5%" }], m: 4 },
       ],
       notes: [
         { title: "모드", body: "지금 퍼널을 진단하려면 현재 퍼널 분석, 목표 구매 수에서 필요한 방문 수를 구하려면 목표 역산을 고르세요." },
-        { title: "단계와 수량", body: "같은 기간·같은 집단의 단계별 인원수를 위에서부터 넣습니다. 퍼널 프리셋으로 시작하고 단계 이름을 바꿔도 됩니다. 최대 10단계까지 추가할 수 있습니다." },
+        { title: "단계와 수량", body: "같은 기간·같은 집단의 단계별 인원수를 위에서부터 넣습니다. 퍼널 프리셋으로 시작하고 단계 이름을 바꿔도 됩니다. 최대 10단계까지 추가할 수 있고, 입력한 단계와 숫자는 이 기기 밖으로 나가지 않고 저장되지도 않습니다." },
         { title: "전체 전환율", body: "첫 단계에서 마지막 단계까지 남은 비율입니다." },
-        { title: "단계별 결과", body: "단계마다 전환율·이탈률·누적 전환율이 나오고, 전환율이 가장 낮거나 이탈이 가장 큰 구간이 따로 표시됩니다." },
+        { title: "단계별 결과", body: "단계마다 다음 단계로 넘어간 전환율과 이탈률, 누적 전환율이 나오고, 전환율이 가장 낮은 구간과 이탈률이 가장 큰 구간은 강조해서 보여 줍니다." },
       ],
     },
     en: {
@@ -93,14 +93,14 @@ export const MARKETING_FIGURES: GuideFigureMap = {
       parts: [
         { t: "tabs", label: "Mode", items: ["Funnel analysis", "Reverse planning"], m: 1 },
         { t: "rows", items: [{ label: "Visit", value: "10,000" }, { label: "Cart", value: "2,000" }, { label: "Checkout start", value: "800" }, { label: "Purchase", value: "500" }], m: 2 },
-        { t: "result", label: "Overall conversion rate", value: "5%", m: 3 },
-        { t: "rows", items: [{ label: "Lowest conversion stage", value: "Visit → Cart 20%", tone: "bad" }, { label: "Checkout start → Purchase", value: "62.5%" }], m: 4 },
+        { t: "result", label: "Overall conversion rate", value: "5.00%", m: 3 },
+        { t: "rows", title: "Conv. rate", items: [{ label: "Visit", value: "20.0%", tone: "bad" }, { label: "Cart", value: "40.0%" }, { label: "Checkout start", value: "62.5%" }], m: 4 },
       ],
       notes: [
         { title: "Mode", body: "Use Funnel analysis to diagnose the current funnel, or Reverse planning to work back from a purchase target to the visits you need." },
-        { title: "Stages and counts", body: "Enter counts from the same period and group, top stage first. Start from a preset and rename stages if you like. Up to 10 stages are allowed." },
+        { title: "Stages and counts", body: "Enter counts from the same period and group, top stage first. Start from a preset and rename stages if you like. Up to 10 stages are allowed, and the stages and numbers you enter stay on this device and are not saved." },
         { title: "Overall conversion rate", body: "The share that makes it from the first stage to the last." },
-        { title: "Stage results", body: "Each stage shows conversion, drop-off and cumulative rate, and the step with the lowest conversion or largest drop-off is called out." },
+        { title: "Stage results", body: "Each stage shows its conversion and drop-off rate to the next stage and its cumulative rate, and the steps with the lowest conversion and the highest drop-off rate are highlighted." },
       ],
     },
   },

@@ -7536,8 +7536,8 @@ export const TOOLS: Tool[] = [
     category: "ads-growth",
     actions: ["analyze"],
     searchTerms: {
-      ko: ["단계별 이탈률", "전환 퍼널 분석", "필요 방문자 수"],
-      en: ["funnel drop-off rate", "traffic needed for goal"],
+      ko: ["광고 전환율 계산기", "전환율 계산", "CVR 계산", "퍼널 전환율", "단계별 이탈률", "전환 퍼널 분석", "목표 전환 역산", "필요 방문자 수"],
+      en: ["conversion rate calculator", "funnel conversion rate", "marketing funnel calculator", "funnel drop-off rate", "traffic needed for goal"],
     },
     ico: "⇢%",
     ready: true,
@@ -7546,11 +7546,13 @@ export const TOOLS: Tool[] = [
     relatedTools: ["ad-metrics-calculator", "ad-budget-pacing-calculator", "growth-rate-calculator"],
     seo: {
       ko: {
-        title: "퍼널 전환율 계산기 | 마케팅 퍼널 분석·목표 역산",
+        title: "퍼널 전환율 계산기 | 단계별 이탈률과 목표 전환 역산",
         description:
-          "마케팅 퍼널 단계별 전환율과 이탈률을 계산하고, 최종 목표 전환 수를 달성하기 위해 각 상위 단계에서 필요한 수량을 역산합니다. 광고·리드·커머스 퍼널 프리셋 포함. 단계 추가·삭제·이름 변경 가능. 모든 계산은 브라우저에서만 처리됩니다.",
+          "방문·클릭·구매처럼 단계별 인원수를 넣으면 단계마다 전환율과 이탈률, 전체 전환율을 계산하고 가장 많이 빠져나가는 구간을 표시합니다. 목표 구매·리드 수와 단계별 전환율을 넣으면 위 단계마다 필요한 인원을 거꾸로 구합니다. 광고·리드·커머스 퍼널 프리셋으로 시작할 수 있습니다.",
         keywords: [
           "퍼널 전환율 계산기",
+          "광고 전환율 계산기",
+          "CVR 계산",
           "마케팅 퍼널 계산",
           "전환율 역산",
           "목표 전환 수 계산",
@@ -7559,27 +7561,28 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        title: "Funnel Conversion Calculator | Drop-Off and Required Traffic",
+        title: "Funnel Conversion Rate Calculator | Drop-Off and Traffic Needed",
         description:
-          "Calculate stage-by-stage conversion rates and drop-off rates for your marketing funnel, then reverse-calculate how many visitors you need at each stage to hit your final conversion target. Includes ad, lead, and commerce funnel presets. Add, remove, and rename stages freely. Everything runs in your browser.",
-        keywords: ["funnel conversion calculator", "reverse funnel calculator", "conversion funnel planner", "required traffic calculator", "funnel drop off calculator", "marketing funnel calculator", "funnel conversion rate calculator"],
+          "Enter the count at each funnel stage to get conversion and drop-off rates and the weakest step, or work back from a sales or lead target to the traffic you need.",
+        keywords: ["funnel conversion calculator", "conversion rate calculator", "reverse funnel calculator", "conversion funnel planner", "required traffic calculator", "funnel drop off calculator", "marketing funnel calculator", "funnel conversion rate calculator"],
       },
     },
     content: {
       ko: {
-        card: "마케팅 퍼널 단계별 전환율·이탈률 분석과 목표 달성을 위한 필요 트래픽 역산.",
+        card: "단계별 인원수로 전환율·이탈률과 가장 약한 구간을 찾고, 목표 전환 수에서 필요한 방문 수를 거꾸로 계산합니다.",
         description:
-          "마케팅 퍼널 단계별 전환율과 이탈률을 계산하고, 최종 목표 전환 수를 달성하기 위해 각 상위 단계에서 필요한 수량을 역산합니다. 광고·리드·커머스 퍼널 프리셋 포함. 단계 추가·삭제·이름 변경 가능. 모든 계산은 브라우저에서만 처리됩니다.",
+          "방문·클릭·구매처럼 단계별 인원수를 넣으면 단계마다 전환율과 이탈률, 전체 전환율을 계산하고 가장 많이 빠져나가는 구간을 표시합니다. 목표 구매·리드 수와 단계별 전환율을 넣으면 위 단계마다 필요한 인원을 거꾸로 구합니다. 광고·리드·커머스 퍼널 프리셋으로 시작할 수 있습니다.",
         howItWorks: [
-          "퍼널 단계와 각 단계 수량 입력(또는 프리셋 선택)",
-          "단계별 전환율·이탈률 즉시 확인",
-          "목표 역산 모드로 필요 트래픽 계획",
+          "모드: 현재 퍼널 분석 또는 목표 역산 고르기",
+          "단계와 수량: 같은 기간의 단계별 인원수를 위에서부터 넣기 (프리셋으로 시작 가능)",
+          "전체 전환율: 첫 단계에서 마지막 단계까지 남은 비율 확인",
+          "단계별 결과: 단계마다 전환율·이탈률·누적 전환율과 가장 약한 구간 확인",
         ],
         aeo: {
-          what: "퍼널 전환율 계산기는 마케팅 퍼널의 단계별 전환율·이탈률을 계산하고, 목표 최종 전환 수를 달성하기 위해 각 상위 단계에서 필요한 수량을 역산하는 도구입니다.",
+          what: "퍼널 전환율 계산기는 방문·클릭·구매처럼 단계별 인원수로 단계마다 전환율과 이탈률을 구하고, 목표 전환 수에서 위 단계마다 필요한 인원을 거꾸로 계산하는 도구입니다. 전체 전환율과 함께 전환율이 가장 낮은 구간과 이탈이 가장 큰 구간을 표시합니다.",
           who: "마케팅 퍼널을 분석하고 최적화하는 마케터, 전환율을 개선하려는 PM, 온라인 판매 전환율을 파악하려는 소상공인을 위한 도구입니다.",
           how: "퍼널 단계 이름과 각 단계 수량을 입력하면 단계별 전환율·이탈률과 전체 전환율이 즉시 계산됩니다. 목표 역산 모드에서는 최종 목표 수량과 단계별 예상 전환율을 입력하면 각 상위 단계에서 필요한 수량을 계산합니다.",
-          why: "퍼널 분석으로 가장 많은 이탈이 발생하는 구간을 파악하면 개선 우선순위를 정할 수 있습니다. 목표 역산으로 필요 트래픽을 미리 계획하면 광고 예산도 더 정확하게 설정할 수 있습니다.",
+          why: "가장 많이 빠져나가는 구간을 알면 무엇부터 고칠지 정할 수 있습니다. 목표에서 필요한 방문 수를 미리 구해 두면 광고 예산을 잡을 때 출발점이 됩니다.",
         },
         guide: [
           {
@@ -7613,7 +7616,7 @@ export const TOOLS: Tool[] = [
           {
             title: "이번 달 리드 100건 목표에서 필요 방문자 역산",
             input: "목표 리드 100건, 방문→리드폼 조회 30%, 리드폼 조회→제출 25%",
-            result: "리드폼 조회 필요 334명, 방문 필요 1,113명",
+            result: "리드폼 조회 필요 400명, 방문 필요 1,334명 (전체 전환율 7.50%)",
             note: "역산 모드로 캠페인 시작 전에 필요한 트래픽 규모를 먼저 파악해, 이 방문자 수를 만들려면 광고 예산이 얼마나 필요한지 역으로 계획할 수 있습니다.",
           },
           {
@@ -7631,16 +7634,17 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Analyze stage-by-stage conversion and drop-off rates for your funnel, then reverse-calculate required traffic.",
+        card: "Find conversion, drop-off and the weakest step from stage counts, or work back from a conversion target to the visits you need.",
         description:
-          "Calculate stage-by-stage conversion rates and drop-off rates for your marketing funnel, then reverse-calculate how many visitors you need at each stage to hit your final conversion target. Includes ad, lead, and commerce funnel presets. Add, remove, and rename stages freely. Everything runs in your browser.",
+          "Enter the count at each funnel stage to get conversion and drop-off rates and the weakest step, or work back from a sales or lead target to the traffic you need.",
         howItWorks: [
-          "Enter funnel stages and counts (or choose a preset)",
-          "See stage-by-stage conversion and drop-off rates instantly",
-          "Switch to reverse mode to plan required traffic",
+          "Mode: choose Funnel analysis or Reverse planning",
+          "Stages and counts: enter counts from the same period, top stage first (or start from a preset)",
+          "Overall conversion rate: the share that makes it from the first stage to the last",
+          "Stage results: conversion, drop-off and cumulative rate per stage, with the weakest step highlighted",
         ],
         aeo: {
-          what: "Funnel Conversion Calculator is a tool that computes stage-by-stage conversion rates and drop-off rates for a marketing funnel, and reverse-calculates the number of visitors needed at each upper stage to hit a final conversion target.",
+          what: "Funnel Conversion Calculator is a tool that turns stage counts, such as visits, clicks and purchases, into conversion and drop-off rates, and works back from a conversion target to the count needed at each earlier stage. It also highlights the step with the lowest conversion and the largest drop-off.",
           who: "It is for marketers analyzing and optimizing funnels, PMs improving conversion rates, and small business owners understanding their online sales funnel.",
           how: "Enter stage names and counts. The calculator instantly shows conversion rate, drop-off rate, and drop-off count for each step, plus the overall conversion rate. Switch to reverse mode, enter a final target and stage conversion rates, and it calculates how many visitors you need at every stage.",
           why: "Funnel analysis pinpoints where most visitors drop off, letting you prioritize improvements. Reverse-calculating required traffic helps you set realistic ad budgets before a campaign launches.",
@@ -7677,7 +7681,7 @@ export const TOOLS: Tool[] = [
           {
             title: "Reverse-calculating visitors needed for 100 leads this month",
             input: "Target 100 leads, visit→form view 30%, form view→submit 25%",
-            result: "334 form views needed, 1,113 visits needed",
+            result: "400 form views needed, 1,334 visits needed (overall 7.50%)",
             note: "Reverse mode surfaces the traffic scale you need before a campaign starts, letting you plan an ad budget backward from that visitor count.",
           },
           {
@@ -7705,7 +7709,7 @@ export const TOOLS: Tool[] = [
         {
           question: "퍼널 단계 이름을 변경하거나 단계를 추가·삭제할 수 있나요?",
           answer:
-            "네. 단계 이름은 직접 수정할 수 있고, 단계 추가와 삭제 버튼으로 단계 수를 조절할 수 있습니다. 최소 2단계, 최대 10단계를 지원합니다.",
+            "네. 단계 이름은 직접 수정할 수 있고, 단계 추가와 삭제 버튼으로 단계 수를, 위로·아래로 버튼으로 순서를 바꿀 수 있습니다(순서 변경은 현재 퍼널 분석 모드에서). 최소 2단계, 최대 10단계를 지원합니다.",
         },
         {
           question: "목표 역산 모드는 어떻게 계산하나요?",
@@ -7718,9 +7722,9 @@ export const TOOLS: Tool[] = [
             "일반적으로 퍼널에서는 다음 단계로 내려갈수록 수량이 감소합니다. 다만 리타겟팅·중복 이벤트·측정 기준 차이 등으로 이런 현상이 나타날 수 있으며, 이 경우 경고를 표시하되 계산은 허용합니다.",
         },
         {
-          question: "입력한 데이터가 서버로 전송되나요?",
+          question: "입력한 단계와 숫자가 어딘가에 저장되나요?",
           answer:
-            "아니요. 모든 계산은 브라우저에서만 처리됩니다. 입력한 데이터는 어떤 서버에도 전송되거나 저장되지 않습니다.",
+            "아니요. 계산은 모두 이 기기 안에서 이루어지며, 입력한 단계 이름과 숫자를 Kitfolio 서버로 보내거나 저장하지 않습니다. 사이트 방문 통계(Google Analytics)에도 입력한 값은 담기지 않습니다. 페이지를 닫거나 새로 고치면 기본값으로 돌아갑니다.",
         },
       ],
       en: [
@@ -7732,7 +7736,7 @@ export const TOOLS: Tool[] = [
         {
           question: "Can I rename stages or add and remove them?",
           answer:
-            "Yes. Edit stage names directly in the input fields, and use the add and remove buttons to adjust the number of stages. The calculator supports 2 to 10 stages.",
+            "Yes. Edit stage names directly, use the add and remove buttons to change the number of stages, and the up and down buttons to reorder them (reordering is in Funnel analysis mode). The calculator supports 2 to 10 stages.",
         },
         {
           question: "How does the reverse calculation mode work?",
@@ -7745,14 +7749,14 @@ export const TOOLS: Tool[] = [
             "Normally, visitor counts decrease at each funnel stage. However, retargeting, duplicate events, or different measurement standards can cause this. The calculator allows it but shows a warning.",
         },
         {
-          question: "Is my data sent to a server?",
+          question: "Are the stages and counts I enter saved anywhere?",
           answer:
-            "No. Every calculation runs entirely in your browser. The budget and spend figures you enter are never uploaded or stored.",
+            "No. Every calculation happens on this device, and the stage names and numbers you enter are not sent to Kitfolio or stored. The site uses visit statistics (Google Analytics), but the values you enter are not included. Closing or reloading the page brings back the defaults.",
         },
       ],
     },
     og: {
-      ko: { title: "퍼널 전환율 계산기", subtitle: "단계별 전환율·이탈률 분석과 목표 달성 트래픽 역산" },
+      ko: { title: "퍼널 전환율 계산기", subtitle: "단계별 전환율·이탈률과 목표 전환에 필요한 방문 수" },
       en: { title: "Funnel Conversion Calculator", subtitle: "Stage-by-stage conversion analysis and required traffic planning" },
     },
   },
