@@ -198,33 +198,33 @@ export const DOCS_FIGURES: GuideFigureMap = {
 
   "image-resizer-cropper": {
     ko: {
-      caption: "편집 모드를 고르고 크기나 비율을 맞춘 뒤 결과 크기를 확인합니다.",
+      caption: "사진을 추가하고 자르기를 고른 뒤 비율과 결과 크기를 정하면, 사진 자르기를 눌러 새 파일을 받습니다.",
       parts: [
-        { t: "tabs", label: "편집 모드", items: ["Resize", "Crop"], active: 1, m: 1 },
-        { t: "chips", label: "비율", items: ["자유", "1:1", "4:5", "16:9"], active: [1], m: 2 },
+        { t: "tabs", label: "편집 모드", items: ["크기 조절", "자르기"], active: 1, m: 1 },
+        { t: "chips", label: "비율", items: ["자유", "1:1", "4:3", "16:9"], active: [1], m: 2 },
         { t: "fields", items: [{ label: "결과 가로 (px)", value: "1080" }, { label: "결과 세로 (px)", value: "1080" }], m: 3 },
-        { t: "buttons", items: ["이미지 자르기"], m: 4 },
+        { t: "buttons", items: ["사진 자르기"], m: 4 },
       ],
       notes: [
-        { title: "편집 모드", body: "픽셀 크기만 바꾸려면 Resize, 일부 영역을 잘라 비율을 맞추려면 Crop을 고르세요. 먼저 이미지를 추가해야 합니다." },
-        { title: "비율", body: "1:1이나 16:9 같은 비율을 고르면 미리보기의 선택 영역이 그 비율로 고정됩니다. 영역은 끌어서 옮기고 모서리로 크기를 바꿉니다." },
-        { title: "저장할 크기", body: "제출처가 요구하는 픽셀 값을 입력하세요. 원본보다 크게 만들면 흐릿해질 수 있다는 경고가 나옵니다." },
-        { title: "실행과 다운로드", body: "결과 크기와 파일 용량을 확인한 뒤 내려받으세요. 출력 포맷과 품질도 같은 화면에서 고를 수 있습니다." },
+        { title: "편집 모드", body: "사진을 추가한 뒤, 사진 전체를 남긴 채 픽셀 크기만 바꾸려면 크기 조절, 일부를 잘라 비율을 맞추려면 자르기를 고르세요. 고른 사진은 이 기기 안에서만 처리됩니다." },
+        { title: "비율", body: "1:1이나 16:9 같은 비율을 고르면 미리보기의 선택 영역이 그 비율로 고정됩니다. 영역은 끌어서 옮기고 모서리를 끌어 크기를 바꿉니다. 4032 × 3024 사진에서 1:1을 고르면 3024 × 3024 영역이 잡힙니다." },
+        { title: "결과 크기", body: "제출처가 요구하는 픽셀 값을 입력하세요. 결과 비율 잠금이 켜져 있으면 가로 1080만 넣어도 세로가 1080으로 맞춰집니다. 원본보다 크게 만들면 흐릿해질 수 있다는 경고가 나옵니다." },
+        { title: "결과 확인과 다운로드", body: "사진 자르기를 누르면 결과 픽셀 크기와 파일 용량이 나옵니다. 확인한 뒤 내려받으세요. 저장 형식과 품질도 같은 화면에서 고릅니다." },
       ],
     },
     en: {
-      caption: "Choose an edit mode, set the size or ratio, then check the output size.",
+      caption: "Add an image, choose Crop, set the ratio and output size, then select Crop image to get the new file.",
       parts: [
-        { t: "tabs", label: "Edit mode", items: ["Resize", "Crop"], active: 1, m: 1 },
-        { t: "chips", label: "Ratio", items: ["Free", "1:1", "4:5", "16:9"], active: [1], m: 2 },
+        { t: "tabs", label: "Editing mode", items: ["Resize", "Crop"], active: 1, m: 1 },
+        { t: "chips", label: "Ratio", items: ["Free", "1:1", "4:3", "16:9"], active: [1], m: 2 },
         { t: "fields", items: [{ label: "Output width (px)", value: "1080" }, { label: "Output height (px)", value: "1080" }], m: 3 },
         { t: "buttons", items: ["Crop image"], m: 4 },
       ],
       notes: [
-        { title: "Edit mode", body: "Choose Resize to change pixel dimensions only, or Crop to cut an area to a set ratio. Add an image first." },
-        { title: "Ratio", body: "Picking 1:1 or 16:9 locks the selection box in the preview to that ratio. Drag the box to move it and its corners to resize." },
-        { title: "Output size", body: "Enter the pixel size the destination requires. Going larger than the original shows a warning that the image may blur." },
-        { title: "Run and download", body: "Check the output dimensions and file size, then download. Output format and quality are on the same screen." },
+        { title: "Editing mode", body: "After adding an image, choose Resize to change the pixel dimensions while keeping the whole image, or Crop to cut an area to a set ratio. Your images are processed on this device only." },
+        { title: "Ratio", body: "Picking 1:1 or 16:9 locks the selection in the preview to that ratio. Drag the area to move it and its corners to resize it. On a 4032 × 3024 photo, 1:1 selects a 3024 × 3024 area." },
+        { title: "Output size", body: "Enter the pixel size the destination requires. With Lock output ratio on, entering a width of 1080 sets the height to 1080. Going larger than the original shows a warning that the image may blur." },
+        { title: "Check and download", body: "Select Crop image to see the output pixel dimensions and file size, then download. Output format and quality are on the same screen." },
       ],
     },
   },

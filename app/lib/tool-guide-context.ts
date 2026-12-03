@@ -2,7 +2,7 @@
 export const TOOL_GUIDE_CONTEXT = {
   "character-counter": ["게시물이나 지원서에 글자 수 제한이 있다면, 작성한 문장을 붙여 넣고 그 서비스가 공백을 포함해 세는지 확인하세요.", "When a post or application has a character limit, paste a draft and check whether the destination counts spaces."],
   "image-optimizer": ["지원서나 게시판에 올릴 사진이 용량 제한에 걸리거나 메일에 붙이기 무거울 때, 픽셀 크기는 그대로 두고 저장 형식이나 품질만 바꿔 다시 저장해 보세요.", "When a photo is over a form's size limit or too heavy to email, save it again at the same pixel dimensions with a different format or quality."],
-  "image-resizer-cropper": ["프로필 사진의 비율이나 제출 이미지의 가로·세로 크기를 맞추려면 원하는 비율과 픽셀 값을 정하세요.", "Start with the required aspect ratio and pixel dimensions when preparing a profile photo or submission image."],
+  "image-resizer-cropper": ["프로필 사진의 비율이나 제출할 사진의 가로·세로 픽셀을 맞춰야 할 때, 제출처가 요구하는 비율과 픽셀 값을 먼저 확인하세요.", "When a profile photo or a form attachment must match a set ratio or pixel size, check the ratio and pixel dimensions the destination requires first."],
   "resume-builder": ["여러 회사에 지원한다면 이름·경력·학력은 공통 프로필에 한 번 쓰고, 회사마다 다른 헤드라인과 프로젝트만 문서별로 바꾸세요.", "When applying to several companies, write your name, experience and education once in the shared profile and change only the headline and projects per document."],
   "portfolio-builder": ["면접 전에 프로젝트 하나를 케이스로 정리하려면 문제 정의와 결과 숫자부터 적고, 필요한 페이지만 켜서 흐름을 만드세요.", "To prepare one project as a case study before an interview, start with the problem and the result numbers, then switch on only the pages you need."],
   "qr-code-generator": ["안내문이나 포스터에서 웹페이지로 연결하려면 열어야 할 주소부터 입력하세요. 인쇄 전에 내려받은 코드를 휴대폰으로 읽어 보세요.", "Start with the destination URL for a poster or sign. Scan the exported code with a phone before printing."],
