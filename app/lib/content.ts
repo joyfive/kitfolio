@@ -47,6 +47,7 @@ import { UNEMPLOYMENT_SOURCES, UNEMPLOYMENT_VERIFIED_AT } from "./unemployment/s
 import { KST_UTC_SOURCES, KST_UTC_VERIFIED_AT } from "./kstutc/sources";
 import { LUNAR_SOURCES, LUNAR_VERIFIED_AT } from "./lunar/sources";
 import { FLEXWORK_SOURCES, FLEXWORK_VERIFIED_AT } from "./flexwork/sources";
+import { PACING_SOURCES, PACING_VERIFIED_AT } from "./marketing/pacing-sources";
 import { SLACKMSG_SOURCES, SLACKMSG_VERIFIED_AT } from "./slackmsg/sources";
 
 export type Lang = "ko" | "en";
@@ -7324,6 +7325,7 @@ export const TOOLS: Tool[] = [
     ico: "pace",
     ready: true,
     indexable: true,
+    verifiedAt: PACING_VERIFIED_AT,
     name: { ko: "광고 예산 페이싱 계산기", en: "Ad Budget Pacing Calculator" },
     relatedTools: ["ad-metrics-calculator", "funnel-conversion-calculator", "growth-rate-calculator"],
     seo: {
@@ -7406,11 +7408,12 @@ export const TOOLS: Tool[] = [
             note: "주말에 노출이 없는 B2B 캠페인은 이 기준을 골라야 기간 진행률이 실제 집행과 맞습니다. 예를 들어 2026-11-01부터 30일이면 평일은 21일입니다.",
           },
         ],
+        sources: PACING_SOURCES.map((x) => ({ label: x.label.ko, url: x.url })),
         limitations: [
           "평일만 집행 기준을 선택해도 공휴일은 자동으로 제외되지 않습니다. 공휴일에 집행을 멈추는 캠페인이라면 시작일·종료일을 수동으로 조정하거나 결과를 참고치로만 써야 합니다.",
           "예상 최종 지출액은 남은 기간에도 지금까지와 비슷한 페이스로 집행된다는 가정에 기반합니다. 실제로는 요일별·주차별 변동, 예산 소진으로 인한 자동 중단 등으로 달라질 수 있습니다.",
           "이 도구는 예산 소진 속도만 봅니다. ROAS·CPA 같은 성과 효율은 반영하지 않으므로, 예산을 다 썼다고 캠페인이 잘 되고 있다는 뜻은 아닙니다. 성과는 ROAS·광고 지표 계산기로 따로 확인하세요.",
-          "광고 플랫폼이 자체적으로 두는 일예산 초과 허용치(구글 광고는 하루에 일예산의 최대 2배까지 쓸 수 있음 등)는 반영하지 않습니다. 실제 플랫폼 리포트의 소진액과 다를 수 있습니다.",
+          "광고 플랫폼이 자체적으로 두는 일예산 초과 허용치(Google Ads 고객센터 기준, 구글 광고는 하루에 평균 일일 예산의 최대 2배까지 쓰고 한 달에는 30.4배 이하로 맞춤 등)는 반영하지 않습니다. 실제 플랫폼 리포트의 소진액과 다를 수 있습니다.",
         ],
       },
       en: {
@@ -7465,11 +7468,12 @@ export const TOOLS: Tool[] = [
             note: "For a B2B campaign with no weekend delivery, this basis keeps time progress in line with how the campaign actually runs. A 30-day campaign from 2026-11-01, for example, has 21 weekdays.",
           },
         ],
+        sources: PACING_SOURCES.map((x) => ({ label: x.label.en, url: x.url })),
         limitations: [
           "Selecting weekday-only pacing does not automatically exclude public holidays. If a campaign pauses on holidays too, adjust the dates manually or treat the result as a rough guide.",
           "Projected final spend assumes the remaining period runs at a similar pace to what's happened so far. Day-of-week or week-to-week variance and automatic pauses from exhausted budgets can change the actual outcome.",
           "This tool only looks at spend velocity. It does not factor in performance metrics like ROAS or CPA, so spending on pace doesn't mean the campaign is performing well. Check performance separately with the ROAS and Ad Metrics Calculator.",
-          "It does not account for an ad platform's own daily-budget overspend allowance (Google Ads, for example, can spend up to twice the daily budget on a given day). Actual platform reports may differ from this result.",
+          "It does not account for an ad platform's own daily-budget overspend allowance (per Google Ads Help, Google Ads can spend up to twice the average daily budget on a given day while keeping the month at no more than 30.4 times it). Actual platform reports may differ from this result.",
         ],
       },
     },
@@ -9578,8 +9582,8 @@ export const TOOLS: Tool[] = [
           {
             heading: "안전하게 통하는 값의 범위",
             body: [
-              "이미지는 1200×630(1.91:1)이 가장 무난합니다. X는 2:1에 가깝게, 네이버 블로그는 정사각형에 가깝게 잘라 쓰므로, 중요한 텍스트나 로고는 이미지 가장자리가 아니라 가운데 안전 영역에 두어야 어느 쪽으로 잘려도 살아남습니다.",
-              "제목은 대체로 두 줄까지 보이지만 카드 폭이 좁은 곳에서는 40자 안팎에서 끊깁니다. 설명은 X·Threads·LinkedIn처럼 한 줄만 보이는 곳이 있어, 첫 문장에 핵심을 담고 뒤에 부연을 붙이는 순서가 안전합니다. 앞부분에 브랜드명을 반복해서 넣으면 정작 내용이 잘려 나갑니다.",
+              "이미지는 1200×630(1.91:1)이 가장 무난합니다. 플랫폼마다 카드 이미지 비율이 달라서, 이 도구의 미리보기도 X는 2:1, 네이버 블로그는 정사각형 칸으로 잘라 보여 줍니다. 실제 비율은 플랫폼이 바꿀 수 있으니, 중요한 텍스트나 로고는 가장자리가 아니라 가운데 안전 영역에 두어야 어느 쪽으로 잘려도 살아남습니다.",
+              "제목은 대체로 두 줄까지 보이지만 카드 폭이 좁은 곳에서는 더 일찍 끊깁니다. 설명은 X·Threads·LinkedIn처럼 한 줄만 보이는 곳이 있어, 첫 문장에 핵심을 담고 뒤에 부연을 붙이는 순서가 안전합니다. 앞부분에 브랜드명을 반복해서 넣으면 정작 내용이 잘려 나갑니다.",
             ],
           },
           {
@@ -9644,8 +9648,8 @@ export const TOOLS: Tool[] = [
           {
             heading: "Values that hold up across platforms",
             body: [
-              "For images, 1200×630 (1.91:1) is the safest default. X crops closer to 2:1 and Naver Blog closer to a square, so any critical text or logo belongs in a central safe area rather than near the edges, where it survives either crop.",
-              "Titles generally get two lines, but on narrow cards they break somewhere around 40 characters. Descriptions are cut to one line on X, Threads and LinkedIn, so lead with the point and put elaboration after it. Repeating the brand name up front means the actual content is what gets truncated.",
+              "For images, 1200×630 (1.91:1) is the safest default. Card image ratios differ by platform, and this tool's previews crop X to 2:1 and Naver Blog to a square. Platforms can change their ratios, so any critical text or logo belongs in a central safe area rather than near the edges, where it survives either crop.",
+              "Titles generally get two lines, but on narrow cards they break sooner. Descriptions are cut to one line on X, Threads and LinkedIn, so lead with the point and put elaboration after it. Repeating the brand name up front means the actual content is what gets truncated.",
             ],
           },
           {
