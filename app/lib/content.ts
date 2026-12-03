@@ -8494,8 +8494,8 @@ export const TOOLS: Tool[] = [
     category: "code-web",
     actions: ["generate", "convert"],
     searchTerms: {
-      ko: ["슬랙 봇 메시지 만들기", "Block Kit JSON", "웹훅 메시지 코드"],
-      en: ["build slack bot message", "block kit json", "slack webhook payload"],
+      ko: ["슬랙 웹훅 메시지", "슬랙 블록킷", "슬랙 메시지 빌더", "슬랙 봇 메시지 만들기", "Block Kit JSON", "웹훅 메시지 코드"],
+      en: ["slack block kit builder", "slack message builder", "slack webhook message", "build slack bot message", "block kit json", "slack webhook payload"],
     },
     ico: "{#}",
     ready: true,
@@ -8506,10 +8506,11 @@ export const TOOLS: Tool[] = [
     relatedTools: ["slack-timestamp-converter", "json-formatter", "kst-utc-converter"],
     seo: {
       ko: {
-        title: "슬랙 메시지 빌더 | Block Kit JSON·API 코드 생성",
+        title: "슬랙 웹훅 메시지 만들기 | Block Kit JSON·호출 코드까지",
         description:
-          "슬랙 봇 메시지를 에디터에서 쓰듯 작성하면 슬랙 미리보기와 함께 Block Kit JSON, chat.postMessage curl, Node.js, Python, Incoming Webhook 코드를 바로 만들어 줍니다. mrkdwn 서식과 멘션·링크 이스케이프, 블록 한도 검사까지 처리합니다. 로그인과 토큰 입력이 필요 없고 작성한 내용은 서버로 전송되지 않습니다.",
+          "슬랙 웹훅·봇 메시지를 블록으로 쓰면 미리보기와 Block Kit JSON을 바로 만들어 줍니다. chat.postMessage curl·Node.js·Python과 Incoming Webhook 호출 코드까지 복사할 수 있고, mrkdwn 이스케이프와 블록 한도도 검사합니다. 토큰을 넣는 칸이 없고 실제로 보내지 않습니다.",
         keywords: [
+          "슬랙 웹훅 메시지",
           "슬랙 메시지 빌더",
           "슬랙 봇 메시지 만들기",
           "슬랙 블록킷",
@@ -8521,9 +8522,9 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        title: "Slack Message Builder | Block Kit JSON & API Code",
+        title: "Slack Block Kit Builder | JSON with curl, Node.js, Python Code",
         description:
-          "Write a Slack bot message in an editor and get a Slack-style preview with Block Kit JSON, chat.postMessage curl, Node.js, Python and incoming webhook code ready to paste. Handles mrkdwn formatting, mention and link escaping, and Block Kit limit checks. No login and no token needed, and nothing you write is sent to a server.",
+          "Build Slack webhook and bot messages from blocks, preview them, and copy Block Kit JSON with curl, Node.js or Python code. No token, nothing sent.",
         keywords: [
           "slack message builder",
           "slack block kit builder",
@@ -8538,15 +8539,15 @@ export const TOOLS: Tool[] = [
     },
     content: {
       ko: {
-        card: "슬랙 봇 메시지를 에디터로 작성하고 Block Kit JSON과 curl·Node.js·Python 호출 코드로 변환합니다.",
+        card: "슬랙 웹훅·봇 메시지를 블록으로 쓰고, Block Kit JSON과 curl·Node.js·Python 호출 코드로 복사합니다.",
         description:
-          "슬랙 봇 메시지를 에디터에서 쓰듯 작성하면 슬랙 미리보기와 함께 Block Kit JSON, chat.postMessage curl, Node.js, Python, Incoming Webhook 코드를 바로 만들어 줍니다. mrkdwn 서식과 멘션·링크 이스케이프, 블록 한도 검사까지 처리합니다. 로그인과 토큰 입력이 필요 없고 작성한 내용은 서버로 전송되지 않습니다.",
-        howItWorks: ["템플릿을 고르거나 블록을 추가해 메시지 작성", "미리보기와 한도 경고로 모양 확인", "JSON·curl·Node.js·Python 탭에서 코드 복사"],
+          "슬랙 웹훅·봇 메시지를 블록으로 쓰면 미리보기와 Block Kit JSON을 바로 만들어 줍니다. chat.postMessage curl·Node.js·Python과 Incoming Webhook 호출 코드까지 복사할 수 있고, mrkdwn 이스케이프와 블록 한도도 검사합니다. 토큰을 넣는 칸이 없고 실제로 보내지 않습니다.",
+        howItWorks: ["템플릿: 알림 구조로 시작하거나 빈 메시지에서 시작", "블록: 제목·텍스트·필드·버튼 추가", "미리보기와 코드 탭: 모양과 한도 경고 확인", "코드 복사: 채널 ID만 바꿔 실행"],
         aeo: {
-          what: "슬랙 메시지 빌더는 에디터로 작성한 슬랙 봇 메시지를 Block Kit JSON과 API 호출 코드(curl·Node.js·Python·Incoming Webhook)로 변환하는 도구입니다.",
+          what: "슬랙 메시지 빌더는 블록으로 쓴 슬랙 웹훅·봇 메시지를 Block Kit JSON과 호출 코드로 바꿔 주는 도구입니다. 코드는 chat.postMessage(curl·Node.js·Python)와 Incoming Webhook 형식으로 나오고, 토큰은 환경 변수에서 읽습니다.",
           who: "배포·장애 알림 봇을 만드는 개발자, 릴리즈 노트·공지 봇을 운영하는 PM, 사내 자동화에 슬랙 알림을 붙이는 실무자를 위한 도구입니다.",
           how: "제목·텍스트·필드·버튼 같은 블록을 쌓고 툴바로 mrkdwn 서식을 넣으면, 블록마다 Block Kit 블록 하나로 직렬화하면서 특수 문자를 이스케이프하고 한도를 검사한 뒤 언어별 호출 코드에 그 페이로드를 넣어 줍니다.",
-          why: "Block Kit JSON을 손으로 쓰다 생기는 따옴표·이스케이프 실수와 한도 초과 오류를 줄이고, 로그인 없이 바로 붙여 넣을 수 있는 코드를 얻기 위해서입니다.",
+          why: "Block Kit JSON을 손으로 쓰다 생기는 따옴표·이스케이프 실수와 한도 초과 오류를 줄이고, 토큰을 이 페이지에 넣지 않고도 바로 붙여 넣을 수 있는 코드를 얻기 위해서입니다.",
         },
         guide: [
           {
@@ -8602,15 +8603,15 @@ export const TOOLS: Tool[] = [
         sources: SLACKMSG_SOURCES.map((x) => ({ label: x.label.ko, url: x.url })),
       },
       en: {
-        card: "Write a Slack bot message in an editor and turn it into Block Kit JSON and curl, Node.js and Python code.",
+        card: "Build Slack webhook and bot messages from blocks, then copy Block Kit JSON and curl, Node.js or Python code.",
         description:
-          "Write a Slack bot message in an editor and get a Slack-style preview with Block Kit JSON, chat.postMessage curl, Node.js, Python and incoming webhook code ready to paste. Handles mrkdwn formatting, mention and link escaping, and Block Kit limit checks. No login and no token needed, and nothing you write is sent to a server.",
-        howItWorks: ["Pick a template or add blocks to write your message", "Check the preview and limit warnings", "Copy code from the JSON, curl, Node.js or Python tab"],
+          "Build Slack webhook and bot messages from blocks, preview them, and copy Block Kit JSON with curl, Node.js or Python code. No token, nothing sent.",
+        howItWorks: ["Templates: start from a notification layout or a blank message", "Blocks: add headers, text, fields and buttons", "Preview and code tabs: check the layout and limit warnings", "Copy code: change the channel ID and run it"],
         aeo: {
-          what: "A Slack Message Builder turns a Slack bot message written in an editor into Block Kit JSON and API call code for curl, Node.js, Python and incoming webhooks.",
+          what: "Slack Message Builder is a tool that turns Slack webhook and bot messages built from blocks into Block Kit JSON and call code. The code covers chat.postMessage (curl, Node.js, Python) and incoming webhooks, and reads the token from an environment variable.",
           who: "It is for developers building deploy and incident alert bots, PMs running release note and announcement bots, and anyone adding Slack notifications to internal automation.",
           how: "You stack blocks such as headers, text, fields and buttons and add mrkdwn formatting from a toolbar. Each block is serialized to one Block Kit block with special characters escaped and limits checked, and the payload is placed into call code for each language.",
-          why: "It avoids the quoting, escaping and limit errors that come from writing Block Kit JSON by hand, and gives you code you can paste right away without logging in.",
+          why: "It avoids the quoting, escaping and limit errors that come from writing Block Kit JSON by hand, and gives you code you can paste right away without putting a token into this page.",
         },
         guide: [
           {
@@ -8694,9 +8695,9 @@ export const TOOLS: Tool[] = [
             "버튼 클릭은 앱의 Interactivity 설정에 등록한 서버로 요청이 갑니다. 이 도구는 메시지 모양만 만들기 때문에 클릭을 처리하는 서버는 따로 구현해야 합니다. 링크 버튼은 서버 없이도 링크를 엽니다.",
         },
         {
-          question: "토큰이나 작성한 메시지가 서버로 전송되나요?",
+          question: "작성한 메시지가 어딘가에 저장되거나 슬랙으로 보내지나요?",
           answer:
-            "아니요. 토큰 입력란이 없고, 생성한 코드는 환경 변수에서 토큰을 읽습니다. 메시지 작성·미리보기·코드 생성은 모두 브라우저 안에서 처리됩니다. Block Kit Builder 링크를 누를 때만 블록 JSON이 주소에 담겨 Slack 사이트로 이동합니다.",
+            "아니요. 작성·미리보기·코드 생성은 이 기기의 브라우저 안에서 끝나고, 메시지를 저장하거나 슬랙으로 보내지 않습니다. 토큰 입력란이 없고 생성한 코드는 환경 변수에서 토큰을 읽습니다. 예외는 두 가지입니다. 이미지 블록의 미리보기는 적은 URL에서 이미지를 직접 불러오고, Block Kit Builder 링크를 누르면 블록 JSON이 주소에 담겨 Slack 사이트가 열립니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 작성한 내용은 담기지 않습니다.",
         },
       ],
       en: [
@@ -8726,20 +8727,20 @@ export const TOOLS: Tool[] = [
             "Button clicks are sent to the server registered in your app's Interactivity settings. This tool only builds the message, so you need to implement the server that handles clicks. Link buttons open their link without a server.",
         },
         {
-          question: "Is my token or message sent to a server?",
+          question: "Is my message saved anywhere or sent to Slack?",
           answer:
-            "No. There is no token field, and the generated code reads the token from an environment variable. Writing, previewing and generating code all run in your browser. Only when you click the Block Kit Builder link does the block JSON travel in the address to the Slack site.",
+            "No. Writing, previewing and generating code happen in your browser on this device, and the message is not saved or sent to Slack. There is no token field, and the generated code reads the token from an environment variable. Two exceptions: the image block preview loads the image from the URL you enter, and the Block Kit Builder link opens the Slack site with the block JSON in the address. The site uses visit statistics (Google Analytics), but what you write is not included.",
         },
       ],
     },
     og: {
       ko: {
         title: "슬랙 메시지 빌더",
-        subtitle: "에디터로 쓰고 Block Kit JSON과 API 코드로 복사",
+        subtitle: "웹훅·봇 메시지를 블록으로 쓰고 Block Kit JSON과 호출 코드로 복사",
       },
       en: {
         title: "Slack Message Builder",
-        subtitle: "Write a message, copy Block Kit JSON and API code",
+        subtitle: "Build a message from blocks, copy Block Kit JSON and call code",
       },
     },
   },

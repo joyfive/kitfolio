@@ -1121,7 +1121,9 @@ textarea#text::placeholder { color: var(--color-blue-gray-300); }
 .sm-fallback { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-3);  }
 .sm-fallback-head { display: flex; align-items: center; gap: var(--space-3); }
 .sm-auto { padding: 2px var(--space-2); border-radius: var(--radius-pill); font-size: var(--text-caption); font-weight: var(--fw-medium); background: var(--color-blue-primary-100); color: var(--color-blue-primary-700); }
-.sm-privacy { font-size: var(--text-small); color: var(--color-blue-gray-500); }
+/* 안심 문구: 메시지 작성 영역 맨 위 */
+.privacy.sm-privacy { margin: 0; padding: 0; color: var(--color-blue-gray-700); align-items: flex-start; }
+.privacy.sm-privacy svg { margin-top: 3px; }
 
 /* 출력 패널 */
 .sm-out-head { padding: 0 var(--space-2); overflow-x: auto; scrollbar-width: none; }
