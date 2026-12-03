@@ -18,7 +18,7 @@ import PdfPageDelete from "./PdfPageDelete";
 const SLUG = "pdf-tools";
 const TABS: PdfTab[] = ["merge", "split", "rotate", "page-delete"];
 
-/** PDF 도구 4종(병합·분할·회전·페이지 삭제) 통합 셸.
+/** PDF 합치기·나누기 페이지 (합치기·나누기·회전·페이지 삭제 탭) 셸.
  *  탭 전환은 ?mode= 쿼리스트링과 동기화되며, 각 작업은 자기 파일 상태를 독립적으로 관리한다. */
 export default function PdfTools({ defaultTab }: { defaultTab: PdfTab }) {
   const pathname = usePathname();
@@ -52,7 +52,6 @@ export default function PdfTools({ defaultTab }: { defaultTab: PdfTab }) {
         {tab === "split" && <PdfSplit />}
         {tab === "rotate" && <PdfRotate />}
         {tab === "page-delete" && <PdfPageDelete />}
-        <p className="kf-support-privacy">{ko ? "선택한 파일은 브라우저 안에서 처리됩니다." : "Selected files are processed in your browser."}</p>
       </div>
 
       <ToolSupport
@@ -62,8 +61,8 @@ export default function PdfTools({ defaultTab }: { defaultTab: PdfTab }) {
         reading={{
           title: ko ? "PDF를 합치면 압축도 될까요?" : "Does merging compress a PDF?",
           text: ko
-            ? "병합은 페이지를 원하는 순서로 이어 붙이는 작업입니다. 이미지 품질을 낮춰 용량을 줄이는 압축은 따로 해야 합니다. 크기나 방향이 다른 페이지도 합칠 수 있으므로, 필요한 페이지만 먼저 회전한 뒤 병합하세요."
-            : "Merging joins the pages in your chosen order. Compression, which can reduce image quality to make files smaller, is a separate step. Pages keep their sizes and orientations, so rotate any sideways pages before merging.",
+            ? "합치기는 페이지를 정한 순서대로 이어 붙이기만 합니다. 이미지 품질을 낮춰 용량을 줄이는 압축은 하지 않습니다. 페이지마다 크기와 방향은 원본 그대로 남으므로, 옆으로 누운 페이지가 있으면 먼저 회전 탭에서 돌린 뒤 합치세요."
+            : "Merging only joins the pages in your chosen order. It does not compress, which would lower image quality to make the file smaller. Each page keeps its original size and orientation, so turn any sideways pages in the Rotate tab before merging.",
           limitations: tool.content[lang].limitations,
         }}
         articleHref={localizedHref(lang, "/blog/pdf-tasks-in-browser")}

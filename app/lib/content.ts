@@ -1332,254 +1332,266 @@ export const TOOLS: Tool[] = [
       },
     },
   },
-  // PDF 도구 4종 (병합·분할·회전·페이지 삭제, 공통 탭) ──
+  // PDF 합치기·나누기 (합치기·나누기·회전·페이지 삭제, 공통 탭) ──
   {
     slug: "pdf-tools",
     layout: "canvas",
     category: "docs-images",
     actions: ["edit"],
     searchTerms: {
-      ko: ["계약서 PDF 합치기", "PDF 페이지 나누기", "PDF 한 장 빼기", "PDF 페이지 돌리기"],
-      en: ["merge contract PDFs", "split a PDF", "remove a page from PDF"],
+      ko: ["PDF 합치기", "PDF 나누기", "PDF 페이지 삭제", "PDF 회전", "계약서 PDF 합치기", "PDF 페이지 나누기", "PDF 한 장 빼기", "PDF 페이지 돌리기", "PDF 순서 바꿔 합치기"],
+      en: ["merge pdf", "split pdf", "delete pages from pdf", "rotate pdf", "merge pdf without uploading", "merge contract PDFs", "split a PDF", "remove a page from PDF"],
     },
     ico: "PDF",
     ready: true,
     indexable: true,
-    name: { ko: "PDF 도구", en: "PDF Tools" },
+    name: { ko: "PDF 합치기·나누기", en: "Merge and Split PDF" },
     relatedTools: ["image-optimizer", "image-resizer-cropper", "qr-code-generator"],
     seo: {
       ko: {
-        title: "PDF 합치기·나누기 | 병합·분할·회전·페이지 삭제",
+        title: "PDF 합치기·나누기 | 업로드 없이 회전·페이지 삭제까지",
         description:
-          "탭을 전환해 PDF 병합·분할·회전·페이지 삭제 네 가지 작업을 한 페이지에서 처리합니다. 여러 PDF를 원하는 순서로 합치거나, 페이지·범위별로 나누거나, 90도 단위로 회전하거나, 필요 없는 페이지를 제거할 수 있습니다. 모든 파일은 브라우저 안에서만 처리되어 서버로 전송되지 않습니다.",
-        keywords: ["PDF 도구", "PDF 병합", "PDF 분할", "PDF 회전", "PDF 페이지 삭제", "PDF 합치기", "PDF 나누기", "온라인 PDF 편집", "PDF 페이지 나누기", "PDF 페이지 빼기", "PDF 순서 바꿔 합치기"],
+          "여러 PDF를 원하는 순서로 한 파일로 합치고, 한 PDF는 페이지나 범위별로 나눕니다. 옆으로 누운 페이지 돌리기와 필요 없는 페이지 삭제도 같은 화면에서 하며, 고른 파일은 이 기기 안에서만 열리고 어디에도 올라가지 않습니다.",
+        keywords: ["PDF 합치기", "PDF 나누기", "PDF 병합", "PDF 분할", "PDF 회전", "PDF 페이지 삭제", "PDF 페이지 나누기", "PDF 페이지 빼기", "PDF 순서 바꿔 합치기", "PDF 합치기 업로드 없이"],
       },
       en: {
         title: "Merge PDF Without Uploading | Split, Rotate, Delete Pages",
         description:
-          "Switch tabs to merge, split, rotate, or delete pages from a PDF, all on one page. Combine several PDFs in your order, split by page or range, rotate in 90-degree steps, or remove pages you don't need. Every file is processed entirely in your browser and never uploaded to a server.",
-        keywords: ["PDF tools", "merge PDF", "split PDF", "rotate PDF", "delete PDF pages", "combine PDF", "PDF editor online", "merge pdf without uploading", "combine pdf without upload", "private pdf merge", "split pdf pages"],
+          "Merge PDFs into one file in your order, or split one PDF by page or range. Rotate sideways pages and delete pages too. Your files never leave your device.",
+        keywords: ["merge PDF", "split PDF", "merge and split PDF", "rotate PDF", "delete PDF pages", "combine PDF", "merge pdf without uploading", "combine pdf without upload", "private pdf merge", "split pdf pages"],
       },
     },
     content: {
       ko: {
-        card: "PDF 병합·분할·회전·페이지 삭제를 탭 전환으로. 모든 처리는 브라우저 안에서.",
+        card: "여러 PDF를 한 파일로 합치거나 페이지별로 나눕니다. 회전과 페이지 삭제도 되고, 파일은 어디에도 올라가지 않습니다.",
         description:
-          "탭을 전환해 PDF 병합·분할·회전·페이지 삭제 네 가지 작업을 한 페이지에서 처리합니다. 여러 PDF를 원하는 순서로 합치거나, 페이지·범위별로 나누거나, 90도 단위로 회전하거나, 필요 없는 페이지를 제거할 수 있습니다. 모든 파일은 브라우저 안에서만 처리되어 서버로 전송되지 않습니다.",
+          "여러 PDF를 원하는 순서로 한 파일로 합치고, 한 PDF는 페이지나 범위별로 나눕니다. 옆으로 누운 페이지 돌리기와 필요 없는 페이지 삭제도 같은 화면에서 하며, 고른 파일은 이 기기 안에서만 열리고 어디에도 올라가지 않습니다.",
         howItWorks: [
-          "상단 탭에서 작업(병합·분할·회전·페이지 삭제) 선택",
-          "PDF 파일 업로드",
-          "결과를 확인하고 새 PDF로 다운로드",
+          "작업 탭 선택 후 PDF 추가: 합치기는 여러 개, 나머지는 한 개",
+          "합칠 파일, 나누는 방식, 돌리거나 뺄 페이지 고르기",
+          "합칠 순서·나눌 범위·회전 방향 정하기, 남는 페이지 확인",
+          "실행 후 새 PDF 다운로드 (나눈 결과가 2개 이상이면 ZIP)",
         ],
         aeo: {
-          what: "PDF 도구는 PDF 병합·분할·회전·페이지 삭제 네 가지 작업을 한 페이지에서 처리하는 통합 브라우저 도구입니다.",
-          who: "보고서·계약서·스캔본을 정리해야 하는 사무직·PM·소상공인·디자이너를 위한 도구입니다.",
-          how: "상단 탭에서 작업을 고르고 PDF를 업로드하면 브라우저 안에서 처리되어 새 PDF로 다운로드됩니다. 작업마다 업로드하는 파일 수와 조작 방식이 다릅니다.",
-          why: "설치나 로그인 없이, 파일을 서버에 올리지 않고 브라우저에서 바로 PDF를 다룰 수 있어 민감한 문서도 안심하고 처리할 수 있습니다.",
+          what: "PDF 합치기·나누기는 여러 PDF를 원하는 순서로 한 파일로 합치거나 한 PDF를 페이지·범위별로 나누는 도구입니다. 같은 화면의 탭에서 페이지를 90도 단위로 돌리거나 필요 없는 페이지를 빼고 새 PDF로 저장할 수도 있습니다.",
+          who: "계약서와 부속서류를 한 파일로 제출하거나, 스캔한 서류에서 필요한 페이지만 골라 보내야 하는 사람을 위한 도구입니다.",
+          how: "상단 탭에서 합치기·나누기·회전·페이지 삭제 중 하나를 고르고 PDF를 추가합니다. 합칠 순서, 나눌 범위, 돌리거나 뺄 페이지를 정해 실행하면 새 PDF를 내려받고, 나눈 결과가 2개 이상이면 ZIP 하나로 받습니다.",
+          why: "설치나 가입 없이 바로 쓰고, 고른 파일은 이 기기 안에서만 열려 어디에도 올라가지 않으므로 계약서나 신분증 스캔본도 맡기지 않고 정리할 수 있습니다.",
         },
         guide: [
           {
-            heading: "PDF 작업 네 가지를 한 곳에 모은 이유",
+            heading: "고른 파일은 이 기기 안에서 열고 다시 만듭니다",
             body: [
-              "PDF 병합·분할·회전·페이지 삭제는 서로 다른 결과물을 만들지만, '업로드한 PDF를 브라우저 안에서 재구성해 새 PDF로 내려받는다'는 처리 방식은 같습니다. 계약서, 신분증 스캔본, 내부 보고서처럼 PDF에는 민감한 문서가 자주 담기는데, 이 네 가지 작업 모두 파일을 어떤 서버로도 전송하거나 저장하지 않고 기기 안에서만 처리합니다.",
-              "네 작업을 각각 다른 페이지로 흩어 두는 대신 탭으로 묶어, 예를 들어 스캔한 페이지 방향을 회전으로 바로잡은 뒤 필요 없는 페이지를 삭제하는 식의 연속 작업도 다시 도구를 찾아 이동할 필요 없이 처리할 수 있습니다.",
+              "네 작업 모두 고른 PDF를 이 기기의 브라우저 안에서 읽고, 페이지를 다시 엮어 새 PDF로 내려받게 합니다. 파일은 어디에도 올라가거나 저장되지 않으므로 계약서, 신분증 스캔본, 내부 보고서처럼 남에게 맡기기 어려운 문서도 다룰 수 있습니다.",
+              "탭마다 파일을 따로 다룹니다. 방향을 돌린 뒤 페이지를 빼는 것처럼 이어서 작업하려면, 앞 탭에서 내려받은 결과 파일을 다음 탭에서 다시 고르세요.",
             ],
           },
           {
-            heading: "PDF 병합: 여러 파일을 순서대로 하나로",
+            heading: "PDF 합치기: 여러 파일을 정한 순서대로 하나로",
             body: [
-              "여러 PDF 파일을 업로드하고 드래그하거나 위아래로 이동해 순서를 정하면, 목록의 위에서 아래 순서 그대로 이어 붙인 하나의 PDF를 만듭니다. 파일 1개당 100MB, 병합 총합 200MB, 최대 30개 파일까지 지원합니다.",
-              "열기 암호가 걸린 PDF는 병합할 수 없어 먼저 암호를 해제해야 하며, 북마크(목차)·양식 필드·전자서명은 병합 과정에서 유지되지 않을 수 있습니다. 페이지 순서만 이어 붙일 뿐 페이지 크기 통일이나 압축 같은 후처리는 하지 않습니다.",
+              "PDF를 여러 개 추가하고 끌어서 옮기거나 위·아래 버튼으로 순서를 정하면, 목록 위에서 아래 순서대로 이어 붙인 PDF 한 개를 만듭니다. 파일은 최대 30개, 파일 1개당 100MB·300페이지, 모두 합쳐 200MB까지 넣을 수 있습니다.",
+              "열기 암호가 걸린 PDF는 합칠 수 없으니 암호를 먼저 풀어 주세요. 북마크(목차)·양식 필드·전자서명은 합친 파일에 남지 않을 수 있습니다. 페이지를 이어 붙이기만 하고, 페이지 크기를 맞추거나 용량을 줄이지는 않습니다.",
             ],
           },
           {
-            heading: "PDF 분할: 페이지별 또는 범위별로",
+            heading: "PDF 나누기: 한 페이지씩 또는 범위별로",
             body: [
-              "PDF 1개를 업로드해 모든 페이지를 한 장씩 나누거나, 1-3, 4-7처럼 범위를 지정해 구간별로 나눕니다. PDF 1개당 최대 300페이지, 결과 최대 300개 파일까지 지원하며, 결과가 2개 이상이면 ZIP 파일로 한 번에 다운로드됩니다.",
-              "계약서에서 서명 페이지만 따로 저장하거나, 긴 보고서를 장별로 쪼갤 때 씁니다. 범위는 쉼표와 하이픈으로 입력하며 페이지는 1부터 시작하고 총 페이지 수를 넘을 수 없습니다.",
+              "PDF 1개를 추가해 모든 페이지를 한 장씩 나누거나, 1-3, 4-7처럼 범위를 적어 구간별로 나눕니다. PDF는 300페이지까지, 결과 파일은 300개까지 만들 수 있고, 결과가 2개 이상이면 ZIP 하나로 내려받습니다.",
+              "계약서에서 서명 페이지만 따로 저장하거나 긴 보고서를 장별로 쪼갤 때 씁니다. 범위는 쉼표와 하이픈으로 적고, 페이지 번호는 1부터 시작해 총 페이지 수를 넘을 수 없습니다.",
             ],
           },
           {
             heading: "PDF 회전: 90도 단위로 방향 바로잡기",
             body: [
-              "PDF 전체 또는 썸네일에서 선택한 페이지만 왼쪽 90도·오른쪽 90도·180도로 회전합니다. 페이지 콘텐츠를 이미지로 다시 그리지 않고 회전 속성만 바꾸므로 원본 화질이 그대로 유지됩니다.",
-              "가로로 스캔되었거나 방향이 뒤집힌 페이지를 바로잡을 때 씁니다. 90도 단위 회전만 지원하며, 스캔이 살짝 기울어진 경우의 미세 각도 보정(기울기 보정)은 지원하지 않습니다.",
+              "PDF 전체 또는 썸네일에서 고른 페이지만 왼쪽 90도·오른쪽 90도·180도로 돌립니다. 페이지를 이미지로 다시 그리지 않고 회전 값만 바꾸므로 글자와 그림 품질은 원본과 같습니다.",
+              "옆으로 눕거나 거꾸로 스캔된 페이지를 바로잡을 때 씁니다. 90도 단위로만 돌리며, 스캔이 살짝 기울어진 것을 바로 세우는 미세 각도 보정은 하지 않습니다.",
             ],
           },
           {
-            heading: "PDF 페이지 삭제: 필요 없는 페이지만 제거",
+            heading: "페이지 삭제: 필요 없는 페이지만 빼기",
             body: [
-              "썸네일에서 삭제할 페이지를 선택(개별 클릭·전체 선택·선택 반전·범위 입력)하면 남는 페이지 수가 바로 표시되고, 선택한 페이지를 뺀 나머지로 새 PDF를 만듭니다. 최소 1페이지는 남아야 실행할 수 있습니다.",
-              "빈 페이지, 표지, 중복 스캔 페이지처럼 최종본에 필요 없는 페이지를 골라낼 때 씁니다. 실행 취소와 전체 원상 복구를 지원해 삭제 전 선택을 다시 조정할 수 있습니다.",
+              "썸네일에서 뺄 페이지를 고르면(하나씩 클릭, 전체 선택, 선택 반전, 범위 입력) 남는 페이지 수가 바로 바뀌고, 나머지 페이지로 새 PDF를 만듭니다. 최소 1페이지는 남아야 실행됩니다.",
+              "빈 페이지, 표지, 두 번 스캔된 페이지처럼 최종본에 필요 없는 페이지를 정리할 때 씁니다. 실행 전에는 실행 취소와 전체 원상 복구로 선택을 다시 조정할 수 있고, 원본 파일은 바뀌지 않습니다.",
             ],
           },
         ],
         examples: [
           {
             title: "견적서·계약서·부속서류를 한 파일로",
-            input: "PDF 3개 업로드 후 드래그로 순서 정렬 (병합 탭)",
-            result: "지정한 순서대로 이어 붙인 단일 PDF",
-            note: "업로드 순서가 아니라 목록에서 지정한 순서로 합쳐집니다. 파일명이 1, 2, 10처럼 되어 있으면 이름순 정렬이 의도와 다를 수 있으니 병합 전 순서를 눈으로 확인하세요.",
+            input: "PDF 3개 추가 후 끌어서 순서 정렬 (PDF 합치기 탭)",
+            result: "정한 순서대로 이어 붙인 PDF 한 개",
+            note: "고른 순서가 아니라 목록에 보이는 순서로 합쳐집니다. 파일 이름이 1, 2, 10처럼 붙어 있으면 이름순 정렬이 의도와 다를 수 있으니 합치기 전에 순서를 눈으로 확인하세요.",
           },
           {
-            title: "스캔한 서류 여러 장을 하나로 제출",
-            input: "페이지별로 나뉘어 스캔된 PDF 여러 개 (병합 탭)",
-            result: "한 번에 제출할 수 있는 단일 PDF",
-            note: "온라인 제출 서식이 파일 1개만 허용할 때 쓰는 방식입니다. 파일이 서버로 올라가지 않으므로 신분증·계약서처럼 민감한 서류도 그대로 다룰 수 있습니다.",
+            title: "나눠 스캔한 서류를 한 번에 제출",
+            input: "한 장씩 따로 스캔된 PDF 여러 개 (PDF 합치기 탭)",
+            result: "한 번에 제출할 수 있는 PDF 한 개",
+            note: "온라인 제출 서식이 파일 1개만 받을 때 씁니다. 파일이 어디에도 올라가지 않으므로 신분증이나 계약서도 그대로 다룰 수 있습니다.",
           },
           {
             title: "긴 계약서에서 서명 페이지만 따로 저장",
-            input: "12페이지 PDF에서 범위 10-12 지정 (분할 탭)",
-            result: "10~12페이지만 담은 별도 PDF",
-            note: "전체를 다시 스캔하거나 인쇄할 필요 없이, 필요한 구간만 빠르게 추려 서명본만 따로 보관하거나 공유할 때 씁니다.",
+            input: "12페이지 PDF에 범위 10-12 입력 (PDF 나누기 탭)",
+            result: "10~12페이지만 담은 PDF",
+            note: "전체를 다시 스캔하거나 인쇄하지 않고 필요한 구간만 추려, 서명본만 보관하거나 보낼 때 씁니다.",
           },
           {
-            title: "가로로 스캔된 페이지 방향 바로잡기",
-            input: "5페이지 중 2, 4페이지가 옆으로 누워 스캔됨 (회전 탭)",
+            title: "옆으로 스캔된 페이지 방향 바로잡기",
+            input: "5페이지 중 2, 4페이지가 옆으로 누워 스캔됨 (PDF 회전 탭)",
             result: "2, 4페이지만 오른쪽 90도 회전, 나머지는 그대로",
-            note: "선택한 페이지에만 회전이 적용되므로 문서 전체를 다시 정렬할 필요가 없습니다.",
+            note: "고른 페이지에만 회전이 적용되므로 나머지 페이지는 손대지 않아도 됩니다.",
           },
           {
-            title: "불필요한 표지·빈 페이지 제거",
+            title: "필요 없는 표지와 빈 페이지 빼기",
             input: "10페이지 중 표지 1페이지·빈 페이지 1페이지 선택 (페이지 삭제 탭)",
-            result: "8페이지로 줄어든 새 PDF",
-            note: "스캔 과정에서 섞여 들어간 빈 페이지나 사내용 표지처럼 최종 배포본에는 필요 없는 페이지를 정리할 때 씁니다.",
+            result: "8페이지짜리 새 PDF",
+            note: "스캔 중에 섞여 들어간 빈 페이지나 사내용 표지처럼 배포본에 필요 없는 페이지를 정리할 때 씁니다.",
           },
         ],
         limitations: [
-          "병합은 파일 1개당 100MB, 총합 200MB, 최대 30개까지 지원합니다. 분할·회전·페이지 삭제는 PDF 1개당 최대 300페이지까지 지원합니다. 브라우저 메모리 안에서 처리하므로 저사양 기기에서는 이 한도보다 낮은 용량에서도 실패할 수 있습니다.",
-          "열기 암호가 걸린 PDF는 네 작업 모두 처리할 수 없습니다. 암호를 먼저 해제한 뒤 업로드하세요.",
-          "병합 과정에서 북마크(목차)·양식 필드·전자서명은 유지되지 않을 수 있습니다. 전자서명은 문서가 변경되면 무효가 되는 것이 정상 동작입니다.",
-          "회전은 90도 단위(왼쪽·오른쪽 90도, 180도)만 지원하며, 스캔이 살짝 기울어진 경우의 미세 각도 보정은 제공하지 않습니다.",
-          "페이지 삭제는 최소 1페이지가 남아야 실행됩니다. 네 작업 모두 페이지 내용 자체를 편집하거나 텍스트를 수정하는 기능은 제공하지 않습니다.",
+          "PDF는 파일 1개당 100MB·300페이지까지 다룹니다. 합치기는 최대 30개, 모두 합쳐 200MB까지입니다. 기기 메모리 안에서 처리하므로 사양이 낮은 기기에서는 이 한도보다 작은 파일도 실패할 수 있습니다.",
+          "열기 암호가 걸린 PDF는 네 작업 모두 처리할 수 없습니다. 암호를 먼저 푼 뒤 추가하세요.",
+          "합치면 북마크(목차)·양식 필드·전자서명이 남지 않을 수 있습니다. 전자서명은 문서가 바뀌면 무효가 되는 것이 정상입니다.",
+          "회전은 90도 단위(왼쪽·오른쪽 90도, 180도)만 지원하며, 스캔이 살짝 기울어진 것을 바로 세우는 미세 각도 보정은 하지 않습니다.",
+          "페이지 삭제는 최소 1페이지가 남아야 실행됩니다. 네 작업 모두 페이지 안의 글자나 그림을 고치지는 않습니다.",
         ],
       },
       en: {
-        card: "Merge, split, rotate, or delete PDF pages by tab. Everything runs in your browser.",
+        card: "Merge PDFs into one file or split one by page. Rotate and delete pages too. Your files are never uploaded.",
         description:
-          "Switch tabs to merge, split, rotate, or delete pages from a PDF, all on one page. Combine several PDFs in your order, split by page or range, rotate in 90-degree steps, or remove pages you don't need. Every file is processed entirely in your browser and never uploaded to a server.",
+          "Merge PDFs into one file in your order, or split one PDF by page or range. Rotate sideways pages and delete pages too. Your files never leave your device.",
         howItWorks: [
-          "Pick a task from the tabs (merge, split, rotate, delete pages)",
-          "Upload your PDF file(s)",
-          "Review the result and download the new PDF",
+          "Pick a task tab and add your PDF: several for Merge, one for the others",
+          "Choose the files to merge, how to split, or the pages to rotate or delete",
+          "Set the order, ranges or direction, and check the pages that remain",
+          "Run it and download the new PDF (two or more split results come as a ZIP)",
         ],
         aeo: {
-          what: "PDF Tools is a unified browser tool that handles four PDF tasks on one page: merge, split, rotate, and delete pages.",
-          who: "It is for office workers, PMs, small business owners, and designers who need to clean up reports, contracts, or scans.",
-          how: "Pick a task from the tabs, upload your PDF, and it's processed in your browser and downloads as a new PDF. Each task takes a different number of files and works differently.",
-          why: "No install, no login, and no file upload to a server, so even sensitive documents can be handled safely, right in your browser.",
+          what: "Merge and Split PDF is a tool that combines several PDFs into one file in your chosen order or splits one PDF by page or range. Other tabs on the same page rotate pages in 90-degree steps or delete pages and save a new PDF.",
+          who: "It is for anyone who has to submit a contract and its attachments as one file, or send only some pages of a scanned document.",
+          how: "Pick Merge, Split, Rotate or Delete Pages from the tabs and add your PDF. Set the order, ranges, or the pages to rotate or remove, then download the new PDF. Two or more split results download as one ZIP.",
+          why: "There is nothing to install or sign up for, and your files open on this device only and are never uploaded, so contracts and ID scans stay with you.",
         },
         guide: [
           {
-            heading: "Why four PDF tasks live on one page",
+            heading: "Your files open and are rebuilt on this device",
             body: [
-              "Merge, split, rotate, and delete pages produce different results, but they share the same processing model: reconstruct the uploaded PDF inside the browser and download a new one. PDFs often carry sensitive material: contracts, ID scans, internal reports: and all four tasks process files on-device, never transmitting or storing them on a server.",
-              "Grouping the four under tabs instead of scattering them across separate pages means a sequence like rotating a scanned page upright and then deleting pages you don't need can happen without hunting down a different tool in between.",
+              "All four tasks read the PDF you choose inside your browser on this device, reassemble the pages and hand you a new PDF to download. Files are never uploaded or stored anywhere, so contracts, ID scans and internal reports can be handled without giving them to anyone.",
+              "Each tab keeps its own file. To chain tasks, such as rotating pages and then deleting some, download the result from one tab and choose it again in the next.",
             ],
           },
           {
-            heading: "Merge: combine several files in your order",
+            heading: "Merge PDF: several files in your order",
             body: [
-              "Upload several PDF files and set the order by dragging or moving them up and down; they combine top to bottom exactly as the list shows. Limits are 100MB per file, 200MB combined, and up to 30 files.",
-              "Password-protected PDFs cannot be merged, so remove the open password first. Bookmarks, form fields, and digital signatures may not survive the merge. It concatenates pages only, with no page-size normalization or compression.",
+              "Add several PDFs and set the order by dragging them or using the up and down buttons. They are joined top to bottom exactly as the list shows. You can add up to 30 files, each up to 100MB and 300 pages, and 200MB in total.",
+              "Password-protected PDFs cannot be merged, so remove the open password first. Bookmarks, form fields and digital signatures may not survive the merge. Pages are only joined; they are not resized or compressed.",
             ],
           },
           {
-            heading: "Split: by every page or by range",
+            heading: "Split PDF: every page or by range",
             body: [
-              "Upload one PDF and either split it into every single page or into custom ranges like 1-3, 4-7. Limits are 300 pages per PDF and 300 result files; when there is more than one result, they download together as a ZIP.",
-              "Use it to pull out just the signature page of a contract, or to break a long report into chapters. Ranges use commas and hyphens; pages start at 1 and cannot exceed the total page count.",
+              "Add one PDF and split it into single pages, or type ranges such as 1-3, 4-7 to split it by section. A PDF can have up to 300 pages and a split can produce up to 300 files; two or more results download together as a ZIP.",
+              "Use it to keep just the signature pages of a contract, or to break a long report into chapters. Ranges use commas and hyphens; pages start at 1 and cannot exceed the total page count.",
             ],
           },
           {
-            heading: "Rotate: fix orientation in 90-degree steps",
+            heading: "Rotate PDF: fix orientation in 90-degree steps",
             body: [
-              "Rotate an entire PDF or only the pages you select from thumbnails, left 90, right 90, or 180 degrees. Only the rotation attribute changes, not a re-render of the content, so original quality is preserved.",
-              "Use it to fix sideways scans or upside-down pages. It supports 90-degree steps only; it does not correct a slight skew from an imperfectly aligned scan.",
+              "Rotate the whole PDF, or only the pages you pick from the thumbnails, left 90, right 90 or 180 degrees. Pages are not redrawn as images; only their rotation value changes, so text and images look exactly as they did.",
+              "Use it for pages that were scanned sideways or upside down. It turns pages in 90-degree steps only and does not straighten a slightly tilted scan.",
             ],
           },
           {
-            heading: "Delete pages: remove only what you don't need",
+            heading: "Delete Pages: remove only what you don't need",
             body: [
-              "Select pages to remove from thumbnails (individually, select all, invert, or by range), see the remaining page count update instantly, and build a new PDF from what's left. At least one page must remain to run it.",
-              "Use it to clean up blank pages, cover sheets, or duplicate scans before sharing a final version. Undo and Reset all let you adjust the selection before deleting.",
+              "Pick the pages to remove from the thumbnails (one by one, select all, invert, or by range). The remaining page count updates as you go, and a new PDF is built from the pages left. At least one page has to remain.",
+              "Use it to clear out blank pages, cover sheets or duplicate scans before sharing a final version. Before you run it, Undo and Reset all let you adjust the selection, and the original file is never changed.",
             ],
           },
         ],
         examples: [
           {
             title: "Combining a quote, a contract and appendices",
-            input: "Upload three PDFs, then drag to set the order (Merge tab)",
-            result: "A single PDF joined in the order you specified",
-            note: "Files merge in list order, not upload order. Names like 1, 2 and 10 sort alphabetically in ways you may not expect, so check the order visually before merging.",
+            input: "Add three PDFs, then drag to set the order (Merge PDF tab)",
+            result: "One PDF joined in the order you set",
+            note: "Files merge in the order the list shows, not the order you picked them. Names like 1, 2 and 10 can sort in ways you don't expect, so check the order before merging.",
           },
           {
-            title: "Submitting several scanned pages as one file",
-            input: "Multiple PDFs scanned one page at a time (Merge tab)",
-            result: "A single PDF ready for submission",
-            note: "This is what you need when an online form accepts only one attachment. Your files are never uploaded to a server, so ID documents and contracts can be handled as-is.",
+            title: "Submitting separately scanned pages as one file",
+            input: "Several PDFs scanned one page at a time (Merge PDF tab)",
+            result: "One PDF ready to submit",
+            note: "Use this when an online form accepts only one attachment. Your files are never uploaded, so ID documents and contracts can be handled as they are.",
           },
           {
-            title: "Saving just the signature page of a long contract",
-            input: "A 12-page PDF with range 10-12 (Split tab)",
-            result: "A separate PDF containing only pages 10-12",
-            note: "No need to rescan or reprint the whole document: pull out just the section you need to file or share the signed page on its own.",
+            title: "Saving just the signature pages of a long contract",
+            input: "A 12-page PDF with range 10-12 (Split PDF tab)",
+            result: "A PDF containing only pages 10-12",
+            note: "Pull out just the section you need to file or send, without rescanning or reprinting the whole document.",
           },
           {
             title: "Fixing pages that were scanned sideways",
-            input: "Pages 2 and 4 of a 5-page PDF came out sideways (Rotate tab)",
-            result: "Pages 2 and 4 rotated 90° right; the rest untouched",
-            note: "Rotation only applies to the pages you select, so you don't have to realign the whole document.",
+            input: "Pages 2 and 4 of a 5-page PDF came out sideways (Rotate PDF tab)",
+            result: "Pages 2 and 4 turned 90° right; the rest untouched",
+            note: "Rotation applies only to the pages you pick, so the other pages stay as they are.",
           },
           {
-            title: "Removing an unneeded cover sheet and a blank page",
+            title: "Removing a cover sheet and a blank page",
             input: "A cover sheet and one blank page selected out of 10 (Delete Pages tab)",
             result: "A new 8-page PDF",
-            note: "Use it to clean up blank pages that snuck in during scanning, or internal cover sheets that shouldn't be in the final distributed version.",
+            note: "Use it for blank pages that slipped in during scanning, or internal cover sheets that shouldn't go out with the final version.",
           },
         ],
         limitations: [
-          "Merge supports up to 100MB per file, 200MB combined, and 30 files. Split, rotate, and delete pages support up to 300 pages per PDF. Processing happens in browser memory, so lower-spec devices can fail below those numbers.",
-          "Password-protected PDFs cannot be processed by any of the four tasks. Remove the password before uploading.",
-          "Bookmarks, form fields, and digital signatures may not survive a merge. A digital signature becoming invalid once the document changes is expected behavior, not a bug.",
-          "Rotation supports 90-degree steps only (left, right, 180); it does not correct a slight skew from an imperfectly aligned scan.",
-          "Deleting pages requires at least one page to remain. None of the four tasks edit page content or text directly.",
+          "Each PDF can be up to 100MB and 300 pages. Merge takes up to 30 files and 200MB in total. Processing happens in your device's memory, so lower-spec devices can fail below those limits.",
+          "Password-protected PDFs cannot be processed by any of the four tasks. Remove the password before adding the file.",
+          "Bookmarks, form fields and digital signatures may not survive a merge. A digital signature becoming invalid once the document changes is expected.",
+          "Rotation works in 90-degree steps only (left, right, 180) and does not straighten a slightly tilted scan.",
+          "Delete Pages needs at least one page to remain. None of the four tasks edit the text or images on a page.",
         ],
       },
     },
     faq: {
       ko: [
         {
-          question: "탭을 바꾸면 업로드했던 파일이 사라지나요?",
+          question: "고른 PDF가 어딘가에 올라가거나 저장되나요?",
           answer:
-            "네. 각 작업은 파일 상태를 독립적으로 관리하므로, 예를 들어 회전 탭에서 업로드한 파일은 분할 탭으로 넘어가면 유지되지 않습니다. 작업을 마친 뒤 다음 작업으로 넘어가려면 결과를 다운로드한 파일을 다시 업로드하세요.",
+            "아니요. 파일은 이 기기의 브라우저 안에서만 열고 새 PDF로 다시 만들며, 어디에도 올라가거나 저장되지 않습니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 파일 이름이나 내용은 담기지 않습니다.",
+        },
+        {
+          question: "탭을 바꾸면 추가했던 파일이 사라지나요?",
+          answer:
+            "네. 탭마다 파일을 따로 다루므로, 예를 들어 회전 탭에서 고른 파일은 나누기 탭으로 넘어가면 남아 있지 않습니다. 이어서 작업하려면 결과를 내려받은 뒤 다음 탭에서 그 파일을 다시 고르세요.",
         },
         {
           question: "암호가 걸린 PDF도 처리할 수 있나요?",
           answer:
-            "아니요. 네 작업 모두 열기 암호가 걸린 PDF는 처리할 수 없습니다. 암호를 해제한 뒤 다시 시도해 주세요.",
+            "아니요. 네 작업 모두 열기 암호가 걸린 PDF는 처리할 수 없습니다. 암호를 푼 뒤 다시 시도해 주세요.",
         },
         {
-          question: "회전은 화질에 영향을 주나요?",
+          question: "회전하면 화질이 떨어지나요?",
           answer:
-            "아니요. 페이지를 이미지로 다시 그리지 않고 회전 속성만 바꾸기 때문에 원본 품질이 그대로 유지됩니다.",
+            "아니요. 페이지를 이미지로 다시 그리지 않고 회전 값만 바꾸기 때문에 원본 품질이 그대로입니다.",
         },
         {
-          question: "분할 결과는 어떻게 받나요?",
+          question: "나눈 결과는 어떻게 받나요?",
           answer:
-            "결과가 1개면 PDF로 바로 다운로드되고, 2개 이상이면 ZIP 파일로 묶여 다운로드됩니다.",
+            "결과가 1개면 PDF로 바로 내려받고, 2개 이상이면 ZIP 파일 하나로 묶어 내려받습니다.",
         },
         {
-          question: "페이지 삭제에서 모든 페이지를 삭제할 수 있나요?",
+          question: "페이지 삭제에서 모든 페이지를 뺄 수 있나요?",
           answer:
-            "아니요. 최소 1페이지는 남아야 합니다. 남는 페이지가 없으면 실행이 차단됩니다.",
+            "아니요. 최소 1페이지는 남아야 합니다. 남는 페이지가 없으면 실행되지 않습니다.",
         },
       ],
       en: [
         {
-          question: "Does switching tabs clear the file I uploaded?",
+          question: "Are the PDFs I choose uploaded or saved anywhere?",
           answer:
-            "Yes. Each task manages its own file state independently, so a file uploaded on the Rotate tab, for example, is not carried over to the Split tab. To chain tasks, download the result of one and upload it again for the next.",
+            "No. Files are opened and rebuilt inside your browser on this device and are never uploaded or stored. The site uses visit statistics (Google Analytics), but file names and contents are not included.",
+        },
+        {
+          question: "Does switching tabs clear the file I added?",
+          answer:
+            "Yes. Each tab keeps its own file, so a file chosen on the Rotate tab, for example, is not carried over to the Split tab. To chain tasks, download the result and choose that file again in the next tab.",
         },
         {
           question: "Can any of these handle password-protected PDFs?",
@@ -1589,23 +1601,23 @@ export const TOOLS: Tool[] = [
         {
           question: "Does rotating reduce quality?",
           answer:
-            "No. Pages are not re-rendered as images; only the rotation attribute changes, so original quality is preserved.",
+            "No. Pages are not redrawn as images; only the rotation value changes, so the original quality is kept.",
         },
         {
-          question: "How do I receive the split result files?",
+          question: "How do I get the split files?",
           answer:
-            "A single result downloads directly as a PDF. Multiple results are bundled into a ZIP file.",
+            "A single result downloads as a PDF. Two or more are bundled into one ZIP file.",
         },
         {
           question: "Can I delete every page?",
           answer:
-            "No. At least one page must remain. If no page would be left, the action is blocked.",
+            "No. At least one page has to remain. If no page would be left, the action does not run.",
         },
       ],
     },
     og: {
-      ko: { title: "PDF 도구", subtitle: "PDF 병합·분할·회전·페이지 삭제를 한 페이지에서" },
-      en: { title: "PDF Tools", subtitle: "Merge, split, rotate and delete PDF pages in one place" },
+      ko: { title: "PDF 합치기·나누기", subtitle: "합치기·나누기·회전·페이지 삭제, 파일은 올리지 않고" },
+      en: { title: "Merge and Split PDF", subtitle: "Merge, split, rotate and delete pages without uploading files" },
     },
   },
   // 이미지 최적화 (포맷·품질만 조절, 픽셀 크기는 유지) ──
