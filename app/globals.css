@@ -2990,6 +2990,7 @@ p.sv-hint { margin-top: -8px; }
 .bp-row { display: grid; gap: var(--space-3); }
 .bp-row-2 { grid-template-columns: 1fr 1fr; }
 .bp-row-mode { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.privacy.bp-privacy { margin-top: calc(-1 * var(--space-2)); }
 
 .bp-field { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
 .bp-field-lbl { font-size: var(--text-small); font-weight: var(--fw-ui); color: var(--color-blue-gray-600); }

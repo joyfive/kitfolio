@@ -7314,8 +7314,8 @@ export const TOOLS: Tool[] = [
     category: "ads-growth",
     actions: ["analyze", "calculate"],
     searchTerms: {
-      ko: ["광고 예산 소진 속도", "남은 일 예산", "예산 과다 집행"],
-      en: ["ad budget pacing", "daily budget remaining", "overspending check"],
+      ko: ["광고비 소진율 계산", "광고비 소진율", "광고 예산 소진 속도", "광고 일예산 계산", "남은 일 예산", "예산 집행률", "예산 과다 집행"],
+      en: ["budget pacing calculator", "ad budget pacing", "budget pacing formula", "daily budget remaining", "overspending check"],
     },
     ico: "pace",
     ready: true,
@@ -7324,9 +7324,9 @@ export const TOOLS: Tool[] = [
     relatedTools: ["ad-metrics-calculator", "funnel-conversion-calculator", "growth-rate-calculator"],
     seo: {
       ko: {
-        title: "광고 예산 페이싱 계산기 | 광고비 소진율·집행률 확인",
+        title: "광고 예산 페이싱 계산기 | 광고비 소진율과 남은 하루 예산",
         description:
-          "캠페인 기간 진행률과 예산 소진율을 비교해 광고비가 계획보다 빠르게 또는 느리게 집행되고 있는지 즉시 확인합니다. 남은 기간에 필요한 일평균 광고비와 예상 최종 지출액도 함께 계산합니다. 매일·평일 집행 기준 선택 가능. 모든 계산은 브라우저에서만 처리됩니다.",
+          "캠페인 기간이 지난 비율과 광고비를 쓴 비율(소진율)을 비교해 예산이 계획보다 빨리 또는 늦게 나가는지 알려 줍니다. 남은 기간에 하루 얼마씩 써야 예산에 맞는지와 지금 속도대로 갈 때의 예상 최종 지출액도 계산하고, 주말에 집행하지 않는 캠페인은 평일만 셉니다.",
         keywords: [
           "광고 예산 페이싱 계산기",
           "광고비 소진율 계산",
@@ -7337,9 +7337,9 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        title: "Ad Budget Pacing Calculator | Campaign Budget Burn Rate",
+        title: "Ad Budget Pacing Calculator | Burn Rate and Daily Spend Left",
         description:
-          "Compare your campaign's time progress with its budget burn rate to instantly see if your ad spend is ahead or behind schedule. Calculates the required daily budget for the remaining period and the projected final spend. Supports daily and weekday-only pacing. Every calculation runs in your browser and the figures you enter are never uploaded.",
+          "Compare time elapsed with budget spent to see if a campaign is overpacing or underpacing, and get the daily spend that lands the remaining budget on target.",
         keywords: [
           "ad budget pacing calculator",
           "campaign budget pacing",
@@ -7351,19 +7351,20 @@ export const TOOLS: Tool[] = [
     },
     content: {
       ko: {
-        card: "캠페인 기간 진행률 대비 예산 소진율을 비교해 과다·부족 집행 상태를 즉시 확인.",
+        card: "기간 진행률과 예산 소진율을 비교해 과다·부족 집행을 알려 주고, 남은 기간의 하루 예산을 계산합니다.",
         description:
-          "캠페인 기간 진행률과 예산 소진율을 비교해 광고비가 계획보다 빠르게 또는 느리게 집행되고 있는지 즉시 확인합니다. 남은 기간에 필요한 일평균 광고비와 예상 최종 지출액도 함께 계산합니다. 매일·평일 집행 기준 선택 가능. 모든 계산은 브라우저에서만 처리됩니다.",
+          "캠페인 기간이 지난 비율과 광고비를 쓴 비율(소진율)을 비교해 예산이 계획보다 빨리 또는 늦게 나가는지 알려 줍니다. 남은 기간에 하루 얼마씩 써야 예산에 맞는지와 지금 속도대로 갈 때의 예상 최종 지출액도 계산하고, 주말에 집행하지 않는 캠페인은 평일만 셉니다.",
         howItWorks: [
-          "총예산·기간·누적 지출액 입력",
-          "기간 진행률과 예산 소진율 비교",
-          "페이싱 상태와 필요 일평균 광고비 확인",
+          "총 광고 예산: 캠페인 전체 기간에 쓸 예산 입력",
+          "기간과 기준일: 시작일·종료일·확인하는 날 입력, 주말 집행이 없으면 평일만 선택",
+          "사용한 광고비: 기준일까지 누적 지출 입력",
+          "페이싱 상태: 과다·정상·부족과 남은 기간 필요 일평균 광고비 확인",
         ],
         aeo: {
-          what: "광고 예산 페이싱 계산기는 캠페인의 기간 진행률과 예산 소진율을 비교해 광고비가 계획 속도로 집행되고 있는지 확인하고, 남은 기간에 필요한 일평균 광고비와 예상 최종 지출액을 계산하는 도구입니다.",
+          what: "광고 예산 페이싱 계산기는 캠페인 기간 진행률과 예산 소진율을 비교해 광고비가 계획보다 빨리 또는 늦게 나가는지 알려 주는 도구입니다. 남은 기간에 필요한 일평균 광고비와 지금 속도대로 갈 때의 예상 최종 지출액도 계산합니다.",
           who: "광고 예산을 관리하는 마케터, 디지털 마케팅을 운영하는 소상공인과 자영업자, 캠페인 ROI를 추적하는 PM을 위한 도구입니다.",
           how: "총예산·시작일·종료일·기준일·누적 지출액을 입력하면 브라우저에서 즉시 기간 진행률, 예산 소진율, 페이싱 차이, 남은 예산, 필요 일평균 광고비를 계산합니다.",
-          why: "광고비가 계획보다 빠르게 소진되면 캠페인 후반에 예산이 부족해지고, 너무 느리면 집행 효율이 떨어집니다. 페이싱 계산기로 매일 현황을 파악하면 예산을 최적으로 배분할 수 있습니다.",
+          why: "광고비가 계획보다 빠르게 소진되면 캠페인 후반에 예산이 부족해지고, 너무 느리면 집행 효율이 떨어집니다. 중간에 확인하면 남은 기간의 일예산을 숫자로 다시 정할 수 있습니다.",
         },
         guide: [
           {
@@ -7397,28 +7398,29 @@ export const TOOLS: Tool[] = [
           {
             title: "평일만 집행하는 B2B 캠페인 페이싱",
             input: "30일 캠페인을 평일 집행 기준으로 계산",
-            result: "실제 집행일은 30일이 아닌 약 21~22일(평일만)",
-            note: "주말에는 노출이 없는 B2B 캠페인처럼 평일만 집행할 때는 이 기준을 선택해야 기간 진행률이 실제 집행 상황과 맞아떨어집니다.",
+            result: "전체 집행일은 시작 요일에 따라 20~22일(평일만)",
+            note: "주말에 노출이 없는 B2B 캠페인은 이 기준을 골라야 기간 진행률이 실제 집행과 맞습니다. 예를 들어 2026-11-01부터 30일이면 평일은 21일입니다.",
           },
         ],
         limitations: [
           "평일만 집행 기준을 선택해도 공휴일은 자동으로 제외되지 않습니다. 공휴일에 집행을 멈추는 캠페인이라면 시작일·종료일을 수동으로 조정하거나 결과를 참고치로만 써야 합니다.",
           "예상 최종 지출액은 남은 기간에도 지금까지와 비슷한 페이스로 집행된다는 가정에 기반합니다. 실제로는 요일별·주차별 변동, 예산 소진으로 인한 자동 중단 등으로 달라질 수 있습니다.",
           "이 도구는 예산 소진 속도만 봅니다. ROAS·CPA 같은 성과 효율은 반영하지 않으므로, 예산을 다 썼다고 캠페인이 잘 되고 있다는 뜻은 아닙니다. 성과는 ROAS 계산기 (광고 지표)로 따로 확인하세요.",
-          "플랫폼(구글 광고·메타 광고 등)이 자체적으로 적용하는 일예산 변동 허용치(하루 최대 2배까지 집행 가능한 정책 등)는 반영하지 않습니다. 실제 플랫폼 리포트의 소진액과 다를 수 있습니다.",
+          "광고 플랫폼이 자체적으로 두는 일예산 초과 허용치(구글 광고는 하루에 일예산의 최대 2배까지 쓸 수 있음 등)는 반영하지 않습니다. 실제 플랫폼 리포트의 소진액과 다를 수 있습니다.",
         ],
       },
       en: {
-        card: "Compare campaign time progress vs budget burn rate to spot overpacing or underpacing instantly.",
+        card: "Compares time elapsed with budget spent to flag overpacing or underpacing, and works out the daily budget for the days left.",
         description:
-          "Compare your campaign's time progress with its budget burn rate to instantly see if your ad spend is ahead or behind schedule. Calculates the required daily budget for the remaining period and the projected final spend. Supports daily and weekday-only pacing. Every calculation runs in your browser and the figures you enter are never uploaded.",
+          "Compare time elapsed with budget spent to see if a campaign is overpacing or underpacing, and get the daily spend that lands the remaining budget on target.",
         howItWorks: [
-          "Enter total budget, campaign dates and spend to date",
-          "Compare time progress vs budget burn rate",
-          "See pacing status and required daily spend",
+          "Total budget: enter the budget for the whole campaign",
+          "Dates and reference date: enter the start, end and the day you are checking; choose weekdays only if ads skip weekends",
+          "Spend to date: enter cumulative spend up to the reference date",
+          "Pacing status: read over, on track or under, and the daily spend needed for the days left",
         ],
         aeo: {
-          what: "Ad Budget Pacing Calculator is a tool that compares your campaign's time elapsed with its budget consumed to tell you whether your ad spend is on track, ahead, or behind schedule, and calculates the daily spend needed for the remaining period.",
+          what: "Ad Budget Pacing Calculator is a tool that compares time elapsed with budget spent to show whether a campaign's ad spend is ahead of or behind plan. It also works out the daily spend needed for the remaining days and the projected final spend at the current pace.",
           who: "It is for marketers managing ad budgets, small business owners running digital campaigns, and PMs tracking campaign ROI.",
           how: "Enter your total budget, campaign start and end dates, the reference date, and spend to date. The calculator instantly computes time progress, budget burn rate, pacing gap, remaining budget, and required daily spend: all in your browser.",
           why: "If ad spend burns too fast, your campaign runs dry before it ends. Too slow, and you under-deliver. Daily pacing checks let you reallocate budget at the right moment.",
@@ -7455,15 +7457,15 @@ export const TOOLS: Tool[] = [
           {
             title: "Pacing a weekday-only B2B campaign",
             input: "A 30-day campaign calculated on weekday-only pacing",
-            result: "Actual running days are about 21-22, not 30 (weekdays only)",
-            note: "For a B2B campaign with no weekend delivery, selecting this basis is what makes time progress line up with how the campaign actually runs.",
+            result: "Total running days are 20-22 depending on the starting weekday (weekdays only)",
+            note: "For a B2B campaign with no weekend delivery, this basis keeps time progress in line with how the campaign actually runs. A 30-day campaign from 2026-11-01, for example, has 21 weekdays.",
           },
         ],
         limitations: [
           "Selecting weekday-only pacing does not automatically exclude public holidays. If a campaign pauses on holidays too, adjust the dates manually or treat the result as a rough guide.",
           "Projected final spend assumes the remaining period runs at a similar pace to what's happened so far. Day-of-week or week-to-week variance and automatic pauses from exhausted budgets can change the actual outcome.",
           "This tool only looks at spend velocity. It does not factor in performance metrics like ROAS or CPA, so spending on pace doesn't mean the campaign is performing well. Check performance separately with the ROAS Calculator (Ad Metrics).",
-          "It does not account for a platform's own daily-budget overspend allowance (policies that let Google Ads or Meta Ads spend up to double a daily budget on a given day). Actual platform reports may differ from this result.",
+          "It does not account for an ad platform's own daily-budget overspend allowance (Google Ads, for example, can spend up to twice the daily budget on a given day). Actual platform reports may differ from this result.",
         ],
       },
     },
@@ -7472,7 +7474,7 @@ export const TOOLS: Tool[] = [
         {
           question: "기간 진행률과 예산 소진율의 차이는 무엇인가요?",
           answer:
-            "기간 진행률은 전체 집행일 중 얼마나 지났는지를 나타내는 시간 기준 비율이고, 예산 소진율은 총예산 중 얼마를 사용했는지를 나타내는 금액 기준 비율입니다. 두 비율의 차이가 페이싱 상태를 결정합니다.",
+            "기간 진행률은 전체 집행일 중 얼마나 지났는지를 나타내는 시간 기준 비율이고, 예산 소진율은 총예산 중 얼마를 사용했는지를 나타내는 금액 기준 비율입니다. 소진율에서 진행률을 뺀 차이가 ±5%p 이내면 정상 집행, 5%p보다 크면 과다 집행, -5%p보다 작으면 집행 부족으로 표시합니다.",
         },
         {
           question: "시작일과 종료일은 집행일 수에 포함되나요?",
@@ -7482,7 +7484,7 @@ export const TOOLS: Tool[] = [
         {
           question: "평일만 집행 기준으로 선택하면 어떻게 계산되나요?",
           answer:
-            "평일만 옵션을 선택하면 월요일~금요일만 집행일로 계산합니다. 공휴일은 자동으로 제외되지 않습니다. 공휴일을 제외해야 한다면 매뉴얼로 날짜를 조정하거나 집행일 수를 직접 입력해야 합니다.",
+            "평일만 옵션을 선택하면 월요일~금요일만 집행일로 계산합니다. 공휴일은 자동으로 제외되지 않고 집행일 수를 직접 넣는 칸도 없으므로, 공휴일에 집행을 멈추는 캠페인이라면 결과를 근사치로 보세요.",
         },
         {
           question: "예상 최종 지출액은 어떻게 계산되나요?",
@@ -7490,16 +7492,16 @@ export const TOOLS: Tool[] = [
             "예상 최종 지출액은 현재 누적 지출액에 예상 일평균 광고비 × 남은 집행일 수를 더해 계산합니다. 예상 일평균 광고비를 별도로 입력하지 않으면 현재까지의 실제 일평균 광고비를 사용합니다.",
         },
         {
-          question: "입력한 예산·지출 데이터가 서버로 전송되나요?",
+          question: "입력한 예산과 지출액이 어딘가에 저장되나요?",
           answer:
-            "아니요. 모든 계산은 브라우저에서만 처리됩니다. 입력한 데이터는 어떤 서버에도 전송되거나 저장되지 않습니다.",
+            "아니요. 계산은 모두 이 기기 안에서 이루어지며, 입력한 금액과 날짜를 Kitfolio 서버로 보내거나 저장하지 않습니다. 사이트 방문 통계(Google Analytics)에도 입력한 값은 담기지 않습니다. 페이지를 닫거나 새로 고치면 기본값으로 돌아갑니다.",
         },
       ],
       en: [
         {
           question: "What is the difference between time progress and budget burn rate?",
           answer:
-            "Time progress is how far through the campaign period you are (elapsed days ÷ total days). Budget burn rate is how much of the total budget you have spent (spend to date ÷ total budget). The gap between the two is the pacing difference.",
+            "Time progress is how far through the campaign period you are (elapsed days ÷ total days). Budget burn rate is how much of the total budget you have spent (spend to date ÷ total budget). Burn rate minus time progress is the pacing gap: within ±5pp shows as on track, above 5pp as overpacing, and below -5pp as underpacing.",
         },
         {
           question: "Are the start date and end date included in the day count?",
@@ -7509,7 +7511,7 @@ export const TOOLS: Tool[] = [
         {
           question: "How does the weekday-only pacing option work?",
           answer:
-            "When you select weekdays only, only Monday through Friday are counted as running days. Public holidays are not automatically excluded. If you need to exclude holidays, adjust the dates manually.",
+            "When you select weekdays only, only Monday through Friday are counted as running days. Public holidays are not excluded automatically and there is no field for a custom day count, so treat the result as an approximation if the campaign pauses on holidays.",
         },
         {
           question: "How is the projected final spend calculated?",
@@ -7517,14 +7519,14 @@ export const TOOLS: Tool[] = [
             "Projected final spend = spend to date + (expected daily spend × remaining days). If you do not enter a custom expected daily spend, the calculator uses your current actual daily average (spend to date ÷ elapsed days).",
         },
         {
-          question: "Is my budget data sent to a server?",
+          question: "Are the budget and spend figures I enter saved anywhere?",
           answer:
-            "No. Every calculation runs entirely in your browser. The budget and spend figures you enter are never uploaded or stored.",
+            "No. Every calculation happens on this device, and the amounts and dates you enter are not sent to Kitfolio or stored. The site uses visit statistics (Google Analytics), but the values you enter are not included. Closing or reloading the page brings back the defaults.",
         },
       ],
     },
     og: {
-      ko: { title: "광고 예산 페이싱 계산기", subtitle: "기간 진행률 대비 예산 소진율 비교 · 일평균 광고비 역산" },
+      ko: { title: "광고 예산 페이싱 계산기", subtitle: "광고비 소진율과 기간 진행률 비교 · 남은 하루 예산 계산" },
       en: { title: "Ad Budget Pacing Calculator", subtitle: "Compare time progress vs budget burn rate for your campaign" },
     },
   },
