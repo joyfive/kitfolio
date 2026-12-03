@@ -5782,7 +5782,7 @@ textarea.ts-code::placeholder { color: var(--color-blue-gray-700); }
 
 /* 카드형(기본): 항목마다 흰 면, 사이 간격 */
 .kf-support-content details { padding: 0; border-radius: var(--radius-lg); background: var(--white); }
-.kf-support-content details + details { margin-top: var(--space-2); }
+.kf-support-content details + details { margin-top: var(--space-4); }
 .kf-support-content details > summary:hover { background: var(--color-blue-gray-50); }
 .kf-support-content details[open] > summary:hover { background: transparent; }
 .kf-support-content details > :not(summary) { margin: 0; padding: 0 var(--space-5) var(--space-5); color: var(--color-blue-gray-700); }
@@ -5815,5 +5815,12 @@ html[data-acc="ghost"] .kf-support-content details > summary:hover { background:
 html[data-acc="ghost"] .kf-support-content details[open] { background: var(--white); }
 details.sc-options > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); }
 details.sc-options > summary > * { grid-column: 1; }
-details.sc-options > summary::after { grid-column: 2; grid-row: 1; align-self: center; }
+/* 화살표는 요약 문장(span) 첫 줄의 세로 중앙: span 의 위 여백 + (줄 높이 - 아이콘) / 2 */
+details.sc-options > summary::after { grid-column: 2; grid-row: 2; align-self: start; font-size: var(--text-small); line-height: 1.5; margin-top: calc(var(--space-1) + (1lh - 20px) / 2); }
 .sc-options > summary span { font-weight: var(--fw-body); }
+
+/* 지원 영역 간격 통일: 섹션 제목과 첫 내용 24px, 같은 층위 항목 사이 16px */
+.kf-support-content > section > h2 + * { margin-top: var(--space-6); }
+.kf-support-content .kf-support-topic { margin-block: var(--space-4); }
+.kf-support-content > section > h2 + .kf-support-topic { margin-top: var(--space-6); }
+.kf-support-content .kf-support-topic + details, .kf-support-content p + details { margin-top: var(--space-4); }
