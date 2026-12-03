@@ -1672,7 +1672,7 @@ export const TOOLS: Tool[] = [
             heading: "얼마나 줄일지는 화질을 보고 정합니다",
             body: [
               "용량을 줄일 때는 쓰는 곳에서 화질이 충분한 범위 안에서 가장 작은 파일을 고릅니다. 같은 사진이라도 블로그 본문, 썸네일, 제출용 증빙에 필요한 선명도가 다르기 때문입니다.",
-              "이 도구는 사진의 가로·세로 픽셀 크기를 바꾸지 않습니다. 저장 형식과 압축 품질만 바꿔 더 작은 파일을 만듭니다. 픽셀 크기를 줄이거나 특정 비율로 잘라야 한다면 사진 크기를 조절하는 도구를 따로 써야 합니다.",
+              "이 도구는 사진의 가로·세로 픽셀 크기를 바꾸지 않습니다. 저장 형식과 압축 품질만 바꿔 더 작은 파일을 만듭니다. 픽셀 크기를 줄이거나 특정 비율로 잘라야 한다면 사진 크기 조절·자르기를 쓰세요.",
             ],
           },
           {
@@ -1711,7 +1711,7 @@ export const TOOLS: Tool[] = [
             heading: "사진 크기와 사진 용량은 무엇이 다른가요?",
             body: [
               "이미지 작업에서 '크기'는 서로 다른 두 의미로 쓰입니다. 픽셀 크기(dimensions)는 1920 × 1080 px처럼 이미지를 이루는 가로·세로 픽셀 수이고, 파일 용량(file size)은 842 KB처럼 파일이 저장 공간이나 네트워크에서 차지하는 데이터의 양입니다.",
-              "이 도구가 바꾸는 것은 파일 용량입니다. 1920 × 1080 PNG 1.84 MB를 WebP 품질 80으로 저장하면 1920 × 1080 WebP 214 KB가 나오는 식으로, 픽셀 크기는 그대로 두고 용량만 줄입니다. 가로·세로 픽셀을 바꾸거나 특정 비율로 잘라야 한다면 사진 크기를 조절하는 도구를 쓰세요.",
+              "이 도구가 바꾸는 것은 파일 용량입니다. 1920 × 1080 PNG 1.84 MB를 WebP 품질 80으로 저장하면 1920 × 1080 WebP 214 KB가 나오는 식으로, 픽셀 크기는 그대로 두고 용량만 줄입니다. 가로·세로 픽셀을 바꾸거나 특정 비율로 잘라야 한다면 사진 크기 조절·자르기를 쓰세요.",
             ],
           },
         ],
@@ -1742,7 +1742,7 @@ export const TOOLS: Tool[] = [
           },
         ],
         limitations: [
-          "가로·세로 픽셀 크기와 비율은 바꾸지 않습니다. 픽셀 크기를 줄이거나 특정 비율로 자르려면 사진 크기를 조절하는 도구를 따로 써야 합니다.",
+          "가로·세로 픽셀 크기와 비율은 바꾸지 않습니다. 픽셀 크기를 줄이거나 특정 비율로 자르려면 사진 크기 조절·자르기를 쓰세요.",
           "200 KB 이하처럼 목표 용량을 입력해 맞추는 기능은 없습니다. 품질을 바꿔 가며 결과 용량을 직접 확인해야 합니다.",
           "용량이 항상 줄지는 않습니다. 이미 잘 압축된 사진이나 내용과 맞지 않는 형식을 고르면 결과가 원본보다 커질 수 있고, 이때는 절감률 대신 '원본보다 N 큼'으로 표시합니다.",
           "PNG 출력은 브라우저의 무손실 인코더를 그대로 씁니다. 전용 PNG 최적화 프로그램만큼 줄어들지 않으며, 원본보다 커지는 경우도 있습니다.",
@@ -1772,7 +1772,7 @@ export const TOOLS: Tool[] = [
             heading: "Choose the smallest file that still looks right",
             body: [
               "When you compress an image, aim for the smallest file whose quality is still good enough where it will be used. A blog photo, a thumbnail and a document you submit each need a different level of detail.",
-              "This tool does not change an image's width or height in pixels. It saves a new file with a different format and, for WebP and JPG, a different compression quality. To shrink the pixel dimensions or crop to a ratio, use a separate image resizing tool.",
+              "This tool does not change an image's width or height in pixels. It saves a new file with a different format and, for WebP and JPG, a different compression quality. To shrink the pixel dimensions or crop to a ratio, use Resize and Crop Image.",
             ],
           },
           {
@@ -1842,7 +1842,7 @@ export const TOOLS: Tool[] = [
           },
         ],
         limitations: [
-          "Width, height, and aspect ratio are never changed. Reducing the pixel dimensions or cropping to a ratio requires a separate image resizing tool.",
+          "Width, height, and aspect ratio are never changed. Reducing the pixel dimensions or cropping to a ratio requires Resize and Crop Image.",
           "There is no way to enter a target size such as 200 KB. Change the quality and check the resulting size yourself.",
           "Compressing does not always produce a smaller file. An already well-compressed image, or a format that does not match the content, can come out larger, in which case the tool reports how much larger instead of a savings percentage.",
           "PNG output uses the browser's own lossless encoder. It will not match a dedicated PNG optimizer and can be larger than the original file.",
@@ -1857,7 +1857,7 @@ export const TOOLS: Tool[] = [
         {
           question: "사진의 가로·세로 크기도 줄어드나요?",
           answer:
-            "아니요. 가로·세로 픽셀 크기는 원본 그대로입니다. 저장 형식과 압축 품질을 바꿔 파일 용량만 줄입니다. 픽셀 크기를 줄이려면 사진 크기를 조절하는 도구를 따로 쓰세요.",
+            "아니요. 가로·세로 픽셀 크기는 원본 그대로입니다. 저장 형식과 압축 품질을 바꿔 파일 용량만 줄입니다. 픽셀 크기를 줄이려면 사진 크기 조절·자르기를 쓰세요.",
         },
         {
           question: "200 KB 이하처럼 정해진 용량에 맞출 수 있나요?",
@@ -1894,7 +1894,7 @@ export const TOOLS: Tool[] = [
         {
           question: "Does compressing change the image dimensions?",
           answer:
-            "No. The original width and height in pixels are preserved. The tool changes the format or compression quality to reduce file size. Use a separate resizing tool to change the pixel dimensions.",
+            "No. The original width and height in pixels are preserved. The tool changes the format or compression quality to reduce file size. Use Resize and Crop Image to change the pixel dimensions.",
         },
         {
           question: "Can I compress an image to a target size like 200 KB?",
