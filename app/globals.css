@@ -139,6 +139,10 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  /* 한국어는 낱말(어절) 단위로 줄을 바꾼다 ("도구입 / 니다" 방지).
+     공백 없는 긴 영어·URL·코드는 칸을 넘칠 때만 끊는다. 개별 규칙의 overflow-wrap: anywhere 등은 그대로 우선한다. */
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 a { color: inherit; text-decoration: none; }
 button { font-family: inherit; cursor: pointer; border: none; background: none; }
@@ -317,8 +321,8 @@ button:disabled { cursor: not-allowed; }
   display: inline-flex; align-items: center; gap: var(--space-2);
   font-family: var(--font-inter); font-size: var(--text-body); font-weight: var(--fw-ui);
   color: var(--color-blue-gray-500); padding: var(--space-2) var(--space-4); border-radius: 10px;
-  /* 좁은 화면에서 줄이 바뀌어도 낱말 중간("실수령 / 액")에서 끊지 않는다 */
-  word-break: keep-all; text-wrap: balance;
+  /* 좁은 화면에서 두 줄이 되면 줄 길이를 고르게 (낱말 단위 줄바꿈은 body 에서 상속) */
+  text-wrap: balance;
 }
 .seg button svg { width: 15px; height: 15px; }
 .seg button:hover { color: var(--color-blue-gray-900); }
