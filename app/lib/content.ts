@@ -46,6 +46,7 @@ import { ANNUAL_LEAVE_SOURCES, ANNUAL_LEAVE_VERIFIED_AT } from "./annualleave/so
 import { UNEMPLOYMENT_SOURCES, UNEMPLOYMENT_VERIFIED_AT } from "./unemployment/sources";
 import { KST_UTC_SOURCES, KST_UTC_VERIFIED_AT } from "./kstutc/sources";
 import { LUNAR_SOURCES, LUNAR_VERIFIED_AT } from "./lunar/sources";
+import { FLEXWORK_SOURCES, FLEXWORK_VERIFIED_AT } from "./flexwork/sources";
 import { SLACKMSG_SOURCES, SLACKMSG_VERIFIED_AT } from "./slackmsg/sources";
 
 export type Lang = "ko" | "en";
@@ -4407,6 +4408,7 @@ export const TOOLS: Tool[] = [
     ico: "Σh",
     ready: true,
     indexable: true,
+    verifiedAt: FLEXWORK_VERIFIED_AT,
     name: { ko: "유연근무 잔여시간 계산기", en: "Flex Work Calculator" },
     relatedTools: ["time-calculator", "annual-leave-calculator", "salary-calculator"],
     seo: {
@@ -4484,8 +4486,9 @@ export const TOOLS: Tool[] = [
             note: "소정근로시간 하나만 바꾸면 목표·연차·반차 계산이 모두 그 기준을 따릅니다.",
           },
         ],
+        sources: FLEXWORK_SOURCES.map((x) => ({ label: x.label.ko, url: x.url })),
         limitations: [
-          "공휴일 데이터는 2025~2027년 대한민국 공휴일만 지원합니다. 그 밖의 연도나 다른 국가의 공휴일, 회사 창립기념일 같은 개별 휴무일은 반영되지 않으므로 직접 시간차로 차감해야 합니다.",
+          "공휴일 데이터는 2025~2027년 대한민국 공휴일만 지원합니다. 2026년 5월 개정 규정에 따라 2026년부터 노동절(5월 1일)과 제헌절(7월 17일), 임기만료 선거일(2026년 6월 3일 지방선거)도 공휴일로 뺍니다. 그 밖의 연도나 다른 국가의 공휴일, 회사 창립기념일 같은 개별 휴무일은 반영되지 않으므로 직접 시간차로 차감해야 합니다.",
           "연장·야간·휴일근로 가산수당은 계산하지 않습니다. 이 도구는 시간 총량만 다룹니다.",
           "정산기간을 한 달로 가정합니다. 정산기간이 3개월인 선택근무제나 3개월·6개월 단위 탄력적 근로시간제라면 월별 결과를 그대로 적용할 수 없습니다.",
           "회사의 실제 근태 기록과 대조하지 않습니다. 누적 근무시간은 직접 입력한 값이므로, 근태 시스템 수치와 다르면 결과도 함께 어긋납니다.",
@@ -4551,8 +4554,9 @@ export const TOOLS: Tool[] = [
             note: "Changing that one field makes the target, annual leave and half-day maths all follow the same basis.",
           },
         ],
+        sources: FLEXWORK_SOURCES.map((x) => ({ label: x.label.en, url: x.url })),
         limitations: [
-          "Holiday data covers Korean public holidays for 2025-2027 only. Other years, other countries, and company-specific days off such as a founding anniversary are not included and have to be entered as hourly leave.",
+          "Holiday data covers Korean public holidays for 2025-2027 only. Under the regulations amended in 2026, Labour Day (1 May), Constitution Day (17 July) and regular election days (the 3 June 2026 local elections) are also removed from 2026. Other years, other countries, and company-specific days off such as a founding anniversary are not included and have to be entered as hourly leave.",
           "It does not calculate overtime, night or holiday pay premiums. This tool deals in hours only.",
           "It assumes a one-month settlement period. With a three-month selective hours scheme or a three- or six-month flexible hours scheme, the monthly result does not apply directly.",
           "It never checks your employer's attendance system. Hours worked is whatever you type, so if that differs from the official record the result differs too.",
