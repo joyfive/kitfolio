@@ -5815,5 +5815,5 @@ html[data-acc="ghost"] .kf-support-content details > summary:hover { background:
 html[data-acc="ghost"] .kf-support-content details[open] { background: var(--white); }
 details.sc-options > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); }
 details.sc-options > summary > * { grid-column: 1; }
-details.sc-options > summary::after { grid-column: 2; grid-row: 1 / span 2; }
+details.sc-options > summary::after { grid-column: 2; grid-row: 1; align-self: center; }
 .sc-options > summary span { font-weight: var(--fw-body); }
