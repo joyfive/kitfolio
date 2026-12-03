@@ -4057,6 +4057,11 @@ a.qr-tab:hover { color: var(--color-blue-gray-900); background: var(--color-blue
 }
 .a11y-suggest button:hover { color: var(--color-blue-primary-800); }
 
+/* 안심 문구: 코드 입력창 바로 아래, 안내 문구와 같은 면 */
+.privacy.a11y-privacy {
+  margin: 0; padding: var(--space-2) var(--space-4) 0; flex-shrink: 0;
+  color: var(--color-blue-gray-700); background: var(--color-blue-gray-50);
+}
 .a11y-input-note {
   margin: 0; padding: var(--space-2) var(--space-4); flex-shrink: 0;
   font-size: var(--text-caption); line-height: 1.6; color: var(--color-blue-gray-700);

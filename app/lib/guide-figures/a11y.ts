@@ -13,7 +13,7 @@ export const A11Y_FIGURES: GuideFigureMap = {
       ],
       notes: [
         { title: "검사 범위", body: "컴포넌트 일부만 붙인다면 컴포넌트 조각, html·head·body까지 있는 페이지라면 전체 문서를 고르세요. 범위에 따라 lang·title 같은 문서 규칙이 켜지고 꺼집니다." },
-        { title: "검사할 HTML", body: "브라우저 개발자 도구나 빌드 결과에서 복사한 마크업을 붙여 넣습니다. 코드는 서버로 보내지 않고 브라우저에서 분석합니다." },
+        { title: "검사할 HTML", body: "브라우저 개발자 도구나 빌드 결과에서 복사한 마크업을 붙여 넣습니다. 붙여 넣은 코드는 이 기기 밖으로 나가지 않습니다." },
         { title: "검사하기", body: "헤딩·랜드마크·레이블·이미지·포커스 규칙을 정적으로 검사합니다. 처음이라면 예시 HTML로 결과 모양을 먼저 보세요." },
         { title: "결과", body: "규칙 번호와 줄 위치가 오류 가능성 높음·검토 필요·수동 검사로 나뉘어 나옵니다. 고친 뒤 다시 검사하거나 Markdown 보고서로 복사해 PR에 붙이세요." },
       ],
@@ -28,7 +28,7 @@ export const A11Y_FIGURES: GuideFigureMap = {
       ],
       notes: [
         { title: "Scope", body: "Choose HTML fragment for part of a component, or Full document for a page with html, head and body. The scope turns document rules such as lang and title on or off." },
-        { title: "HTML to check", body: "Paste markup copied from browser developer tools or a build. It is analyzed in your browser and never sent to a server." },
+        { title: "HTML to check", body: "Paste markup copied from browser developer tools or a build. The code you paste stays on this device." },
         { title: "Run check", body: "Runs static rules for headings, landmarks, labels, images and focus. Try Sample HTML first to see what results look like." },
         { title: "Results", body: "Rule IDs and line locations are grouped as high-confidence issues, review items and manual tests. Fix and check again, or copy the Markdown report into your PR." },
       ],

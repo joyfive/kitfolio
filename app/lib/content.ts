@@ -9705,8 +9705,8 @@ export const TOOLS: Tool[] = [
     category: "accessibility",
     actions: ["check"],
     searchTerms: {
-      ko: ["alt 누락 찾기", "label 없는 입력", "헤딩 순서 점검"],
-      en: ["find missing alt", "unlabeled form field", "heading order check"],
+      ko: ["웹접근성 검사", "HTML 접근성 검사", "웹접근성 검사 도구", "웹접근성 점검", "alt 속성 검사", "alt 누락 찾기", "이미지 대체 텍스트 검사", "label 없는 입력", "폼 레이블 검사", "헤딩 순서 점검"],
+      en: ["html accessibility checker", "paste html accessibility check", "html accessibility validator", "find missing alt", "alt attribute checker", "unlabeled form field", "heading order check"],
     },
     scope: { ko: "WCAG 2.2", en: "WCAG 2.2" },
     ico: "a11y",
@@ -9719,13 +9719,14 @@ export const TOOLS: Tool[] = [
     relatedTools: ["color-contrast-checker", "color-blindness-simulator", "accessibility-checklist"],
     seo: {
       ko: {
-        title: "HTML 접근성 검사기 | 헤딩·alt·label 구조 점검",
+        title: "HTML 웹접근성 검사 | 붙여 넣은 코드로 alt·label·헤딩 점검",
         description:
-          "HTML 접근성 검사기에 코드를 붙여넣어 헤딩 계층, 랜드마크, 이미지 alt, 폼 label 연결, 접근 가능한 이름, tabindex와 ARIA 참조를 점검하세요. 자동으로 확인할 수 있는 문제와 수동 검사 항목을 구분해 보여주며, 입력한 마크업은 로그인이나 업로드 없이 브라우저에서만 분석됩니다.",
+          "HTML 코드를 붙여 넣어 웹접근성을 검사합니다. 이미지 alt 누락, 연결되지 않은 label, 건너뛴 헤딩, 이름 없는 버튼·링크, 끊어진 ARIA 참조를 줄 위치와 수정 방향까지 보여줍니다. 붙여 넣은 코드는 이 기기 밖으로 나가지 않습니다.",
         keywords: [
+          "웹접근성 검사",
           "HTML 접근성 검사",
           "HTML 접근성 검사기",
-          "웹접근성 검사",
+          "웹접근성 검사 도구",
           "마크업 접근성 검사",
           "헤딩 구조 확인",
           "HTML 헤딩 검사",
@@ -9738,11 +9739,13 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        title: "HTML Accessibility Checker | Headings, Alt, Labels",
+        title: "HTML Accessibility Checker | Paste Markup, See Issues by Line",
         description:
-          "Paste HTML into this accessibility checker to review heading hierarchy, landmarks, image alt text, form labels, accessible name signals, ARIA references, and estimated tab order. It separates high-confidence issues from items that require manual testing, and analyzes your markup locally in the browser without sign-in or upload.",
+          "Paste HTML to find missing alt, unlinked labels, skipped headings and broken ARIA, each with its line and a suggested fix. Your code stays on this device.",
         keywords: [
           "html accessibility checker",
+          "paste html accessibility checker",
+          "html accessibility validator",
           "accessibility html validator",
           "html accessibility test",
           "heading structure checker",
@@ -9758,16 +9761,17 @@ export const TOOLS: Tool[] = [
     },
     content: {
       ko: {
-        card: "HTML을 붙여넣어 헤딩·랜드마크·alt·label·탭 순서를 정적으로 점검하고 수정 위치를 확인합니다.",
+        card: "HTML을 붙여 넣으면 alt·label·헤딩·탭 순서 문제를 줄 위치와 함께 찾습니다.",
         description:
-          "HTML을 붙여넣어 헤딩 구조, 랜드마크, 이미지 대체 텍스트, 폼 레이블과 예상 탭 순서를 확인하세요. 코드만으로 판단하기 어려운 항목은 수동 검사로 분리해 과도한 합격 판정을 피합니다. 검사는 붙여넣은 마크업을 렌더링하지 않는 파서로 이루어지며, 결과는 규칙 ID·소스 위치·수정 방향과 함께 Markdown 보고서로 복사할 수 있습니다.",
+          "HTML 코드를 붙여 넣어 웹접근성을 검사합니다. 이미지 alt 누락, 연결되지 않은 label, 건너뛴 헤딩, 이름 없는 버튼·링크, 끊어진 ARIA 참조를 줄 위치와 수정 방향까지 보여줍니다. 붙여 넣은 코드는 이 기기 밖으로 나가지 않습니다.",
         howItWorks: [
-          "컴포넌트 조각 또는 전체 문서를 선택하고 HTML 붙여넣기",
-          "헤딩·랜드마크·레이블·이미지·포커스 정적 규칙 검사",
-          "문제 위치 확인 또는 Markdown 보고서로 복사",
+          "검사 범위: 컴포넌트 일부면 컴포넌트 조각, html·head·body까지 있는 페이지면 전체 문서 고르기",
+          "검사할 HTML: 개발자 도구나 빌드 결과에서 복사한 마크업 붙여 넣기",
+          "검사하기: 헤딩·랜드마크·레이블·이미지·포커스 규칙으로 검사하기 (처음이면 예시 HTML로 먼저 보기)",
+          "결과: 오류 가능성 높음·검토 필요·수동 검사별로 위치를 확인하고 Markdown 보고서로 복사하기",
         ],
         aeo: {
-          what: "HTML 접근성 검사기는 붙여넣은 HTML의 구조, 대체 텍스트, 폼 레이블, 이름 신호와 포커스 순서를 정적으로 분석하는 브라우저 도구입니다.",
+          what: "HTML 접근성 검사기는 붙여 넣은 HTML에서 alt 누락, 연결되지 않은 label, 건너뛴 헤딩 같은 웹접근성 문제를 줄 위치와 함께 찾는 도구입니다. 코드는 실행하지 않고 구조만 읽으며, 붙여 넣은 코드는 이 기기 밖으로 나가지 않습니다.",
           who: "구현 중인 마크업을 PR이나 웹접근성 QA 전에 점검하려는 프론트엔드 개발자, 퍼블리셔, QA 담당자와 PM을 위한 도구입니다.",
           how: "HTML을 렌더링하지 않는 파서로 요소와 속성을 읽고, 규칙별 문제 위치·관련 WCAG 기준·수정 방향과 수동 검사 목록을 보여줍니다.",
           why: "설치나 배포 전에 반복되는 마크업 오류를 빠르게 찾고, 자동 검사 결과를 전체 접근성 준수로 오해하지 않도록 검사 범위를 구분하기 위해 사용합니다.",
@@ -9910,16 +9914,17 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Paste HTML to statically review headings, landmarks, alt text, labels and tab order.",
+        card: "Paste HTML to find alt, label, heading and tab-order issues with their line numbers.",
         description:
-          "Paste an HTML fragment or document to review its heading structure, landmarks, image alternatives, form labels, and estimated tab order. Checks that need rendering or human judgment stay clearly marked for manual testing. The markup is read by a parser that never renders it, and every finding comes with a rule ID, a source location and a suggested fix you can copy as a Markdown report.",
+          "Paste HTML to find missing alt, unlinked labels, skipped headings and broken ARIA, each with its line and a suggested fix. Your code stays on this device.",
         howItWorks: [
-          "Choose fragment or document scope and paste your HTML",
-          "Run static checks for headings, landmarks, labels, images and focus",
-          "Review each location and fix, or copy the Markdown report",
+          "Scope: choose HTML fragment for part of a component, or Full document for a page with html, head and body",
+          "HTML to check: paste markup copied from browser developer tools or a build",
+          "Run check: check headings, landmarks, labels, images and focus (try Sample HTML first)",
+          "Results: review locations by high-confidence issue, needs review and manual test, then copy the Markdown report",
         ],
         aeo: {
-          what: "An HTML accessibility checker statically analyzes pasted markup for structure, text alternatives, form labels, name signals, ARIA references, and focus order.",
+          what: "The HTML Accessibility Checker finds accessibility issues in pasted HTML, such as missing alt text, unlinked labels and skipped headings, with their line numbers. It reads the structure without running the code, and your code stays on this device.",
           who: "It is for front-end developers, HTML authors, QA testers, designers, and product managers reviewing markup before a pull request or accessibility QA.",
           how: "It parses HTML without rendering it and reports each issue with its source location, related WCAG criterion, suggested fix, and a separate manual-test list.",
           why: "It helps teams find repeatable markup problems before deployment while keeping checks that require rendering or human judgment outside the automatic result.",
@@ -10074,24 +10079,24 @@ export const TOOLS: Tool[] = [
             "아닙니다. 정적 HTML에서 자동으로 확인 가능한 항목만 발견되지 않았다는 뜻입니다. 키보드 조작, 포커스 표시, 색상 대비, 시각적 순서, 동적 상태와 대체 텍스트의 실제 적절성은 구현 화면에서 수동으로 확인해야 합니다.",
         },
         {
-          question: "HTML 조각과 전체 문서 중 무엇을 선택해야 하나요?",
+          question: "컴포넌트 조각과 전체 문서 중 무엇을 골라야 하나요?",
           answer:
-            "컴포넌트나 페이지 일부만 붙여넣는다면 HTML 조각을, doctype·html·head·body를 포함한 페이지 전체를 검사한다면 전체 문서를 선택하세요. 전체 문서 모드에서만 lang, title, main 같은 페이지 수준 항목을 검사합니다.",
+            "컴포넌트나 페이지 일부만 붙여 넣는다면 컴포넌트 조각을, doctype·html·head·body를 포함한 페이지 전체를 검사한다면 전체 문서를 고르세요. 전체 문서에서만 lang, title, main 같은 페이지 수준 항목을 검사합니다.",
         },
         {
           question: "React JSX나 Vue·Svelte 파일도 검사할 수 있나요?",
           answer:
-            "1차 버전은 브라우저가 해석하는 HTML만 지원합니다. JSX의 htmlFor, Vue directive, Svelte 문법처럼 빌드 전 템플릿 문법은 정확히 해석하지 않습니다. 실제 렌더링된 HTML을 복사하거나 프레임워크 전용 린터를 함께 사용하세요.",
+            "지금은 브라우저가 해석하는 HTML만 지원합니다. JSX의 htmlFor, Vue directive, Svelte 문법처럼 빌드 전 템플릿 문법은 정확히 해석하지 않습니다. 실제 렌더링된 HTML을 복사하거나 프레임워크 전용 린터를 함께 사용하세요.",
         },
         {
-          question: "붙여넣은 HTML이 실제 화면에 실행되나요?",
+          question: "붙여 넣은 HTML이 실제 화면에 실행되나요?",
           answer:
             "아닙니다. 코드는 렌더링하거나 활성 DOM에 삽입하지 않고 순수 HTML 파서로 구조만 분석합니다. script, inline event handler와 외부 이미지·iframe을 실행하거나 불러오지 않습니다.",
         },
         {
-          question: "입력한 코드나 검사 결과가 서버로 전송되나요?",
+          question: "붙여 넣은 코드나 검사 결과가 어딘가에 저장되나요?",
           answer:
-            "아닙니다. HTML 분석과 보고서 생성은 브라우저에서 이루어지며 원본 코드, 코드 조각과 요소 경로는 Kitfolio 서버나 분석 이벤트로 전송하거나 저장하지 않습니다.",
+            "아니요. 검사와 보고서 만들기는 이 기기 안에서 끝나고, 코드와 결과는 Kitfolio 서버로 보내지 않으며 브라우저에도 저장하지 않습니다. 페이지를 새로 고치면 입력과 결과가 지워집니다. 방문 통계(Google Analytics)에는 페이지 방문 같은 사용 정보만 집계되고 붙여 넣은 코드·요소 경로·결과는 담기지 않습니다.",
         },
       ],
       en: [
@@ -10113,7 +10118,7 @@ export const TOOLS: Tool[] = [
         {
           question: "Can the checker inspect React JSX, Vue, or Svelte files?",
           answer:
-            "The first release supports browser-readable HTML only. It does not accurately parse framework syntax such as the JSX htmlFor attribute, Vue directives, or Svelte templates. Paste the rendered HTML or use a framework-specific linter alongside this tool.",
+            "For now it supports browser-readable HTML only. It does not accurately parse framework syntax such as the JSX htmlFor attribute, Vue directives, or Svelte templates. Paste the rendered HTML or use a framework-specific linter alongside this tool.",
         },
         {
           question: "Does the checker execute or render the HTML I paste?",
@@ -10121,20 +10126,20 @@ export const TOOLS: Tool[] = [
             "No. It parses the structure without inserting the markup into the active page. Scripts and inline event handlers are not executed, and external image or iframe resources are not loaded by the parser.",
         },
         {
-          question: "Is my HTML or report sent to a server?",
+          question: "Is my HTML or report saved anywhere?",
           answer:
-            "No. Parsing and report generation run in your browser. The source, snippets, and element paths are not uploaded to or stored by the Kitfolio server and are not included in analytics events.",
+            "No. The check and the report are made on this device. Your code and results are not sent to Kitfolio servers or saved in the browser, and reloading the page clears them. Site analytics (Google Analytics) count usage such as page visits and never include your code, element paths or results.",
         },
       ],
     },
     og: {
       ko: {
         title: "HTML 접근성 검사기",
-        subtitle: "헤딩·alt·label·탭 순서를 코드에서 바로 점검",
+        subtitle: "붙여 넣은 HTML에서 alt·label·헤딩 문제를 줄 위치까지",
       },
       en: {
         title: "HTML Accessibility Checker",
-        subtitle: "Review headings, alt text, labels and tab order before your PR",
+        subtitle: "Paste HTML, find alt, label and heading issues by line",
       },
     },
   },
