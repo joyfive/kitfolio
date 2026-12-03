@@ -10149,8 +10149,8 @@ export const TOOLS: Tool[] = [
     category: "accessibility",
     actions: ["check"],
     searchTerms: {
-      ko: ["글자색 배경색 대비", "명도대비 4.5:1", "접근성 색상 확인"],
-      en: ["text contrast ratio", "WCAG 4.5:1 check"],
+      ko: ["명도대비 검사", "명도대비", "색상 대비 검사", "웹접근성 색상", "웹접근성 색상 검사", "WCAG 대비 비율", "글자색 배경색 대비", "명도대비 4.5:1", "접근성 색상 확인"],
+      en: ["color contrast checker", "contrast checker wcag", "wcag contrast ratio", "text contrast ratio", "WCAG 4.5:1 check", "accessible color suggestion"],
     },
     scope: { ko: "WCAG 2.2", en: "WCAG 2.2" },
     ico: "◐",
@@ -10162,27 +10162,30 @@ export const TOOLS: Tool[] = [
     relatedTools: ["color-blindness-simulator", "accessibility-checklist", "tailwind-palette-generator"],
     seo: {
       ko: {
-        title: "명도대비 검사기 | WCAG 색상 대비·팔레트 점검",
+        title: "명도대비 검사 | 미달이면 가장 가까운 통과 색 제안",
         description:
-          "전경색과 배경색의 WCAG 2.2 명도대비를 확인하고 본문·큰 글자·UI 컴포넌트의 AA·AAA 충족 여부를 비교하세요. 기준에 미달하면 원래 색의 인상을 유지한 수정 후보를 제안하고, 여러 HEX 색상은 팔레트 매트릭스로 한 번에 점검합니다. 입력한 색상값은 서버로 전송되지 않고 브라우저에서 처리됩니다.",
+          "글자색과 배경색의 명도대비를 검사해 WCAG 2.2 본문·큰 글자·UI 기준을 통과하는지 보여줍니다. 미달이면 원래 색조를 살린 가장 가까운 통과 색을 제안하고, 여러 HEX 색은 팔레트 매트릭스로 한 번에 점검합니다. 입력한 색은 이 기기 밖으로 나가지 않습니다.",
         keywords: [
           "명도대비 검사",
+          "명도대비",
           "명도 대비 검사기",
           "색상 대비 검사기",
           "WCAG 대비 비율",
           "웹접근성 색상",
+          "웹접근성 색상 검사",
           "배경색 글자색 대비",
           "팔레트 접근성 검사",
           "color contrast checker",
         ],
       },
       en: {
-        title: "Color Contrast Checker | WCAG Palette Audit",
+        title: "Color Contrast Checker | Get the Closest Passing Color",
         description:
-          "Check foreground and background colors against WCAG 2.2 contrast requirements for normal text, large text and interface components. Find a close passing color when a pair fails, or paste multiple HEX colors to audit every palette combination in a matrix. Your colors are processed locally in the browser and are never uploaded to a server.",
+          "Check text and background contrast against WCAG 2.2 for body text, large text and UI. Failing pairs get the closest passing color, and palettes get a full matrix.",
         keywords: [
           "color contrast checker",
           "wcag contrast checker",
+          "contrast checker wcag",
           "accessibility color checker",
           "contrast ratio calculator",
           "accessible color palette",
@@ -10193,16 +10196,17 @@ export const TOOLS: Tool[] = [
     },
     content: {
       ko: {
-        card: "전경색·배경색의 WCAG 명도대비를 검사하고, 미달하면 통과하는 색상 후보를 제안합니다.",
+        card: "글자색과 배경색의 WCAG 명도대비를 검사하고, 미달하면 가장 가까운 통과 색을 제안합니다.",
         description:
-          "글자색과 배경색의 대비 비율을 계산해 WCAG 2.2 AA·AAA 충족 여부를 확인하세요. 본문 텍스트·큰 텍스트·UI 컴포넌트 기준을 한 화면에서 비교하고, 기준에 미달하면 원래 색조를 유지한 수정 후보를 제안합니다. 여러 HEX 색상을 붙여넣으면 전경색과 배경색의 모든 조합을 매트릭스로 한 번에 점검할 수 있습니다.",
+          "글자색과 배경색의 명도대비를 검사해 WCAG 2.2 본문·큰 글자·UI 기준을 통과하는지 보여줍니다. 미달이면 원래 색조를 살린 가장 가까운 통과 색을 제안하고, 여러 HEX 색은 팔레트 매트릭스로 한 번에 점검합니다. 입력한 색은 이 기기 밖으로 나가지 않습니다.",
         howItWorks: [
-          "전경색·배경색 또는 HEX 팔레트 입력",
-          "WCAG 2.2 대비 비율과 사용 가능한 범위 확인",
-          "통과 색상 적용 또는 필요한 조합 선택",
+          "검사 방식: 한 쌍은 단일 색상 검사, 여러 색은 팔레트 감사 고르기",
+          "전경색·배경색: 실제 화면에 쓰는 HEX를 넣거나 색상 선택기로 고르기",
+          "대비 비율과 판정: 본문 4.5:1, 큰 텍스트·UI 3:1 중 쓰려는 용도의 줄 확인하기",
+          "통과 색상 제안: 미달이면 가장 가까운 통과 색을 적용해 다시 검사하기",
         ],
         aeo: {
-          what: "명도대비 검사기는 전경색과 배경색의 상대 휘도 차이를 계산해 WCAG 2.2 기준 충족 여부를 보여주는 브라우저 도구입니다.",
+          what: "명도대비 검사기는 글자색과 배경색의 대비 비율로 WCAG 2.2 통과 여부를 보여주고, 미달하면 가장 가까운 통과 색을 제안하는 도구입니다. 본문·큰 텍스트·UI 기준을 한 화면에서 비교하고, 여러 색은 팔레트 매트릭스로 모든 조합을 한 번에 봅니다.",
           who: "웹과 앱의 텍스트, 버튼, 입력창, 아이콘, 그래프 색상을 검수하는 디자이너와 프론트엔드 개발자를 위한 도구입니다.",
           how: "두 색의 sRGB 상대 휘도로 대비 비율을 계산하고, 여러 색상을 입력하면 모든 전경색·배경색 조합을 매트릭스로 비교합니다.",
           why: "낮은 대비로 인한 가독성 문제를 시안과 구현 단계에서 발견하고, 기준을 통과하는 대체 색상을 더 빠르게 찾기 위해 사용합니다.",
@@ -10317,14 +10321,15 @@ export const TOOLS: Tool[] = [
       en: {
         card: "Check WCAG contrast for a color pair and get a close passing color when it fails.",
         description:
-          "Calculate the contrast ratio between foreground and background colors and check WCAG 2.2 AA and AAA results. Compare the normal text, large text and interface component thresholds on one screen, and when a pair fails, get a passing alternative that keeps the original hue. Paste several HEX colors to audit every foreground and background combination in one matrix.",
+          "Check text and background contrast against WCAG 2.2 for body text, large text and UI. Failing pairs get the closest passing color, and palettes get a full matrix.",
         howItWorks: [
-          "Enter foreground and background colors or paste a HEX palette",
-          "Review the WCAG 2.2 ratio and supported use cases",
-          "Apply a passing suggestion or inspect a palette pair",
+          "Mode: choose Single pair for one combination or Palette audit for many colors",
+          "Foreground and background: enter the HEX values your design uses, or pick them",
+          "Ratio and results: check the row for your use, 4.5:1 for body text or 3:1 for large text and UI",
+          "Passing suggestions: when a pair fails, apply the closest passing color and check again",
         ],
         aeo: {
-          what: "A color contrast checker calculates the relative luminance difference between foreground and background colors and reports their WCAG 2.2 results.",
+          what: "The Color Contrast Checker shows whether a text and background pair meets WCAG 2.2 and suggests the closest passing color when it fails. It compares body text, large text and UI thresholds on one screen, and a palette matrix checks every pair at once.",
           who: "It is for designers and front-end developers reviewing text, controls, icons and data visualization colors for web or app interfaces.",
           how: "It calculates a contrast ratio from the sRGB relative luminance of two colors and compares every foreground and background pair when a palette is provided.",
           why: "It helps teams identify low-contrast combinations during design and implementation and find a close alternative that meets the selected target.",
@@ -10465,9 +10470,9 @@ export const TOOLS: Tool[] = [
             "원래 색조를 유지한 채 밝기를 우선 조정하고, sRGB 색역을 벗어날 때만 채도를 필요한 만큼 낮춥니다. 목표 대비를 만족하는 후보 중 원본과의 지각 거리가 가장 작은 색상을 제안합니다.",
         },
         {
-          question: "입력한 색상이나 팔레트가 서버로 전송되나요?",
+          question: "입력한 색상이나 팔레트가 어딘가에 저장되나요?",
           answer:
-            "아니요. 색상 파싱, 대비 계산, 수정 후보 생성은 모두 브라우저에서 처리되며 입력값 자체를 Kitfolio 서버로 전송하거나 저장하지 않습니다.",
+            "아니요. 대비 계산과 통과 색 제안은 이 기기 안에서 끝나고, 입력한 색은 Kitfolio 서버로 보내지 않으며 브라우저에도 저장하지 않습니다. 방문 통계(Google Analytics)에는 페이지 방문 같은 사용 정보만 집계되고 입력한 색은 담기지 않습니다.",
         },
       ],
       en: [
@@ -10497,20 +10502,20 @@ export const TOOLS: Tool[] = [
             "It keeps the original hue, adjusts lightness first, and reduces chroma only when required to stay inside the sRGB gamut. It selects a passing candidate with the shortest perceptual distance from the original color.",
         },
         {
-          question: "Are my colors or palette sent to a server?",
+          question: "Are my colors or palette saved anywhere?",
           answer:
-            "No. Color parsing, contrast calculations and suggestions all run in your browser. The colors you enter are never uploaded to or stored on the Kitfolio server.",
+            "No. Contrast checks and suggestions run on this device. The colors you enter are not sent to Kitfolio servers or saved in the browser, and site analytics (Google Analytics) count usage such as page visits without your colors.",
         },
       ],
     },
     og: {
       ko: {
         title: "명도대비 검사기",
-        subtitle: "WCAG 2.2 대비 검사 + 팔레트 매트릭스",
+        subtitle: "미달이면 가장 가까운 통과 색 제안 · 팔레트 매트릭스",
       },
       en: {
         title: "Color Contrast Checker",
-        subtitle: "WCAG 2.2 results and a palette audit matrix",
+        subtitle: "Get the closest passing color, or audit a whole palette",
       },
     },
   },

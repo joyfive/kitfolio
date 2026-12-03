@@ -1257,7 +1257,8 @@ textarea#text::placeholder { color: var(--color-blue-gray-300); }
 .ccc-fielderr svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 1px; }
 .ccc-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .ccc-actions .btn { min-height: 40px; }
-.ccc-privacy { margin: 0; font-size: var(--text-small); line-height: 1.6; color: var(--color-blue-gray-400); }
+/* 안심 문구: 색 입력 바로 아래. 명도대비 도구라 글자색도 AA(4.5:1) 이상 */
+.privacy.ccc-privacy { margin: 0; line-height: 1.6; color: var(--color-blue-gray-700); }
 
 /* 결과 패널: 그레이 */
 .ccc-result {
