@@ -2551,8 +2551,8 @@ export const TOOLS: Tool[] = [
     category: "docs-images",
     actions: ["generate", "edit"],
     searchTerms: {
-      ko: ["포트폴리오 만들기", "포트폴리오 PDF 만들기", "기획자 포트폴리오 양식", "프로젝트 포트폴리오 정리"],
-      en: ["make a portfolio pdf", "product manager portfolio template", "case study slides", "project portfolio deck"],
+      ko: ["포트폴리오 만들기", "포트폴리오 만들기 사이트", "포트폴리오 만들기 무료", "포트폴리오 PDF", "포트폴리오 PDF 만들기", "포트폴리오 템플릿", "기획자 포트폴리오 양식", "프로젝트 포트폴리오 정리"],
+      en: ["portfolio maker", "free portfolio maker pdf", "portfolio template pdf", "make a portfolio pdf", "product manager portfolio template", "case study slides", "project portfolio deck"],
     },
     ico: "16:9",
     ready: true,
@@ -2561,32 +2561,33 @@ export const TOOLS: Tool[] = [
     relatedTools: ["resume-builder", "image-optimizer", "image-resizer-cropper"],
     seo: {
       ko: {
-        title: "포트폴리오 빌더 | 프로젝트 케이스를 가로형 PDF로",
+        title: "포트폴리오 만들기 | 프로젝트 케이스를 16:9 PDF로, 가입 없이",
         description:
-          "표지·프로필·일하는 방식·Overview·프로젝트 케이스(개요·문제 정의·가설·솔루션·성과)를 정해진 순서의 16:9 슬라이드로 만듭니다. 폼이나 yml로 쓰면 슬라이드가 바로 바뀌고, 표·인용·이미지·mermaid 다이어그램을 넣어 1920×1080 PDF로 저장합니다. 로그인 없이 브라우저에서 동작합니다.",
-        keywords: ["포트폴리오 만들기", "포트폴리오 PDF", "기획자 포트폴리오", "PM 포트폴리오", "포트폴리오 양식", "portfolio builder"],
+          "포트폴리오를 웹에서 만들고 16:9 슬라이드 PDF로 저장합니다. 프로젝트마다 개요·문제 정의·가설·솔루션·성과 페이지가 정해진 순서로 만들어지고, 솔루션 페이지에는 표·인용·이미지·다이어그램을 넣습니다. 가입 없이 쓰고, 작성한 내용은 이 브라우저에만 저장됩니다.",
+        keywords: ["포트폴리오 만들기", "포트폴리오 PDF", "포트폴리오 템플릿", "기획자 포트폴리오", "PM 포트폴리오", "포트폴리오 양식"],
       },
       en: {
-        title: "Portfolio Builder | Case Studies as 16:9 PDF",
+        title: "Portfolio Maker | Case Study Slides as a 16:9 PDF, No Sign-Up",
         description:
-          "Build a 16:9 deck in a fixed order: cover, profile, how you work, overview and project case studies with overview, problem, hypothesis, solution and outcome pages. Write with a form or YAML, add tables, quotes, images and Mermaid diagrams, and save a 1920×1080 PDF. No login: it runs in your browser.",
-        keywords: ["portfolio builder", "portfolio pdf", "product manager portfolio", "case study template", "portfolio slides", "portfolio yaml"],
+          "Make a portfolio in your browser and save it as a 16:9 PDF. Each project gets overview, problem, hypothesis, solution and outcome slides. No sign-up.",
+        keywords: ["portfolio maker", "portfolio builder", "portfolio pdf", "portfolio template pdf", "case study template", "product manager portfolio"],
       },
     },
     content: {
       ko: {
         card: "프로젝트 케이스를 정해진 흐름의 16:9 슬라이드로 만들고 PDF로 저장합니다.",
         description:
-          "표지부터 프로필 요약, 일하는 방식, Overview, 프로젝트별 개요 · 문제 정의 · 가설 수립 · 솔루션 · 성과 페이지까지 정해진 흐름으로 슬라이드를 만듭니다. 쓴 항목만 페이지가 되고, 솔루션 페이지에는 표 · 인용 · 이미지 · 다이어그램을 넣을 수 있습니다. 경력기술서 빌더와 공통 프로필을 함께 쓰며, 내용은 이 브라우저에만 저장됩니다.",
+          "포트폴리오를 웹에서 만들고 16:9 슬라이드 PDF로 저장합니다. 프로젝트마다 개요·문제 정의·가설·솔루션·성과 페이지가 정해진 순서로 만들어지고, 솔루션 페이지에는 표·인용·이미지·다이어그램을 넣습니다. 가입 없이 쓰고, 작성한 내용은 이 브라우저에만 저장됩니다.",
         howItWorks: [
-          "'표지'에 회사명·강조색·표지 제목을 넣습니다. 이름·경력은 공통 프로필에서 그대로 가져옵니다.",
-          "'프로젝트'에서 필요한 페이지(개요·문제 정의·가설·성과)를 켜고, 솔루션 페이지에 섹션과 요소를 추가합니다.",
-          "오른쪽 슬라이드를 확인한 뒤 'PDF로 저장'을 눌러 1920×1080 PDF로 저장합니다.",
+          "지원 문서 · 문서 언어: 회사마다 포트폴리오 문서를 만들고(새 문서·복제) 한국어와 English 중 문서 언어 고르기",
+          "폼 · yml: 폼으로 슬라이드 내용을 채우거나, yml 탭에서 같은 내용을 텍스트로 고치기",
+          "표지 · 슬라이드 구성: 회사명·강조색·글꼴을 정하고 일하는 방식·Overview·프로젝트·엔딩 채우기. 프로젝트마다 필요한 페이지(개요·문제 정의·가설 수립·성과)를 켜고 솔루션 페이지에 섹션 추가",
+          "저장: 미리보기를 확인한 뒤 'PDF로 저장'으로 1920×1080 PDF를 저장하고, 보관할 내용은 yml로 내려받기",
         ],
         aeo: {
-          what: "포트폴리오 빌더는 프로젝트 케이스를 표지·프로필·Overview·프로젝트 페이지로 구성된 16:9 슬라이드로 만들고 PDF로 저장하는 브라우저 도구입니다.",
+          what: "포트폴리오 빌더는 프로젝트 케이스를 정해진 흐름의 16:9 슬라이드로 만들어 PDF로 저장하는 도구입니다. 작성한 내용은 이 브라우저에만 저장됩니다.",
           who: "기획자·PM·디자이너처럼 프로젝트의 문제 정의부터 성과까지를 케이스로 보여줘야 하는 지원자를 위한 도구입니다.",
-          how: "작성한 항목을 고정된 페이지 구조로 렌더하고, 다이어그램은 mermaid 코드로 그리며, 브라우저 인쇄로 가로형 PDF를 만듭니다.",
+          how: "작성한 항목을 고정된 페이지 구조로 그리고, 다이어그램은 mermaid 코드로 그리며, 브라우저 인쇄로 가로형 PDF를 만듭니다. 내용은 이 브라우저의 localStorage에 저장됩니다.",
           why: "슬라이드 디자인을 매번 손으로 맞추지 않고 내용에 집중할 수 있고, 회사마다 순서와 강조색만 바꾼 버전을 빠르게 만들 수 있습니다.",
         },
         guide: [
@@ -2626,7 +2627,7 @@ export const TOOLS: Tool[] = [
           },
         ],
         limitations: [
-          "내용과 이미지는 이 브라우저의 localStorage에 저장됩니다. 보통 5MB 안팎이라 이미지를 많이 넣으면 저장이 실패할 수 있으니 '전체 백업'으로 파일을 보관하세요.",
+          "작성한 내용과 고른 이미지는 이 브라우저(localStorage)에만 저장됩니다. 저장 공간은 보통 5MB 안팎이라 이미지를 많이 넣으면 저장이 실패할 수 있고, 다른 기기와 동기화되지 않으니 '전체 백업'으로 파일을 받아 두세요.",
           "한국어 페이지와 영문 페이지는 저장 공간이 따로입니다. 다른 언어 페이지로 옮기려면 '전체 백업'으로 내려받아 그 페이지에서 '불러오기'하세요.",
           "페이지 구성과 디자인은 정해진 형태 하나입니다. 슬라이드 위치를 끌어서 바꾸거나 글자 크기를 조절하는 기능은 없습니다.",
           "내용이 너무 길면 슬라이드 아래쪽이 잘립니다. 미리보기에서 넘치는지 확인하고 문장을 줄이거나 페이지를 나누세요.",
@@ -2636,16 +2637,17 @@ export const TOOLS: Tool[] = [
       en: {
         card: "Turn project case studies into a 16:9 deck with a set flow and save it as PDF.",
         description:
-          "Build slides in a set flow: cover, profile, how you work, overview, then overview, problem, hypothesis, solution and outcome pages for each project. Only the parts you write become pages, and solution pages can hold tables, quotes, images and diagrams. It shares the profile with Resume Builder, and everything stays in this browser.",
+          "Make a portfolio in your browser and save it as a 16:9 PDF. Each project gets overview, problem, hypothesis, solution and outcome slides. No sign-up.",
         howItWorks: [
-          "Under 'Cover', enter the company, accent color and cover title. Your name and experience come from the shared profile.",
-          "In 'Projects', switch on the pages you need (overview, problem, hypothesis, outcome) and add sections and elements to solution pages.",
-          "Check the slides on the right, then press 'Save as PDF' to save a 1920×1080 PDF.",
+          "Document · Document language: make a portfolio document for each company (New or Duplicate) and choose 한국어 or English as its language",
+          "Form · YAML: fill in the slides with the form, or edit the same content as text in the YAML tab",
+          "Cover · Slides: set the company, accent color and font, then fill in How I work, Overview, Projects and Closing. Switch on the pages each project needs (overview, problem, hypothesis, outcome) and add sections to solution pages",
+          "Save: check the preview, press 'Save as PDF' to save a 1920×1080 PDF, and download YAML to keep your content",
         ],
         aeo: {
-          what: "Portfolio Builder is a browser tool that turns project case studies into a 16:9 deck of cover, profile, overview and project pages and saves it as PDF.",
+          what: "Portfolio Builder is a tool for turning project case studies into 16:9 slides in a set flow and saving them as a PDF. Your work is saved in this browser only.",
           who: "It is for product managers, planners and designers who need to show a project from problem framing to outcome as a case study.",
-          how: "It renders your content in a fixed page structure, draws diagrams from Mermaid code, and creates a landscape PDF with the browser's print feature.",
+          how: "It draws your content in a fixed page structure, draws diagrams from Mermaid code, and creates a landscape PDF with the browser's print feature. Content is saved in this browser's localStorage.",
           why: "You can focus on content instead of laying out slides by hand, and quickly make versions per company that differ only in order and accent color.",
         },
         guide: [
@@ -2685,7 +2687,7 @@ export const TOOLS: Tool[] = [
           },
         ],
         limitations: [
-          "Content and images are saved in this browser's localStorage, usually around 5MB. Many images can make saving fail, so keep a 'Full backup' file.",
+          "Your work and the images you choose are saved in this browser only (localStorage). Storage is usually around 5MB, so many images can make saving fail, and nothing syncs to other devices. Download a 'Full backup' file.",
           "The English and Korean pages keep separate saves. To move your work between them, download a 'Full backup' and use 'Import' on the other page.",
           "There is one fixed page structure and design. You cannot drag slides around or change font sizes.",
           "Very long content is cut off at the bottom of a slide. Check the preview for overflow and shorten sentences or split the page.",
@@ -2699,6 +2701,11 @@ export const TOOLS: Tool[] = [
           question: "경력기술서 빌더와 무엇을 공유하나요?",
           answer:
             "이름·연락처·소개·경력·학력·활동이 들어 있는 공통 프로필을 함께 씁니다. 한쪽에서 경력을 고치면 다른 쪽에도 반영됩니다. 표지 제목·일하는 방식·프로젝트 케이스 같은 포트폴리오 내용은 포트폴리오 문서에만 있습니다.",
+        },
+        {
+          question: "작성한 내용과 이미지는 어디에 저장되나요?",
+          answer:
+            "지금 쓰는 브라우저(localStorage)에만 저장되고, Kitfolio 서버나 다른 곳으로 보내지 않습니다. 고른 이미지도 이 브라우저 안에서 줄여 저장합니다. 방문 통계(Google Analytics)에도 작성한 내용은 담기지 않습니다. SUIT·나눔 글꼴을 고르면 글꼴 파일을 글꼴 배포 서비스(jsDelivr·Google Fonts)에서 받아 오고, '이미지 주소'를 넣으면 브라우저가 그 주소에서 이미지를 불러옵니다. 다른 기기에서 이어 쓰려면 '전체 백업'으로 파일을 받아 그 기기에서 '불러오기'하세요.",
         },
         {
           question: "슬라이드 아래쪽 글이 잘려요.",
@@ -2728,6 +2735,11 @@ export const TOOLS: Tool[] = [
             "The shared profile: name, contacts, intro, experience, education and activities. Edit your experience in one tool and the other updates too. Portfolio content such as the cover title, how you work and project case studies lives only in the portfolio document.",
         },
         {
+          question: "Where are my work and images saved?",
+          answer:
+            "Only in this browser (localStorage). They are not sent to Kitfolio or anywhere else; a chosen image is also reduced and stored inside this browser. Site analytics (Google Analytics) does not include what you write. Choosing the SUIT or Nanum fonts fetches font files from a font service (jsDelivr or Google Fonts), and entering an image URL makes your browser load the image from that address. To continue on another device, download a 'Full backup' and use 'Import' there.",
+        },
+        {
           question: "Text is cut off at the bottom of a slide.",
           answer:
             "Slides are a fixed 1920×1080, so overflowing content is clipped. Trim list items or move a solution section to another solution page. What you see in the preview matches the PDF.",
@@ -2750,7 +2762,7 @@ export const TOOLS: Tool[] = [
       ],
     },
     og: {
-      ko: { title: "포트폴리오 빌더", subtitle: "프로젝트 케이스를 16:9 슬라이드 PDF로" },
+      ko: { title: "포트폴리오 빌더", subtitle: "포트폴리오 만들기, 프로젝트 케이스를 16:9 PDF로" },
       en: { title: "Portfolio Builder", subtitle: "Project case studies as a 16:9 slide PDF" },
     },
   },
