@@ -101,7 +101,7 @@ const DICT: Dict = {
       "회계연도 기준으로 부여받았다면 퇴사할 때 입사일 기준보다 {n} 적어, 그만큼을 수당으로 정산해야 합니다.",
     "al.compareNote":
       "회계연도 기준은 노사 합의가 있을 때 쓸 수 있고, 퇴사할 때 입사일 기준보다 적으면 부족한 만큼 수당으로 보상합니다.",
-    "al.severanceLink": "연차수당은 퇴직금 평균임금에도 반영됩니다. 퇴직금 계산기에서 확인하기",
+    "al.severanceLink": "퇴직 전 1년 사이에 생긴 연차수당은 퇴직금 평균임금에 들어갈 수 있습니다. 퇴직금 계산기에서 확인하기",
     "al.basisTitle": "계산 기준",
     "al.basisRule": "발생 일수",
     "al.basisRuleValue": "1년 미만 월 1일(최대 11일) · 1년 15일 · 2년마다 1일 가산(25일 한도)",
@@ -192,7 +192,7 @@ const DICT: Dict = {
       "If your leave was granted by calendar year, you have {n} less than the hire date basis when you leave, and that difference must be paid out.",
     "al.compareNote":
       "The calendar-year basis is allowed when agreed with employees. If it gives less than the hire date basis when you leave, the shortfall is paid out.",
-    "al.severanceLink": "Leave pay also feeds into the average wage for severance pay. Check the severance pay calculator",
+    "al.severanceLink": "Leave pay that became payable in the year before leaving can count toward the average wage for severance pay. Check the severance pay calculator",
     "al.basisTitle": "Calculation basis",
     "al.basisRule": "Days earned",
     "al.basisRuleValue": "1 per month in year one (max 11) · 15 after a year · +1 every 2 years (max 25)",
