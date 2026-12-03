@@ -8753,8 +8753,8 @@ export const TOOLS: Tool[] = [
     category: "code-web",
     actions: ["convert"],
     searchTerms: {
-      ko: ["rem을 px로", "px를 rem으로", "vw 계산"],
-      en: ["rem to px", "px to rem", "vw to px"],
+      ko: ["px rem 변환", "rem px 계산", "px to rem", "rem을 px로", "px를 rem으로", "em px 변환", "vw 계산"],
+      en: ["px to rem", "rem to px", "em to px", "vw to px"],
     },
     ico: "px",
     ready: true,
@@ -8763,32 +8763,33 @@ export const TOOLS: Tool[] = [
     relatedTools: ["tailwind-palette-generator", "css-gradient", "json-formatter"],
     seo: {
       ko: {
-        title: "px rem 변환기 | CSS 단위 계산 rem·em·vw·%",
+        title: "px rem 변환기 | 루트 폰트 크기 바꿔 계산, em·vw·%까지",
         description:
-          "rem·em·vw·퍼센트·ms, 자주 쓰는 CSS 상대 단위 다섯 가지를 px(또는 초)로 즉시 변환합니다. 루트 폰트 크기·부모 폰트 크기·뷰포트 너비 같은 기준값을 직접 설정하고 결과를 바로 복사하세요. 모든 계산은 브라우저 안에서만 이루어집니다.",
+          "px 값을 rem으로, rem을 px로 바꿉니다. 루트 폰트 크기를 프로젝트 값으로 바꿔 계산할 수 있고, em·vw·%·ms 변환도 같은 화면의 탭에서 합니다. 결과는 버튼 하나로 복사합니다.",
         keywords: ["css 단위 변환기", "rem to px", "em to px", "vw to px", "ms to s", "px to rem", "px rem 변환", "rem px 계산", "px to rem 변환"],
       },
       en: {
-        title: "PX to REM Converter | rem, em, vw and % to px",
+        title: "PX to REM Converter | Custom Root Size, plus em, vw and %",
         description:
-          "Convert five common CSS relative units, rem, em, vw, percent and ms, to pixels (or seconds) instantly. Set the base value each unit depends on (root font size, parent font size, viewport width) and copy the result in one click. Everything runs entirely in your browser.",
+          "Convert px to rem and rem to px using your own root font size. Tabs on the same page also convert em, vw and % to px, and ms to seconds.",
         keywords: ["css unit converter", "rem to px", "em to px", "vw to px", "ms to s", "px to rem", "px to rem converter", "rem to px converter"],
       },
     },
     content: {
       ko: {
-        card: "rem·em·vw·%·ms를 px(또는 초)로 즉시 변환. CSS 단위 변환 5종을 한 곳에서.",
+        card: "px와 rem을 서로 바꾸고, 탭을 바꿔 em·vw·%·ms도 변환합니다.",
         description:
-          "rem·em·vw·퍼센트·ms, 자주 쓰는 CSS 상대 단위 다섯 가지를 px(또는 초)로 즉시 변환합니다. 루트 폰트 크기·부모 폰트 크기·뷰포트 너비 같은 기준값을 직접 설정하고 결과를 바로 복사하세요. 모든 계산은 브라우저 안에서만 이루어집니다.",
+          "px 값을 rem으로, rem을 px로 바꿉니다. 루트 폰트 크기를 프로젝트 값으로 바꿔 계산할 수 있고, em·vw·%·ms 변환도 같은 화면의 탭에서 합니다. 결과는 버튼 하나로 복사합니다.",
         howItWorks: [
-          "상단 탭에서 변환할 단위 선택",
-          "값과 기준값(루트·부모 폰트, 뷰포트 너비 등) 입력",
-          "변환 결과 확인 및 복사",
+          "단위 탭: 바꿀 단위 쌍 선택",
+          "값: 변환할 값 입력, 방향 전환으로 반대 방향 계산",
+          "기준값: 루트·부모 폰트 크기나 너비 입력",
+          "결과: 변환된 값 복사",
         ],
         aeo: {
-          what: "CSS 단위 변환기는 rem·em·vw·퍼센트·ms 다섯 가지 CSS 상대 단위를 픽셀(px) 또는 초(s)로, 혹은 그 반대로 즉시 변환해주는 도구입니다.",
+          what: "CSS 단위 변환기는 px와 rem을 루트 폰트 크기에 맞춰 서로 바꾸고, em·vw·%·ms도 같은 화면에서 변환하는 도구입니다. em은 부모 폰트 크기, vw는 뷰포트 너비, %는 부모 너비를 기준으로 계산합니다.",
           who: "반응형 레이아웃과 애니메이션을 다루며 상대 단위와 절대 단위를 자주 오가는 프론트엔드 개발자와 UI 디자이너를 위한 도구입니다.",
-          how: "상단 탭에서 변환할 단위를 고르고 값과 기준값(루트 폰트 크기, 부모 폰트 크기, 뷰포트 너비 등)을 입력하면 브라우저 안에서 즉시 결과를 보여줍니다. Swap으로 방향을 바꿀 수 있습니다.",
+          how: "상단 탭에서 변환할 단위를 고르고 값과 기준값(루트 폰트 크기, 부모 폰트 크기, 뷰포트 너비 등)을 입력하면 바로 결과를 보여 줍니다. 방향 전환 버튼으로 px → rem처럼 반대 방향도 계산합니다.",
           why: "단위마다 따로 계산기를 찾아다니지 않고 한 페이지에서 다섯 가지 CSS 단위를 전부 변환할 수 있어 반응형 작업의 반복 계산을 줄여줍니다.",
         },
         guide: [
@@ -8840,7 +8841,7 @@ export const TOOLS: Tool[] = [
             title: "디자인 시안의 px 값을 rem으로 옮기기",
             input: "24px, 루트 폰트 크기 16px",
             result: "1.5rem",
-            note: "디자인 도구는 보통 px 값을 주지만 접근성을 지키려면 폰트·여백은 rem으로 구현하는 편이 좋습니다. 시안 하나에 수십 개 값이 있을 때는 계산기로 한 번에 확인하는 편이 빠릅니다.",
+            note: "디자인 도구는 보통 px 값을 주지만 접근성을 지키려면 폰트·여백은 rem으로 구현하는 편이 좋습니다. 루트 폰트 크기를 한 번 맞춰 두면 시안의 값만 바꿔 가며 차례로 확인할 수 있습니다.",
           },
           {
             title: "중첩된 요소의 em 값을 실제 px로 확인하기",
@@ -8870,24 +8871,25 @@ export const TOOLS: Tool[] = [
         limitations: [
           "rem은 루트(html) 요소, em은 부모 요소의 폰트 크기를 기준으로 합니다. em이 여러 단계 중첩되면 배율이 곱해져 누적되므로, 중첩이 깊은 경우 실제 계산값을 개발자 도구에서 함께 확인하세요.",
           "미디어 쿼리 안의 rem·em은 요소의 font-size가 아니라 브라우저 기본 글꼴 크기를 기준으로 해석됩니다. html에 font-size: 10px를 선언했더라도 @media (min-width: 40rem)은 여전히 16px 기준(640px)에 가깝게 동작합니다.",
-          "100vw는 스크롤바 너비를 포함하지 않는 뷰포트 전체 너비를 기준으로 하므로, 세로 스크롤바가 있는 페이지에서는 100vw 요소가 뷰포트보다 살짝 넓어져 가로 스크롤이 생길 수 있습니다.",
+          "100vw는 세로 스크롤바 너비까지 포함한 뷰포트 전체 너비를 기준으로 하므로, 세로 스크롤바가 있는 페이지에서는 100vw 요소가 콘텐츠 영역보다 살짝 넓어져 가로 스크롤이 생길 수 있습니다.",
           "퍼센트 변환에 쓰는 부모 너비는 CSS 선언값이 아니라 실제 렌더링된 계산값입니다. 유동적인 flex·grid 레이아웃에서는 이 값 자체가 화면 크기·형제 요소 수에 따라 달라지므로, 입력한 부모 너비는 그 순간의 스냅샷으로만 보세요.",
           "border-width처럼 소수점 px가 기기 픽셀에 정확히 떨어지지 않는 속성은 브라우저가 렌더링 시 반올림합니다. 계산기의 값과 개발자 도구에 찍히는 실제 값이 0.5px 정도 다를 수 있습니다.",
         ],
       },
       en: {
-        card: "Convert rem, em, vw, % and ms to px (or seconds) instantly. Five CSS unit converters in one place.",
+        card: "Convert px and rem both ways, and switch tabs for em, vw, % and ms.",
         description:
-          "Convert five common CSS relative units, rem, em, vw, percent and ms, to pixels (or seconds) instantly. Set the base value each unit depends on (root font size, parent font size, viewport width) and copy the result in one click. Everything runs entirely in your browser.",
+          "Convert px to rem and rem to px using your own root font size. Tabs on the same page also convert em, vw and % to px, and ms to seconds.",
         howItWorks: [
-          "Pick a unit pair from the tabs above",
-          "Enter the value and its base (root/parent font size, viewport width, etc.)",
-          "Copy the converted result",
+          "Unit tabs: pick the unit pair",
+          "Value: enter the value, and Swap to reverse the direction",
+          "Base value: enter the root or parent font size, or a width",
+          "Result: copy the converted value",
         ],
         aeo: {
-          what: "CSS Unit Converter instantly converts five common CSS relative units, rem, em, vw, percent, and ms, into pixels (or seconds) and back.",
+          what: "CSS Unit Converter is a tool that converts px and rem both ways using your root font size, and also converts em, vw, % and ms on the same page. em uses the parent font size, vw the viewport width and % the parent width.",
           who: "It is for front-end developers and UI designers who work with responsive layouts and animations and constantly move between relative and absolute units.",
-          how: "Pick a unit pair from the tabs above, enter a value and its base (root font size, parent font size, viewport width, and so on), and the result appears instantly in your browser. Use Swap to flip direction.",
+          how: "Pick a unit pair from the tabs above, enter a value and its base (root font size, parent font size, viewport width, and so on), and the result appears at once. Use Swap to reverse the direction, for example px to rem.",
           why: "Instead of hunting down a separate converter for each unit, you get all five CSS unit conversions on one page, cutting down the repeated math in responsive work.",
         },
         guide: [
@@ -8927,7 +8929,7 @@ export const TOOLS: Tool[] = [
             ],
           },
           {
-            heading: "Ms to s: animation and transition duration",
+            heading: "ms to s: animation and transition duration",
             body: [
               "ms and s are a plain ratio (1s = 1000ms), so no base value is needed. CSS's transition-duration and animation-duration both accept either unit, so this is for moving a millisecond value from a design spec into seconds in code, or checking it the other way.",
               "This only converts the unit; how fast an animation actually feels still depends on its easing function and what it's animating, which is a separate consideration.",
@@ -8939,7 +8941,7 @@ export const TOOLS: Tool[] = [
             title: "Porting a px value from a design file to rem",
             input: "24px with a 16px root font size",
             result: "1.5rem",
-            note: "Design tools usually hand you px, but font sizes and spacing are better implemented in rem for accessibility. With dozens of values in one screen, it's faster to check them with the converter than to divide by 16 by hand each time.",
+            note: "Design tools usually hand you px, but font sizes and spacing are better implemented in rem for accessibility. Set the root font size once, then change the value to check each number in the design.",
           },
           {
             title: "Checking the real px value of a nested em",
@@ -8969,7 +8971,7 @@ export const TOOLS: Tool[] = [
         limitations: [
           "rem is relative to the root (html) element's font size, em to the parent's. When em is nested several levels deep, the ratios multiply and compound, so for deeply nested cases check the actual computed value in DevTools too.",
           "Inside media queries, rem and em resolve against the browser's default font size, not an element's font-size. Even with html { font-size: 10px } declared, @media (min-width: 40rem) still behaves close to the 16px-based value (640px).",
-          "100vw is relative to the full viewport width and does not subtract the scrollbar's width, so on a page with a vertical scrollbar, a 100vw element can end up slightly wider than the viewport and cause horizontal scrolling.",
+          "100vw is the full viewport width including the vertical scrollbar, so on a page with a vertical scrollbar a 100vw element can end up slightly wider than the content area and cause horizontal scrolling.",
           "The parent width used for percent conversion is the actual rendered, computed value, not whatever the CSS declares. In a fluid flex or grid layout that value itself shifts with screen size and sibling count, so treat the parent width you enter as a snapshot of one moment.",
           "For properties like border-width, where a fractional px doesn't land evenly on a device pixel, the browser rounds it when rendering. The converter's value and what DevTools reports can differ by around half a pixel.",
         ],
@@ -8998,8 +9000,8 @@ export const TOOLS: Tool[] = [
             "세로 스크롤바가 있는 브라우저에서 100vw는 스크롤바 너비를 포함한 값이라, 실제 콘텐츠 영역보다 넓어질 수 있습니다. 요소 너비를 100%로 바꾸거나 box-sizing과 overflow 설정을 함께 확인하세요.",
         },
         {
-          question: "입력한 값이 서버로 전송되나요?",
-          answer: "아니요. 모든 변환은 브라우저 안에서 처리되며 입력한 값은 서버로 전송되거나 저장되지 않습니다.",
+          question: "입력한 값이 어딘가에 저장되나요?",
+          answer: "아니요. 변환은 이 기기의 브라우저 안에서 끝나고, 입력한 값은 어디로도 보내지 않고 저장하지도 않습니다. 탭을 바꾸면 주소의 ?mode= 만 바뀝니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 입력한 값은 담기지 않습니다.",
         },
       ],
       en: [
@@ -9024,14 +9026,14 @@ export const TOOLS: Tool[] = [
             "In a browser with a vertical scrollbar, 100vw includes the scrollbar's width, so it can end up wider than the actual content area. Try width: 100% instead, or check your box-sizing and overflow settings.",
         },
         {
-          question: "Is anything I enter sent to a server?",
-          answer: "No. All conversion happens in your browser and the values you enter are never uploaded or stored.",
+          question: "Are the values I enter saved anywhere?",
+          answer: "No. Conversion happens in your browser on this device, and the values you enter are not sent or saved. Switching tabs only changes ?mode= in the address. The site uses visit statistics (Google Analytics), but your input is not included.",
         },
       ],
     },
     og: {
-      ko: { title: "CSS 단위 변환기", subtitle: "rem·em·vw·%·ms를 px로 한 번에 변환" },
-      en: { title: "CSS Unit Converter", subtitle: "Convert rem, em, vw, % and ms to px in one place" },
+      ko: { title: "CSS 단위 변환기", subtitle: "px ↔ rem, 루트 폰트 크기를 바꿔 계산하고 em·vw·%·ms까지" },
+      en: { title: "CSS Unit Converter", subtitle: "px to rem with your root size, plus em, vw, % and ms" },
     },
   },
   {

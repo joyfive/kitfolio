@@ -80,7 +80,7 @@ export const WEB_FIGURES: GuideFigureMap = {
       ],
       notes: [
         { title: "단위 탭", body: "바꿀 단위 쌍을 고르세요. 각 탭은 같은 페이지 안의 모드라 주소의 ?mode= 만 바뀝니다." },
-        { title: "값", body: "변환할 값을 넣습니다. 방향 전환 버튼을 누르면 rem → px처럼 반대 방향으로 계산합니다." },
+        { title: "값", body: "변환할 값을 넣습니다. 기본은 rem → px이고, 방향 전환 버튼을 누르면 px → rem처럼 반대 방향으로 계산합니다." },
         { title: "기준값", body: "rem은 루트 폰트 크기, em은 부모 폰트 크기, vw는 뷰포트 너비, %는 부모 너비가 기준입니다. 프로젝트 설정과 같은 값을 넣으세요." },
         { title: "결과", body: "변환된 값을 복사해 CSS에 붙이세요. 빠른 예시로 자주 쓰는 값을 바로 확인할 수 있습니다." },
       ],
@@ -95,7 +95,7 @@ export const WEB_FIGURES: GuideFigureMap = {
       ],
       notes: [
         { title: "Unit tabs", body: "Pick the unit pair. Each tab is a mode on the same page, so only ?mode= in the address changes." },
-        { title: "Value", body: "Enter the value to convert. The swap button reverses the direction, for example rem → px." },
+        { title: "Value", body: "Enter the value to convert. The default is rem → px, and the Swap button reverses it to px → rem." },
         { title: "Base value", body: "rem uses the root font size, em the parent font size, vw the viewport width and % the parent width. Match your project's settings." },
         { title: "Result", body: "Copy the converted value into your CSS. Quick examples show common values right away." },
       ],
