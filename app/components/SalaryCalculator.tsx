@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import ToolGuide from "./ToolGuide";
 import RelatedTools from "./RelatedTools";
 import PageHead from "./PageHead";
-import { useLang, useT, type Dict } from "../lib/i18n";
+import { useT, type Dict } from "../lib/i18n";
 import { calculateSalary, type PayMode } from "../lib/salary/calculator";
 import { formatNumber, formatWon } from "../lib/salary/formatter";
 import { POLICY_VERIFIED_AT } from "../lib/salary/insurance";
@@ -20,14 +20,16 @@ const DICT: Dict = {
     "sc.payType": "급여 형태",
     "sc.annual": "연봉",
     "sc.monthly": "월급",
-    "sc.amount": "금액",
+    "sc.amount": "세전 금액",
     "sc.amountPh": "예) 52,000,000",
     "sc.amountPhMonthly": "예) 4,300,000",
+    "sc.privacy": "입력한 금액은 이 기기 밖으로 나가지 않고 저장되지도 않습니다.",
+    "sc.options": "공제 조건",
     "sc.nonTaxable": "비과세 금액 (월)",
     "sc.dependents": "부양가족 수",
     "sc.dependentsSub": "본인 포함",
     "sc.children": "20세 이하 자녀 수",
-    "sc.withholding": "원천징수",
+    "sc.withholding": "원천징수 비율",
     "sc.netMonthly": "예상 월 실수령액",
     "sc.totalDeduction": "예상 총 공제 (월)",
     "sc.netAnnual": "예상 연 실수령",
@@ -41,20 +43,22 @@ const DICT: Dict = {
     "sc.localIncomeTax": "지방소득세",
     "sc.totalRow": "총 공제",
     "sc.netRow": "실수령액",
-    "sc.empty": "금액을 입력하면 예상 실수령액이 표시됩니다.",
+    "sc.empty": "세전 금액을 넣으면 예상 실수령액과 공제 내역이 나옵니다.",
     "sc.invalid": "0보다 큰 금액을 입력해 주세요.",
     "sc.disclaimer":
-      "본 계산 결과는 대한민국 4대보험 및 근로소득 간이세액표를 기반으로 한 예상값입니다. 실제 급여명세서와 차이가 발생할 수 있습니다.",
+      "4대보험 요율과 근로소득 간이세액표의 산출 방식을 근사한 예상값입니다. 실제 급여명세서와 다를 수 있습니다.",
     "sc.yearNote": "{y}년 요율 기준",
     "sc.basisTitle": "계산 기준",
     "sc.basisApplied": "적용 기준일",
     "sc.basisRate": "보험 요율",
     "sc.basisPension": "국민연금 기준소득월액",
-    "sc.basisVerified": "최근 검증",
+    "sc.basisVerified": "요율 확인일",
     "sc.basisNote":
       "보험 요율은 매년 1월, 국민연금 기준소득월액 상·하한은 매년 7월에 개정됩니다. 계산기는 오늘 날짜에 해당하는 기준을 자동으로 적용합니다.",
     "sc.won": "원",
     "sc.people": "명",
+    "sc.dec": "줄이기",
+    "sc.inc": "늘리기",
   },
   en: {
     "sc.inputHead": "Salary details",
@@ -62,14 +66,16 @@ const DICT: Dict = {
     "sc.payType": "Pay type",
     "sc.annual": "Annual",
     "sc.monthly": "Monthly",
-    "sc.amount": "Amount",
+    "sc.amount": "Gross amount",
     "sc.amountPh": "e.g. 52,000,000",
     "sc.amountPhMonthly": "e.g. 4,300,000",
+    "sc.privacy": "The amounts you enter stay on this device and are not saved.",
+    "sc.options": "Deduction settings",
     "sc.nonTaxable": "Non-taxable (monthly)",
     "sc.dependents": "Dependents",
     "sc.dependentsSub": "incl. yourself",
     "sc.children": "Children under 20",
-    "sc.withholding": "Withholding",
+    "sc.withholding": "Withholding rate",
     "sc.netMonthly": "Est. monthly take-home",
     "sc.totalDeduction": "Est. total deductions (monthly)",
     "sc.netAnnual": "Est. yearly take-home",
@@ -83,20 +89,22 @@ const DICT: Dict = {
     "sc.localIncomeTax": "Local Income Tax",
     "sc.totalRow": "Total deductions",
     "sc.netRow": "Take-home pay",
-    "sc.empty": "Enter an amount to see your estimated take-home pay.",
+    "sc.empty": "Enter a gross amount to see your estimated take-home pay and deductions.",
     "sc.invalid": "Please enter an amount greater than 0.",
     "sc.disclaimer":
-      "This estimate is based on Korea's four major insurances and the simplified withholding tax table. It may differ from your actual payslip.",
+      "An estimate based on Korea's insurance rates and an approximation of the simplified withholding tax table. It may differ from your actual payslip.",
     "sc.yearNote": "Based on {y} rates",
     "sc.basisTitle": "Calculation basis",
     "sc.basisApplied": "Applied as of",
     "sc.basisRate": "Insurance rates",
     "sc.basisPension": "Pension income base",
-    "sc.basisVerified": "Last verified",
+    "sc.basisVerified": "Rates last checked",
     "sc.basisNote":
       "Contribution rates change every January and the National Pension income ceiling and floor change every July. The calculator automatically applies the rules in force on today's date.",
     "sc.won": "KRW",
     "sc.people": "",
+    "sc.dec": "Decrease",
+    "sc.inc": "Increase",
   },
 };
 
@@ -122,7 +130,6 @@ function withCommas(s: string): string {
 }
 
 export default function SalaryCalculator() {
-  const { lang } = useLang();
   const t = useT(DICT);
 
   const [mode, setMode] = useState<PayMode>(DEFAULTS.mode);
@@ -235,9 +242,18 @@ export default function SalaryCalculator() {
               </span>
             </label>
 
+            {/* 안심 문구: 금액을 넣는 칸 바로 아래에 둔다 (copy-rewrite-plan 3-2) */}
+            <div className="privacy">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                <path d="M6 8l1.5 1.5L10.5 6.5" />
+              </svg>
+              <span>{t("sc.privacy")}</span>
+            </div>
+
             <details className="sc-options">
               <summary>
-                <strong>{lang === "ko" ? "추가 설정" : "Additional settings"}</strong>
+                <strong>{t("sc.options")}</strong>
                 <span>{t("sc.nonTaxable")} {nonTaxable || "0"}{t("sc.won")} · {t("sc.dependents")} {dependents} · {t("sc.children")} {children} · {withholding}%</span>
               </summary>
               <div className="sc-options-fields">
@@ -265,6 +281,7 @@ export default function SalaryCalculator() {
                       min={1}
                       onChange={setDependents}
                       suffix={t("sc.people")}
+                      labels={[t("sc.dec"), t("sc.inc")]}
                     />
                   </div>
                   <div className="fw-field">
@@ -274,6 +291,7 @@ export default function SalaryCalculator() {
                       min={0}
                       onChange={setChildren}
                       suffix={t("sc.people")}
+                      labels={[t("sc.dec"), t("sc.inc")]}
                     />
                   </div>
                 </div>
@@ -382,19 +400,6 @@ export default function SalaryCalculator() {
               </>
             )
           )}
-
-          <div className="privacy">
-            <svg
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            >
-              <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
-              <path d="M6 8l1.5 1.5L10.5 6.5" />
-            </svg>
-            <span>{t("common.privacy")}</span>
-          </div>
         </div>
       </div>
 
@@ -412,18 +417,20 @@ function Stepper({
   min,
   onChange,
   suffix,
+  labels,
 }: {
   value: number;
   min: number;
   onChange: (n: number) => void;
   suffix?: string;
+  labels: [string, string];
 }) {
   const clamp = (n: number) => Math.max(min, Math.min(99, n));
   return (
     <div className="sc-stepper">
       <button
         type="button"
-        aria-label="decrease"
+        aria-label={labels[0]}
         disabled={value <= min}
         onClick={() => onChange(clamp(value - 1))}
       >
@@ -441,7 +448,7 @@ function Stepper({
       {suffix ? <span className="sc-stepper-suffix">{suffix}</span> : null}
       <button
         type="button"
-        aria-label="increase"
+        aria-label={labels[1]}
         onClick={() => onChange(clamp(value + 1))}
       >
         +
