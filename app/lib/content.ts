@@ -8331,8 +8331,8 @@ export const TOOLS: Tool[] = [
     category: "code-web",
     actions: ["edit", "check"],
     searchTerms: {
-      ko: ["JSON 들여쓰기", "JSON 한 줄로 압축", "JSON 문법 오류 찾기"],
-      en: ["pretty print json", "minify json", "find json syntax error"],
+      ko: ["JSON 정렬", "JSON 뷰어", "JSON 유효성 검사", "JSON 보기 좋게", "JSON 들여쓰기", "JSON 한 줄로 압축", "JSON 문법 오류 찾기"],
+      en: ["json formatter", "json validator", "json viewer", "pretty print json", "minify json", "find json syntax error"],
     },
     ico: "{ }",
     ready: true,
@@ -8341,35 +8341,35 @@ export const TOOLS: Tool[] = [
     relatedTools: ["slack-timestamp-converter", "tailwind-palette-generator", "character-counter"],
     seo: {
       ko: {
-        title: "JSON 포매터 | JSON 정렬·뷰어·유효성 검사",
+        title: "JSON 정렬·유효성 검사 | 붙여 넣은 값은 기기 안에서만",
         description:
-          "JSON 문자열을 붙여넣으면 들여쓰기와 색상 강조로 즉시 정리하고, 문법 오류가 있으면 줄·열 위치까지 짚어 유효성을 검사합니다. 한 줄로 압축(minify)할 수도 있어요. 모든 처리는 브라우저 안에서만 이루어집니다.",
+          "JSON을 붙여 넣으면 들여쓰기와 색으로 구분해 보기 좋게 정렬하고, 문법이 틀린 곳이 있으면 알려 줍니다. 한 줄로 압축(minify)할 수도 있습니다. 토큰이나 개인정보가 든 API 응답도 이 기기 밖으로 보내지 않고 정리합니다.",
         keywords: ["JSON 포매터", "JSON 정렬", "JSON 유효성 검사", "JSON 뷰어", "JSON 보기 좋게 정렬", "JSON beautify", "JSON validator", "JSON 압축"],
       },
       en: {
-        title: "JSON Formatter & Validator | Beautify JSON in Your Browser",
+        title: "JSON Formatter & Validator | Your JSON Stays on Your Device",
         description:
-          "Paste a JSON string and it is instantly formatted with indentation and syntax highlighting. Syntax errors are pinpointed by line and column, and you can minify to a single line too. Everything runs entirely in your browser.",
+          "Paste JSON to pretty-print it with indentation and colors, catch syntax errors, or minify it to one line. API responses with tokens stay on your device.",
         keywords: ["json formatter", "json beautifier", "json validator", "json viewer", "json pretty print", "format json online", "json minify"],
       },
     },
     content: {
       ko: {
-        card: "JSON 문자열을 들여쓰기·색상 강조로 포맷팅. 문법 오류 감지와 유효성 검사 포함.",
+        card: "붙여 넣은 JSON을 들여쓰기와 색으로 정렬하고, 문법 오류를 찾거나 한 줄로 압축합니다.",
         description:
-          "JSON 문자열을 붙여넣으면 들여쓰기와 색상 강조로 즉시 정리하고, 문법 오류가 있으면 줄·열 위치까지 짚어 유효성을 검사합니다. 한 줄로 압축(minify)할 수도 있어요. 모든 처리는 브라우저 안에서만 이루어집니다.",
-        howItWorks: ["입력 칸에 JSON 붙여넣기", "자동 포맷 · 유효성 확인", "정리된 결과 복사"],
+          "JSON을 붙여 넣으면 들여쓰기와 색으로 구분해 보기 좋게 정렬하고, 문법이 틀린 곳이 있으면 알려 줍니다. 한 줄로 압축(minify)할 수도 있습니다. 토큰이나 개인정보가 든 API 응답도 이 기기 밖으로 보내지 않고 정리합니다.",
+        howItWorks: ["포맷 · 압축: 정렬할지 한 줄로 줄일지 선택", "입력: 로그나 응답에서 복사한 JSON 붙여 넣기", "결과: 줄·키 수를 확인하고 복사"],
         aeo: {
-          what: "JSON 포매터는 한 줄로 뭉치거나 어지럽게 섞인 JSON 문자열을 들여쓰기와 색상 강조가 적용된 읽기 쉬운 형태로 정리하고, 동시에 문법 오류를 검사해주는 도구입니다.",
+          what: "JSON 포매터는 한 줄로 뭉친 JSON을 들여쓰기와 색으로 구분해 정렬하고, 문법이 틀린 곳을 알려 주는 도구입니다. 한 줄 압축(minify)도 할 수 있고, 붙여 넣은 내용은 이 기기 밖으로 보내지 않습니다.",
           who: "API 응답과 설정 파일을 다루는 개발자, 로그·데이터 페이로드를 확인해야 하는 PM과 데이터 작업자를 위한 도구입니다.",
-          how: "오른쪽 입력 칸에 JSON을 붙여넣으면 브라우저 안에서 즉시 파싱해 왼쪽에 포맷된 결과를 보여줍니다. 오류가 있으면 줄·열 위치를 짚어주고, 들여쓰기 변경과 한 줄 압축(minify)도 지원합니다.",
-          why: "서버 전송 없이 브라우저에서만 동작해 민감한 데이터도 안전하고, 설치·가입 없이 바로 쓸 수 있어 디버깅 시간을 줄여줍니다.",
+          how: "입력 칸에 JSON을 붙여 넣으면 이 기기의 브라우저가 바로 읽어 정렬한 결과를 보여 줍니다. 문법 오류가 있으면 오류 내용과, 알 수 있는 경우 줄·열 위치를 토스트로 알려 주고, 들여쓰기 칸 수 변경과 한 줄 압축(minify)도 할 수 있습니다.",
+          why: "붙여 넣은 내용이 이 기기 밖으로 나가지 않아 토큰이 든 응답도 정리할 수 있고, 설치나 가입 없이 페이지를 열면 바로 쓸 수 있기 때문입니다.",
         },
         guide: [
           {
             heading: "JSON 포매터는 언제 쓰나요?",
             body: [
-              "JSON은 API가 데이터를 주고받는 표준 형식이지만, 실제로 마주치는 JSON은 한 줄로 길게 압축돼 있거나 들여쓰기가 뒤죽박죽인 경우가 많습니다. 이런 문자열은 눈으로 구조를 파악하기 어렵고, 어디서 중괄호가 닫히는지, 어떤 키가 어떤 값에 속하는지 한눈에 들어오지 않습니다. JSON 포매터는 이렇게 뭉친 문자열을 계층에 맞춰 들여쓰고 키·값·문자열·숫자를 색으로 구분해, 데이터의 형태를 즉시 읽을 수 있게 정리합니다.",
+              "JSON은 API가 데이터를 주고받는 표준 형식이지만, 실제로 마주치는 JSON은 한 줄로 길게 압축돼 있거나 들여쓰기가 뒤죽박죽인 경우가 많습니다. 이런 문자열은 눈으로 구조를 파악하기 어렵고, 어디서 중괄호가 닫히는지, 어떤 키가 어떤 값에 속하는지 알아보기 어렵습니다. JSON 포매터는 이렇게 뭉친 문자열을 계층에 맞춰 들여쓰고 키·값·문자열·숫자를 색으로 구분해, 데이터의 형태를 즉시 읽을 수 있게 정리합니다.",
               "가장 흔한 사용 상황은 API 응답 확인입니다. 브라우저 개발자 도구나 서버 로그에서 복사한 응답을 붙여넣으면 어떤 필드가 비어 있는지, 배열에 항목이 몇 개인지, 중첩된 객체가 어떻게 구성됐는지 바로 확인할 수 있습니다. 설정 파일(package.json, tsconfig.json 등)을 손보기 전 구조를 파악하거나, 동료가 채팅으로 보낸 한 줄짜리 JSON을 읽기 좋게 펼칠 때도 유용합니다.",
             ],
           },
@@ -8377,14 +8377,14 @@ export const TOOLS: Tool[] = [
             heading: "포맷팅과 유효성 검사는 다릅니다",
             body: [
               "이 도구는 두 가지 일을 동시에 합니다. 하나는 보기 좋게 정리하는 포맷팅이고, 다른 하나는 문법이 올바른지 확인하는 유효성 검사입니다. JSON은 마지막 항목 뒤에 쉼표를 붙이거나(trailing comma), 키를 큰따옴표 없이 쓰거나, 작은따옴표로 문자열을 감싸면 규칙 위반입니다. 사람 눈에는 사소해 보여도 파서는 이런 실수에서 멈춥니다.",
-              "유효하지 않은 JSON을 붙여넣으면 어느 줄, 어느 열에서 문제가 생겼는지 짚어주므로, 긴 페이로드에서 오타 하나를 찾느라 눈으로 훑을 필요가 없습니다. 반대로 데이터 용량을 줄여야 할 때는 압축(minify) 기능으로 모든 공백과 줄바꿈을 제거해 한 줄로 만들 수 있습니다. 코드에 JSON을 인라인으로 넣거나 네트워크 전송량을 아껴야 할 때 쓰입니다.",
+              "유효하지 않은 JSON을 붙여 넣으면 브라우저가 알려 주는 오류 내용을 토스트로 보여 주고, 위치 정보가 있으면 줄·열로 바꿔 함께 표시합니다. 긴 페이로드에서 오타 하나를 찾을 때 어디부터 보면 되는지 알 수 있습니다. 오류 문구는 브라우저가 만든 영문이고, 브라우저에 따라 위치 없이 문제 부분 앞뒤 글자만 보여 주기도 합니다. 반대로 데이터 용량을 줄여야 할 때는 압축(minify) 기능으로 모든 공백과 줄바꿈을 제거해 한 줄로 만들 수 있습니다. 코드에 JSON을 인라인으로 넣거나 네트워크 전송량을 아껴야 할 때 쓰입니다.",
             ],
           },
           {
-            heading: "안심하고 쓰는 이유",
+            heading: "토큰이 든 응답을 붙여 넣어도 되나요",
             body: [
-              "JSON에는 종종 토큰, 개인정보, 내부 식별자 같은 민감한 값이 담깁니다. 온라인 포매터 중에는 입력을 서버로 보내 처리하는 곳도 있어, 무심코 붙여넣은 데이터가 외부에 남을 수 있습니다. Kitfolio의 JSON 포매터는 파싱·포맷·검증·압축을 전부 브라우저 안에서 처리하며, 입력한 내용을 어떤 서버로도 전송하지 않습니다.",
-              "따라서 사내 API 응답이나 인증 토큰이 포함된 데이터도 걱정 없이 붙여넣을 수 있고, 네트워크가 없는 환경에서도 동작합니다. 설치나 로그인 없이 페이지를 여는 순간 바로 쓸 수 있다는 점도 반복적인 디버깅 작업의 마찰을 크게 줄여줍니다.",
+              "JSON에는 토큰, 개인정보, 내부 식별자 같은 값이 자주 섞여 있습니다. 온라인 포매터 중에는 입력을 서버로 보내 처리하는 곳도 있어, 붙여 넣은 데이터가 다른 곳에 남을 수 있습니다. 이 JSON 포매터는 읽기·정렬·검사·압축을 모두 이 기기의 브라우저 안에서 하고, 붙여 넣은 내용을 어디로도 보내거나 저장하지 않습니다.",
+              "그래서 사내 API 응답이나 인증 토큰이 든 데이터도 붙여 넣을 수 있고, 페이지를 연 뒤에는 인터넷 연결이 끊겨도 동작합니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 붙여 넣은 내용은 담기지 않습니다.",
             ],
           },
         ],
@@ -8398,7 +8398,7 @@ export const TOOLS: Tool[] = [
           {
             title: "파싱이 실패하는데 원인을 못 찾을 때",
             input: "{\"name\":\"kitfolio\",\"tags\":[\"work\",\"tools\",]}",
-            result: "배열 마지막 쉼표 위치를 가리키는 오류 메시지가 표시됩니다.",
+            result: "배열 마지막 쉼표 근처를 가리키는 오류 메시지가 토스트로 표시됩니다. 문구와 위치 표시 방식은 브라우저마다 다릅니다.",
             note: "마지막 요소 뒤의 쉼표(trailing comma)는 JavaScript 객체 리터럴에서는 허용되지만 JSON 표준에서는 오류입니다. 손으로 편집한 설정 파일에서 가장 자주 나오는 실수라, 오류 위치만 알아도 대부분 바로 고칠 수 있습니다.",
           },
           {
@@ -8416,19 +8416,19 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Format JSON with indentation and syntax highlighting. Detects errors and validates.",
+        card: "Pretty-print pasted JSON with indentation and colors, find syntax errors, or minify it to one line.",
         description:
-          "Paste a JSON string and it is instantly formatted with indentation and syntax highlighting. Syntax errors are pinpointed by line and column, and you can minify to a single line too. Everything runs entirely in your browser.",
+          "Paste JSON to pretty-print it with indentation and colors, catch syntax errors, or minify it to one line. API responses with tokens stay on your device.",
         howItWorks: [
-          "Paste JSON on the right",
-          "Auto-format & validate",
-          "Copy the result on the left",
+          "Format or Minify: choose readable lines or one line",
+          "Input: paste JSON from a log or response",
+          "Result: check line and key counts, then copy",
         ],
         aeo: {
-          what: "JSON Formatter is a tool that turns a minified or messy JSON string into a readable, indented and syntax-highlighted document while validating it.",
+          what: "JSON Formatter is a tool that pretty-prints minified JSON with indentation and colors and reports where the syntax is wrong. It can also minify JSON to one line, and what you paste stays on this device.",
           who: "It is for developers working with API responses and config files, and for PMs or data workers who need to inspect JSON logs and payloads.",
-          how: "Paste JSON into the right pane and it is parsed instantly in your browser: the formatted result appears on the left, errors are pinpointed by line and column, and you can switch indentation or minify to one line.",
-          why: "It runs entirely in your browser with no upload, so sensitive data stays safe, and with no install or sign-up, debugging gets faster.",
+          how: "Paste JSON into the input and your browser parses it on this device and shows the formatted result. For a syntax error, a toast shows the error and, when available, the line and column. You can change the indent width or minify to one line.",
+          why: "What you paste never leaves your device, so you can format responses that contain tokens, and the page works without an install or sign-up.",
         },
         guide: [
           {
@@ -8442,14 +8442,14 @@ export const TOOLS: Tool[] = [
             heading: "Formatting and validation are different",
             body: [
               "This tool does two jobs at once: it pretty-prints the data, and it checks that the syntax is valid. JSON forbids a trailing comma after the last item, requires keys to be wrapped in double quotes, and rejects strings wrapped in single quotes. These look trivial to a human, but a parser stops dead on any of them.",
-              "When you paste invalid JSON, the tool points to the exact line and column where the problem is, so you don't have to scan a long payload hunting for a stray character. When you need to shrink the data instead, the minify function strips every space and line break into a single line: handy for inlining JSON in code or trimming what you send over the network.",
+              "When you paste invalid JSON, a toast shows the error your browser reports, converted to a line and column when the browser gives a position. That tells you where to start looking in a long payload. The message comes from the browser, and some browsers show only the characters around the problem instead of a position. When you need to shrink the data instead, the minify function strips every space and line break into a single line: handy for inlining JSON in code or trimming what you send over the network.",
             ],
           },
           {
-            heading: "Why it's safe to use",
+            heading: "Can I paste a response that contains tokens?",
             body: [
-              "JSON frequently carries sensitive values: tokens, personal data, internal identifiers. Some online formatters send your input to a server to process it, which means data you pasted without thinking can end up stored elsewhere. Kitfolio's JSON formatter parses, formats, validates, and minifies entirely in your browser and never transmits your input to any server.",
-              "That means you can paste internal API responses or data containing auth tokens without worry, and it works even with no network connection. Because there's nothing to install and no login, the tool is ready the moment the page opens: which removes a lot of friction from repetitive debugging.",
+              "JSON often carries tokens, personal data and internal identifiers. Some online formatters send your input to a server to process it, so pasted data can end up stored elsewhere. This JSON formatter parses, formats, validates and minifies in the browser on this device, and it does not send or save what you paste.",
+              "So you can paste internal API responses or data with auth tokens, and once the page is open it keeps working without a connection. The site uses visit statistics (Google Analytics), but what you paste is not included.",
             ],
           },
         ],
@@ -8463,7 +8463,7 @@ export const TOOLS: Tool[] = [
           {
             title: "Parsing fails and you can't find the cause",
             input: "{\"name\":\"kitfolio\",\"tags\":[\"work\",\"tools\",]}",
-            result: "An error message pointing at the position of the trailing comma in the array.",
+            result: "A toast shows an error pointing near the trailing comma in the array. The wording and position format depend on the browser.",
             note: "A trailing comma after the last element is legal in a JavaScript object literal but invalid in JSON. It is the most common mistake in hand-edited config files, and knowing the position is usually enough to fix it.",
           },
           {
@@ -8484,14 +8484,14 @@ export const TOOLS: Tool[] = [
     faq: {
       ko: [
         {
-          question: "입력한 JSON이 서버로 전송되나요?",
+          question: "붙여 넣은 JSON이 어딘가에 저장되나요?",
           answer:
-            "아니요. 포맷팅·검증·압축은 전부 브라우저 안에서 JavaScript로 처리됩니다. 붙여넣은 JSON은 서버로 전송되거나 저장되지 않으므로 민감한 데이터도 안심하고 사용할 수 있습니다.",
+            "아니요. 정렬·검사·압축은 이 기기의 브라우저 안에서 끝나고, 붙여 넣은 JSON은 어디로도 보내지 않고 저장하지도 않습니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 붙여 넣은 내용은 담기지 않습니다.",
         },
         {
           question: "JSON 문법 오류는 어떻게 찾아주나요?",
           answer:
-            "유효하지 않은 JSON을 붙여넣으면 오류 내용과 함께 줄·열 위치를 토스트로 알려줍니다. 해당 위치를 수정하면 결과가 실시간으로 다시 검증됩니다.",
+            "유효하지 않은 JSON을 붙여 넣으면 브라우저가 알려 주는 오류 내용을 토스트로 보여 주고, 위치 정보가 있으면 줄·열로 함께 표시합니다. 오류 문구는 영문이며 브라우저마다 다릅니다. 고치는 대로 다시 검사합니다.",
         },
         {
           question: "들여쓰기 간격을 바꾸거나 한 줄로 압축할 수 있나요?",
@@ -8506,14 +8506,14 @@ export const TOOLS: Tool[] = [
       ],
       en: [
         {
-          question: "Is my JSON sent to a server?",
+          question: "Is the JSON I paste saved anywhere?",
           answer:
-            "No. Formatting, validation and minification all happen in your browser with JavaScript. The JSON you paste is never uploaded or stored, so it is safe to use with sensitive data.",
+            "No. Formatting, validation and minification happen in your browser on this device, and the JSON you paste is not sent or saved. The site uses visit statistics (Google Analytics), but your input is not included.",
         },
         {
           question: "How are syntax errors reported?",
           answer:
-            "When you paste invalid JSON, a toast shows the error message along with the line and column. Fix the spot and the result re-validates in real time.",
+            "When you paste invalid JSON, a toast shows the error your browser reports, with the line and column when a position is available. The wording differs by browser. The JSON is checked again as you edit.",
         },
         {
           question: "Can I change the indentation or minify to one line?",
@@ -8529,12 +8529,12 @@ export const TOOLS: Tool[] = [
     },
     og: {
       ko: {
-        title: "JSON 포매터 · 검증기",
-        subtitle: "JSON을 붙여넣으면 포맷·검증·압축까지 한 번에",
+        title: "JSON 포매터",
+        subtitle: "JSON 정렬·오류 확인·압축, 붙여 넣은 값은 기기 안에서만",
       },
       en: {
         title: "JSON Formatter & Validator",
-        subtitle: "Paste JSON to format, validate and minify instantly",
+        subtitle: "Format, validate and minify JSON on your own device",
       },
     },
   },
@@ -8546,8 +8546,8 @@ export const TOOLS: Tool[] = [
     category: "code-web",
     actions: ["generate", "convert"],
     searchTerms: {
-      ko: ["슬랙 봇 메시지 만들기", "Block Kit JSON", "웹훅 메시지 코드"],
-      en: ["build slack bot message", "block kit json", "slack webhook payload"],
+      ko: ["슬랙 웹훅 메시지", "슬랙 블록킷", "슬랙 메시지 빌더", "슬랙 봇 메시지 만들기", "Block Kit JSON", "웹훅 메시지 코드"],
+      en: ["slack block kit builder", "slack message builder", "slack webhook message", "build slack bot message", "block kit json", "slack webhook payload"],
     },
     ico: "{#}",
     ready: true,
@@ -8558,10 +8558,11 @@ export const TOOLS: Tool[] = [
     relatedTools: ["slack-timestamp-converter", "json-formatter", "kst-utc-converter"],
     seo: {
       ko: {
-        title: "슬랙 메시지 빌더 | Block Kit JSON·API 코드 생성",
+        title: "슬랙 웹훅 메시지 만들기 | Block Kit JSON·호출 코드까지",
         description:
-          "슬랙 봇 메시지를 에디터에서 쓰듯 작성하면 슬랙 미리보기와 함께 Block Kit JSON, chat.postMessage curl, Node.js, Python, Incoming Webhook 코드를 바로 만들어 줍니다. mrkdwn 서식과 멘션·링크 이스케이프, 블록 한도 검사까지 처리합니다. 로그인과 토큰 입력이 필요 없고 작성한 내용은 서버로 전송되지 않습니다.",
+          "슬랙 웹훅·봇 메시지를 블록으로 쓰면 미리보기와 Block Kit JSON을 바로 만들어 줍니다. chat.postMessage curl·Node.js·Python과 Incoming Webhook 호출 코드까지 복사할 수 있고, mrkdwn 이스케이프와 블록 한도도 검사합니다. 토큰을 넣는 칸이 없고 실제로 보내지 않습니다.",
         keywords: [
+          "슬랙 웹훅 메시지",
           "슬랙 메시지 빌더",
           "슬랙 봇 메시지 만들기",
           "슬랙 블록킷",
@@ -8573,9 +8574,9 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        title: "Slack Message Builder | Block Kit JSON & API Code",
+        title: "Slack Block Kit Builder | JSON with curl, Node.js, Python Code",
         description:
-          "Write a Slack bot message in an editor and get a Slack-style preview with Block Kit JSON, chat.postMessage curl, Node.js, Python and incoming webhook code ready to paste. Handles mrkdwn formatting, mention and link escaping, and Block Kit limit checks. No login and no token needed, and nothing you write is sent to a server.",
+          "Build Slack webhook and bot messages from blocks, preview them, and copy Block Kit JSON with curl, Node.js or Python code. No token, nothing sent.",
         keywords: [
           "slack message builder",
           "slack block kit builder",
@@ -8590,15 +8591,15 @@ export const TOOLS: Tool[] = [
     },
     content: {
       ko: {
-        card: "슬랙 봇 메시지를 에디터로 작성하고 Block Kit JSON과 curl·Node.js·Python 호출 코드로 변환합니다.",
+        card: "슬랙 웹훅·봇 메시지를 블록으로 쓰고, Block Kit JSON과 curl·Node.js·Python 호출 코드로 복사합니다.",
         description:
-          "슬랙 봇 메시지를 에디터에서 쓰듯 작성하면 슬랙 미리보기와 함께 Block Kit JSON, chat.postMessage curl, Node.js, Python, Incoming Webhook 코드를 바로 만들어 줍니다. mrkdwn 서식과 멘션·링크 이스케이프, 블록 한도 검사까지 처리합니다. 로그인과 토큰 입력이 필요 없고 작성한 내용은 서버로 전송되지 않습니다.",
-        howItWorks: ["템플릿을 고르거나 블록을 추가해 메시지 작성", "미리보기와 한도 경고로 모양 확인", "JSON·curl·Node.js·Python 탭에서 코드 복사"],
+          "슬랙 웹훅·봇 메시지를 블록으로 쓰면 미리보기와 Block Kit JSON을 바로 만들어 줍니다. chat.postMessage curl·Node.js·Python과 Incoming Webhook 호출 코드까지 복사할 수 있고, mrkdwn 이스케이프와 블록 한도도 검사합니다. 토큰을 넣는 칸이 없고 실제로 보내지 않습니다.",
+        howItWorks: ["템플릿: 알림 구조로 시작하거나 빈 메시지에서 시작", "블록: 제목·텍스트·필드·버튼 추가", "미리보기와 코드 탭: 모양과 한도 경고 확인", "코드 복사: 채널 ID만 바꿔 실행"],
         aeo: {
-          what: "슬랙 메시지 빌더는 에디터로 작성한 슬랙 봇 메시지를 Block Kit JSON과 API 호출 코드(curl·Node.js·Python·Incoming Webhook)로 변환하는 도구입니다.",
+          what: "슬랙 메시지 빌더는 블록으로 쓴 슬랙 웹훅·봇 메시지를 Block Kit JSON과 호출 코드로 바꿔 주는 도구입니다. 코드는 chat.postMessage(curl·Node.js·Python)와 Incoming Webhook 형식으로 나오고, 토큰은 환경 변수에서 읽습니다.",
           who: "배포·장애 알림 봇을 만드는 개발자, 릴리즈 노트·공지 봇을 운영하는 PM, 사내 자동화에 슬랙 알림을 붙이는 실무자를 위한 도구입니다.",
           how: "제목·텍스트·필드·버튼 같은 블록을 쌓고 툴바로 mrkdwn 서식을 넣으면, 블록마다 Block Kit 블록 하나로 직렬화하면서 특수 문자를 이스케이프하고 한도를 검사한 뒤 언어별 호출 코드에 그 페이로드를 넣어 줍니다.",
-          why: "Block Kit JSON을 손으로 쓰다 생기는 따옴표·이스케이프 실수와 한도 초과 오류를 줄이고, 로그인 없이 바로 붙여 넣을 수 있는 코드를 얻기 위해서입니다.",
+          why: "Block Kit JSON을 손으로 쓰다 생기는 따옴표·이스케이프 실수와 한도 초과 오류를 줄이고, 토큰을 이 페이지에 넣지 않고도 바로 붙여 넣을 수 있는 코드를 얻기 위해서입니다.",
         },
         guide: [
           {
@@ -8654,15 +8655,15 @@ export const TOOLS: Tool[] = [
         sources: SLACKMSG_SOURCES.map((x) => ({ label: x.label.ko, url: x.url })),
       },
       en: {
-        card: "Write a Slack bot message in an editor and turn it into Block Kit JSON and curl, Node.js and Python code.",
+        card: "Build Slack webhook and bot messages from blocks, then copy Block Kit JSON and curl, Node.js or Python code.",
         description:
-          "Write a Slack bot message in an editor and get a Slack-style preview with Block Kit JSON, chat.postMessage curl, Node.js, Python and incoming webhook code ready to paste. Handles mrkdwn formatting, mention and link escaping, and Block Kit limit checks. No login and no token needed, and nothing you write is sent to a server.",
-        howItWorks: ["Pick a template or add blocks to write your message", "Check the preview and limit warnings", "Copy code from the JSON, curl, Node.js or Python tab"],
+          "Build Slack webhook and bot messages from blocks, preview them, and copy Block Kit JSON with curl, Node.js or Python code. No token, nothing sent.",
+        howItWorks: ["Templates: start from a notification layout or a blank message", "Blocks: add headers, text, fields and buttons", "Preview and code tabs: check the layout and limit warnings", "Copy code: change the channel ID and run it"],
         aeo: {
-          what: "A Slack Message Builder turns a Slack bot message written in an editor into Block Kit JSON and API call code for curl, Node.js, Python and incoming webhooks.",
+          what: "Slack Message Builder is a tool that turns Slack webhook and bot messages built from blocks into Block Kit JSON and call code. The code covers chat.postMessage (curl, Node.js, Python) and incoming webhooks, and reads the token from an environment variable.",
           who: "It is for developers building deploy and incident alert bots, PMs running release note and announcement bots, and anyone adding Slack notifications to internal automation.",
           how: "You stack blocks such as headers, text, fields and buttons and add mrkdwn formatting from a toolbar. Each block is serialized to one Block Kit block with special characters escaped and limits checked, and the payload is placed into call code for each language.",
-          why: "It avoids the quoting, escaping and limit errors that come from writing Block Kit JSON by hand, and gives you code you can paste right away without logging in.",
+          why: "It avoids the quoting, escaping and limit errors that come from writing Block Kit JSON by hand, and gives you code you can paste right away without putting a token into this page.",
         },
         guide: [
           {
@@ -8746,9 +8747,9 @@ export const TOOLS: Tool[] = [
             "버튼 클릭은 앱의 Interactivity 설정에 등록한 서버로 요청이 갑니다. 이 도구는 메시지 모양만 만들기 때문에 클릭을 처리하는 서버는 따로 구현해야 합니다. 링크 버튼은 서버 없이도 링크를 엽니다.",
         },
         {
-          question: "토큰이나 작성한 메시지가 서버로 전송되나요?",
+          question: "작성한 메시지가 어딘가에 저장되거나 슬랙으로 보내지나요?",
           answer:
-            "아니요. 토큰 입력란이 없고, 생성한 코드는 환경 변수에서 토큰을 읽습니다. 메시지 작성·미리보기·코드 생성은 모두 브라우저 안에서 처리됩니다. Block Kit Builder 링크를 누를 때만 블록 JSON이 주소에 담겨 Slack 사이트로 이동합니다.",
+            "아니요. 작성·미리보기·코드 생성은 이 기기의 브라우저 안에서 끝나고, 메시지를 저장하거나 슬랙으로 보내지 않습니다. 토큰 입력란이 없고 생성한 코드는 환경 변수에서 토큰을 읽습니다. 예외는 두 가지입니다. 이미지 블록의 미리보기는 적은 URL에서 이미지를 직접 불러오고, Block Kit Builder 링크를 누르면 블록 JSON이 주소에 담겨 Slack 사이트가 열립니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 작성한 내용은 담기지 않습니다.",
         },
       ],
       en: [
@@ -8778,20 +8779,20 @@ export const TOOLS: Tool[] = [
             "Button clicks are sent to the server registered in your app's Interactivity settings. This tool only builds the message, so you need to implement the server that handles clicks. Link buttons open their link without a server.",
         },
         {
-          question: "Is my token or message sent to a server?",
+          question: "Is my message saved anywhere or sent to Slack?",
           answer:
-            "No. There is no token field, and the generated code reads the token from an environment variable. Writing, previewing and generating code all run in your browser. Only when you click the Block Kit Builder link does the block JSON travel in the address to the Slack site.",
+            "No. Writing, previewing and generating code happen in your browser on this device, and the message is not saved or sent to Slack. There is no token field, and the generated code reads the token from an environment variable. Two exceptions: the image block preview loads the image from the URL you enter, and the Block Kit Builder link opens the Slack site with the block JSON in the address. The site uses visit statistics (Google Analytics), but what you write is not included.",
         },
       ],
     },
     og: {
       ko: {
         title: "슬랙 메시지 빌더",
-        subtitle: "에디터로 쓰고 Block Kit JSON과 API 코드로 복사",
+        subtitle: "웹훅·봇 메시지를 블록으로 쓰고 Block Kit JSON과 호출 코드로 복사",
       },
       en: {
         title: "Slack Message Builder",
-        subtitle: "Write a message, copy Block Kit JSON and API code",
+        subtitle: "Build a message from blocks, copy Block Kit JSON and call code",
       },
     },
   },
@@ -8804,8 +8805,8 @@ export const TOOLS: Tool[] = [
     category: "code-web",
     actions: ["convert"],
     searchTerms: {
-      ko: ["rem을 px로", "px를 rem으로", "vw 계산"],
-      en: ["rem to px", "px to rem", "vw to px"],
+      ko: ["px rem 변환", "rem px 계산", "px to rem", "rem을 px로", "px를 rem으로", "em px 변환", "vw 계산"],
+      en: ["px to rem", "rem to px", "em to px", "vw to px"],
     },
     ico: "px",
     ready: true,
@@ -8814,32 +8815,33 @@ export const TOOLS: Tool[] = [
     relatedTools: ["tailwind-palette-generator", "css-gradient", "json-formatter"],
     seo: {
       ko: {
-        title: "px rem 변환기 | CSS 단위 계산 rem·em·vw·%",
+        title: "px rem 변환기 | 루트 폰트 크기 바꿔 계산, em·vw·%까지",
         description:
-          "rem·em·vw·퍼센트·ms, 자주 쓰는 CSS 상대 단위 다섯 가지를 px(또는 초)로 즉시 변환합니다. 루트 폰트 크기·부모 폰트 크기·뷰포트 너비 같은 기준값을 직접 설정하고 결과를 바로 복사하세요. 모든 계산은 브라우저 안에서만 이루어집니다.",
+          "px 값을 rem으로, rem을 px로 바꿉니다. 루트 폰트 크기를 프로젝트 값으로 바꿔 계산할 수 있고, em·vw·%·ms 변환도 같은 화면의 탭에서 합니다. 결과는 버튼 하나로 복사합니다.",
         keywords: ["css 단위 변환기", "rem to px", "em to px", "vw to px", "ms to s", "px to rem", "px rem 변환", "rem px 계산", "px to rem 변환"],
       },
       en: {
-        title: "PX to REM Converter | rem, em, vw and % to px",
+        title: "PX to REM Converter | Custom Root Size, plus em, vw and %",
         description:
-          "Convert five common CSS relative units, rem, em, vw, percent and ms, to pixels (or seconds) instantly. Set the base value each unit depends on (root font size, parent font size, viewport width) and copy the result in one click. Everything runs entirely in your browser.",
+          "Convert px to rem and rem to px using your own root font size. Tabs on the same page also convert em, vw and % to px, and ms to seconds.",
         keywords: ["css unit converter", "rem to px", "em to px", "vw to px", "ms to s", "px to rem", "px to rem converter", "rem to px converter"],
       },
     },
     content: {
       ko: {
-        card: "rem·em·vw·%·ms를 px(또는 초)로 즉시 변환. CSS 단위 변환 5종을 한 곳에서.",
+        card: "px와 rem을 서로 바꾸고, 탭을 바꿔 em·vw·%·ms도 변환합니다.",
         description:
-          "rem·em·vw·퍼센트·ms, 자주 쓰는 CSS 상대 단위 다섯 가지를 px(또는 초)로 즉시 변환합니다. 루트 폰트 크기·부모 폰트 크기·뷰포트 너비 같은 기준값을 직접 설정하고 결과를 바로 복사하세요. 모든 계산은 브라우저 안에서만 이루어집니다.",
+          "px 값을 rem으로, rem을 px로 바꿉니다. 루트 폰트 크기를 프로젝트 값으로 바꿔 계산할 수 있고, em·vw·%·ms 변환도 같은 화면의 탭에서 합니다. 결과는 버튼 하나로 복사합니다.",
         howItWorks: [
-          "상단 탭에서 변환할 단위 선택",
-          "값과 기준값(루트·부모 폰트, 뷰포트 너비 등) 입력",
-          "변환 결과 확인 및 복사",
+          "단위 탭: 바꿀 단위 쌍 선택",
+          "값: 변환할 값 입력, 방향 전환으로 반대 방향 계산",
+          "기준값: 루트·부모 폰트 크기나 너비 입력",
+          "결과: 변환된 값 복사",
         ],
         aeo: {
-          what: "CSS 단위 변환기는 rem·em·vw·퍼센트·ms 다섯 가지 CSS 상대 단위를 픽셀(px) 또는 초(s)로, 혹은 그 반대로 즉시 변환해주는 도구입니다.",
+          what: "CSS 단위 변환기는 px와 rem을 루트 폰트 크기에 맞춰 서로 바꾸고, em·vw·%·ms도 같은 화면에서 변환하는 도구입니다. em은 부모 폰트 크기, vw는 뷰포트 너비, %는 부모 너비를 기준으로 계산합니다.",
           who: "반응형 레이아웃과 애니메이션을 다루며 상대 단위와 절대 단위를 자주 오가는 프론트엔드 개발자와 UI 디자이너를 위한 도구입니다.",
-          how: "상단 탭에서 변환할 단위를 고르고 값과 기준값(루트 폰트 크기, 부모 폰트 크기, 뷰포트 너비 등)을 입력하면 브라우저 안에서 즉시 결과를 보여줍니다. Swap으로 방향을 바꿀 수 있습니다.",
+          how: "상단 탭에서 변환할 단위를 고르고 값과 기준값(루트 폰트 크기, 부모 폰트 크기, 뷰포트 너비 등)을 입력하면 바로 결과를 보여 줍니다. 방향 전환 버튼으로 px → rem처럼 반대 방향도 계산합니다.",
           why: "단위마다 따로 계산기를 찾아다니지 않고 한 페이지에서 다섯 가지 CSS 단위를 전부 변환할 수 있어 반응형 작업의 반복 계산을 줄여줍니다.",
         },
         guide: [
@@ -8891,7 +8893,7 @@ export const TOOLS: Tool[] = [
             title: "디자인 시안의 px 값을 rem으로 옮기기",
             input: "24px, 루트 폰트 크기 16px",
             result: "1.5rem",
-            note: "디자인 도구는 보통 px 값을 주지만 접근성을 지키려면 폰트·여백은 rem으로 구현하는 편이 좋습니다. 시안 하나에 수십 개 값이 있을 때는 계산기로 한 번에 확인하는 편이 빠릅니다.",
+            note: "디자인 도구는 보통 px 값을 주지만 접근성을 지키려면 폰트·여백은 rem으로 구현하는 편이 좋습니다. 루트 폰트 크기를 한 번 맞춰 두면 시안의 값만 바꿔 가며 차례로 확인할 수 있습니다.",
           },
           {
             title: "중첩된 요소의 em 값을 실제 px로 확인하기",
@@ -8921,24 +8923,25 @@ export const TOOLS: Tool[] = [
         limitations: [
           "rem은 루트(html) 요소, em은 부모 요소의 폰트 크기를 기준으로 합니다. em이 여러 단계 중첩되면 배율이 곱해져 누적되므로, 중첩이 깊은 경우 실제 계산값을 개발자 도구에서 함께 확인하세요.",
           "미디어 쿼리 안의 rem·em은 요소의 font-size가 아니라 브라우저 기본 글꼴 크기를 기준으로 해석됩니다. html에 font-size: 10px를 선언했더라도 @media (min-width: 40rem)은 여전히 16px 기준(640px)에 가깝게 동작합니다.",
-          "100vw는 스크롤바 너비를 포함하지 않는 뷰포트 전체 너비를 기준으로 하므로, 세로 스크롤바가 있는 페이지에서는 100vw 요소가 뷰포트보다 살짝 넓어져 가로 스크롤이 생길 수 있습니다.",
+          "100vw는 세로 스크롤바 너비까지 포함한 뷰포트 전체 너비를 기준으로 하므로, 세로 스크롤바가 있는 페이지에서는 100vw 요소가 콘텐츠 영역보다 살짝 넓어져 가로 스크롤이 생길 수 있습니다.",
           "퍼센트 변환에 쓰는 부모 너비는 CSS 선언값이 아니라 실제 렌더링된 계산값입니다. 유동적인 flex·grid 레이아웃에서는 이 값 자체가 화면 크기·형제 요소 수에 따라 달라지므로, 입력한 부모 너비는 그 순간의 스냅샷으로만 보세요.",
           "border-width처럼 소수점 px가 기기 픽셀에 정확히 떨어지지 않는 속성은 브라우저가 렌더링 시 반올림합니다. 계산기의 값과 개발자 도구에 찍히는 실제 값이 0.5px 정도 다를 수 있습니다.",
         ],
       },
       en: {
-        card: "Convert rem, em, vw, % and ms to px (or seconds) instantly. Five CSS unit converters in one place.",
+        card: "Convert px and rem both ways, and switch tabs for em, vw, % and ms.",
         description:
-          "Convert five common CSS relative units, rem, em, vw, percent and ms, to pixels (or seconds) instantly. Set the base value each unit depends on (root font size, parent font size, viewport width) and copy the result in one click. Everything runs entirely in your browser.",
+          "Convert px to rem and rem to px using your own root font size. Tabs on the same page also convert em, vw and % to px, and ms to seconds.",
         howItWorks: [
-          "Pick a unit pair from the tabs above",
-          "Enter the value and its base (root/parent font size, viewport width, etc.)",
-          "Copy the converted result",
+          "Unit tabs: pick the unit pair",
+          "Value: enter the value, and Swap to reverse the direction",
+          "Base value: enter the root or parent font size, or a width",
+          "Result: copy the converted value",
         ],
         aeo: {
-          what: "CSS Unit Converter instantly converts five common CSS relative units, rem, em, vw, percent, and ms, into pixels (or seconds) and back.",
+          what: "CSS Unit Converter is a tool that converts px and rem both ways using your root font size, and also converts em, vw, % and ms on the same page. em uses the parent font size, vw the viewport width and % the parent width.",
           who: "It is for front-end developers and UI designers who work with responsive layouts and animations and constantly move between relative and absolute units.",
-          how: "Pick a unit pair from the tabs above, enter a value and its base (root font size, parent font size, viewport width, and so on), and the result appears instantly in your browser. Use Swap to flip direction.",
+          how: "Pick a unit pair from the tabs above, enter a value and its base (root font size, parent font size, viewport width, and so on), and the result appears at once. Use Swap to reverse the direction, for example px to rem.",
           why: "Instead of hunting down a separate converter for each unit, you get all five CSS unit conversions on one page, cutting down the repeated math in responsive work.",
         },
         guide: [
@@ -8978,7 +8981,7 @@ export const TOOLS: Tool[] = [
             ],
           },
           {
-            heading: "Ms to s: animation and transition duration",
+            heading: "ms to s: animation and transition duration",
             body: [
               "ms and s are a plain ratio (1s = 1000ms), so no base value is needed. CSS's transition-duration and animation-duration both accept either unit, so this is for moving a millisecond value from a design spec into seconds in code, or checking it the other way.",
               "This only converts the unit; how fast an animation actually feels still depends on its easing function and what it's animating, which is a separate consideration.",
@@ -8990,7 +8993,7 @@ export const TOOLS: Tool[] = [
             title: "Porting a px value from a design file to rem",
             input: "24px with a 16px root font size",
             result: "1.5rem",
-            note: "Design tools usually hand you px, but font sizes and spacing are better implemented in rem for accessibility. With dozens of values in one screen, it's faster to check them with the converter than to divide by 16 by hand each time.",
+            note: "Design tools usually hand you px, but font sizes and spacing are better implemented in rem for accessibility. Set the root font size once, then change the value to check each number in the design.",
           },
           {
             title: "Checking the real px value of a nested em",
@@ -9020,7 +9023,7 @@ export const TOOLS: Tool[] = [
         limitations: [
           "rem is relative to the root (html) element's font size, em to the parent's. When em is nested several levels deep, the ratios multiply and compound, so for deeply nested cases check the actual computed value in DevTools too.",
           "Inside media queries, rem and em resolve against the browser's default font size, not an element's font-size. Even with html { font-size: 10px } declared, @media (min-width: 40rem) still behaves close to the 16px-based value (640px).",
-          "100vw is relative to the full viewport width and does not subtract the scrollbar's width, so on a page with a vertical scrollbar, a 100vw element can end up slightly wider than the viewport and cause horizontal scrolling.",
+          "100vw is the full viewport width including the vertical scrollbar, so on a page with a vertical scrollbar a 100vw element can end up slightly wider than the content area and cause horizontal scrolling.",
           "The parent width used for percent conversion is the actual rendered, computed value, not whatever the CSS declares. In a fluid flex or grid layout that value itself shifts with screen size and sibling count, so treat the parent width you enter as a snapshot of one moment.",
           "For properties like border-width, where a fractional px doesn't land evenly on a device pixel, the browser rounds it when rendering. The converter's value and what DevTools reports can differ by around half a pixel.",
         ],
@@ -9049,8 +9052,8 @@ export const TOOLS: Tool[] = [
             "세로 스크롤바가 있는 브라우저에서 100vw는 스크롤바 너비를 포함한 값이라, 실제 콘텐츠 영역보다 넓어질 수 있습니다. 요소 너비를 100%로 바꾸거나 box-sizing과 overflow 설정을 함께 확인하세요.",
         },
         {
-          question: "입력한 값이 서버로 전송되나요?",
-          answer: "아니요. 모든 변환은 브라우저 안에서 처리되며 입력한 값은 서버로 전송되거나 저장되지 않습니다.",
+          question: "입력한 값이 어딘가에 저장되나요?",
+          answer: "아니요. 변환은 이 기기의 브라우저 안에서 끝나고, 입력한 값은 어디로도 보내지 않고 저장하지도 않습니다. 탭을 바꾸면 주소의 ?mode= 만 바뀝니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 입력한 값은 담기지 않습니다.",
         },
       ],
       en: [
@@ -9075,14 +9078,14 @@ export const TOOLS: Tool[] = [
             "In a browser with a vertical scrollbar, 100vw includes the scrollbar's width, so it can end up wider than the actual content area. Try width: 100% instead, or check your box-sizing and overflow settings.",
         },
         {
-          question: "Is anything I enter sent to a server?",
-          answer: "No. All conversion happens in your browser and the values you enter are never uploaded or stored.",
+          question: "Are the values I enter saved anywhere?",
+          answer: "No. Conversion happens in your browser on this device, and the values you enter are not sent or saved. Switching tabs only changes ?mode= in the address. The site uses visit statistics (Google Analytics), but your input is not included.",
         },
       ],
     },
     og: {
-      ko: { title: "CSS 단위 변환기", subtitle: "rem·em·vw·%·ms를 px로 한 번에 변환" },
-      en: { title: "CSS Unit Converter", subtitle: "Convert rem, em, vw, % and ms to px in one place" },
+      ko: { title: "CSS 단위 변환기", subtitle: "px ↔ rem, 루트 폰트 크기를 바꿔 계산하고 em·vw·%·ms까지" },
+      en: { title: "CSS Unit Converter", subtitle: "px to rem with your root size, plus em, vw, % and ms" },
     },
   },
   {
@@ -9091,98 +9094,100 @@ export const TOOLS: Tool[] = [
     category: "code-web",
     actions: ["generate"],
     searchTerms: {
-      ko: ["배경 그라디언트 만들기", "CSS 그라데이션 코드"],
-      en: ["make background gradient", "css gradient code"],
+      ko: ["CSS 그라데이션", "그라데이션 만들기", "그라데이션 코드", "배경 그라데이션", "CSS 그라디언트", "linear gradient"],
+      en: ["css gradient generator", "linear gradient", "make background gradient", "css gradient code"],
     },
     ico: "",
     icoClass: "ico-grad",
     ready: true,
     indexable: true,
-    name: { ko: "그라디언트 생성기", en: "CSS Gradient" },
+    name: { ko: "CSS 그라데이션 생성기", en: "CSS Gradient Generator" },
     relatedTools: ["tailwind-palette-generator", "character-counter", "json-formatter"],
     seo: {
       ko: {
-        title: "CSS 그라데이션 생성기 | linear·radial·conic 코드 복사",
+        title: "CSS 그라데이션 생성기 | 정지점 끌어 맞추고 코드 복사",
         description:
-          "linear·radial·conic 그라데이션(그라디언트)을 시각적으로 편집합니다. 정지점을 드래그해 색과 위치를 맞추고 각도·중심을 조절한 뒤, 완성된 CSS 코드를 바로 복사하세요. 배경 그라데이션이나 버튼·배너 색상을 만들 때 쓸 수 있고, 모든 처리는 브라우저 안에서 이루어집니다.",
-        keywords: ["CSS 그라디언트", "그라디언트 생성기", "linear gradient", "CSS 그라데이션", "그라데이션 만들기", "그라데이션 코드", "gradient generator"],
+          "CSS 그라데이션을 눈으로 보며 만들고 background 코드를 복사합니다. linear·radial·conic 중 타입을 고르고, 각도·중심과 색상 정지점을 끌어 맞추면 미리보기와 코드가 함께 바뀝니다. 배경·버튼·배너 색을 만들 때 씁니다.",
+        keywords: ["CSS 그라데이션", "그라데이션 만들기", "그라데이션 코드", "CSS 그라데이션 생성기", "배경 그라데이션", "linear gradient", "CSS 그라디언트", "gradient generator"],
       },
       en: {
         title: "CSS Gradient Generator | Linear, Radial and Conic",
         description:
-          "Edit linear, radial and conic gradients visually. Drag the stops to set colors and positions, tune the angle and center, then copy the finished CSS. Everything runs in your browser.",
+          "Build a CSS gradient by eye and copy the background code. Pick linear, radial or conic, drag the angle and stops, and the preview and CSS update together.",
         keywords: ["css gradient generator", "linear gradient", "conic gradient", "radial gradient generator", "conic gradient generator", "css background gradient"],
       },
     },
     content: {
       ko: {
-        card: "linear·radial·conic 그라디언트를 시각적으로 편집하고 CSS 코드를 즉시 복사.",
+        card: "linear·radial·conic 그라데이션을 미리보기로 만들고 CSS 코드를 복사합니다.",
         description:
-          "linear·radial·conic 그라디언트를 시각적으로 편집합니다. 정지점을 드래그해 색과 위치를 맞추고 각도·중심을 조절한 뒤, 완성된 CSS 코드를 바로 복사하세요. 모든 처리는 브라우저 안에서 이루어집니다.",
-        howItWorks: ["타입·각도 선택", "정지점 드래그로 색 조절", "CSS 복사"],
+          "CSS 그라데이션을 눈으로 보며 만들고 background 코드를 복사합니다. linear·radial·conic 중 타입을 고르고, 각도·중심과 색상 정지점을 끌어 맞추면 미리보기와 코드가 함께 바뀝니다. 배경·버튼·배너 색을 만들 때 씁니다.",
+        howItWorks: ["타입: linear·radial·conic 선택", "각도 · 중심 위치: 방향과 중심 조절", "색상 정지점: 끌어서 위치를 옮기고 색 고르기", "CSS 복사: background 선언 복사"],
         aeo: {
-          what: "CSS 그라디언트 생성기는 linear·radial·conic 그라디언트를 시각적으로 편집하고, 완성된 CSS 코드를 만들어주는 디자인 도구입니다.",
+          what: "CSS 그라데이션 생성기는 linear·radial·conic 그라데이션을 미리보기로 보며 만들고 background CSS 코드로 복사하는 도구입니다. 각도·중심 위치와 색상 정지점을 끌어서 조절합니다.",
           who: "웹사이트 배경·버튼·배너를 만드는 디자이너와 프론트엔드 개발자를 위한 도구입니다.",
           how: "타입과 각도를 고르고 트랙에서 색상 정지점을 드래그하면 미리보기가 실시간으로 갱신되고, 결과 CSS를 바로 복사할 수 있습니다.",
-          why: "그라디언트 문법을 외울 필요 없이 눈으로 확인하며 만들 수 있어 시안 작업과 코드 작성이 모두 빨라집니다.",
+          why: "그라데이션 문법을 외울 필요 없이 눈으로 확인하며 만들 수 있어 시안 작업과 코드 작성이 모두 빨라집니다.",
         },
         guide: [
           {
-            heading: "세 가지 그라디언트 타입 이해하기",
+            heading: "세 가지 그라데이션 타입",
             body: [
-              "CSS 그라디언트는 크게 세 종류입니다. linear-gradient는 지정한 각도를 따라 색이 직선으로 번지는 가장 흔한 형태로, 버튼·배경·히어로 섹션에 두루 쓰입니다. radial-gradient는 한 점에서 바깥으로 퍼지는 원형으로 은은한 조명 효과나 스포트라이트 느낌을 낼 때 좋고, conic-gradient는 중심을 축으로 각도에 따라 색이 도는 원뿔형으로 파이 차트나 컬러 휠 같은 표현에 적합합니다.",
-              "이 도구에서는 타입을 바꿀 때마다 조절 가능한 옵션(각도, 중심 위치 등)이 함께 바뀌고, 미리보기가 실시간으로 갱신됩니다. 세 타입을 직접 전환해 보며 어떤 형태가 원하는 느낌에 가까운지 눈으로 비교하는 것이 가장 빠릅니다.",
+              "CSS 그라데이션은 크게 세 종류입니다. linear-gradient는 지정한 각도를 따라 색이 직선으로 번지는 가장 흔한 형태로, 버튼·배경·히어로 섹션에 두루 쓰입니다. radial-gradient는 한 점에서 바깥으로 퍼지는 원형으로 은은한 조명 효과나 스포트라이트 느낌을 낼 때 좋고, conic-gradient는 중심을 축으로 각도에 따라 색이 도는 원뿔형으로 파이 차트나 컬러 휠 같은 표현에 적합합니다.",
+              "이 도구에서는 타입을 바꿀 때마다 조절 가능한 옵션(각도, 중심 위치 등)이 함께 바뀌고, 미리보기가 실시간으로 갱신됩니다. 세 타입을 바꿔 보며 어떤 형태가 원하는 느낌에 가까운지 눈으로 비교해 보세요.",
             ],
           },
           {
             heading: "색상 정지점으로 분위기 만들기",
             body: [
-              "그라디언트의 인상은 색상 정지점(color stop)의 개수와 위치에서 결정됩니다. 두 색만 부드럽게 잇는 2정지점 그라디언트는 차분하고 신뢰감 있는 느낌을 주고, 정지점을 여러 개 두면 화려하고 생동감 있는 배경을 만들 수 있습니다. 정지점 위치를 한쪽으로 몰면 색 전환이 급해지고, 고르게 벌리면 전환이 완만해집니다.",
-              "자연스러운 그라디언트를 만드는 요령은 명도뿐 아니라 색상(hue)도 함께 조금씩 옮기는 것입니다. 같은 색의 밝기만 바꾸면 칙칙해 보이기 쉬우므로, 인접한 색상으로 살짝 이동시키면 훨씬 생기 있는 결과가 나옵니다.",
+              "그라데이션의 인상은 색상 정지점(color stop)의 개수와 위치에서 결정됩니다. 두 색만 잇는 2정지점 그라데이션은 차분해 보이고, 정지점을 여러 개 두면 색이 많은 배경이 됩니다. 정지점 위치를 한쪽으로 몰면 색 전환이 급해지고, 고르게 벌리면 전환이 완만해집니다.",
+              "자연스러운 그라데이션을 만드는 요령은 명도뿐 아니라 색상(hue)도 함께 조금씩 옮기는 것입니다. 같은 색의 밝기만 바꾸면 칙칙해 보이기 쉬우므로, 인접한 색상 쪽으로 조금 옮기면 덜 탁해 보입니다.",
             ],
           },
           {
             heading: "복사한 CSS를 바로 쓰기",
             body: [
-              "완성된 그라디언트는 background 속성에 그대로 넣을 수 있는 CSS 코드로 복사됩니다. 별도의 이미지 파일이 아니라 코드이기 때문에 화면 크기에 따라 깨지지 않고, 용량 부담도 없으며, 나중에 색만 살짝 바꾸기도 쉽습니다.",
-              "linear·radial 그라디언트는 모든 모던 브라우저에서 동작하고 conic-gradient도 최신 브라우저에서 폭넓게 지원됩니다. 만든 그라디언트를 보관하고 싶다면 생성된 CSS 코드를 복사해 두면 됩니다. 같은 코드를 다시 붙여넣으면 언제든 동일한 결과를 재현할 수 있습니다.",
+              "완성된 그라데이션은 background 속성에 그대로 넣을 수 있는 CSS 코드로 복사됩니다. 별도의 이미지 파일이 아니라 코드이기 때문에 화면 크기에 따라 깨지지 않고, 용량 부담도 없으며, 나중에 색만 살짝 바꾸기도 쉽습니다.",
+              "linear·radial 그라데이션은 모든 모던 브라우저에서 동작하고 conic-gradient도 최신 브라우저에서 폭넓게 지원됩니다. 이 페이지는 만든 그라데이션을 저장하지 않습니다. 만든 그라데이션을 보관하고 싶다면 생성된 CSS 코드를 복사해 두면 됩니다. 같은 코드를 다시 붙여넣으면 언제든 동일한 결과를 재현할 수 있습니다.",
             ],
           },
         ],
               examples: [
           {
-            title: "히어로 섹션 배경용 부드러운 대각선 그라디언트",
+            title: "히어로 섹션 배경용 부드러운 대각선 그라데이션",
             input: "linear · 135deg · #3A70EB → #6486EF, 정지점 2개",
             result: "background: linear-gradient(135deg, #3A70EB 0%, #6486EF 100%);",
             note: "두 색의 명도 차가 작을수록 배경으로 쓰기 편합니다. 명도 차가 크면 그 위에 올라가는 텍스트의 대비가 위치마다 달라져 가독성이 떨어집니다.",
           },
           {
-            title: "카드 위 이미지에 겹칠 어두운 오버레이",
-            input: "linear · 180deg · rgba(0,0,0,0) 40% → rgba(0,0,0,0.7) 100%",
-            result: "아래쪽으로 갈수록 어두워지는 투명 그라디언트 코드",
-            note: "이미지 위 흰 텍스트를 읽히게 하는 표준적인 방법입니다. 투명한 쪽을 검정 투명(rgba(0,0,0,0))으로 지정해야 하며, transparent 키워드를 쓰면 일부 브라우저에서 회색기가 도는 중간색이 생깁니다.",
+            title: "카드 한쪽에서 퍼지는 원형 하이라이트",
+            input: "radial · 중심 30% 20% · #C4CDF9 → #3A70EB, 정지점 2개",
+            result: "background: radial-gradient(circle at 30% 20%, #C4CDF9 0%, #3A70EB 100%);",
+            note: "중심을 모서리 쪽으로 옮기면 빛이 한쪽에서 들어오는 듯한 배경이 됩니다. 이미지 위에 겹칠 반투명 오버레이는 이 도구가 HEX 색만 다루므로, 복사한 코드의 색을 rgba()로 직접 바꿔 만드세요.",
           },
           {
-            title: "도넛 차트 느낌의 conic 그라디언트",
-            input: "conic · 중심 50% 50% · 정지점 3개를 각도 단위로 배치",
-            result: "background: conic-gradient(...); 코드와 실시간 미리보기",
-            note: "border-radius: 50% 와 함께 쓰면 라이브러리 없이 간단한 진행률 원형 그래프를 만들 수 있습니다.",
+            title: "원형 진행률 느낌의 conic 그라데이션",
+            input: "conic · 각도 0° · 중심 50% 50% · #3A70EB 0% → #C4CDF9 100%",
+            result: "background: conic-gradient(from 0deg at 50% 50%, #3A70EB 0%, #C4CDF9 100%);",
+            note: "conic에서 정지점의 %는 한 바퀴에 대한 비율입니다(25% = 90°). border-radius: 50%와 함께 쓰면 라이브러리 없이 원형 그래픽을 만들 수 있습니다.",
           },
         ],
         limitations: [
           "생성되는 코드는 표준 CSS 문법입니다. -webkit- 같은 벤더 프리픽스는 붙이지 않으므로, 아주 오래된 브라우저를 지원해야 한다면 별도로 추가하세요.",
-          "conic-gradient는 Internet Explorer와 구형 모바일 브라우저에서 동작하지 않습니다. 폴백이 필요하면 background-color를 먼저 선언한 뒤 그라디언트를 덮어쓰세요.",
-          "그라디언트는 sRGB 색공간에서 보간됩니다. 보색에 가까운 두 색을 이으면 중간에 탁한 회색 구간이 생길 수 있는데, 이때는 중간 정지점을 하나 추가해 경로를 지정하는 편이 낫습니다.",
+          "conic-gradient는 Internet Explorer와 구형 모바일 브라우저에서 동작하지 않습니다. 폴백이 필요하면 background-color를 먼저 선언한 뒤 그라데이션을 덮어쓰세요.",
+          "색은 HEX(#RRGGBB)로만 넣을 수 있어 투명도(rgba·알파)가 있는 색은 만들 수 없습니다. 투명한 오버레이가 필요하면 복사한 코드의 색을 직접 바꾸세요.",
+          "정지점 끌기와 각도 다이얼은 마우스로 조작합니다. 터치 화면에서는 정지점의 % 위치와 각도 슬라이더를 쓰세요.",
+          "그라데이션은 sRGB 색공간에서 보간됩니다. 보색에 가까운 두 색을 이으면 중간에 탁한 회색 구간이 생길 수 있는데, 이때는 중간 정지점을 하나 추가해 경로를 지정하는 편이 낫습니다.",
           "미리보기는 화면 표시용입니다. 인쇄물이나 색 프로파일이 다른 디스플레이에서는 같은 코드라도 다르게 보일 수 있습니다.",
         ],
       },
       en: {
-        card: "Edit linear, radial and conic gradients visually and copy the CSS instantly.",
+        card: "Build linear, radial and conic gradients with a live preview and copy the CSS.",
         description:
-          "Edit linear, radial and conic gradients visually. Drag the stops to set colors and positions, tune the angle and center, then copy the finished CSS. Everything runs in your browser.",
-        howItWorks: ["Pick type & angle", "Drag stops to set colors", "Copy the CSS"],
+          "Build a CSS gradient by eye and copy the background code. Pick linear, radial or conic, drag the angle and stops, and the preview and CSS update together.",
+        howItWorks: ["Type: choose linear, radial or conic", "Angle or center: set the direction and center", "Color stops: drag to move them and pick colors", "Copy the CSS: copy the background declaration"],
         aeo: {
-          what: "CSS Gradient Generator is a design tool for editing linear, radial and conic gradients visually and producing ready-to-use CSS code.",
+          what: "CSS Gradient Generator is a tool that builds linear, radial and conic gradients with a live preview and copies them as background CSS. You drag the angle, center and color stops to adjust them.",
           who: "It is for designers and front-end developers building website backgrounds, buttons and banners.",
           how: "Pick a type and angle, drag color stops on the track, watch the live preview update, then copy the resulting CSS.",
           why: "You can build gradients by eye without memorizing the syntax, speeding up both mockups and code.",
@@ -9198,15 +9203,15 @@ export const TOOLS: Tool[] = [
           {
             heading: "Setting the mood with color stops",
             body: [
-              "A gradient's character comes from the number and placement of its color stops. A two-stop gradient that eases between two colors feels calm and trustworthy, while several stops can build a vivid, energetic background. Bunching the stops to one side makes the color transition abrupt; spreading them evenly makes it gradual.",
-              "The trick to a natural-looking gradient is to shift the hue a little, not just the brightness. Changing only the lightness of a single color tends to look muddy, so nudging toward an adjacent hue gives a far livelier result.",
+              "A gradient's character comes from the number and placement of its color stops. A two-stop gradient between two colors looks calm, while several stops give a more colorful background. Bunching the stops to one side makes the color transition abrupt; spreading them evenly makes it gradual.",
+              "The trick to a natural-looking gradient is to shift the hue a little, not just the brightness. Changing only the lightness of a single color tends to look muddy, so nudging toward an adjacent hue keeps it from looking dull.",
             ],
           },
           {
             heading: "Putting the copied CSS to work",
             body: [
               "The finished gradient copies out as CSS you can drop straight into a background property. Because it's code rather than an image file, it never pixelates at different screen sizes, adds no file weight, and is easy to re-tint later.",
-              "Linear and radial gradients work in every modern browser, and conic-gradient is widely supported in current ones. To keep a gradient you like, just copy the generated CSS: pasting the same code reproduces the exact result any time.",
+              "Linear and radial gradients work in every modern browser, and conic-gradient is widely supported in current ones. This page does not save your gradient, so copy the generated CSS to keep it. The same code reproduces the exact result any time.",
             ],
           },
         ],
@@ -9218,21 +9223,23 @@ export const TOOLS: Tool[] = [
             note: "The smaller the lightness gap between the two colors, the easier the gradient is to use as a background. A large gap makes text contrast vary across the surface and hurts readability.",
           },
           {
-            title: "A dark overlay to sit on top of a card image",
-            input: "linear · 180deg · rgba(0,0,0,0) 40% → rgba(0,0,0,0.7) 100%",
-            result: "A transparent-to-dark gradient you can layer over the image",
-            note: "This is the standard way to keep white text legible over photos. Specify the transparent end as rgba(0,0,0,0): using the transparent keyword produces a washed-out grey midpoint in some browsers.",
+            title: "A round highlight spreading from one corner of a card",
+            input: "radial · center 30% 20% · #C4CDF9 → #3A70EB, two stops",
+            result: "background: radial-gradient(circle at 30% 20%, #C4CDF9 0%, #3A70EB 100%);",
+            note: "Moving the center toward a corner makes light seem to come from one side. For a semi-transparent overlay on an image, change the colors in the copied code to rgba() yourself, because this tool works with HEX colors only.",
           },
           {
-            title: "A conic gradient for a donut-chart look",
-            input: "conic · center 50% 50% · three stops placed by angle",
-            result: "background: conic-gradient(...) with a live preview",
-            note: "Combined with border-radius: 50% this gives you a simple circular progress graphic without pulling in a charting library.",
+            title: "A conic gradient for a circular progress look",
+            input: "conic · angle 0° · center 50% 50% · #3A70EB 0% → #C4CDF9 100%",
+            result: "background: conic-gradient(from 0deg at 50% 50%, #3A70EB 0%, #C4CDF9 100%);",
+            note: "In a conic gradient, a stop's % is a share of the full turn (25% = 90°). Combined with border-radius: 50% it gives a circular graphic without a charting library.",
           },
         ],
         limitations: [
           "The generated code is standard CSS. Vendor prefixes such as -webkit- are not added, so add them yourself if you must support very old browsers.",
           "conic-gradient does not work in Internet Explorer or older mobile browsers. If you need a fallback, declare a background-color first and let the gradient override it.",
+          "Colors are entered as HEX (#RRGGBB) only, so colors with transparency (rgba or alpha) cannot be made here. For a transparent overlay, edit the colors in the copied code.",
+          "Dragging stops and the angle dial use the mouse. On a touch screen, type the stop's % position and use the angle slider.",
           "Gradients interpolate in the sRGB color space. Blending two near-complementary colors can produce a muddy grey band in the middle; adding an intermediate stop to steer the path usually fixes it.",
           "The preview is for on-screen use. The same code can look different in print or on a display with a different color profile.",
         ],
@@ -9241,24 +9248,24 @@ export const TOOLS: Tool[] = [
     faq: {
       ko: [
         {
-          question: "어떤 그라디언트 타입을 지원하나요?",
+          question: "어떤 그라데이션 타입을 지원하나요?",
           answer:
             "linear(선형)·radial(원형)·conic(원뿔형) 세 가지 타입을 지원합니다. 타입을 바꾸면 각도·중심 위치 등 조절할 수 있는 옵션이 함께 바뀝니다.",
         },
         {
           question: "색상 정지점은 어떻게 추가하고 옮기나요?",
           answer:
-            "그라디언트 트랙의 빈 곳을 클릭하거나 ‘정지점 추가’ 버튼을 누르면 추가됩니다. 정지점을 드래그해 위치를 옮길 수 있고, HEX 색상값과 % 위치를 직접 입력할 수도 있습니다.",
+            "그라데이션 트랙의 빈 곳을 클릭하거나 ‘정지점 추가’ 버튼을 누르면 추가됩니다. 정지점을 드래그해 위치를 옮길 수 있고, HEX 색상값과 % 위치를 직접 입력할 수도 있습니다.",
         },
         {
           question: "복사한 CSS는 모든 브라우저에서 동작하나요?",
           answer:
-            "linear·radial 그라디언트는 모든 모던 브라우저에서 동작합니다. conic-gradient도 최신 브라우저에서 폭넓게 지원되지만, 매우 오래된 브라우저에서는 표시되지 않을 수 있습니다.",
+            "linear·radial 그라데이션은 모든 모던 브라우저에서 동작합니다. conic-gradient도 최신 브라우저에서 폭넓게 지원되지만, 매우 오래된 브라우저에서는 표시되지 않을 수 있습니다.",
         },
         {
-          question: "만든 그라디언트를 저장할 수 있나요?",
+          question: "만든 그라데이션을 저장할 수 있나요?",
           answer:
-            "생성된 CSS 코드를 복사해 프로젝트나 메모에 보관하는 방식을 권장합니다. 같은 코드를 다시 붙여넣으면 언제든 동일한 그라디언트를 재현할 수 있습니다.",
+            "이 페이지는 만든 그라데이션을 저장하지 않아 새로고침하면 기본값으로 돌아갑니다. 생성된 CSS 코드를 복사해 프로젝트나 메모에 보관하세요. 코드를 다시 붙여 넣는 기능은 없으니, 다시 고칠 때는 코드의 색과 % 값을 보고 정지점을 맞추세요.",
         },
       ],
       en: [
@@ -9280,18 +9287,18 @@ export const TOOLS: Tool[] = [
         {
           question: "Can I save a gradient I made?",
           answer:
-            "Copy the generated CSS and keep it in your project or notes: pasting the same code reproduces the exact gradient any time.",
+            "This page does not save it, so a reload returns to the default. Copy the generated CSS into your project or notes. There is no way to paste code back in, so to edit it later, set the stops from the colors and % values in the code.",
         },
       ],
     },
     og: {
       ko: {
-        title: "CSS 그라디언트 생성기",
-        subtitle: "시각적으로 편집하고 CSS 코드를 바로 복사",
+        title: "CSS 그라데이션 생성기",
+        subtitle: "linear·radial·conic 그라데이션을 보며 만들고 CSS 복사",
       },
       en: {
         title: "CSS Gradient Generator",
-        subtitle: "Edit gradients visually and copy the CSS instantly",
+        subtitle: "Build linear, radial and conic gradients, then copy the CSS",
       },
     },
   },
@@ -9301,8 +9308,8 @@ export const TOOLS: Tool[] = [
     category: "code-web",
     actions: ["generate"],
     searchTerms: {
-      ko: ["브랜드 색 팔레트", "Tailwind 색상 단계 만들기"],
-      en: ["brand color palette", "tailwind color shades"],
+      ko: ["Tailwind 팔레트", "테일윈드 컬러", "브랜드 색 팔레트", "Tailwind 색상 단계 만들기"],
+      en: ["tailwind color generator", "tailwind palette generator", "tailwind color palette generator", "tailwind v4 palette generator", "brand color palette", "tailwind color shades"],
     },
     ico: "◧",
     ready: true,
@@ -9311,26 +9318,26 @@ export const TOOLS: Tool[] = [
     relatedTools: ["css-gradient", "json-formatter", "character-counter"],
     seo: {
       ko: {
-        title: "Tailwind 컬러 팔레트 생성기 | HEX로 50~950 색상 만들기",
+        title: "Tailwind 컬러 팔레트 생성기 | HEX 하나로 50~950, v4 @theme까지",
         description:
-          "베이스 색상 하나(HEX)를 입력하면 Tailwind용 11단계 팔레트(50~950)를 자동으로 생성합니다. 각 색상을 클릭해 복사하거나, Tailwind v4 @theme · v3 config · CSS 변수 형태로 코드를 바로 복사하세요. 모든 처리는 브라우저 안에서 이루어집니다.",
+          "베이스 HEX 하나로 Tailwind용 50~950 11단계 팔레트를 만듭니다. OKLCH 명도로 단계를 나눠 색 계열이 달라도 단계별 밝기가 고르고, 입력한 색은 명도가 가장 가까운 단계에 그대로 남습니다. Tailwind v4 @theme·v3 config·CSS 변수로 복사할 수 있습니다.",
         keywords: ["Tailwind 팔레트 생성기", "Tailwind 색상 생성", "11단계 색상 팔레트", "테일윈드 컬러", "tailwind color generator", "tailwind 색상 팔레트"],
       },
       en: {
-        title: "Tailwind Color Palette Generator | 50-950 Shades from One HEX",
+        title: "Tailwind Color Generator | 50-950 Shades via OKLCH, v4 @theme",
         description:
-          "Enter a single base color (HEX) and instantly generate an 11-shade Tailwind palette (50-950). Click any shade to copy it, or copy the whole palette as a Tailwind v4 @theme block, v3 config or CSS variables. Everything runs in your browser.",
-        keywords: ["tailwind palette generator", "tailwind color shades", "11 color palette", "tailwind color generator", "tailwind v4 colors", "tailwind custom color palette"],
+          "Turn one HEX into an 11-shade Tailwind palette (50-950) spaced by OKLCH lightness, keeping your color. Copy as v4 @theme, v3 config or CSS variables.",
+        keywords: ["tailwind color palette generator", "tailwind palette generator", "tailwind color shades", "11 color palette", "tailwind color generator", "tailwind v4 colors", "tailwind custom color palette"],
       },
     },
     content: {
       ko: {
-        card: "베이스 HEX 하나로 Tailwind용 11단계 팔레트(50~950)를 만들고 코드로 복사.",
+        card: "베이스 HEX 하나로 Tailwind용 50~950 11단계 팔레트를 만들고 코드로 복사합니다.",
         description:
-          "베이스 색상 하나(HEX)를 입력하면 Tailwind용 11단계 팔레트(50~950)를 자동으로 생성합니다. OKLCH 명도 스케일을 사용해 밝은 50부터 어두운 950까지 고르게 펼치고, 입력한 색은 가장 가까운 단계에 그대로 고정됩니다. 각 색을 클릭해 HEX를 복사하거나 Tailwind v4 @theme · v3 config · CSS 변수로 한 번에 복사하세요.",
-        howItWorks: ["베이스 색상(HEX) 입력", "11단계 팔레트 자동 생성", "스와치 클릭 또는 코드 복사"],
+          "베이스 HEX 하나로 Tailwind용 50~950 11단계 팔레트를 만듭니다. OKLCH 명도로 단계를 나눠 색 계열이 달라도 단계별 밝기가 고르고, 입력한 색은 명도가 가장 가까운 단계에 그대로 남습니다. Tailwind v4 @theme·v3 config·CSS 변수로 복사할 수 있습니다.",
+        howItWorks: ["베이스 색상 · 이름: 브랜드 HEX와 코드에 쓸 이름 입력", "팔레트 (50~950): 단계 확인, 스와치를 눌러 HEX 복사", "코드 형식: v4 @theme·v3 config·CSS 변수 중 선택", "코드: 전체를 복사해 설정 파일에 붙이기"],
         aeo: {
-          what: "Tailwind 팔레트 생성기는 베이스 색상 하나로 Tailwind CSS용 11단계 색상 팔레트(50~950)를 만들어주는 도구입니다.",
+          what: "Tailwind 팔레트 생성기는 베이스 HEX 하나로 Tailwind CSS용 50~950 11단계 팔레트를 만드는 도구입니다. 단계는 OKLCH 명도로 나누고, 입력한 색은 가장 가까운 단계에 그대로 둡니다.",
           who: "Tailwind CSS로 작업하는 프론트엔드 개발자와, 디자인 토큰·컬러 스케일을 정의해야 하는 디자이너를 위한 도구입니다.",
           how: "베이스 HEX를 입력하면 OKLCH 명도 스케일을 따라 50부터 950까지 색이 생성되고, 결과를 스와치 클릭으로 복사하거나 Tailwind config·@theme·CSS 변수 코드로 복사합니다.",
           why: "색상 단계를 손으로 맞출 필요 없이 일관된 명암 스케일을 즉시 얻을 수 있어, 디자인 시스템과 테마 토큰 작업이 빨라집니다.",
@@ -9362,7 +9369,7 @@ export const TOOLS: Tool[] = [
           {
             title: "브랜드 블루로 전체 팔레트 만들기",
             input: "#3A70EB",
-            result: "50부터 950까지 11단계가 생성되고, 입력한 색은 명도가 가장 가까운 단계(여기서는 600 부근)에 원본 그대로 배치",
+            result: "50부터 950까지 11단계가 생성되고, 입력한 색은 명도가 가장 가까운 500에 원본 그대로 들어갑니다 (50은 #F4F8FF, 950은 #020F38).",
             note: "생성 후 자기 브랜드 컬러가 팔레트 안에 그대로 있는지 확인하세요. 있어야 기존 디자인 자산과 색이 어긋나지 않습니다.",
           },
           {
@@ -9373,7 +9380,7 @@ export const TOOLS: Tool[] = [
           },
           {
             title: "Tailwind v4 프로젝트에 적용",
-            input: "팔레트 이름을 brand로 지정 후 CSS 형식 복사",
+            input: "색상 이름을 brand로 두고 Tailwind v4 형식 복사",
             result: "--color-brand-50 … --color-brand-950 토큰 선언 블록",
             note: "globals.css의 @theme 블록에 붙여 넣으면 bg-brand-600, text-brand-900 같은 클래스가 바로 동작합니다.",
           },
@@ -9382,16 +9389,17 @@ export const TOOLS: Tool[] = [
           "생성된 팔레트는 출발점이지 최종안이 아닙니다. 실제 제품에서는 특정 단계만 미세 조정하는 경우가 많으므로, 접근성 대비를 확인한 뒤 손으로 다듬는 과정을 건너뛰지 마세요.",
           "무채색(회색) 계열은 채도가 거의 0이라 단계별 차이가 밝기로만 나타납니다. 브랜드 톤이 살짝 섞인 중성 회색을 원한다면 채도가 아주 낮은 색을 입력해야 합니다.",
           "OKLCH 계산 결과가 sRGB 색역을 벗어나면 표현 가능한 범위로 당겨집니다. 형광에 가까운 원색을 넣으면 일부 단계의 채도가 기대보다 낮게 나올 수 있습니다.",
+          "코드의 색 값은 HEX로 나옵니다. oklch() 값으로 내보내는 기능은 없습니다.",
           "Tailwind 기본 팔레트와 정확히 같은 값을 재현하지는 않습니다. Tailwind의 기본 색상은 수작업으로 조정된 값이라 어떤 알고리즘으로도 그대로 나오지 않습니다.",
         ],
       },
       en: {
-        card: "Generate an 11-shade Tailwind palette (50-950) from one base HEX and copy the code.",
+        card: "Turn one base HEX into an 11-shade Tailwind palette (50-950) and copy the code.",
         description:
-          "Enter a single base color (HEX) and instantly generate an 11-shade Tailwind palette (50-950). It uses an OKLCH lightness scale to spread shades evenly from a light 50 to a dark 950, pinning your input color to its nearest step. Click any shade to copy its HEX, or copy the whole palette as a Tailwind v4 @theme block, v3 config or CSS variables.",
-        howItWorks: ["Enter a base color (HEX)", "Get an 11-shade palette", "Click a swatch or copy the code"],
+          "Turn one HEX into an 11-shade Tailwind palette (50-950) spaced by OKLCH lightness, keeping your color. Copy as v4 @theme, v3 config or CSS variables.",
+        howItWorks: ["Base color and name: enter your brand HEX and a name for the code", "Palette (50-950): check the steps, click a swatch to copy its HEX", "Code format: choose v4 @theme, v3 config or CSS variables", "Code: copy it all into your config"],
         aeo: {
-          what: "Tailwind Palette Generator is a tool that builds an 11-shade Tailwind CSS color palette (50-950) from a single base color.",
+          what: "Tailwind Palette is a tool that builds an 11-shade Tailwind CSS palette (50-950) from one base HEX. Steps are spaced by OKLCH lightness, and your color stays unchanged at its nearest step.",
           who: "It is for front-end developers working with Tailwind CSS and designers who need to define color scales and design tokens.",
           how: "Enter a base HEX and shades from 50 to 950 are generated along an OKLCH lightness scale; copy a shade by clicking it, or copy the palette as Tailwind config, an @theme block or CSS variables.",
           why: "You get a consistent light-to-dark scale instantly without hand-tuning each step, speeding up design systems and theme tokens.",
@@ -9423,7 +9431,7 @@ export const TOOLS: Tool[] = [
           {
             title: "Building a full ramp from a brand blue",
             input: "#3A70EB",
-            result: "Eleven steps from 50 to 950, with your color placed unchanged at the step closest in lightness (around 600 here)",
+            result: "Eleven steps from 50 to 950, with your color placed unchanged at 500, the step closest in lightness (50 is #F4F8FF, 950 is #020F38)",
             note: "After generating, confirm your brand color is still present verbatim. That is what keeps the palette consistent with existing brand assets.",
           },
           {
@@ -9434,7 +9442,7 @@ export const TOOLS: Tool[] = [
           },
           {
             title: "Applying it in a Tailwind v4 project",
-            input: "Name the palette brand and copy the CSS format",
+            input: "Keep the color name brand and copy the Tailwind v4 format",
             result: "A block declaring --color-brand-50 through --color-brand-950",
             note: "Paste it into the @theme block in globals.css and classes like bg-brand-600 and text-brand-900 work immediately.",
           },
@@ -9443,6 +9451,7 @@ export const TOOLS: Tool[] = [
           "The generated palette is a starting point, not a finished system. Real products usually nudge individual steps, so do not skip the pass where you check accessible contrast and adjust by hand.",
           "Near-grey inputs have almost no chroma, so the steps differ by lightness alone. For a neutral grey that carries a hint of the brand hue, feed in a color with very low but non-zero saturation.",
           "Where the OKLCH result falls outside the sRGB gamut it is clamped back into range. Very vivid, near-fluorescent inputs can therefore produce steps less saturated than expected.",
+          "Color values in the code are HEX. There is no option to export oklch() values.",
           "It does not reproduce Tailwind's built-in palettes exactly. Those default colors were hand-tuned, so no algorithm reconstructs them precisely.",
         ],
       },
@@ -9452,7 +9461,7 @@ export const TOOLS: Tool[] = [
         {
           question: "팔레트는 어떻게 생성되나요?",
           answer:
-            "입력한 베이스 색상의 색조(hue)와 채도(chroma)를 유지한 채, OKLCH 색공간의 명도(lightness) 스케일을 따라 50(가장 밝음)부터 950(가장 어두움)까지 11단계를 만듭니다. 입력한 색은 명도가 가장 가까운 단계에 그대로 고정됩니다.",
+            "입력한 베이스 색상의 색조(hue)는 유지하고, OKLCH 색공간의 명도(lightness) 스케일을 따라 50(가장 밝음)부터 950(가장 어두움)까지 11단계를 만듭니다. 채도(chroma)는 600에서 가장 높고 양 끝으로 갈수록 줄어드는 곡선으로 나눕니다. 입력한 색은 명도가 가장 가까운 단계에 그대로 고정됩니다.",
         },
         {
           question: "왜 500이 입력한 색과 다를 수 있나요?",
@@ -9465,16 +9474,16 @@ export const TOOLS: Tool[] = [
             "스와치를 클릭하면 해당 HEX가 복사됩니다. 전체 팔레트는 Tailwind v4 @theme 블록, Tailwind v3 config 객체, 일반 CSS 변수 세 가지 형식으로 복사할 수 있습니다.",
         },
         {
-          question: "데이터가 서버로 전송되나요?",
+          question: "입력한 색이 어딘가에 저장되나요?",
           answer:
-            "아니요. 색 계산은 전부 브라우저 안에서 이루어지며, 입력한 색상값은 서버로 전송되거나 저장되지 않습니다.",
+            "아니요. 색 계산은 이 기기의 브라우저 안에서 끝나고, 입력한 색과 이름은 어디로도 보내지 않고 저장하지도 않습니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 입력한 값은 담기지 않습니다.",
         },
       ],
       en: [
         {
           question: "How is the palette generated?",
           answer:
-            "It keeps the hue and chroma of your base color and walks an OKLCH lightness scale to build 11 steps from 50 (lightest) to 950 (darkest). Your input color is pinned to the step whose lightness is closest to it.",
+            "It keeps the hue of your base color and walks an OKLCH lightness scale to build 11 steps from 50 (lightest) to 950 (darkest). Chroma follows a curve that peaks at 600 and drops toward both ends. Your input color is pinned to the step whose lightness is closest to it.",
         },
         {
           question: "Why can 500 differ from the color I entered?",
@@ -9487,20 +9496,20 @@ export const TOOLS: Tool[] = [
             "Click a swatch to copy its HEX. The full palette can be copied as a Tailwind v4 @theme block, a Tailwind v3 config object, or plain CSS variables.",
         },
         {
-          question: "Is any data sent to a server?",
+          question: "Is the color I enter saved anywhere?",
           answer:
-            "No. All color math runs in your browser; the color values you enter are never uploaded or stored.",
+            "No. The color math runs in your browser on this device, and the color and name you enter are not sent or saved. The site uses visit statistics (Google Analytics), but your input is not included.",
         },
       ],
     },
     og: {
       ko: {
         title: "Tailwind 팔레트 생성기",
-        subtitle: "HEX 하나로 11단계 색상 + 코드 복사",
+        subtitle: "HEX 하나로 50~950 11단계, v4 @theme 코드까지 복사",
       },
       en: {
         title: "Tailwind Palette",
-        subtitle: "11 shades from one HEX, ready to copy",
+        subtitle: "50-950 shades from one HEX, copied as v4 @theme",
       },
     },
   },
@@ -9510,8 +9519,8 @@ export const TOOLS: Tool[] = [
     category: "code-web",
     actions: ["check"],
     searchTerms: {
-      ko: ["카톡 링크 미리보기", "공유 썸네일 확인", "OG 이미지 크기"],
-      en: ["link preview check", "share thumbnail test", "og image size"],
+      ko: ["카카오톡 링크 미리보기", "OG 이미지 확인", "오픈그래프 미리보기", "카톡 링크 미리보기", "공유 썸네일 확인", "OG 이미지 크기"],
+      en: ["open graph preview", "og image checker", "link preview check", "share thumbnail test", "og image size"],
     },
     ico: "◧",
     ready: true,
@@ -9520,10 +9529,11 @@ export const TOOLS: Tool[] = [
     relatedTools: ["css-gradient", "tailwind-palette-generator", "character-counter"],
     seo: {
       ko: {
-        title: "OG 미리보기 테스트 | 카카오톡·Facebook·X 공유 카드 확인",
+        title: "OG 미리보기 테스트 | 카카오톡·X 등 7개 플랫폼 카드 비교",
         description:
-          "OG 이미지 파일, 이미지 URL 또는 SVG·HTML/CSS 코드를 입력하고 제목과 설명이 카카오톡, Facebook, X, Threads, LinkedIn, 네이버 블로그, Notion에서 어떻게 보이는지 비교하세요. 모든 처리는 브라우저에서 진행되며 이미지 파일은 서버로 전송되지 않습니다.",
+          "OG 이미지와 제목·설명이 카카오톡·Facebook·X·Threads·LinkedIn·네이버 블로그·Notion 링크 카드에서 어떻게 잘리는지 한 화면에서 비교합니다. 이미지는 파일·이미지 URL·SVG·HTML 코드로 넣을 수 있고, 고른 파일은 이 기기 밖으로 올라가지 않습니다.",
         keywords: [
+          "OG 이미지 확인",
           "OG 미리보기",
           "OG 이미지 테스트",
           "오픈그래프 미리보기",
@@ -9534,24 +9544,25 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        title: "Open Graph Preview | Check Link Previews for X, Facebook, KakaoTalk",
+        title: "Open Graph Preview Tester | 7 Platforms Including KakaoTalk",
         description:
-          "Preview an Open Graph image, title, and description across KakaoTalk, Facebook, X, Threads, LinkedIn, Naver Blog, and Notion. Upload an image, enter an image URL, or render SVG and HTML/CSS code directly in your browser without sending files to a server.",
-        keywords: ["Open Graph preview", "OG image tester", "social media preview", "link card preview", "Facebook link preview", "X card preview", "LinkedIn post preview", "og image preview", "kakaotalk link preview"],
+          "See how your OG image, title and description look on KakaoTalk, Facebook, X, Threads, LinkedIn, Naver Blog and Notion. Your image stays on your device.",
+        keywords: ["Open Graph preview", "og image checker", "OG image tester", "social media preview", "link card preview", "Facebook link preview", "X card preview", "LinkedIn post preview", "og image preview", "kakaotalk link preview"],
       },
     },
     content: {
       ko: {
-        card: "OG 이미지와 제목·설명이 주요 플랫폼에서 어떻게 보이는지 비교합니다.",
+        card: "OG 이미지와 제목·설명이 카카오톡·X 등 7개 플랫폼 링크 카드에서 어떻게 보이는지 비교합니다.",
         description:
-          "이미지 파일, 이미지 URL 또는 생성 코드를 입력하고 카카오톡, Facebook, X, Threads, LinkedIn, 네이버 블로그, Notion의 링크 카드 형태를 한 화면에서 비교하세요. 플랫폼별 이미지 크롭과 제목·설명 노출 형태를 배포 전에 확인할 수 있으며, 모든 처리는 브라우저 안에서 이루어집니다.",
+          "OG 이미지와 제목·설명이 카카오톡·Facebook·X·Threads·LinkedIn·네이버 블로그·Notion 링크 카드에서 어떻게 잘리는지 한 화면에서 비교합니다. 이미지는 파일·이미지 URL·SVG·HTML 코드로 넣을 수 있고, 고른 파일은 이 기기 밖으로 올라가지 않습니다.",
         howItWorks: [
-          "이미지 첨부, 이미지 URL 또는 생성 코드 중 하나를 선택합니다.",
-          "제목과 설명, 표시 도메인을 입력합니다.",
-          "플랫폼별 이미지 크롭과 텍스트 노출 형태를 비교합니다.",
+          "이미지 소스: 파일·이미지 URL·생성 코드 중 선택",
+          "제목 · 설명 · 도메인: 카드에 보일 문구 입력",
+          "플랫폼: 전체 비교 또는 하나 골라 보기",
+          "미리보기와 경고: 잘리는 곳과 경고 확인",
         ],
         aeo: {
-          what: "OG 미리보기 테스트는 이미지와 메타 텍스트가 주요 플랫폼의 링크 카드에서 어떻게 보이는지 시뮬레이션하는 도구입니다.",
+          what: "OG 미리보기 테스트는 OG 이미지와 제목·설명이 카카오톡·X 등 7개 플랫폼의 링크 카드에서 어떻게 보이는지 미리 비교하는 도구입니다. 페이지 주소를 크롤링하지 않고, 직접 넣은 이미지와 문구로 카드 모양을 시뮬레이션합니다.",
           who: "웹페이지, 콘텐츠, 캠페인 또는 프로덕트의 공유 이미지를 검수하는 PM, 디자이너와 개발자를 위한 도구입니다.",
           how: "이미지 파일, 이미지 URL 또는 SVG·HTML/CSS 코드를 입력하고 제목과 설명을 추가하면 플랫폼별 프리뷰를 생성합니다.",
           why: "페이지를 배포하기 전에 이미지 크롭, 해상도, 제목과 설명의 잘림 가능성을 확인할 수 있습니다.",
@@ -9575,7 +9586,7 @@ export const TOOLS: Tool[] = [
             heading: "미리보기가 실제와 다를 때",
             body: [
               "이 도구는 각 플랫폼의 레이아웃 규칙을 재현한 시뮬레이션입니다. 실제 카드는 플랫폼이 URL을 크롤링해 만들기 때문에, 태그를 고쳤는데도 예전 이미지가 계속 뜨는 일이 자주 생깁니다. 대부분 플랫폼이 OG 정보를 캐시하기 때문입니다.",
-              "이럴 때는 각 플랫폼의 디버거(페이스북 공유 디버거, X 카드 밸리데이터, 카카오 개발자 도구 등)에서 캐시를 갱신해야 합니다. 또한 로그인이 필요한 페이지나 robots.txt로 크롤러를 막은 페이지는 아예 카드가 생성되지 않습니다.",
+              "이럴 때는 페이스북 공유 디버거나 카카오 개발자센터의 캐시 초기화처럼 플랫폼이 제공하는 도구에서 캐시를 갱신해야 합니다. 또한 로그인이 필요한 페이지나 robots.txt로 크롤러를 막은 페이지는 아예 카드가 생성되지 않습니다.",
             ],
           },
         ],
@@ -9607,16 +9618,17 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Compare how an Open Graph image, title, and description appear across major platforms.",
+        card: "Compare how an OG image, title and description look in link cards on seven platforms, including KakaoTalk and X.",
         description:
-          "Upload an image, enter an image URL, or render SVG and HTML/CSS code to compare link card layouts across KakaoTalk, Facebook, X, Threads, LinkedIn, Naver Blog, and Notion. Spot image cropping and truncated titles or descriptions before you publish: everything runs in your browser.",
+          "See how your OG image, title and description look on KakaoTalk, Facebook, X, Threads, LinkedIn, Naver Blog and Notion. Your image stays on your device.",
         howItWorks: [
-          "Upload an image, enter an image URL, or paste supported image source code.",
-          "Enter the title, description, and display domain.",
-          "Compare image crops and text layouts across platforms.",
+          "Image source: choose a file, an image URL or source code",
+          "Title, description, domain: enter the text shown on the card",
+          "Platform: compare all at once or pick one",
+          "Preview and warnings: check crops and warnings",
         ],
         aeo: {
-          what: "The Open Graph Preview Tester simulates how an image and metadata text may appear in link cards across major platforms.",
+          what: "Open Graph Preview Tester is a tool that compares how an OG image, title and description look in link cards on seven platforms, including KakaoTalk and X. It does not crawl page URLs; it simulates the cards from the image and text you enter.",
           who: "It is designed for product managers, designers, and developers reviewing social sharing assets.",
           how: "The tool accepts an uploaded image, a direct image URL, or SVG and HTML/CSS code, then applies the content to platform-specific preview layouts.",
           why: "It helps identify image cropping, low resolution, and truncated titles or descriptions before a page is published.",
@@ -9640,14 +9652,14 @@ export const TOOLS: Tool[] = [
             heading: "When the preview and reality disagree",
             body: [
               "This is a simulation of each platform's layout rules. Real cards are built by the platform crawling your URL, which is why an old image often keeps appearing after you have already fixed the tags: most platforms cache OG data.",
-              "The fix is to refresh the cache in that platform's own debugger, such as the Facebook Sharing Debugger, the X Card Validator, or Kakao's developer tools. Pages behind a login, or blocked from crawlers in robots.txt, will not produce a card at all.",
+              "The fix is to refresh the cache with a tool the platform provides, such as the Facebook Sharing Debugger or the cache reset in Kakao Developers. Pages behind a login, or blocked from crawlers in robots.txt, will not produce a card at all.",
             ],
           },
         ],
         examples: [
           {
             title: "Tuning a title against the tightest layout",
-            input: "Title: \"Kitfolio | Small tools for modern knowledge workers: calculators, generators, utilities\"",
+            input: "Title: \"Kitfolio | Small web tools to calculate, convert, create and check: calculators, generators, utilities\"",
             result: "Two lines on KakaoTalk and Facebook, with the tail cut off on narrower cards",
             note: "Leading with the brand name means the brand name is all that survives truncation. Putting the page subject first and the brand last is safer.",
           },
@@ -9700,9 +9712,9 @@ export const TOOLS: Tool[] = [
             "지원하지 않습니다. MVP에서는 SVG와 정적 HTML/CSS 코드만 렌더링하며 JavaScript, React, TSX, Next.js ImageResponse 코드는 실행하지 않습니다.",
         },
         {
-          question: "첨부한 이미지와 입력 내용이 서버에 저장되나요?",
+          question: "첨부한 이미지와 입력 내용이 어딘가에 저장되나요?",
           answer:
-            "아닙니다. 이미지와 입력 내용은 서버로 전송되거나 저장되지 않으며 모든 처리는 현재 브라우저 안에서 진행됩니다.",
+            "아니요. 첨부한 이미지와 입력한 제목·설명은 이 기기의 브라우저 안에서만 쓰이고, 어디로도 올리거나 저장하지 않습니다. 이미지 URL을 넣거나 코드에 외부 이미지가 있으면 브라우저가 그 주소에서 이미지를 직접 불러옵니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 첨부한 이미지나 입력 내용은 담기지 않습니다.",
         },
       ],
       en: [
@@ -9732,20 +9744,20 @@ export const TOOLS: Tool[] = [
             "No. The MVP supports SVG and static HTML/CSS only. It does not execute JavaScript, React, TSX, npm packages, or Next.js ImageResponse code.",
         },
         {
-          question: "Are uploaded images or entered content stored?",
+          question: "Are my image and text saved anywhere?",
           answer:
-            "No. Images and entered content are processed in the browser and are not uploaded to or stored on a server.",
+            "No. The image you add and the title and description you enter are used only in the browser on this device, and nothing is uploaded or saved. With an image URL, or code that references an external image, the browser loads that image straight from its address. The site uses visit statistics (Google Analytics), but your image and text are not included.",
         },
       ],
     },
     og: {
       ko: {
         title: "OG 미리보기 테스트",
-        subtitle: "카카오톡·Facebook·X 등 주요 플랫폼의 링크 카드를 비교하세요.",
+        subtitle: "카카오톡·X 등 7개 플랫폼에서 링크 카드가 어떻게 잘리는지 비교",
       },
       en: {
         title: "Open Graph Preview Tester",
-        subtitle: "Compare link cards across major sharing platforms.",
+        subtitle: "See how your link card crops on seven platforms, KakaoTalk included",
       },
     },
   },

@@ -1,13 +1,14 @@
 /* 코드·웹 제작 */
 import type { GuideFigureMap } from "./types";
 
-const BLUE = ["#f1f3fd", "#e3e7fc", "#c4cdf9", "#a7b6f6", "#899ff3", "#6486ef", "#3a70eb", "#2d5dc8", "#22499f", "#18377c", "#0a1d48"];
+// Tailwind 팔레트 생성기에 #3A70EB 를 넣었을 때의 실제 출력 (TailwindPalette.generatePalette, 입력색은 500 에 고정)
+const PALETTE_3A70EB = ["#F4F8FF", "#E5EDFD", "#C2D5FC", "#9ABAF9", "#6F9CF7", "#3A70EB", "#1A55EA", "#1140B4", "#092B81", "#031851", "#020F38"];
 const STOPS = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
 
 export const WEB_FIGURES: GuideFigureMap = {
   "json-formatter": {
     ko: {
-      caption: "한 줄 JSON을 붙여 넣으면 바로 정리되고, 오류가 있으면 위치를 알려줍니다.",
+      caption: "한 줄 JSON을 붙여 넣으면 바로 정리되고, 오류가 있으면 위치를 알려 줍니다.",
       parts: [
         { t: "tabs", items: ["포맷", "압축"], m: 1 },
         { t: "text", label: "입력", value: "{\"id\":1042,\"user\":{\"name\":\"김서연\",\"roles\":[\"admin\",\"editor\"]},\"active\":true}", mono: true, m: 2 },
@@ -15,8 +16,8 @@ export const WEB_FIGURES: GuideFigureMap = {
       ],
       notes: [
         { title: "포맷 · 압축", body: "읽기 쉽게 줄을 나누려면 포맷, 요청 본문처럼 한 줄로 줄이려면 압축을 고르세요. 포맷에서는 들여쓰기 칸 수도 정할 수 있습니다." },
-        { title: "입력", body: "로그나 응답에서 복사한 JSON을 붙여 넣으세요. 입력하는 대로 자동으로 정리되고, 문법 오류가 있으면 몇 번째 줄 몇 번째 글자인지 토스트로 알려줍니다." },
-        { title: "결과", body: "줄 수와 키 개수를 확인하고 결과를 복사하세요. 복사하면 토스트로 알려줍니다. 입력한 내용은 브라우저 밖으로 보내지 않습니다." },
+        { title: "입력", body: "로그나 응답에서 복사한 JSON을 붙여 넣으세요. 입력하는 대로 자동으로 정리되고, 문법 오류가 있으면 브라우저가 알려 주는 오류 내용과, 위치를 알 수 있으면 줄·열을 토스트로 보여 줍니다. 붙여 넣은 내용은 이 기기 밖으로 나가지 않습니다." },
+        { title: "결과", body: "줄 수와 키 개수를 확인하고 결과를 복사하세요. 복사하면 토스트로 알려 줍니다." },
       ],
     },
     en: {
@@ -28,8 +29,8 @@ export const WEB_FIGURES: GuideFigureMap = {
       ],
       notes: [
         { title: "Format or Minify", body: "Choose Format to break JSON into readable lines, or Minify to put a request body on one line. Format also lets you set the indent width." },
-        { title: "Input", body: "Paste JSON copied from a log or response. It is reformatted as you type, and a toast shows the line and column of any syntax error." },
-        { title: "Result", body: "Check the line and key counts, then copy the result. A toast confirms the copy. Nothing you enter leaves your browser." },
+        { title: "Input", body: "Paste JSON copied from a log or response. It is reformatted as you type, and a toast shows the error your browser reports, with its line and column when available. What you paste stays on this device." },
+        { title: "Result", body: "Check the line and key counts, then copy the result. A toast confirms the copy." },
       ],
     },
   },
@@ -80,7 +81,7 @@ export const WEB_FIGURES: GuideFigureMap = {
       ],
       notes: [
         { title: "단위 탭", body: "바꿀 단위 쌍을 고르세요. 각 탭은 같은 페이지 안의 모드라 주소의 ?mode= 만 바뀝니다." },
-        { title: "값", body: "변환할 값을 넣습니다. 방향 전환 버튼을 누르면 rem → px처럼 반대 방향으로 계산합니다." },
+        { title: "값", body: "변환할 값을 넣습니다. 기본은 rem → px이고, 방향 전환 버튼을 누르면 px → rem처럼 반대 방향으로 계산합니다." },
         { title: "기준값", body: "rem은 루트 폰트 크기, em은 부모 폰트 크기, vw는 뷰포트 너비, %는 부모 너비가 기준입니다. 프로젝트 설정과 같은 값을 넣으세요." },
         { title: "결과", body: "변환된 값을 복사해 CSS에 붙이세요. 빠른 예시로 자주 쓰는 값을 바로 확인할 수 있습니다." },
       ],
@@ -95,7 +96,7 @@ export const WEB_FIGURES: GuideFigureMap = {
       ],
       notes: [
         { title: "Unit tabs", body: "Pick the unit pair. Each tab is a mode on the same page, so only ?mode= in the address changes." },
-        { title: "Value", body: "Enter the value to convert. The swap button reverses the direction, for example rem → px." },
+        { title: "Value", body: "Enter the value to convert. The default is rem → px, and the Swap button reverses it to px → rem." },
         { title: "Base value", body: "rem uses the root font size, em the parent font size, vw the viewport width and % the parent width. Match your project's settings." },
         { title: "Result", body: "Copy the converted value into your CSS. Quick examples show common values right away." },
       ],
@@ -142,9 +143,9 @@ export const WEB_FIGURES: GuideFigureMap = {
       caption: "베이스 HEX 하나로 11단계 팔레트를 만들고, 쓰는 형식의 코드로 복사합니다.",
       parts: [
         { t: "fields", items: [{ label: "베이스 색상", value: "#3A70EB" }, { label: "색상 이름", value: "brand" }], m: 1 },
-        { t: "swatches", colors: BLUE, labels: STOPS, m: 2 },
+        { t: "swatches", colors: PALETTE_3A70EB, labels: STOPS, m: 2 },
         { t: "tabs", items: ["Tailwind v4", "Tailwind v3", "CSS"], m: 3 },
-        { t: "code", lines: ["@theme {", "  --color-brand-50: #F1F3FD;", "  …", "  --color-brand-600: #3A70EB;", "}"], m: 4 },
+        { t: "code", lines: ["@theme {", "  --color-brand-50: #F4F8FF;", "  …", "  --color-brand-500: #3A70EB;", "}"], m: 4 },
       ],
       notes: [
         { title: "베이스 색상 · 이름", body: "브랜드 색의 HEX를 넣고, 코드에 쓸 색상 이름을 정하세요." },
@@ -157,9 +158,9 @@ export const WEB_FIGURES: GuideFigureMap = {
       caption: "Turn one base HEX into an 11-shade palette and copy it in the format you use.",
       parts: [
         { t: "fields", items: [{ label: "Base color", value: "#3A70EB" }, { label: "Color name", value: "brand" }], m: 1 },
-        { t: "swatches", colors: BLUE, labels: STOPS, m: 2 },
+        { t: "swatches", colors: PALETTE_3A70EB, labels: STOPS, m: 2 },
         { t: "tabs", items: ["Tailwind v4", "Tailwind v3", "CSS"], m: 3 },
-        { t: "code", lines: ["@theme {", "  --color-brand-50: #F1F3FD;", "  …", "  --color-brand-600: #3A70EB;", "}"], m: 4 },
+        { t: "code", lines: ["@theme {", "  --color-brand-50: #F4F8FF;", "  …", "  --color-brand-500: #3A70EB;", "}"], m: 4 },
       ],
       notes: [
         { title: "Base color and name", body: "Enter your brand HEX and the color name to use in code." },
@@ -190,9 +191,9 @@ export const WEB_FIGURES: GuideFigureMap = {
       caption: "Add an image, title and description to compare how each platform crops and displays the card.",
       parts: [
         { t: "tabs", label: "Image source", items: ["Upload image", "Image URL", "Source code"], m: 1 },
-        { t: "fields", items: [{ label: "Title", value: "Kitfolio | Small tools for modern knowledge workers" }, { label: "Display domain", value: "kitfolio.app" }], m: 2 },
+        { t: "fields", items: [{ label: "Title", value: "Kitfolio | Small web tools to calculate, convert, create and check" }, { label: "Display domain", value: "kitfolio.app" }], m: 2 },
         { t: "chips", items: ["KakaoTalk", "Facebook", "X", "LinkedIn", "Naver Blog"], active: [1], m: 3 },
-        { t: "preview", background: "linear-gradient(135deg, #2d5dc8, #899ff3)", caption: "Kitfolio | Small tools for modern knowledge…", ratio: "1.91 / 1", m: 4 },
+        { t: "preview", background: "linear-gradient(135deg, #2d5dc8, #899ff3)", caption: "Kitfolio | Small web tools to calculate, convert…", ratio: "1.91 / 1", m: 4 },
       ],
       notes: [
         { title: "Image source", body: "Upload the OG image, enter a direct image file URL, or paste supported image source code. It does not analyze web page addresses." },

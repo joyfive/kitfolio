@@ -1121,7 +1121,9 @@ textarea#text::placeholder { color: var(--color-blue-gray-300); }
 .sm-fallback { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-3);  }
 .sm-fallback-head { display: flex; align-items: center; gap: var(--space-3); }
 .sm-auto { padding: 2px var(--space-2); border-radius: var(--radius-pill); font-size: var(--text-caption); font-weight: var(--fw-medium); background: var(--color-blue-primary-100); color: var(--color-blue-primary-700); }
-.sm-privacy { font-size: var(--text-small); color: var(--color-blue-gray-500); }
+/* 안심 문구: 메시지 작성 영역 맨 위 */
+.privacy.sm-privacy { margin: 0; padding: 0; color: var(--color-blue-gray-700); align-items: flex-start; }
+.privacy.sm-privacy svg { margin-top: 3px; }
 
 /* 출력 패널 */
 .sm-out-head { padding: 0 var(--space-2); overflow-x: auto; scrollbar-width: none; }
@@ -3335,7 +3337,9 @@ p.sv-hint { margin-top: -8px; }
   background: #fdeceb; border: 1px solid #f5c6c2; border-radius: var(--radius-md); padding: var(--space-2) var(--space-3);
 }
 .og-link-btn { font-family: var(--font-inter); font-size: var(--text-small); font-weight: var(--fw-ui); color: var(--color-blue-primary-700); }
-.og-privacy { font-size: var(--text-small); line-height: 1.55; color: var(--color-blue-gray-500); margin: 0; padding-top: var(--space-1);  }
+/* 안심 문구: 이미지 소스 입력 바로 아래 */
+.privacy.og-privacy { line-height: 1.55; color: var(--color-blue-gray-700); margin: calc(-1 * var(--space-4)) 0 0; padding: 0; align-items: flex-start; }
+.privacy.og-privacy svg { margin-top: 3px; }
 
 /* 프리뷰 패널 */
 .og-preview-panel {
@@ -5525,6 +5529,8 @@ textarea.ts-code::placeholder { color: var(--color-blue-gray-700); }
 .json-ide .ide-bar :is(.field, .btn-ide:not([aria-pressed="true"])),
 .json-ide .pane-in :is(.pane-tab, .pane-act, .in-gutter) { color: var(--color-blue-gray-700); }
 .json-ide .pane-out .gutter { color: var(--color-blue-gray-300); }
+/* 안심 문구: 입력창 바로 아래 */
+.privacy.json-privacy { flex-shrink: 0; margin: 0; padding: var(--space-2) var(--space-5) var(--space-4); color: var(--color-blue-gray-700); }
 
 /* Tool help: working area first, then steps, troubleshooting and context. */
 .kf-support { display: grid; grid-template-columns: 170px minmax(0, 1fr); grid-template-areas: "nav body"; align-items: start; gap: var(--space-7); margin: var(--space-10) 0; }
