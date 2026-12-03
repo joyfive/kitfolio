@@ -317,6 +317,8 @@ button:disabled { cursor: not-allowed; }
   display: inline-flex; align-items: center; gap: var(--space-2);
   font-family: var(--font-inter); font-size: var(--text-body); font-weight: var(--fw-ui);
   color: var(--color-blue-gray-500); padding: var(--space-2) var(--space-4); border-radius: 10px;
+  /* 좁은 화면에서 줄이 바뀌어도 낱말 중간("실수령 / 액")에서 끊지 않는다 */
+  word-break: keep-all; text-wrap: balance;
 }
 .seg button svg { width: 15px; height: 15px; }
 .seg button:hover { color: var(--color-blue-gray-900); }
