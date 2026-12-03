@@ -6989,7 +6989,7 @@ export const TOOLS: Tool[] = [
     ico: "ADS",
     ready: true,
     indexable: true,
-    name: { ko: "ROAS 계산기 (광고 지표)", en: "ROAS Calculator (Ad Metrics)" },
+    name: { ko: "ROAS·광고 지표 계산기", en: "ROAS and Ad Metrics Calculator" },
     relatedTools: ["ad-budget-pacing-calculator", "funnel-conversion-calculator", "vat-calculator"],
     seo: {
       ko: {
@@ -7017,7 +7017,7 @@ export const TOOLS: Tool[] = [
           "결과와 공식: 결과와 계산 공식을 확인하고 복사하기",
         ],
         aeo: {
-          what: "ROAS 계산기 (광고 지표)는 광고비와 광고 매출로 ROAS를 구하고, 목표 ROAS에서 필요한 매출이나 쓸 수 있는 광고비를 거꾸로 계산하는 도구입니다. 같은 화면의 탭에서 CPA(전환당 비용)·CPC(클릭당 비용)·CPM(1,000회 노출당 비용)·CTR(클릭률)도 계산하며, 매출총이익률을 넣으면 손익분기 ROAS를 함께 보여 줍니다.",
+          what: "ROAS·광고 지표 계산기는 광고비와 광고 매출로 ROAS를 구하고, 목표 ROAS에서 필요한 매출이나 쓸 수 있는 광고비를 거꾸로 계산하는 도구입니다. 같은 화면의 탭에서 CPA(전환당 비용)·CPC(클릭당 비용)·CPM(1,000회 노출당 비용)·CTR(클릭률)도 계산하며, 매출총이익률을 넣으면 손익분기 ROAS를 함께 보여 줍니다.",
           who: "광고 성과를 추적하는 마케터, 디지털 광고를 운영하는 소상공인, 캠페인 예산을 계획하는 PM을 위한 도구입니다.",
           how: "상단 탭에서 지표를 고르고 계산 모드(정계산 또는 역산)를 선택해 값을 입력하면 브라우저 안에서 즉시 결과를 보여줍니다. 지표마다 입력 필드와 공식이 다릅니다.",
           why: "노출→클릭→전환→매출로 이어지는 광고 퍼널의 각 단계를 서로 다른 도구를 오가지 않고 한 페이지에서 확인하고, 목표값에서 예산·전환 수를 역산해 캠페인을 계획할 수 있습니다.",
@@ -7129,7 +7129,7 @@ export const TOOLS: Tool[] = [
           "Result and formula: read the result with its formula and copy it",
         ],
         aeo: {
-          what: "ROAS Calculator (Ad Metrics) is a tool that calculates ROAS from ad spend and revenue, or works back from a target ROAS to the revenue or budget it needs. Tabs on the same page calculate CPA (cost per acquisition), CPC (cost per click), CPM (cost per 1,000 impressions) and CTR (click-through rate), and a gross margin adds the break-even ROAS.",
+          what: "ROAS and Ad Metrics Calculator is a tool that calculates ROAS from ad spend and revenue, or works back from a target ROAS to the revenue or budget it needs. Tabs on the same page calculate CPA (cost per acquisition), CPC (cost per click), CPM (cost per 1,000 impressions) and CTR (click-through rate), and a gross margin adds the break-even ROAS.",
           who: "It is for marketers tracking ad performance, small business owners running digital ads, and PMs planning campaign budgets.",
           how: "Pick a metric from the tabs, choose a calculation mode (direct or reverse), and enter the values it needs; the result appears instantly in your browser. Each metric has its own inputs and formula.",
           why: "It lets you check every stage of the impression-to-click-to-conversion-to-revenue funnel on one page instead of hopping between tools, and reverse-calculate budget or expected conversions from a target to plan a campaign.",
@@ -7308,8 +7308,8 @@ export const TOOLS: Tool[] = [
       ],
     },
     og: {
-      ko: { title: "ROAS 계산기 (광고 지표)", subtitle: "손익분기 ROAS·허용 광고비 역산, CPA·CPC·CPM·CTR까지" },
-      en: { title: "ROAS Calculator (Ad Metrics)", subtitle: "Break-even ROAS, target budget, plus CPA, CPC, CPM and CTR" },
+      ko: { title: "ROAS·광고 지표 계산기", subtitle: "손익분기 ROAS·허용 광고비 역산, CPA·CPC·CPM·CTR까지" },
+      en: { title: "ROAS and Ad Metrics Calculator", subtitle: "Break-even ROAS, target budget, plus CPA, CPC, CPM and CTR" },
     },
   },
   {
@@ -7409,7 +7409,7 @@ export const TOOLS: Tool[] = [
         limitations: [
           "평일만 집행 기준을 선택해도 공휴일은 자동으로 제외되지 않습니다. 공휴일에 집행을 멈추는 캠페인이라면 시작일·종료일을 수동으로 조정하거나 결과를 참고치로만 써야 합니다.",
           "예상 최종 지출액은 남은 기간에도 지금까지와 비슷한 페이스로 집행된다는 가정에 기반합니다. 실제로는 요일별·주차별 변동, 예산 소진으로 인한 자동 중단 등으로 달라질 수 있습니다.",
-          "이 도구는 예산 소진 속도만 봅니다. ROAS·CPA 같은 성과 효율은 반영하지 않으므로, 예산을 다 썼다고 캠페인이 잘 되고 있다는 뜻은 아닙니다. 성과는 ROAS 계산기 (광고 지표)로 따로 확인하세요.",
+          "이 도구는 예산 소진 속도만 봅니다. ROAS·CPA 같은 성과 효율은 반영하지 않으므로, 예산을 다 썼다고 캠페인이 잘 되고 있다는 뜻은 아닙니다. 성과는 ROAS·광고 지표 계산기로 따로 확인하세요.",
           "광고 플랫폼이 자체적으로 두는 일예산 초과 허용치(구글 광고는 하루에 일예산의 최대 2배까지 쓸 수 있음 등)는 반영하지 않습니다. 실제 플랫폼 리포트의 소진액과 다를 수 있습니다.",
         ],
       },
@@ -7468,7 +7468,7 @@ export const TOOLS: Tool[] = [
         limitations: [
           "Selecting weekday-only pacing does not automatically exclude public holidays. If a campaign pauses on holidays too, adjust the dates manually or treat the result as a rough guide.",
           "Projected final spend assumes the remaining period runs at a similar pace to what's happened so far. Day-of-week or week-to-week variance and automatic pauses from exhausted budgets can change the actual outcome.",
-          "This tool only looks at spend velocity. It does not factor in performance metrics like ROAS or CPA, so spending on pace doesn't mean the campaign is performing well. Check performance separately with the ROAS Calculator (Ad Metrics).",
+          "This tool only looks at spend velocity. It does not factor in performance metrics like ROAS or CPA, so spending on pace doesn't mean the campaign is performing well. Check performance separately with the ROAS and Ad Metrics Calculator.",
           "It does not account for an ad platform's own daily-budget overspend allowance (Google Ads, for example, can spend up to twice the daily budget on a given day). Actual platform reports may differ from this result.",
         ],
       },
