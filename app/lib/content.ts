@@ -4838,149 +4838,189 @@ export const TOOLS: Tool[] = [
     category: "pay-tax",
     actions: ["calculate"],
     searchTerms: {
-      ko: ["월급 실수령액", "세후 연봉", "4대보험 공제액"],
-      en: ["monthly take-home pay", "after-tax salary korea"],
+      ko: [
+        "연봉 실수령액",
+        "월급 실수령액",
+        "월급 실수령액 계산기",
+        "2026 연봉 실수령액",
+        "연봉 실수령액표",
+        "세후 연봉",
+        "세후 연봉 계산기",
+        "세후 월급",
+        "4대보험 공제액",
+        "월급 공제 내역",
+      ],
+      en: [
+        "korea salary calculator",
+        "korea take-home pay",
+        "monthly take-home pay",
+        "after-tax salary korea",
+        "korea net salary",
+        "korean payroll deductions",
+      ],
     },
     scope: { ko: "대한민국 · 2026년 요율", en: "South Korea · 2026 rates" },
     ico: "₩",
     ready: true,
     indexable: true,
     verifiedAt: POLICY_VERIFIED_AT,
-    name: { ko: "연봉 실수령액 계산기", en: "Salary Net Pay Calculator" },
+    name: { ko: "연봉 실수령액 계산기", en: "Korea Salary Calculator" },
     relatedTools: ["freelancer-tax-calculator", "income-tax-calculator", "severance-pay-calculator"],
     seo: {
       ko: {
-        title: "연봉 실수령액 계산기 2026 | 월급 세후 실수령액·공제 내역",
+        title: "연봉 실수령액 계산기 2026 | 월급 세후 금액·공제 내역까지",
         description:
-          "세전 연봉이나 월급을 입력하면 4대보험과 근로소득세·지방소득세를 빼고 예상 월 실수령액·연 실수령액과 공제 내역을 바로 보여줍니다. 비과세액, 부양가족 수, 20세 이하 자녀 수, 원천징수 비율(80·100·120%)을 반영합니다. 모든 계산은 브라우저 안에서만 이루어집니다.",
-        keywords: ["연봉 실수령액 계산기", "실수령액 계산기", "월급 실수령액", "연봉 계산기", "세후 연봉 계산", "4대보험 계산기", "연봉 실수령", "2026 연봉 실수령액", "연봉 실수령액표", "세후 월급 계산기", "연봉 4000 실수령액", "연봉 3000 실수령액"],
+          "세전 연봉이나 월급을 넣으면 4대보험과 근로소득세·지방소득세를 뺀 월 실수령액을 계산합니다. 2026년 요율과 국민연금 상·하한을 계산하는 날짜에 맞춰 적용하고, 비과세 식대·부양가족·원천징수 비율에 따라 항목별 공제액을 보여 줍니다. 입력한 금액은 저장하지 않습니다.",
+        keywords: [
+          "연봉 실수령액 계산기",
+          "2026 연봉 실수령액",
+          "월급 실수령액 계산기",
+          "실수령액 계산기",
+          "세후 연봉 계산기",
+          "세후 월급 계산기",
+          "연봉 실수령액표",
+          "4대보험 계산기",
+          "연봉 4000 실수령액",
+          "연봉 3000 실수령액",
+        ],
       },
       en: {
-        title: "Korea Salary Calculator 2026 | Take-Home Pay After Tax",
+        title: "Korea Salary Calculator 2026 | Monthly Take-Home Pay After Tax",
         description:
-          "Enter your gross annual salary or monthly pay and instantly see estimated monthly and yearly take-home pay after Korea's four major insurances and income & local taxes, with a full deduction breakdown. Adjust non-taxable amount, dependents, children and withholding rate. Everything runs in your browser.",
-        keywords: ["salary net pay calculator", "korea take-home pay calculator", "net salary calculator korea", "after tax salary korea", "korean income tax calculator", "monthly net pay", "korea salary calculator", "korean salary after tax", "korea net salary 2026"],
+          "Estimate monthly take-home pay in Korea from a gross salary after pension, health and employment insurance and income tax, with each deduction listed.",
+        keywords: [
+          "korea salary calculator",
+          "korea take-home pay calculator",
+          "korean salary after tax",
+          "net salary calculator korea",
+          "after tax salary korea",
+          "korea net salary 2026",
+          "korean income tax calculator",
+          "salary net pay calculator",
+        ],
       },
     },
     content: {
       ko: {
-        card: "세전 연봉·월급으로 4대보험·세금을 뺀 예상 실수령액과 공제 내역을 즉시 계산.",
+        card: "세전 연봉이나 월급에서 4대보험과 세금을 뺀 월 실수령액과 공제 내역을 계산합니다.",
         description:
-          "세전 연봉이나 월급을 입력하면 국민연금·건강보험·장기요양·고용보험과 근로소득세·지방소득세를 빼고 예상 월 실수령액과 연 실수령액, 그리고 항목별 공제 내역을 표로 보여줍니다. 비과세액, 부양가족 수, 20세 이하 자녀 수, 원천징수 선택비율(80·100·120%)을 반영해 입사·이직·연봉협상 때 빠르게 확인할 수 있습니다. 모든 계산은 브라우저 안에서만 이루어집니다.",
+          "세전 연봉이나 월급을 넣으면 4대보험과 근로소득세·지방소득세를 뺀 월 실수령액을 계산합니다. 2026년 요율과 국민연금 상·하한을 계산하는 날짜에 맞춰 적용하고, 비과세 식대·부양가족·원천징수 비율에 따라 항목별 공제액을 보여 줍니다. 입력한 금액은 저장하지 않습니다.",
         howItWorks: [
-          "연봉 또는 월급 금액 입력",
-          "비과세·부양가족·자녀·원천징수 비율 설정",
-          "월·연 실수령액과 공제 내역 확인",
+          "급여 형태(연봉·월급) 고르기",
+          "세전 금액 입력",
+          "공제 조건(비과세·부양가족·자녀·원천징수 비율) 정하기",
+          "실수령액과 공제 상세 확인",
         ],
         aeo: {
-          what: "연봉 실수령액 계산기는 세전 연봉이나 월급을 입력하면 4대보험과 근로소득세·지방소득세를 공제한 예상 월·연 실수령액과 항목별 공제 내역을 보여주는 도구입니다.",
-          who: "연봉협상이나 이직을 앞둔 직장인, 취업준비생, 제안받은 연봉을 비교하려는 사람, 그리고 대략적인 실수령액을 빠르게 확인해야 하는 HR·PM·개발자를 위한 도구입니다.",
-          how: "연봉 또는 월급을 입력하면 비과세액을 뺀 과세소득으로 국민연금·건강보험·장기요양·고용보험을 계산하고, 근로소득 간이세액표 방식을 근사해 근로소득세와 지방소득세를 산출한 뒤 모두 더해 실수령액을 구합니다. 부양가족 수, 20세 이하 자녀 수, 원천징수 선택비율을 반영합니다.",
-          why: "광고가 많고 입력이 복잡한 다른 계산기 대신, 입력하면 바로 결과가 나오는 빠른 예상 계산기로 연봉협상·이직 비교를 몇 초 만에 끝낼 수 있기 때문입니다.",
+          what: "연봉 실수령액 계산기는 세전 연봉이나 월급에서 4대보험과 근로소득세·지방소득세를 빼고 매달 받을 금액을 계산하는 도구입니다. 연 실수령액과 항목별 공제액을 함께 보여 주며, 2026년 보험 요율과 국민연금 기준소득월액 상·하한을 계산하는 날짜 기준으로 적용합니다.",
+          who: "이직 제안이나 연봉협상 금액을 매달 받는 돈으로 바꿔 보려는 직장인, 첫 급여명세서를 받기 전에 실수령액을 가늠하려는 사회초년생이 씁니다.",
+          how: "연봉이면 12로 나눠 월 급여를 구하고, 비과세 금액을 뺀 과세소득에 국민연금·건강보험·장기요양·고용보험 근로자 부담분을 계산합니다. 근로소득세는 국세청 근로소득 간이세액표의 산출 방식을 근사해 부양가족 수, 20세 이하 자녀 수, 원천징수 비율(80·100·120%)을 반영하고, 지방소득세는 그 10%입니다.",
+          why: "세전 연봉이 같아도 비과세 구성과 부양가족 수에 따라 매달 받는 돈이 달라집니다. 조건을 바꿔 넣으면 실수령액과 항목별 공제액이 바로 다시 계산되어, 여러 제안을 같은 기준으로 비교할 수 있습니다.",
         },
         guide: [
           {
             heading: "세전 연봉과 실수령액은 왜 다를까",
             body: [
-              "'연봉 4천만원'이라고 할 때의 금액은 세금과 보험료를 떼기 전의 세전 금액입니다. 실제로 통장에 들어오는 돈은 여기서 4대보험(국민연금·건강보험·장기요양보험·고용보험)과 근로소득세·지방소득세를 뺀 실수령액이며, 연봉 구간에 따라 세전 금액의 대략 8~18%가 공제됩니다. 그래서 같은 '연봉'이라도 세전으로 비교하느냐 실수령으로 비교하느냐에 따라 체감이 크게 달라집니다.",
-              "이 계산기는 세전 연봉이나 월급을 입력하면 각 항목이 얼마씩 빠지는지 표로 나눠 보여주고, 월 실수령액과 연 실수령액을 함께 계산합니다. 어떤 공제가 실수령액을 가장 많이 줄이는지 눈으로 확인할 수 있어, 급여명세서를 처음 받아보는 사회초년생이 구조를 이해하는 데도 도움이 됩니다.",
+              "'연봉 4천만 원'은 세금과 보험료를 떼기 전의 세전 금액입니다. 통장에 들어오는 돈은 여기서 4대보험(국민연금·건강보험·장기요양보험·고용보험)과 근로소득세·지방소득세를 뺀 실수령액입니다. 월 비과세 20만 원, 본인 1명 기준으로 이 계산기를 돌리면 연봉 3,000만 원은 월 세전 금액의 약 10%, 5,000만 원은 약 15%, 1억 원은 약 21%가 공제됩니다.",
+              "계산 결과는 공제 항목을 하나씩 나눠 보여 주고, 월 실수령액과 연 실수령액을 함께 계산합니다. 어떤 공제가 가장 큰지 보이므로 급여명세서를 처음 받는 사람도 구조를 읽을 수 있습니다.",
             ],
           },
           {
             heading: "결과를 바꾸는 입력 항목들",
             body: [
-              "실수령액은 연봉 금액만으로 정해지지 않습니다. 식대 같은 비과세 금액은 세금과 보험료 계산에서 빠지므로 비과세액이 클수록 실수령액이 늘어납니다. 부양가족 수와 20세 이하 자녀 수는 근로소득세를 줄이는 방향으로 작용하고, 매월 떼는 세금 비율을 정하는 원천징수 선택비율(80·100·120%)도 월 실수령액에 영향을 줍니다.",
-              "특히 원천징수 비율은 오해하기 쉬운 항목입니다. 80%를 고르면 매달 세금을 덜 떼어 월 실수령액이 늘지만 연말정산에서 그만큼 더 낼 수 있고, 120%는 반대로 매달 더 떼는 대신 연말에 돌려받을 가능성이 커집니다. 연간 총 세액 자체는 같으므로, 매달 받는 금액과 연말 정산 시점 중 어느 쪽을 선호하는지의 문제입니다.",
+              "실수령액은 연봉 금액만으로 정해지지 않습니다. 식대 같은 비과세 금액은 세금과 보험료 계산에서 빠지므로 비과세 금액이 클수록 실수령액이 늘어납니다. 부양가족 수와 20세 이하 자녀 수는 근로소득세를 줄이고, 매달 떼는 세금 비율인 원천징수 비율(80·100·120%)도 월 실수령액을 바꿉니다.",
+              "원천징수 비율은 오해하기 쉬운 항목입니다. 80%를 고르면 매달 세금을 덜 떼어 월 실수령액이 늘지만 연말정산에서 그만큼 더 낼 수 있고, 120%는 매달 더 떼는 대신 연말에 돌려받을 가능성이 커집니다. 연말정산으로 확정되는 1년 세금은 어느 비율이든 같으므로, 돈을 매달 받을지 연말에 받을지의 선택입니다.",
             ],
           },
           {
-            heading: "예상치로 현명하게 쓰는 법",
+            heading: "급여명세서와 다를 수 있는 부분",
             body: [
-              "이 계산기는 최신 4대보험 요율과 근로소득 간이세액표 방식을 근사한 예상값을 제공합니다. 회사별 비과세 항목, 상여·성과급, 중도 입퇴사, 각종 소득공제, 최종 연말정산 결과까지는 반영하지 않으므로 실제 급여명세서와는 차이가 있을 수 있습니다. 정확한 세액은 국세청 홈택스나 회사 급여 담당 부서를 통해 확인하는 것이 좋습니다.",
-              "그럼에도 이런 빠른 예상 계산이 유용한 이유는, 이직 제안을 비교하거나 연봉협상 목표를 잡을 때 '이 연봉이면 매달 대략 얼마가 들어오는지'를 몇 초 안에 감 잡을 수 있기 때문입니다. 여러 금액을 바꿔 넣어보며 협상 구간을 잡는 용도로 활용해 보세요.",
+              "근로소득세는 국세청 근로소득 간이세액표의 산출 방식을 근사한 예상값입니다. 회사별 비과세 항목, 상여·성과급, 중도 입퇴사, 각종 소득공제, 연말정산 결과는 반영하지 않으므로 실제 급여명세서와 차이가 있을 수 있습니다. 정확한 세액은 국세청 홈택스나 회사 급여 담당 부서에서 확인하세요.",
+              "이직 제안을 비교하거나 연봉협상 목표를 잡을 때는 이 정도 예상값으로 충분한 경우가 많습니다. 금액을 몇 가지로 바꿔 넣어 보면 원하는 월 실수령액에 필요한 연봉 구간을 잡을 수 있습니다.",
             ],
           },
         ],
-              examples: [
+        examples: [
           {
-            title: "연봉 5,200만원 직장인의 월 실수령액 (2026년 8월 기준)",
+            title: "연봉 5,200만 원 직장인의 월 실수령액 (2026년 하반기 기준)",
             input: "연봉 52,000,000 · 비과세 200,000 · 부양가족 1명 · 원천징수 100%",
             result: "세전 월 4,333,333원 → 총 공제 652,591원 → 월 실수령 3,680,742원",
-            note: "공제 내역은 국민연금 196,333 · 건강보험 148,593 · 장기요양 19,525 · 고용보험 37,200 · 근로소득세 228,127 · 지방소득세 22,813원입니다. 세전 대비 약 85%가 남습니다.",
+            note: "공제 내역은 국민연금 196,333 · 건강보험 148,593 · 장기요양 19,525 · 고용보험 37,200 · 근로소득세 228,127 · 지방소득세 22,813원입니다. 세전 월 급여의 약 85%가 남습니다.",
           },
           {
-            title: "식대 비과세 20만원이 있고 없고의 차이",
+            title: "식대 비과세 20만 원이 있고 없고의 차이",
             input: "같은 연봉 52,000,000에 비과세 0원과 200,000원을 각각 입력",
             result: "월 실수령 3,633,164원 vs 3,680,742원 (월 47,578원, 연 570,936원 차이)",
-            note: "비과세 금액은 4대보험과 세금 계산의 기준 소득 자체를 줄이기 때문에 세금만 줄이는 것보다 효과가 큽니다. 이직 제안을 비교할 때 세전 연봉이 같아도 비과세 구성이 다르면 실수령이 달라집니다.",
+            note: "비과세 금액은 4대보험과 세금 계산의 기준 소득을 함께 줄이므로 세금만 줄일 때보다 차이가 큽니다. 세전 연봉이 같은 두 제안도 비과세 구성이 다르면 실수령액이 달라집니다.",
           },
           {
             title: "국민연금 상한을 넘는 고소득 구간",
             input: "월급 8,000,000 · 비과세 200,000",
-            result: "국민연금 313,025원에서 고정 (과세소득 7,800,000원이 상한 6,590,000원을 초과)",
-            note: "급여가 더 올라도 국민연금 보험료는 그대로입니다. 반면 건강보험료는 상한이 훨씬 높아 계속 늘어나므로, 고소득 구간에서는 공제 구성이 달라집니다.",
+            result: "국민연금 313,025원에서 고정 (과세소득 7,800,000원이 상한 6,590,000원을 넘음)",
+            note: "급여가 더 올라도 국민연금 보험료는 그대로입니다. 건강보험료는 상한이 훨씬 높아 계속 늘어나므로, 고소득 구간에서는 공제 구성이 달라집니다.",
           },
         ],
         sources: OFFICIAL_SOURCES.map((x) => ({ label: x.label.ko, url: x.url })),
         limitations: [
-          "국세청 근로소득 간이세액표의 산출 방식을 근사한 예상값입니다. 실제 원천징수액은 국세청이 고시한 구간표에서 직접 찾은 금액이므로 수천 원 단위로 차이가 날 수 있습니다.",
-          "국민연금 기준소득월액은 전년도 소득을 바탕으로 매년 7월에 새로 정해집니다. 따라서 실제 고지되는 연금 보험료는 지금 받는 급여가 아니라 작년 소득 기준일 수 있으며, 특히 최근에 연봉이 크게 오른 경우 이 계산 결과보다 낮게 나옵니다.",
-          "매달 같은 급여를 받는다고 가정합니다. 상여금·성과급·연차수당, 중도 입사·퇴사에 따른 일할 계산은 반영되지 않습니다.",
-          "비과세는 입력한 금액을 그대로 적용합니다. 회사마다 식대(월 20만원 한도)·자가운전보조금·육아수당 등 비과세 항목 구성이 다르므로, 실제 급여명세서의 비과세 합계를 넣어야 정확합니다.",
-          "건강보험료 연말정산(전년도 보수총액 확정 후 이듬해 4월에 추가 납부하거나 환급받는 금액)과 연말정산에 따른 세금 정산은 계산에 포함되지 않습니다.",
-          "4대보험이 적용되는 근로자 기준입니다. 사업소득 3.3% 원천징수를 받는 프리랜서, 일용근로자, 대표이사 등 다른 신분에는 맞지 않습니다.",
+          "근로소득세는 국세청 근로소득 간이세액표의 산출 방식을 근사한 예상값입니다. 실제 원천징수액은 국세청이 고시한 구간표에서 찾은 금액이라 차이가 날 수 있습니다.",
+          "국민연금 기준소득월액은 전년도 소득을 바탕으로 매년 7월에 새로 정해집니다. 실제로 고지되는 연금 보험료는 지금 급여가 아니라 작년 소득 기준일 수 있어, 최근에 연봉이 크게 오른 경우 이 계산 결과보다 낮게 나옵니다.",
+          "매달 같은 급여를 받는다고 가정합니다. 상여금·성과급·연차수당, 중도 입사·퇴사에 따른 일할 계산은 반영하지 않습니다.",
+          "비과세는 입력한 금액을 그대로 적용합니다. 회사마다 식대(월 20만 원 한도)·자가운전보조금·육아수당 등 비과세 항목 구성이 다르므로, 실제 급여명세서의 비과세 합계를 넣어야 정확합니다.",
+          "건강보험료 연말정산(전년도 보수총액 확정 후 이듬해 4월에 추가 납부하거나 환급받는 금액)과 근로소득 연말정산은 계산에 포함하지 않습니다.",
+          "4대보험에 가입한 근로자 기준입니다. 사업소득 3.3% 원천징수를 받는 프리랜서, 일용근로자, 대표이사 등에는 맞지 않습니다.",
         ],
       },
       en: {
-        card: "Estimate monthly & yearly take-home pay from gross salary after Korea's insurances and taxes, with a full breakdown.",
+        card: "Estimates monthly and yearly take-home pay in Korea after insurance and tax, with each deduction listed.",
         description:
-          "Enter your gross annual salary or monthly pay and this calculator deducts Korea's National Pension, Health Insurance, Long-Term Care and Employment Insurance, plus income and local income tax, to show estimated monthly and yearly take-home pay with an itemized deduction table. It accounts for your non-taxable amount, dependents, children under 20 and the withholding rate (80/100/120%), so you can check the number fast during hiring, a job change or a salary negotiation. Everything runs in your browser.",
+          "Estimate monthly take-home pay in Korea from a gross salary after pension, health and employment insurance and income tax, with each deduction listed.",
         howItWorks: [
-          "Enter your annual or monthly pay",
-          "Set non-taxable, dependents, children & withholding rate",
-          "See monthly & yearly net pay with the breakdown",
+          "Choose the pay type (annual or monthly)",
+          "Enter the gross amount",
+          "Set the deduction settings (non-taxable pay, dependents, children, withholding rate)",
+          "Check take-home pay and the breakdown",
         ],
         aeo: {
-          what: "A Salary Net Pay Calculator takes a gross annual salary or monthly pay in Korea and shows the estimated monthly and yearly take-home pay after the four major insurances and income & local taxes, with an itemized deduction breakdown.",
-          who: "It is for office workers heading into a salary negotiation or job change, job seekers comparing offers, and HR, PMs or developers who need a quick estimate of net pay.",
-          how: "Enter an annual or monthly amount; the calculator subtracts the non-taxable portion, computes National Pension, Health, Long-Term Care and Employment Insurance on the taxable base, and approximates income and local tax from Korea's simplified withholding tax table. It reflects the number of dependents, children under 20 and the chosen withholding rate.",
-          why: "Unlike ad-heavy calculators with long forms, it returns a result the moment you type, so you can finish a salary comparison or negotiation check in seconds.",
+          what: "A Korea Salary Calculator estimates the monthly take-home pay left from a gross annual or monthly salary in Korea after the four major insurances and income tax. It also shows yearly take-home pay and each deduction, using the 2026 insurance rates and the National Pension income limits in force on the day you calculate.",
+          who: "Employees turning a job offer or a negotiation figure into monthly pay, and people starting their first job who want to know what will arrive before the first payslip.",
+          how: "An annual salary is divided by 12. The non-taxable amount is subtracted, and the employee shares of National Pension, Health Insurance, Long-Term Care and Employment Insurance are calculated on what remains. Income tax approximates the method behind the National Tax Service's simplified withholding table, using dependents, children under 20 and the withholding rate (80, 100 or 120%); local income tax is 10% of it.",
+          why: "Two offers with the same gross salary can pay different amounts each month once non-taxable pay and dependents differ. Change any setting and the take-home pay and each deduction are recalculated at once, so offers can be compared on the same basis.",
         },
         guide: [
           {
             heading: "Why gross salary and take-home pay differ",
             body: [
-              "The figure people mean by an annual salary is the gross amount, before taxes and insurance are withheld. What actually lands in your account is the take-home pay left after Korea's four major insurances (National Pension, Health Insurance, Long-Term Care, Employment Insurance) and income and local income tax: roughly 8-18% of the gross depending on the salary band. So the same 'salary' can feel very different depending on whether you compare it gross or net.",
-              "Enter a gross annual or monthly figure and this calculator breaks out how much each item takes, and computes both monthly and yearly take-home pay. Seeing which deduction reduces your net pay the most makes it easier to understand the structure: useful especially for someone reading their first payslip.",
+              "A salary figure in Korea is the gross amount, before tax and insurance are withheld. What reaches your account is what remains after the four major insurances (National Pension, Health Insurance, Long-Term Care, Employment Insurance) and income and local income tax. With 200,000 won of monthly non-taxable pay and one dependent (yourself), this calculator takes about 10% of gross monthly pay on a 30 million won salary, about 15% on 50 million and about 21% on 100 million.",
+              "The result lists each deduction separately and gives both monthly and yearly take-home pay. You can see which deduction is largest, which helps when reading a first payslip.",
             ],
           },
           {
             heading: "The inputs that change the result",
             body: [
-              "Take-home pay isn't set by the salary figure alone. A non-taxable amount such as a meal allowance is excluded from the tax and insurance base, so a larger non-taxable amount raises your net pay. The number of dependents and children under 20 lowers income tax, and the withholding rate you choose (80/100/120%) shifts how much tax is taken each month.",
-              "The withholding rate is the piece most people misread. Choosing 80% withholds less each month: raising monthly net pay, but you may owe more at year-end settlement; 120% does the opposite, withholding more monthly with a better chance of a refund. The total annual tax is the same either way, so it comes down to whether you'd rather have the money monthly or at settlement.",
+              "Take-home pay is not set by the salary figure alone. Non-taxable pay such as a meal allowance is left out of the tax and insurance base, so more non-taxable pay means more take-home pay. Dependents and children under 20 lower income tax, and the withholding rate (80, 100 or 120%) changes how much tax is taken each month.",
+              "The withholding rate is the setting people most often misread. At 80%, less is withheld each month and monthly take-home pay rises, but you may owe more at year-end settlement. At 120%, more is withheld each month and a refund becomes more likely. The tax settled for the year is the same at any rate, so the choice is whether you get the money monthly or at settlement.",
             ],
           },
           {
-            heading: "Using it wisely as an estimate",
+            heading: "Where it can differ from your payslip",
             body: [
-              "This calculator gives an estimate that approximates the latest insurance rates and Korea's simplified withholding tax table. It does not account for company-specific non-taxable items, bonuses, mid-year joining or leaving, various deductions, or your final year-end settlement, so it can differ from your actual payslip. For an exact figure, check Hometax or your payroll department.",
-              "It's still useful precisely because it's fast: when comparing job offers or setting a negotiation target, you can grasp roughly what a given salary means per month in seconds. Try several figures to map out your negotiation range.",
+              "Income tax is an estimate that approximates the method behind the National Tax Service's simplified withholding table. Company-specific non-taxable items, bonuses, joining or leaving mid-year, other deductions and year-end settlement are not included, so the result can differ from your payslip. For the exact figure, check Hometax or your payroll team.",
+              "For comparing job offers or setting a negotiation target, an estimate like this is usually enough. Try a few amounts to find the salary range that gives the monthly take-home pay you want.",
             ],
           },
         ],
-              examples: [
+        examples: [
           {
-            title: "Monthly take-home on a 52,000,000 KRW salary (as of August 2026)",
+            title: "Monthly take-home on a 52,000,000 KRW salary (second half of 2026)",
             input: "Annual 52,000,000 · non-taxable 200,000 · 1 dependent · 100% withholding",
             result: "Gross 4,333,333/month → deductions 652,591 → take-home 3,680,742",
-            note: "The breakdown is National Pension 196,333, Health Insurance 148,593, Long-Term Care 19,525, Employment Insurance 37,200, income tax 228,127 and local income tax 22,813. About 85% of gross survives.",
+            note: "The breakdown is National Pension 196,333, Health Insurance 148,593, Long-Term Care 19,525, Employment Insurance 37,200, income tax 228,127 and local income tax 22,813. About 85% of gross monthly pay remains.",
           },
           {
             title: "What a 200,000 non-taxable meal allowance is worth",
             input: "The same 52,000,000 salary entered with 0 and with 200,000 non-taxable",
             result: "3,633,164 vs 3,680,742 a month (a difference of 47,578 monthly, 570,936 a year)",
-            note: "Non-taxable pay lowers the base for both insurance and tax, so it does more than a tax deduction alone. Two offers with identical gross salaries can pay differently once the non-taxable split differs.",
+            note: "Non-taxable pay lowers the base for both insurance and tax, so the gap is larger than a tax deduction alone would give. Two offers with the same gross salary pay differently once the non-taxable split differs.",
           },
           {
             title: "Earnings above the National Pension ceiling",
@@ -4991,12 +5031,12 @@ export const TOOLS: Tool[] = [
         ],
         sources: OFFICIAL_SOURCES.map((x) => ({ label: x.label.en, url: x.url })),
         limitations: [
-          "This approximates the method behind the National Tax Service's simplified withholding tax table. Actual withholding is read from the published bracket table, so figures can differ by a few thousand won.",
-          "The National Pension standard monthly income is reset each July from the previous year's earnings. The pension contribution actually billed may therefore reflect last year's income rather than your current salary, and will come out lower than this estimate if you recently had a large raise.",
-          "It assumes the same pay every month. Bonuses, performance pay, unused-leave allowances and pro-rated pay for joining or leaving mid-month are not modelled.",
-          "Non-taxable pay is applied exactly as entered. Companies structure it differently across meal allowances (capped at 200,000 a month), car allowances and childcare allowances, so use the non-taxable total from your actual payslip.",
-          "The annual health insurance reconciliation (the extra payment or refund settled the following April once the prior year's total pay is finalized) and year-end tax settlement are not included.",
-          "It assumes an employee covered by the four major insurances. It does not fit freelancers withheld at 3.3% business income tax, daily workers, or company representatives.",
+          "Income tax approximates the method behind the National Tax Service's simplified withholding table. Actual withholding is read from the published bracket table, so the figures can differ.",
+          "The National Pension standard monthly income is reset each July from the previous year's earnings. The contribution actually billed may reflect last year's income rather than your current salary, and will come out lower than this estimate if you recently had a large raise.",
+          "It assumes the same pay every month. Bonuses, performance pay, unused-leave allowances and pro-rated pay for joining or leaving mid-month are not included.",
+          "Non-taxable pay is applied exactly as entered. Companies structure it differently across meal allowances (capped at 200,000 won a month), car allowances and childcare allowances, so use the non-taxable total from your actual payslip.",
+          "The annual health insurance reconciliation (the extra payment or refund settled the following April once the prior year's total pay is final) and year-end tax settlement are not included.",
+          "It assumes an employee enrolled in the four major insurances. It does not fit freelancers withheld at 3.3%, daily workers or company representatives.",
         ],
       },
     },
@@ -5008,34 +5048,39 @@ export const TOOLS: Tool[] = [
             "2026년 하반기 요율, 월 비과세 20만 원, 부양가족 본인 1명, 원천징수 100% 조건으로 이 계산기를 돌리면 월 실수령액은 연봉 3,000만 원 약 224만 원, 3,500만 원 약 259만 원, 4,000만 원 약 291만 원, 5,000만 원 약 355만 원, 6,000만 원 약 419만 원입니다. 부양가족·자녀 수와 비과세 금액이 달라지면 소득세가 바뀌므로 본인 조건을 넣어 다시 계산하세요.",
         },
         {
-          question: "실수령액 계산 결과가 실제 급여명세서와 다를 수 있나요?",
+          question: "연봉 대신 월급으로 계산할 수 있나요?",
           answer:
-            "네. 본 계산기는 대한민국 4대보험 요율과 근로소득 간이세액표 방식을 근사한 예상값입니다. 회사별 비과세 항목, 상여·성과급, 중도 입퇴사, 연말정산, 추가 소득공제 등은 반영하지 않으므로 실제 급여명세서와 차이가 발생할 수 있습니다.",
+            "네. 급여 형태에서 월급을 고르고 세전 월 급여를 넣으면 됩니다. 예를 들어 세전 월급 430만 원(비과세 20만 원, 본인 1명, 원천징수 100%)이면 2026년 하반기 기준 월 실수령액은 3,655,338원입니다. 연 실수령액은 월 실수령액의 12배로 계산합니다.",
         },
         {
-          question: "비과세 금액은 무엇이고 기본값은 왜 20만원인가요?",
+          question: "실수령액 계산 결과가 실제 급여명세서와 다를 수 있나요?",
           answer:
-            "비과세 금액은 식대 등 세금과 4대보험에서 제외되는 월 급여 항목입니다. 2024년부터 식대 비과세 한도가 월 20만원이라 기본값으로 두었으며, 본인 급여 조건에 맞게 수정할 수 있습니다. 비과세액이 커지면 과세표준이 줄어 실수령액이 늘어납니다.",
+            "네. 4대보험은 2026년 요율로 계산하지만, 근로소득세는 국세청 근로소득 간이세액표의 산출 방식을 근사한 예상값입니다. 회사별 비과세 항목, 상여·성과급, 중도 입퇴사, 연말정산, 추가 소득공제는 반영하지 않으므로 실제 급여명세서와 차이가 날 수 있습니다.",
+        },
+        {
+          question: "비과세 금액은 무엇이고 기본값은 왜 20만 원인가요?",
+          answer:
+            "비과세 금액은 식대처럼 세금과 4대보험 계산에서 빠지는 월 급여 항목입니다. 식대 비과세 한도가 월 20만 원이라 기본값으로 두었고, 본인 급여명세서에 맞게 고칠 수 있습니다. 비과세 금액이 커지면 과세소득이 줄어 실수령액이 늘어납니다.",
         },
         {
           question: "부양가족 수와 자녀 수는 어떻게 입력하나요?",
           answer:
-            "부양가족 수는 본인을 포함한 공제대상 가족 수로, 기본값은 1(본인만)입니다. 20세 이하 자녀 수는 추가로 입력하며, 근로소득 간이세액표 방식에 따라 공제대상 가족 수에 가산되어 근로소득세를 줄여줍니다.",
+            "부양가족 수는 본인을 포함한 공제대상 가족 수이고, 기본값은 1(본인만)입니다. 20세 이하 자녀 수는 따로 입력합니다. 이 계산기는 자녀 수를 공제대상 가족 수에 더해 근로소득세를 줄이는 방식으로 간이세액표를 근사합니다.",
         },
         {
           question: "원천징수 80%·100%·120%는 무슨 뜻인가요?",
           answer:
-            "근로자는 매월 떼는 근로소득세를 간이세액표의 80%·100%·120% 중에서 선택할 수 있습니다. 100%가 기본이며, 80%를 선택하면 매월 세금을 덜 떼는 대신 연말정산에서 더 낼 수 있고, 120%는 그 반대입니다. 연간 총세액은 동일합니다.",
+            "근로자는 매달 떼는 근로소득세를 간이세액표 금액의 80%·100%·120% 중에서 고를 수 있습니다. 기본은 100%입니다. 80%를 고르면 매달 세금을 덜 떼는 대신 연말정산에서 더 낼 수 있고, 120%는 그 반대입니다. 연말정산으로 확정되는 1년 세금은 같습니다.",
         },
         {
-          question: "4대보험 요율은 어느 연도 기준인가요?",
+          question: "4대보험 요율은 어느 시점 기준인가요?",
           answer:
-            "국민연금·건강보험·장기요양·고용보험 요율은 연도별 상수로 분리해 관리하며, 계산기는 가장 최신 연도 요율을 기본으로 적용합니다. 요율이 바뀌면 상수만 갱신되므로 계산식은 그대로 유지됩니다.",
+            "계산하는 날짜에 적용되는 기준을 씁니다. 2026년 근로자 부담 요율은 국민연금 4.75%, 건강보험 3.595%, 장기요양보험 건강보험료의 13.14%, 고용보험 0.9%입니다. 국민연금 기준소득월액은 2026년 7월부터 하한 41만 원·상한 659만 원입니다. 결과 아래 계산 기준에서 적용일과 요율 연도를 확인할 수 있습니다.",
         },
         {
-          question: "입력한 급여 정보가 서버로 전송되나요?",
+          question: "입력한 금액이 어딘가에 저장되나요?",
           answer:
-            "아니요. 모든 계산은 브라우저 안에서 JavaScript로 처리되며, 연봉·월급 등 입력한 정보는 서버로 전송되거나 저장되지 않습니다. 탭을 닫으면 입력값도 사라집니다.",
+            "아니요. 금액은 지금 쓰는 기기 안에서만 계산하고, 이 사이트의 서버로 보내거나 저장하지 않습니다. 페이지를 새로 열면 금액 칸은 비고 공제 조건은 기본값으로 돌아갑니다. 사이트가 쓰는 방문 통계(Google Analytics)에도 입력한 금액은 담기지 않습니다.",
         },
       ],
       en: [
@@ -5045,45 +5090,50 @@ export const TOOLS: Tool[] = [
             "Running this calculator with second-half 2026 rates, KRW 200,000 of monthly non-taxable pay, one dependent (yourself) and 100% withholding gives a monthly take-home of about KRW 2.24 million on a 30 million won salary, 2.59 million on 35 million, 2.91 million on 40 million, 3.55 million on 50 million and 4.19 million on 60 million. Dependents, children and non-taxable pay change the income tax, so enter your own details to recalculate.",
         },
         {
+          question: "Can I calculate from a monthly salary instead of an annual one?",
+          answer:
+            "Yes. Choose Monthly as the pay type and enter your gross monthly pay. For example, a gross monthly salary of KRW 4,300,000 (200,000 non-taxable, one dependent, 100% withholding) gives KRW 3,655,338 a month at second-half 2026 rates. Yearly take-home pay is 12 times the monthly figure.",
+        },
+        {
           question: "Can the result differ from my actual payslip?",
           answer:
-            "Yes. This is an estimate based on Korea's four-insurance rates and an approximation of the simplified withholding tax table. It does not account for company-specific non-taxable items, bonuses, mid-year joining/leaving, year-end settlement or extra deductions, so it can differ from your real payslip.",
+            "Yes. Insurance uses the 2026 rates, but income tax approximates the method behind the National Tax Service's simplified withholding table. Company-specific non-taxable items, bonuses, joining or leaving mid-year, year-end settlement and extra deductions are not included, so the result can differ from your payslip.",
         },
         {
           question: "What is the non-taxable amount and why is 200,000 the default?",
           answer:
-            "The non-taxable amount is the part of monthly pay (such as a meal allowance) excluded from tax and insurance. Korea's meal-allowance exemption is 200,000 won per month, so that is the default; adjust it to match your own pay. A larger non-taxable amount lowers the taxable base and raises take-home pay.",
+            "The non-taxable amount is the part of monthly pay, such as a meal allowance, left out of tax and insurance. The meal allowance exemption is 200,000 won a month, so that is the default; change it to match your payslip. More non-taxable pay lowers the taxable base and raises take-home pay.",
         },
         {
           question: "How do I enter dependents and children?",
           answer:
-            "Dependents is the number of qualifying family members including yourself, defaulting to 1 (just you). Children under 20 are entered separately and, following the simplified tax-table method, are added to the dependent count to reduce income tax.",
+            "Dependents is the number of qualifying family members including yourself, and defaults to 1 (just you). Children under 20 are entered separately. This calculator approximates the simplified table by adding the children to the dependent count, which lowers income tax.",
         },
         {
           question: "What do the 80% / 100% / 120% withholding options mean?",
           answer:
-            "Employees in Korea can choose to have 80%, 100% or 120% of the simplified-table income tax withheld each month. 100% is the default; 80% withholds less monthly but you may owe more at year-end settlement, while 120% is the reverse. The annual total tax is the same.",
+            "Employees in Korea can have 80%, 100% or 120% of the simplified-table income tax withheld each month. 100% is the default. 80% withholds less each month but you may owe more at year-end settlement, and 120% is the reverse. The tax settled for the year is the same.",
         },
         {
-          question: "Which year's insurance rates does it use?",
+          question: "Which date's insurance rates does it use?",
           answer:
-            "National Pension, Health, Long-Term Care and Employment Insurance rates are kept as per-year constants, and the calculator applies the most recent year by default. When rates change, only the constants are updated and the formula stays the same.",
+            "It uses the rules in force on the day you calculate. The 2026 employee rates are National Pension 4.75%, Health Insurance 3.595%, Long-Term Care 13.14% of the health insurance contribution and Employment Insurance 0.9%. The National Pension income base runs from KRW 410,000 to 6,590,000 from July 2026. The calculation basis under the result shows the date and rate year applied.",
         },
         {
-          question: "Is the salary information I enter sent to a server?",
+          question: "Are the amounts I enter saved anywhere?",
           answer:
-            "No. Every calculation runs in your browser with JavaScript, and no salary data is uploaded or stored. Close the tab and your inputs are gone.",
+            "No. The amounts are calculated on the device you are using and are not sent to this site's server or saved. Reopen the page and the amount is empty again, with the deduction settings back at their defaults. The visitor statistics the site uses (Google Analytics) do not include the amounts you enter either.",
         },
       ],
     },
     og: {
       ko: {
         title: "연봉 실수령액 계산기",
-        subtitle: "세전 연봉·월급으로 월·연 실수령액을 바로 계산",
+        subtitle: "세전 연봉·월급에서 4대보험과 세금을 뺀 월 실수령액",
       },
       en: {
-        title: "Salary Net Pay Calculator",
-        subtitle: "Gross salary to monthly & yearly take-home pay, instantly",
+        title: "Korea Salary Calculator",
+        subtitle: "Monthly take-home pay after insurance and tax",
       },
     },
   },
