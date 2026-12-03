@@ -2691,6 +2691,7 @@ p.sv-hint { margin-top: -8px; }
 }
 
 .gc-field { display: flex; flex-direction: column; gap: var(--space-2); }
+.privacy.gc-privacy { margin-top: calc(-1 * var(--space-1)); }
 
 .gc-label {
   font-size: var(--text-small);
@@ -2898,6 +2899,7 @@ p.sv-hint { margin-top: -8px; }
   border-radius: var(--radius-xl); padding: var(--space-7); box-shadow: var(--shadow-card);
 }
 .adm-fields { display: flex; flex-direction: column; gap: var(--space-6); }
+.privacy.adm-privacy { margin-top: var(--space-4); }
 .adm-field { display: flex; flex-direction: column; gap: var(--space-2); }
 .adm-field-lbl { font-size: var(--text-small); font-weight: var(--fw-ui); color: var(--color-blue-gray-600); }
 .adm-field-input {
@@ -2991,6 +2993,7 @@ p.sv-hint { margin-top: -8px; }
 .bp-row { display: grid; gap: var(--space-3); }
 .bp-row-2 { grid-template-columns: 1fr 1fr; }
 .bp-row-mode { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.privacy.bp-privacy { margin-top: calc(-1 * var(--space-2)); }
 
 .bp-field { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
 .bp-field-lbl { font-size: var(--text-small); font-weight: var(--fw-ui); color: var(--color-blue-gray-600); }
@@ -3112,6 +3115,7 @@ p.sv-hint { margin-top: -8px; }
 .fn-presets .badge:hover { background: var(--color-blue-primary-200); }
 
 .fn-form { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
+.privacy.fn-privacy { margin-top: var(--space-3); }
 
 .fn-stage-header {
   display: grid; grid-template-columns: 1fr 120px 88px; gap: var(--space-2); align-items: center;

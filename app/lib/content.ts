@@ -6963,40 +6963,61 @@ export const TOOLS: Tool[] = [
     category: "ads-growth",
     actions: ["calculate"],
     searchTerms: {
-      ko: ["ROAS 계산", "광고 전환당 비용", "클릭률 계산"],
-      en: ["calculate ROAS", "cost per acquisition", "click through rate"],
+      ko: [
+        "ROAS 계산기",
+        "ROAS 계산",
+        "ROAS 계산 방법",
+        "광고 수익률",
+        "손익분기 ROAS",
+        "허용 광고비",
+        "광고 전환당 비용",
+        "CPA 계산",
+        "CPC 계산",
+        "CPM 계산기",
+        "클릭률 계산",
+      ],
+      en: [
+        "roas calculator",
+        "calculate ROAS",
+        "break even roas",
+        "cost per acquisition",
+        "cpa calculator",
+        "cpm calculator",
+        "click through rate",
+      ],
     },
     ico: "ADS",
     ready: true,
     indexable: true,
-    name: { ko: "광고 지표 계산기", en: "Ad Metrics Calculator" },
+    name: { ko: "ROAS 계산기 (광고 지표)", en: "ROAS Calculator (Ad Metrics)" },
     relatedTools: ["ad-budget-pacing-calculator", "funnel-conversion-calculator", "vat-calculator"],
     seo: {
       ko: {
-        title: "ROAS 계산기 | 광고 지표 CPA·CPC·CPM·CTR 계산·역산",
+        title: "ROAS 계산기 | 손익분기 ROAS·역산, CPA·CPM까지",
         description:
-          "탭을 전환해 ROAS·CPA·CPC·CPM·CTR 다섯 개 광고 지표를 한 페이지에서 계산합니다. 정계산은 물론 목표 매출·허용 광고비·예상 전환(클릭·노출) 수·필요 예산까지 역산합니다. 매출총이익률 입력 시 손익분기 ROAS도 함께 계산되며, 모든 계산은 브라우저에서만 처리됩니다.",
-        keywords: ["광고 지표 계산기", "ROAS 계산기", "CPA 계산기", "CPC 계산기", "CPM 계산기", "CTR 계산기", "광고 수익률 계산", "손익분기 ROAS", "return on ad spend calculator", "ROAS 계산 방법", "광고 수익률 계산기"],
+          "광고비와 광고 매출로 ROAS를 계산합니다. 매출총이익률을 넣으면 손익분기 ROAS를, 목표 ROAS를 넣으면 필요한 매출이나 쓸 수 있는 광고비를 거꾸로 구합니다. 같은 화면의 탭에서 CPA·CPC·CPM·CTR을 계산하고, 예산으로 얻을 전환·클릭·노출 수도 구합니다.",
+        keywords: ["ROAS 계산기", "ROAS 계산 방법", "손익분기 ROAS", "광고 수익률 계산기", "광고 지표 계산기", "CPA 계산기", "CPC 계산기", "CPM 계산기", "CTR 계산기", "허용 광고비 계산", "return on ad spend calculator"],
       },
       en: {
-        title: "ROAS Calculator | CPA, CPC, CPM and CTR Calculator",
+        title: "ROAS Calculator | Break-Even ROAS, Target Budget, CPA and CPM",
         description:
-          "Switch tabs to calculate ROAS, CPA, CPC, CPM, and CTR, five ad metrics, on one page. Beyond the direct calculation, reverse-calculate target revenue, allowable budget, expected conversions (clicks, impressions), or the required budget. Add a gross margin percentage to see break-even ROAS. Every calculation runs in your browser.",
-        keywords: ["ad metrics calculator", "ROAS calculator", "CPA calculator", "CPC calculator", "CPM calculator", "CTR calculator", "return on ad spend calculator", "break even ROAS", "advertising ROI calculator", "roas formula", "how to calculate roas"],
+          "Calculate ROAS from ad spend and revenue, break-even ROAS from your margin, and the revenue or budget a target ROAS needs. CPA, CPC, CPM and CTR tabs too.",
+        keywords: ["ROAS calculator", "break even ROAS calculator", "how to calculate roas", "roas formula", "return on ad spend calculator", "ad metrics calculator", "CPA calculator", "CPC calculator", "CPM calculator", "CTR calculator", "advertising ROI calculator"],
       },
     },
     content: {
       ko: {
-        card: "ROAS·CPA·CPC·CPM·CTR을 탭 전환으로 즉시 계산. 역산 모드로 목표 매출·예상 전환·필요 예산까지.",
+        card: "광고비와 매출로 ROAS를 구하고, 목표 ROAS에서 쓸 수 있는 광고비를 거꾸로 계산합니다. CPA·CPC·CPM·CTR도 탭으로 계산합니다.",
         description:
-          "탭을 전환해 ROAS·CPA·CPC·CPM·CTR 다섯 개 광고 지표를 한 페이지에서 계산합니다. 정계산은 물론 목표 매출·허용 광고비·예상 전환(클릭·노출) 수·필요 예산까지 역산합니다. 매출총이익률 입력 시 손익분기 ROAS도 함께 계산되며, 모든 계산은 브라우저에서만 처리됩니다.",
+          "광고비와 광고 매출로 ROAS를 계산합니다. 매출총이익률을 넣으면 손익분기 ROAS를, 목표 ROAS를 넣으면 필요한 매출이나 쓸 수 있는 광고비를 거꾸로 구합니다. 같은 화면의 탭에서 CPA·CPC·CPM·CTR을 계산하고, 예산으로 얻을 전환·클릭·노출 수도 구합니다.",
         howItWorks: [
-          "상단 탭에서 지표(ROAS·CPA·CPC·CPM·CTR) 선택",
-          "계산 모드(정계산 또는 역산)와 값 입력",
-          "결과와 계산식 확인 및 복사",
+          "지표 탭: ROAS·CPA·CPC·CPM·CTR 중 확인할 지표 고르기",
+          "계산 모드: 지표를 구할지, 목표에서 매출·예산·전환 수를 거꾸로 구할지 고르기",
+          "값 입력: 같은 기간에 집계한 광고비·매출·전환·클릭·노출 수 넣기",
+          "결과와 공식: 결과와 계산 공식을 확인하고 복사하기",
         ],
         aeo: {
-          what: "광고 지표 계산기는 ROAS(광고 수익률)·CPA(전환당 비용)·CPC(클릭당 비용)·CPM(1,000회 노출당 비용)·CTR(클릭률) 다섯 개 광고 지표를 한 페이지에서 계산하는 통합 도구입니다. 각 지표는 정계산뿐 아니라 목표값에서 필요 예산·예상 전환(클릭·노출) 수를 역산하는 모드도 지원합니다.",
+          what: "ROAS 계산기 (광고 지표)는 광고비와 광고 매출로 ROAS를 구하고, 목표 ROAS에서 필요한 매출이나 쓸 수 있는 광고비를 거꾸로 계산하는 도구입니다. 같은 화면의 탭에서 CPA(전환당 비용)·CPC(클릭당 비용)·CPM(1,000회 노출당 비용)·CTR(클릭률)도 계산하며, 매출총이익률을 넣으면 손익분기 ROAS를 함께 보여 줍니다.",
           who: "광고 성과를 추적하는 마케터, 디지털 광고를 운영하는 소상공인, 캠페인 예산을 계획하는 PM을 위한 도구입니다.",
           how: "상단 탭에서 지표를 고르고 계산 모드(정계산 또는 역산)를 선택해 값을 입력하면 브라우저 안에서 즉시 결과를 보여줍니다. 지표마다 입력 필드와 공식이 다릅니다.",
           why: "노출→클릭→전환→매출로 이어지는 광고 퍼널의 각 단계를 서로 다른 도구를 오가지 않고 한 페이지에서 확인하고, 목표값에서 예산·전환 수를 역산해 캠페인을 계획할 수 있습니다.",
@@ -7084,9 +7105,9 @@ export const TOOLS: Tool[] = [
           },
           {
             title: "손익분기 ROAS로 흑자 여부 판단",
-            input: "기여이익률 25% (ROAS 탭)",
+            input: "매출총이익률 25% (ROAS 탭)",
             result: "손익분기 ROAS 400%",
-            note: "손익분기 ROAS = 100 ÷ 기여이익률입니다. 마진이 25%면 400%를 넘어야 본전이므로, 첫 번째 예시의 420%는 겨우 흑자 구간입니다.",
+            note: "손익분기 ROAS = 100 ÷ 이익률입니다. 이익률이 25%면 ROAS 400%가 본전이므로, 첫 번째 예시의 420%는 겨우 흑자 구간입니다. 배송비·결제 수수료까지 뺀 기여이익률을 넣으면 더 엄격한 기준이 나옵니다.",
           },
         ],
         limitations: [
@@ -7098,16 +7119,17 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Calculate ROAS, CPA, CPC, CPM and CTR by tab. Reverse modes for target revenue, expected conversions, and required budget.",
+        card: "Get ROAS from ad spend and revenue, or work back from a target ROAS to the budget you can spend. CPA, CPC, CPM and CTR have their own tabs.",
         description:
-          "Switch tabs to calculate ROAS, CPA, CPC, CPM, and CTR, five ad metrics, on one page. Beyond the direct calculation, reverse-calculate target revenue, allowable budget, expected conversions (clicks, impressions), or the required budget. Add a gross margin percentage to see break-even ROAS. Every calculation runs in your browser.",
+          "Calculate ROAS from ad spend and revenue, break-even ROAS from your margin, and the revenue or budget a target ROAS needs. CPA, CPC, CPM and CTR tabs too.",
         howItWorks: [
-          "Pick a metric from the tabs (ROAS, CPA, CPC, CPM, CTR)",
-          "Choose a calculation mode (direct or reverse) and enter values",
-          "See the result and formula, and copy it",
+          "Metric tabs: pick ROAS, CPA, CPC, CPM or CTR",
+          "Calculation mode: get the metric, or work back from a target to revenue, budget or conversions",
+          "Enter values: spend, revenue, conversions, clicks or impressions from the same period",
+          "Result and formula: read the result with its formula and copy it",
         ],
         aeo: {
-          what: "Ad Metrics Calculator is a unified tool that computes five advertising metrics on one page: ROAS (return on ad spend), CPA (cost per acquisition), CPC (cost per click), CPM (cost per 1,000 impressions), and CTR (click-through rate). Each metric supports both a direct calculation and reverse modes that derive the required budget or expected conversions (clicks, impressions) from a target.",
+          what: "ROAS Calculator (Ad Metrics) is a tool that calculates ROAS from ad spend and revenue, or works back from a target ROAS to the revenue or budget it needs. Tabs on the same page calculate CPA (cost per acquisition), CPC (cost per click), CPM (cost per 1,000 impressions) and CTR (click-through rate), and a gross margin adds the break-even ROAS.",
           who: "It is for marketers tracking ad performance, small business owners running digital ads, and PMs planning campaign budgets.",
           how: "Pick a metric from the tabs, choose a calculation mode (direct or reverse), and enter the values it needs; the result appears instantly in your browser. Each metric has its own inputs and formula.",
           why: "It lets you check every stage of the impression-to-click-to-conversion-to-revenue funnel on one page instead of hopping between tools, and reverse-calculate budget or expected conversions from a target to plan a campaign.",
@@ -7195,9 +7217,9 @@ export const TOOLS: Tool[] = [
           },
           {
             title: "Using break-even ROAS to judge profitability",
-            input: "Contribution margin 25% (ROAS tab)",
+            input: "Gross margin 25% (ROAS tab)",
             result: "Break-even ROAS 400%",
-            note: "Break-even ROAS = 100 / contribution margin. At a 25% margin you need to clear 400% just to break even, so the 420% in the first example is barely profitable.",
+            note: "Break-even ROAS = 100 / margin. At a 25% margin you need to clear 400% just to break even, so the 420% in the first example is barely profitable. Entering a contribution margin, after shipping and payment fees, gives a stricter bar.",
           },
         ],
         limitations: [
@@ -7234,7 +7256,7 @@ export const TOOLS: Tool[] = [
         {
           question: "탭을 바꾸면 계산 모드와 값이 초기화되나요?",
           answer:
-            "네. 지표마다 입력 필드 구성과 기본값이 달라 탭을 바꾸면 계산 모드(A/B/C)와 입력값이 그 지표의 기본값으로 초기화됩니다. 통화 설정은 유지됩니다.",
+            "네. 지표마다 입력 칸과 기본값이 달라 탭을 바꾸면 계산 모드는 첫 번째(ROAS 계산·CPA 계산 등)로, 입력값은 그 지표의 기본값으로 돌아갑니다. 고른 통화는 그대로 유지됩니다.",
         },
         {
           question: "CTR 탭에서 클릭 수가 노출 수보다 많다는 경고가 뜨는 이유는 무엇인가요?",
@@ -7242,9 +7264,9 @@ export const TOOLS: Tool[] = [
             "클릭 수가 노출 수를 넘는 것은 정상적인 상황이 아닙니다. 서로 다른 트래킹 도구의 중복 집계나 측정 기준(예: 고유 클릭 vs 전체 클릭) 불일치로 흔히 발생하니, 데이터 소스를 다시 확인하세요.",
         },
         {
-          question: "입력한 광고비와 매출 데이터가 서버로 전송되나요?",
+          question: "입력한 광고비와 매출이 어딘가에 저장되나요?",
           answer:
-            "아니요. 모든 계산은 브라우저에서만 처리됩니다. 입력한 데이터는 어떤 서버에도 전송되거나 저장되지 않습니다.",
+            "아니요. 계산은 모두 이 기기 안에서 이루어지며, 입력한 숫자를 Kitfolio 서버로 보내거나 저장하지 않습니다. 사이트 방문 통계(Google Analytics)에도 입력한 숫자는 담기지 않습니다. 페이지를 닫거나 새로 고치면 기본값으로 돌아갑니다.",
         },
       ],
       en: [
@@ -7271,7 +7293,7 @@ export const TOOLS: Tool[] = [
         {
           question: "Does switching tabs reset the calculation mode and values?",
           answer:
-            "Yes. Each metric has its own set of fields and defaults, so switching tabs resets the calculation mode (A/B/C) and inputs to that metric's defaults. Your currency setting is kept.",
+            "Yes. Each metric has its own fields and defaults, so switching tabs returns the calculation mode to the first one (Calculate ROAS, Calculate CPA and so on) and the inputs to that metric's defaults. The currency you picked is kept.",
         },
         {
           question: "Why does the CTR tab warn that clicks exceed impressions?",
@@ -7279,15 +7301,15 @@ export const TOOLS: Tool[] = [
             "Clicks outnumbering impressions isn't a normal state. It usually comes from duplicate counting across tracking tools or a mismatch in measurement definitions (say, unique clicks vs. all clicks), so double-check the data source.",
         },
         {
-          question: "Is my ad spend and revenue data sent to a server?",
+          question: "Are the spend and revenue figures I enter saved anywhere?",
           answer:
-            "No. Every calculation runs entirely in your browser. The budget and spend figures you enter are never uploaded or stored.",
+            "No. Every calculation happens on this device, and the numbers you enter are not sent to Kitfolio or stored. The site uses visit statistics (Google Analytics), but the numbers you enter are not included. Closing or reloading the page brings back the defaults.",
         },
       ],
     },
     og: {
-      ko: { title: "광고 지표 계산기", subtitle: "ROAS·CPA·CPC·CPM·CTR을 한 페이지에서 계산" },
-      en: { title: "Ad Metrics Calculator", subtitle: "ROAS, CPA, CPC, CPM and CTR in one place" },
+      ko: { title: "ROAS 계산기 (광고 지표)", subtitle: "손익분기 ROAS·허용 광고비 역산, CPA·CPC·CPM·CTR까지" },
+      en: { title: "ROAS Calculator (Ad Metrics)", subtitle: "Break-even ROAS, target budget, plus CPA, CPC, CPM and CTR" },
     },
   },
   {
@@ -7296,8 +7318,8 @@ export const TOOLS: Tool[] = [
     category: "ads-growth",
     actions: ["analyze", "calculate"],
     searchTerms: {
-      ko: ["광고 예산 소진 속도", "남은 일 예산", "예산 과다 집행"],
-      en: ["ad budget pacing", "daily budget remaining", "overspending check"],
+      ko: ["광고비 소진율 계산", "광고비 소진율", "광고 예산 소진 속도", "광고 일예산 계산", "남은 일 예산", "예산 집행률", "예산 과다 집행"],
+      en: ["budget pacing calculator", "ad budget pacing", "budget pacing formula", "daily budget remaining", "overspending check"],
     },
     ico: "pace",
     ready: true,
@@ -7306,9 +7328,9 @@ export const TOOLS: Tool[] = [
     relatedTools: ["ad-metrics-calculator", "funnel-conversion-calculator", "growth-rate-calculator"],
     seo: {
       ko: {
-        title: "광고 예산 페이싱 계산기 | 광고비 소진율·집행률 확인",
+        title: "광고 예산 페이싱 계산기 | 광고비 소진율과 남은 하루 예산",
         description:
-          "캠페인 기간 진행률과 예산 소진율을 비교해 광고비가 계획보다 빠르게 또는 느리게 집행되고 있는지 즉시 확인합니다. 남은 기간에 필요한 일평균 광고비와 예상 최종 지출액도 함께 계산합니다. 매일·평일 집행 기준 선택 가능. 모든 계산은 브라우저에서만 처리됩니다.",
+          "캠페인 기간이 지난 비율과 광고비를 쓴 비율(소진율)을 비교해 예산이 계획보다 빨리 또는 늦게 나가는지 알려 줍니다. 남은 기간에 하루 얼마씩 써야 예산에 맞는지와 지금 속도대로 갈 때의 예상 최종 지출액도 계산하고, 주말에 집행하지 않는 캠페인은 평일만 셉니다.",
         keywords: [
           "광고 예산 페이싱 계산기",
           "광고비 소진율 계산",
@@ -7319,9 +7341,9 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        title: "Ad Budget Pacing Calculator | Campaign Budget Burn Rate",
+        title: "Ad Budget Pacing Calculator | Burn Rate and Daily Spend Left",
         description:
-          "Compare your campaign's time progress with its budget burn rate to instantly see if your ad spend is ahead or behind schedule. Calculates the required daily budget for the remaining period and the projected final spend. Supports daily and weekday-only pacing. Every calculation runs in your browser and the figures you enter are never uploaded.",
+          "Compare time elapsed with budget spent to see if a campaign is overpacing or underpacing, and get the daily spend that lands the remaining budget on target.",
         keywords: [
           "ad budget pacing calculator",
           "campaign budget pacing",
@@ -7333,19 +7355,20 @@ export const TOOLS: Tool[] = [
     },
     content: {
       ko: {
-        card: "캠페인 기간 진행률 대비 예산 소진율을 비교해 과다·부족 집행 상태를 즉시 확인.",
+        card: "기간 진행률과 예산 소진율을 비교해 과다·부족 집행을 알려 주고, 남은 기간의 하루 예산을 계산합니다.",
         description:
-          "캠페인 기간 진행률과 예산 소진율을 비교해 광고비가 계획보다 빠르게 또는 느리게 집행되고 있는지 즉시 확인합니다. 남은 기간에 필요한 일평균 광고비와 예상 최종 지출액도 함께 계산합니다. 매일·평일 집행 기준 선택 가능. 모든 계산은 브라우저에서만 처리됩니다.",
+          "캠페인 기간이 지난 비율과 광고비를 쓴 비율(소진율)을 비교해 예산이 계획보다 빨리 또는 늦게 나가는지 알려 줍니다. 남은 기간에 하루 얼마씩 써야 예산에 맞는지와 지금 속도대로 갈 때의 예상 최종 지출액도 계산하고, 주말에 집행하지 않는 캠페인은 평일만 셉니다.",
         howItWorks: [
-          "총예산·기간·누적 지출액 입력",
-          "기간 진행률과 예산 소진율 비교",
-          "페이싱 상태와 필요 일평균 광고비 확인",
+          "총 광고 예산: 캠페인 전체 기간에 쓸 예산 입력",
+          "기간과 기준일: 시작일·종료일·확인하는 날 입력, 주말 집행이 없으면 평일만 선택",
+          "사용한 광고비: 기준일까지 누적 지출 입력",
+          "페이싱 상태: 과다·정상·부족과 남은 기간 필요 일평균 광고비 확인",
         ],
         aeo: {
-          what: "광고 예산 페이싱 계산기는 캠페인의 기간 진행률과 예산 소진율을 비교해 광고비가 계획 속도로 집행되고 있는지 확인하고, 남은 기간에 필요한 일평균 광고비와 예상 최종 지출액을 계산하는 도구입니다.",
+          what: "광고 예산 페이싱 계산기는 캠페인 기간 진행률과 예산 소진율을 비교해 광고비가 계획보다 빨리 또는 늦게 나가는지 알려 주는 도구입니다. 남은 기간에 필요한 일평균 광고비와 지금 속도대로 갈 때의 예상 최종 지출액도 계산합니다.",
           who: "광고 예산을 관리하는 마케터, 디지털 마케팅을 운영하는 소상공인과 자영업자, 캠페인 ROI를 추적하는 PM을 위한 도구입니다.",
           how: "총예산·시작일·종료일·기준일·누적 지출액을 입력하면 브라우저에서 즉시 기간 진행률, 예산 소진율, 페이싱 차이, 남은 예산, 필요 일평균 광고비를 계산합니다.",
-          why: "광고비가 계획보다 빠르게 소진되면 캠페인 후반에 예산이 부족해지고, 너무 느리면 집행 효율이 떨어집니다. 페이싱 계산기로 매일 현황을 파악하면 예산을 최적으로 배분할 수 있습니다.",
+          why: "광고비가 계획보다 빠르게 소진되면 캠페인 후반에 예산이 부족해지고, 너무 느리면 집행 효율이 떨어집니다. 중간에 확인하면 남은 기간의 일예산을 숫자로 다시 정할 수 있습니다.",
         },
         guide: [
           {
@@ -7379,28 +7402,29 @@ export const TOOLS: Tool[] = [
           {
             title: "평일만 집행하는 B2B 캠페인 페이싱",
             input: "30일 캠페인을 평일 집행 기준으로 계산",
-            result: "실제 집행일은 30일이 아닌 약 21~22일(평일만)",
-            note: "주말에는 노출이 없는 B2B 캠페인처럼 평일만 집행할 때는 이 기준을 선택해야 기간 진행률이 실제 집행 상황과 맞아떨어집니다.",
+            result: "전체 집행일은 시작 요일에 따라 20~22일(평일만)",
+            note: "주말에 노출이 없는 B2B 캠페인은 이 기준을 골라야 기간 진행률이 실제 집행과 맞습니다. 예를 들어 2026-11-01부터 30일이면 평일은 21일입니다.",
           },
         ],
         limitations: [
           "평일만 집행 기준을 선택해도 공휴일은 자동으로 제외되지 않습니다. 공휴일에 집행을 멈추는 캠페인이라면 시작일·종료일을 수동으로 조정하거나 결과를 참고치로만 써야 합니다.",
           "예상 최종 지출액은 남은 기간에도 지금까지와 비슷한 페이스로 집행된다는 가정에 기반합니다. 실제로는 요일별·주차별 변동, 예산 소진으로 인한 자동 중단 등으로 달라질 수 있습니다.",
-          "이 도구는 예산 소진 속도만 봅니다. ROAS·CPA 같은 성과 효율은 반영하지 않으므로, 예산을 다 썼다고 캠페인이 잘 되고 있다는 뜻은 아닙니다. 성과는 광고 지표 계산기로 별도 확인하세요.",
-          "플랫폼(구글 광고·메타 광고 등)이 자체적으로 적용하는 일예산 변동 허용치(하루 최대 2배까지 집행 가능한 정책 등)는 반영하지 않습니다. 실제 플랫폼 리포트의 소진액과 다를 수 있습니다.",
+          "이 도구는 예산 소진 속도만 봅니다. ROAS·CPA 같은 성과 효율은 반영하지 않으므로, 예산을 다 썼다고 캠페인이 잘 되고 있다는 뜻은 아닙니다. 성과는 ROAS 계산기 (광고 지표)로 따로 확인하세요.",
+          "광고 플랫폼이 자체적으로 두는 일예산 초과 허용치(구글 광고는 하루에 일예산의 최대 2배까지 쓸 수 있음 등)는 반영하지 않습니다. 실제 플랫폼 리포트의 소진액과 다를 수 있습니다.",
         ],
       },
       en: {
-        card: "Compare campaign time progress vs budget burn rate to spot overpacing or underpacing instantly.",
+        card: "Compares time elapsed with budget spent to flag overpacing or underpacing, and works out the daily budget for the days left.",
         description:
-          "Compare your campaign's time progress with its budget burn rate to instantly see if your ad spend is ahead or behind schedule. Calculates the required daily budget for the remaining period and the projected final spend. Supports daily and weekday-only pacing. Every calculation runs in your browser and the figures you enter are never uploaded.",
+          "Compare time elapsed with budget spent to see if a campaign is overpacing or underpacing, and get the daily spend that lands the remaining budget on target.",
         howItWorks: [
-          "Enter total budget, campaign dates and spend to date",
-          "Compare time progress vs budget burn rate",
-          "See pacing status and required daily spend",
+          "Total budget: enter the budget for the whole campaign",
+          "Dates and reference date: enter the start, end and the day you are checking; choose weekdays only if ads skip weekends",
+          "Spend to date: enter cumulative spend up to the reference date",
+          "Pacing status: read over, on track or under, and the daily spend needed for the days left",
         ],
         aeo: {
-          what: "Ad Budget Pacing Calculator is a tool that compares your campaign's time elapsed with its budget consumed to tell you whether your ad spend is on track, ahead, or behind schedule, and calculates the daily spend needed for the remaining period.",
+          what: "Ad Budget Pacing Calculator is a tool that compares time elapsed with budget spent to show whether a campaign's ad spend is ahead of or behind plan. It also works out the daily spend needed for the remaining days and the projected final spend at the current pace.",
           who: "It is for marketers managing ad budgets, small business owners running digital campaigns, and PMs tracking campaign ROI.",
           how: "Enter your total budget, campaign start and end dates, the reference date, and spend to date. The calculator instantly computes time progress, budget burn rate, pacing gap, remaining budget, and required daily spend: all in your browser.",
           why: "If ad spend burns too fast, your campaign runs dry before it ends. Too slow, and you under-deliver. Daily pacing checks let you reallocate budget at the right moment.",
@@ -7437,15 +7461,15 @@ export const TOOLS: Tool[] = [
           {
             title: "Pacing a weekday-only B2B campaign",
             input: "A 30-day campaign calculated on weekday-only pacing",
-            result: "Actual running days are about 21-22, not 30 (weekdays only)",
-            note: "For a B2B campaign with no weekend delivery, selecting this basis is what makes time progress line up with how the campaign actually runs.",
+            result: "Total running days are 20-22 depending on the starting weekday (weekdays only)",
+            note: "For a B2B campaign with no weekend delivery, this basis keeps time progress in line with how the campaign actually runs. A 30-day campaign from 2026-11-01, for example, has 21 weekdays.",
           },
         ],
         limitations: [
           "Selecting weekday-only pacing does not automatically exclude public holidays. If a campaign pauses on holidays too, adjust the dates manually or treat the result as a rough guide.",
           "Projected final spend assumes the remaining period runs at a similar pace to what's happened so far. Day-of-week or week-to-week variance and automatic pauses from exhausted budgets can change the actual outcome.",
-          "This tool only looks at spend velocity. It does not factor in performance metrics like ROAS or CPA, so spending on pace doesn't mean the campaign is performing well. Check performance separately with the Ad Metrics Calculator.",
-          "It does not account for a platform's own daily-budget overspend allowance (policies that let Google Ads or Meta Ads spend up to double a daily budget on a given day). Actual platform reports may differ from this result.",
+          "This tool only looks at spend velocity. It does not factor in performance metrics like ROAS or CPA, so spending on pace doesn't mean the campaign is performing well. Check performance separately with the ROAS Calculator (Ad Metrics).",
+          "It does not account for an ad platform's own daily-budget overspend allowance (Google Ads, for example, can spend up to twice the daily budget on a given day). Actual platform reports may differ from this result.",
         ],
       },
     },
@@ -7454,7 +7478,7 @@ export const TOOLS: Tool[] = [
         {
           question: "기간 진행률과 예산 소진율의 차이는 무엇인가요?",
           answer:
-            "기간 진행률은 전체 집행일 중 얼마나 지났는지를 나타내는 시간 기준 비율이고, 예산 소진율은 총예산 중 얼마를 사용했는지를 나타내는 금액 기준 비율입니다. 두 비율의 차이가 페이싱 상태를 결정합니다.",
+            "기간 진행률은 전체 집행일 중 얼마나 지났는지를 나타내는 시간 기준 비율이고, 예산 소진율은 총예산 중 얼마를 사용했는지를 나타내는 금액 기준 비율입니다. 소진율에서 진행률을 뺀 차이가 ±5%p 이내면 정상 집행, 5%p보다 크면 과다 집행, -5%p보다 작으면 집행 부족으로 표시합니다.",
         },
         {
           question: "시작일과 종료일은 집행일 수에 포함되나요?",
@@ -7464,7 +7488,7 @@ export const TOOLS: Tool[] = [
         {
           question: "평일만 집행 기준으로 선택하면 어떻게 계산되나요?",
           answer:
-            "평일만 옵션을 선택하면 월요일~금요일만 집행일로 계산합니다. 공휴일은 자동으로 제외되지 않습니다. 공휴일을 제외해야 한다면 매뉴얼로 날짜를 조정하거나 집행일 수를 직접 입력해야 합니다.",
+            "평일만 옵션을 선택하면 월요일~금요일만 집행일로 계산합니다. 공휴일은 자동으로 제외되지 않고 집행일 수를 직접 넣는 칸도 없으므로, 공휴일에 집행을 멈추는 캠페인이라면 결과를 근사치로 보세요.",
         },
         {
           question: "예상 최종 지출액은 어떻게 계산되나요?",
@@ -7472,16 +7496,16 @@ export const TOOLS: Tool[] = [
             "예상 최종 지출액은 현재 누적 지출액에 예상 일평균 광고비 × 남은 집행일 수를 더해 계산합니다. 예상 일평균 광고비를 별도로 입력하지 않으면 현재까지의 실제 일평균 광고비를 사용합니다.",
         },
         {
-          question: "입력한 예산·지출 데이터가 서버로 전송되나요?",
+          question: "입력한 예산과 지출액이 어딘가에 저장되나요?",
           answer:
-            "아니요. 모든 계산은 브라우저에서만 처리됩니다. 입력한 데이터는 어떤 서버에도 전송되거나 저장되지 않습니다.",
+            "아니요. 계산은 모두 이 기기 안에서 이루어지며, 입력한 금액과 날짜를 Kitfolio 서버로 보내거나 저장하지 않습니다. 사이트 방문 통계(Google Analytics)에도 입력한 값은 담기지 않습니다. 페이지를 닫거나 새로 고치면 기본값으로 돌아갑니다.",
         },
       ],
       en: [
         {
           question: "What is the difference between time progress and budget burn rate?",
           answer:
-            "Time progress is how far through the campaign period you are (elapsed days ÷ total days). Budget burn rate is how much of the total budget you have spent (spend to date ÷ total budget). The gap between the two is the pacing difference.",
+            "Time progress is how far through the campaign period you are (elapsed days ÷ total days). Budget burn rate is how much of the total budget you have spent (spend to date ÷ total budget). Burn rate minus time progress is the pacing gap: within ±5pp shows as on track, above 5pp as overpacing, and below -5pp as underpacing.",
         },
         {
           question: "Are the start date and end date included in the day count?",
@@ -7491,7 +7515,7 @@ export const TOOLS: Tool[] = [
         {
           question: "How does the weekday-only pacing option work?",
           answer:
-            "When you select weekdays only, only Monday through Friday are counted as running days. Public holidays are not automatically excluded. If you need to exclude holidays, adjust the dates manually.",
+            "When you select weekdays only, only Monday through Friday are counted as running days. Public holidays are not excluded automatically and there is no field for a custom day count, so treat the result as an approximation if the campaign pauses on holidays.",
         },
         {
           question: "How is the projected final spend calculated?",
@@ -7499,14 +7523,14 @@ export const TOOLS: Tool[] = [
             "Projected final spend = spend to date + (expected daily spend × remaining days). If you do not enter a custom expected daily spend, the calculator uses your current actual daily average (spend to date ÷ elapsed days).",
         },
         {
-          question: "Is my budget data sent to a server?",
+          question: "Are the budget and spend figures I enter saved anywhere?",
           answer:
-            "No. Every calculation runs entirely in your browser. The budget and spend figures you enter are never uploaded or stored.",
+            "No. Every calculation happens on this device, and the amounts and dates you enter are not sent to Kitfolio or stored. The site uses visit statistics (Google Analytics), but the values you enter are not included. Closing or reloading the page brings back the defaults.",
         },
       ],
     },
     og: {
-      ko: { title: "광고 예산 페이싱 계산기", subtitle: "기간 진행률 대비 예산 소진율 비교 · 일평균 광고비 역산" },
+      ko: { title: "광고 예산 페이싱 계산기", subtitle: "광고비 소진율과 기간 진행률 비교 · 남은 하루 예산 계산" },
       en: { title: "Ad Budget Pacing Calculator", subtitle: "Compare time progress vs budget burn rate for your campaign" },
     },
   },
@@ -7516,8 +7540,8 @@ export const TOOLS: Tool[] = [
     category: "ads-growth",
     actions: ["analyze"],
     searchTerms: {
-      ko: ["단계별 이탈률", "전환 퍼널 분석", "필요 방문자 수"],
-      en: ["funnel drop-off rate", "traffic needed for goal"],
+      ko: ["광고 전환율 계산기", "전환율 계산", "CVR 계산", "퍼널 전환율", "단계별 이탈률", "전환 퍼널 분석", "목표 전환 역산", "필요 방문자 수"],
+      en: ["conversion rate calculator", "funnel conversion rate", "marketing funnel calculator", "funnel drop-off rate", "traffic needed for goal"],
     },
     ico: "⇢%",
     ready: true,
@@ -7526,11 +7550,13 @@ export const TOOLS: Tool[] = [
     relatedTools: ["ad-metrics-calculator", "ad-budget-pacing-calculator", "growth-rate-calculator"],
     seo: {
       ko: {
-        title: "퍼널 전환율 계산기 | 마케팅 퍼널 분석·목표 역산",
+        title: "퍼널 전환율 계산기 | 단계별 이탈률과 목표 전환 역산",
         description:
-          "마케팅 퍼널 단계별 전환율과 이탈률을 계산하고, 최종 목표 전환 수를 달성하기 위해 각 상위 단계에서 필요한 수량을 역산합니다. 광고·리드·커머스 퍼널 프리셋 포함. 단계 추가·삭제·이름 변경 가능. 모든 계산은 브라우저에서만 처리됩니다.",
+          "방문·클릭·구매처럼 단계별 인원수를 넣으면 단계마다 전환율과 이탈률, 전체 전환율을 계산하고 가장 많이 빠져나가는 구간을 표시합니다. 목표 구매·리드 수와 단계별 전환율을 넣으면 위 단계마다 필요한 인원을 거꾸로 구합니다. 광고·리드·커머스 퍼널 프리셋으로 시작할 수 있습니다.",
         keywords: [
           "퍼널 전환율 계산기",
+          "광고 전환율 계산기",
+          "CVR 계산",
           "마케팅 퍼널 계산",
           "전환율 역산",
           "목표 전환 수 계산",
@@ -7539,27 +7565,28 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        title: "Funnel Conversion Calculator | Drop-Off and Required Traffic",
+        title: "Funnel Conversion Rate Calculator | Drop-Off and Traffic Needed",
         description:
-          "Calculate stage-by-stage conversion rates and drop-off rates for your marketing funnel, then reverse-calculate how many visitors you need at each stage to hit your final conversion target. Includes ad, lead, and commerce funnel presets. Add, remove, and rename stages freely. Everything runs in your browser.",
-        keywords: ["funnel conversion calculator", "reverse funnel calculator", "conversion funnel planner", "required traffic calculator", "funnel drop off calculator", "marketing funnel calculator", "funnel conversion rate calculator"],
+          "Enter the count at each funnel stage to get conversion and drop-off rates and the weakest step, or work back from a sales or lead target to the traffic you need.",
+        keywords: ["funnel conversion calculator", "conversion rate calculator", "reverse funnel calculator", "conversion funnel planner", "required traffic calculator", "funnel drop off calculator", "marketing funnel calculator", "funnel conversion rate calculator"],
       },
     },
     content: {
       ko: {
-        card: "마케팅 퍼널 단계별 전환율·이탈률 분석과 목표 달성을 위한 필요 트래픽 역산.",
+        card: "단계별 인원수로 전환율·이탈률과 가장 약한 구간을 찾고, 목표 전환 수에서 필요한 방문 수를 거꾸로 계산합니다.",
         description:
-          "마케팅 퍼널 단계별 전환율과 이탈률을 계산하고, 최종 목표 전환 수를 달성하기 위해 각 상위 단계에서 필요한 수량을 역산합니다. 광고·리드·커머스 퍼널 프리셋 포함. 단계 추가·삭제·이름 변경 가능. 모든 계산은 브라우저에서만 처리됩니다.",
+          "방문·클릭·구매처럼 단계별 인원수를 넣으면 단계마다 전환율과 이탈률, 전체 전환율을 계산하고 가장 많이 빠져나가는 구간을 표시합니다. 목표 구매·리드 수와 단계별 전환율을 넣으면 위 단계마다 필요한 인원을 거꾸로 구합니다. 광고·리드·커머스 퍼널 프리셋으로 시작할 수 있습니다.",
         howItWorks: [
-          "퍼널 단계와 각 단계 수량 입력(또는 프리셋 선택)",
-          "단계별 전환율·이탈률 즉시 확인",
-          "목표 역산 모드로 필요 트래픽 계획",
+          "모드: 현재 퍼널 분석 또는 목표 역산 고르기",
+          "단계와 수량: 같은 기간의 단계별 인원수를 위에서부터 넣기 (프리셋으로 시작 가능)",
+          "전체 전환율: 첫 단계에서 마지막 단계까지 남은 비율 확인",
+          "단계별 결과: 단계마다 전환율·이탈률·누적 전환율과 가장 약한 구간 확인",
         ],
         aeo: {
-          what: "퍼널 전환율 계산기는 마케팅 퍼널의 단계별 전환율·이탈률을 계산하고, 목표 최종 전환 수를 달성하기 위해 각 상위 단계에서 필요한 수량을 역산하는 도구입니다.",
+          what: "퍼널 전환율 계산기는 방문·클릭·구매처럼 단계별 인원수로 단계마다 전환율과 이탈률을 구하고, 목표 전환 수에서 위 단계마다 필요한 인원을 거꾸로 계산하는 도구입니다. 전체 전환율과 함께 전환율이 가장 낮은 구간과 이탈이 가장 큰 구간을 표시합니다.",
           who: "마케팅 퍼널을 분석하고 최적화하는 마케터, 전환율을 개선하려는 PM, 온라인 판매 전환율을 파악하려는 소상공인을 위한 도구입니다.",
           how: "퍼널 단계 이름과 각 단계 수량을 입력하면 단계별 전환율·이탈률과 전체 전환율이 즉시 계산됩니다. 목표 역산 모드에서는 최종 목표 수량과 단계별 예상 전환율을 입력하면 각 상위 단계에서 필요한 수량을 계산합니다.",
-          why: "퍼널 분석으로 가장 많은 이탈이 발생하는 구간을 파악하면 개선 우선순위를 정할 수 있습니다. 목표 역산으로 필요 트래픽을 미리 계획하면 광고 예산도 더 정확하게 설정할 수 있습니다.",
+          why: "가장 많이 빠져나가는 구간을 알면 무엇부터 고칠지 정할 수 있습니다. 목표에서 필요한 방문 수를 미리 구해 두면 광고 예산을 잡을 때 출발점이 됩니다.",
         },
         guide: [
           {
@@ -7593,7 +7620,7 @@ export const TOOLS: Tool[] = [
           {
             title: "이번 달 리드 100건 목표에서 필요 방문자 역산",
             input: "목표 리드 100건, 방문→리드폼 조회 30%, 리드폼 조회→제출 25%",
-            result: "리드폼 조회 필요 334명, 방문 필요 1,113명",
+            result: "리드폼 조회 필요 400명, 방문 필요 1,334명 (전체 전환율 7.50%)",
             note: "역산 모드로 캠페인 시작 전에 필요한 트래픽 규모를 먼저 파악해, 이 방문자 수를 만들려면 광고 예산이 얼마나 필요한지 역으로 계획할 수 있습니다.",
           },
           {
@@ -7611,16 +7638,17 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Analyze stage-by-stage conversion and drop-off rates for your funnel, then reverse-calculate required traffic.",
+        card: "Find conversion, drop-off and the weakest step from stage counts, or work back from a conversion target to the visits you need.",
         description:
-          "Calculate stage-by-stage conversion rates and drop-off rates for your marketing funnel, then reverse-calculate how many visitors you need at each stage to hit your final conversion target. Includes ad, lead, and commerce funnel presets. Add, remove, and rename stages freely. Everything runs in your browser.",
+          "Enter the count at each funnel stage to get conversion and drop-off rates and the weakest step, or work back from a sales or lead target to the traffic you need.",
         howItWorks: [
-          "Enter funnel stages and counts (or choose a preset)",
-          "See stage-by-stage conversion and drop-off rates instantly",
-          "Switch to reverse mode to plan required traffic",
+          "Mode: choose Funnel analysis or Reverse planning",
+          "Stages and counts: enter counts from the same period, top stage first (or start from a preset)",
+          "Overall conversion rate: the share that makes it from the first stage to the last",
+          "Stage results: conversion, drop-off and cumulative rate per stage, with the weakest step highlighted",
         ],
         aeo: {
-          what: "Funnel Conversion Calculator is a tool that computes stage-by-stage conversion rates and drop-off rates for a marketing funnel, and reverse-calculates the number of visitors needed at each upper stage to hit a final conversion target.",
+          what: "Funnel Conversion Calculator is a tool that turns stage counts, such as visits, clicks and purchases, into conversion and drop-off rates, and works back from a conversion target to the count needed at each earlier stage. It also highlights the step with the lowest conversion and the largest drop-off.",
           who: "It is for marketers analyzing and optimizing funnels, PMs improving conversion rates, and small business owners understanding their online sales funnel.",
           how: "Enter stage names and counts. The calculator instantly shows conversion rate, drop-off rate, and drop-off count for each step, plus the overall conversion rate. Switch to reverse mode, enter a final target and stage conversion rates, and it calculates how many visitors you need at every stage.",
           why: "Funnel analysis pinpoints where most visitors drop off, letting you prioritize improvements. Reverse-calculating required traffic helps you set realistic ad budgets before a campaign launches.",
@@ -7657,7 +7685,7 @@ export const TOOLS: Tool[] = [
           {
             title: "Reverse-calculating visitors needed for 100 leads this month",
             input: "Target 100 leads, visit→form view 30%, form view→submit 25%",
-            result: "334 form views needed, 1,113 visits needed",
+            result: "400 form views needed, 1,334 visits needed (overall 7.50%)",
             note: "Reverse mode surfaces the traffic scale you need before a campaign starts, letting you plan an ad budget backward from that visitor count.",
           },
           {
@@ -7685,7 +7713,7 @@ export const TOOLS: Tool[] = [
         {
           question: "퍼널 단계 이름을 변경하거나 단계를 추가·삭제할 수 있나요?",
           answer:
-            "네. 단계 이름은 직접 수정할 수 있고, 단계 추가와 삭제 버튼으로 단계 수를 조절할 수 있습니다. 최소 2단계, 최대 10단계를 지원합니다.",
+            "네. 단계 이름은 직접 수정할 수 있고, 단계 추가와 삭제 버튼으로 단계 수를, 위로·아래로 버튼으로 순서를 바꿀 수 있습니다(순서 변경은 현재 퍼널 분석 모드에서). 최소 2단계, 최대 10단계를 지원합니다.",
         },
         {
           question: "목표 역산 모드는 어떻게 계산하나요?",
@@ -7698,9 +7726,9 @@ export const TOOLS: Tool[] = [
             "일반적으로 퍼널에서는 다음 단계로 내려갈수록 수량이 감소합니다. 다만 리타겟팅·중복 이벤트·측정 기준 차이 등으로 이런 현상이 나타날 수 있으며, 이 경우 경고를 표시하되 계산은 허용합니다.",
         },
         {
-          question: "입력한 데이터가 서버로 전송되나요?",
+          question: "입력한 단계와 숫자가 어딘가에 저장되나요?",
           answer:
-            "아니요. 모든 계산은 브라우저에서만 처리됩니다. 입력한 데이터는 어떤 서버에도 전송되거나 저장되지 않습니다.",
+            "아니요. 계산은 모두 이 기기 안에서 이루어지며, 입력한 단계 이름과 숫자를 Kitfolio 서버로 보내거나 저장하지 않습니다. 사이트 방문 통계(Google Analytics)에도 입력한 값은 담기지 않습니다. 페이지를 닫거나 새로 고치면 기본값으로 돌아갑니다.",
         },
       ],
       en: [
@@ -7712,7 +7740,7 @@ export const TOOLS: Tool[] = [
         {
           question: "Can I rename stages or add and remove them?",
           answer:
-            "Yes. Edit stage names directly in the input fields, and use the add and remove buttons to adjust the number of stages. The calculator supports 2 to 10 stages.",
+            "Yes. Edit stage names directly, use the add and remove buttons to change the number of stages, and the up and down buttons to reorder them (reordering is in Funnel analysis mode). The calculator supports 2 to 10 stages.",
         },
         {
           question: "How does the reverse calculation mode work?",
@@ -7725,14 +7753,14 @@ export const TOOLS: Tool[] = [
             "Normally, visitor counts decrease at each funnel stage. However, retargeting, duplicate events, or different measurement standards can cause this. The calculator allows it but shows a warning.",
         },
         {
-          question: "Is my data sent to a server?",
+          question: "Are the stages and counts I enter saved anywhere?",
           answer:
-            "No. Every calculation runs entirely in your browser. The budget and spend figures you enter are never uploaded or stored.",
+            "No. Every calculation happens on this device, and the stage names and numbers you enter are not sent to Kitfolio or stored. The site uses visit statistics (Google Analytics), but the values you enter are not included. Closing or reloading the page brings back the defaults.",
         },
       ],
     },
     og: {
-      ko: { title: "퍼널 전환율 계산기", subtitle: "단계별 전환율·이탈률 분석과 목표 달성 트래픽 역산" },
+      ko: { title: "퍼널 전환율 계산기", subtitle: "단계별 전환율·이탈률과 목표 전환에 필요한 방문 수" },
       en: { title: "Funnel Conversion Calculator", subtitle: "Stage-by-stage conversion analysis and required traffic planning" },
     },
   },
@@ -7742,8 +7770,8 @@ export const TOOLS: Tool[] = [
     category: "ads-growth",
     actions: ["calculate"],
     searchTerms: {
-      ko: ["전월 대비 증가율", "작년 대비 성장률", "증감률 계산"],
-      en: ["month over month growth", "year over year change", "percent change"],
+      ko: ["증감률 계산기", "증감률 계산", "증감률 계산 공식", "전년 대비 증감률", "전월 대비 증가율", "작년 대비 성장률", "YoY 계산기", "MoM 계산", "퍼센트 증가 계산", "목표 성장률"],
+      en: ["percentage change calculator", "percent increase", "month over month growth", "year over year change", "yoy calculator", "percent change"],
     },
     ico: "%↑",
     ready: true,
@@ -7752,29 +7780,34 @@ export const TOOLS: Tool[] = [
     relatedTools: ["cagr-calculator", "ad-budget-pacing-calculator", "funnel-conversion-calculator"],
     seo: {
       ko: {
-        title: "증감률·성장률 계산기 | 퍼센트 증감·MoM·YoY 계산",
+        title: "증감률·성장률 계산기 | MoM·YoY부터 목표 성장률·역산까지",
         description:
-          "이전 값과 현재 값을 입력하면 성장률·퍼센트 증감률·차이·배수를 즉시 계산합니다. MoM·YoY·QoQ·WoW 성장률은 물론, 목표까지 필요한 성장률·필요 증가량·역산·퍼센트 차이까지 탭 전환만으로 한 페이지에서 구합니다. 매출·사용자 수·트래픽 등 어떤 수치에도 쓰이며 브라우저 안에서만 동작합니다.",
+          "이전 값과 현재 값을 넣으면 증감률(성장률)과 차이, 배수를 계산합니다. MoM·YoY·QoQ·WoW 성장률과 증가율·감소율도 같은 공식이고, 탭을 바꿔 목표까지 필요한 성장률, 남은 증가량과 달성률, 최종 값에서 원래 값 역산, 퍼센트 차이를 구합니다.",
         keywords: ["성장률 계산기", "퍼센트 증감률 계산기", "변화율 계산기", "증가율 계산기", "감소율 계산기", "MoM 계산기", "YoY 계산기", "QoQ 계산기", "WoW 계산기", "목표 성장률 계산기", "필요 증가량 계산기", "역산 계산기", "퍼센트 차이 계산기", "growth rate calculator", "percentage change calculator", "증감률 계산기", "증감률 계산", "전년 대비 증감률", "퍼센트 증가 계산"],
       },
       en: {
         title: "Percentage Change Calculator | Growth Rate, MoM and YoY",
         description:
-          "Enter a previous and current value to instantly calculate growth rate, percentage change, difference, and multiplier. Beyond MoM, YoY, QoQ, and WoW growth, switch tabs on the same page to find the growth rate needed to hit a goal, the required increase, the reverse-calculated original value, or a plain percent difference. Works for revenue, users, traffic, or any metric, entirely in your browser.",
+          "Get the percentage change, difference and multiple between two values, for MoM, YoY or any period. Tabs add goal growth, progress, reverse and percent difference.",
         keywords: ["growth rate calculator", "percentage change calculator", "percentage increase calculator", "percentage decrease calculator", "MoM growth calculator", "YoY growth calculator", "goal growth calculator", "required growth calculator", "reverse growth calculator", "percent difference calculator", "percent change calculator", "year over year growth calculator"],
       },
     },
     content: {
       ko: {
-        card: "이전값·현재값으로 성장률·MoM·YoY 계산. 목표 성장률·필요 증가량·역산·퍼센트 차이도 탭 전환으로.",
+        card: "이전 값과 현재 값으로 증감률·MoM·YoY를 계산하고, 목표까지 필요한 성장률과 원래 값도 거꾸로 구합니다.",
         description:
-          "이전 값과 현재 값을 입력하면 성장률(%), 퍼센트 증감률, 차이, 배수를 즉시 계산합니다. 변화율·증가율·감소율은 물론 지난달 대비(MoM)·전년 대비(YoY)·전분기 대비(QoQ)·전주 대비(WoW) 성장률까지 모두 같은 공식이라 이 계산기 하나로 구할 수 있습니다. 목표까지 필요한 성장률·필요 증가량과 달성률·최종값에서 원래 값을 역산·방향 없는 퍼센트 차이까지, 상단 탭으로 전환해 같은 페이지에서 계산합니다. 매출·사용자 수·트래픽 등 어떤 수치에도 사용 가능하며, 모든 계산은 브라우저 안에서만 이루어집니다.",
-        howItWorks: ["상단 탭에서 원하는 계산(성장률·목표·필요 증가량·역산·퍼센트 차이) 선택", "필요한 값 입력", "결과 확인 및 복사"],
+          "이전 값과 현재 값을 넣으면 증감률(성장률)과 차이, 배수를 계산합니다. MoM·YoY·QoQ·WoW 성장률과 증가율·감소율도 같은 공식이고, 탭을 바꿔 목표까지 필요한 성장률, 남은 증가량과 달성률, 최종 값에서 원래 값 역산, 퍼센트 차이를 구합니다.",
+        howItWorks: [
+          "계산 탭: 성장률·퍼센트 차이·목표 성장률·필요 증가량·역산 중 질문에 맞는 탭 고르기",
+          "값 입력: 지난 기간 값과 이번 기간 값을 같은 단위로 넣기",
+          "변화율: 증가는 +, 감소는 −로 확인",
+          "차이와 배수: 절대 증가량과 몇 배가 되었는지 확인하고 복사하기",
+        ],
         aeo: {
-          what: "성장률 계산기는 성장률·퍼센트 증감률·MoM·YoY·QoQ·WoW 계산부터 목표 성장률·필요 증가량·역산·퍼센트 차이까지, 두 값 사이의 변화를 다루는 다섯 가지 계산을 한 페이지에 모은 통합 도구입니다. 성장률·MoM·YoY·QoQ·WoW·증가율·감소율은 모두 동일한 (현재−이전)÷이전×100 공식을 쓰고, 목표 성장률·필요 증가량·역산은 같은 관계식을 목표 값·최종 값 기준으로 다시 푼 것입니다.",
+          what: "성장률 계산기는 이전 값과 현재 값으로 증감률(성장률)과 차이, 배수를 구하는 도구입니다. MoM·YoY·QoQ·WoW 성장률도 같은 (현재 − 이전) ÷ 이전 × 100 공식으로 구하며, 같은 화면의 탭에서 목표까지 필요한 성장률, 남은 증가량과 달성률, 원래 값 역산, 퍼센트 차이를 계산합니다.",
           who: "매출·사용자 수·트래픽·지표 변화를 분석하는 PM, 마케터, 데이터 담당자, 소상공인, 개발자를 위한 도구입니다. 월간(MoM)·연간(YoY)·분기(QoQ)·주간(WoW) 성장률 보고, 목표 대비 진척 확인, 역산이 필요한 사람에게 특히 유용합니다.",
           how: "상단 탭에서 계산하려는 항목(성장률·목표 성장률·필요 증가량·역산·퍼센트 차이)을 고르고 값을 입력하면 브라우저 안에서 즉시 결과를 보여줍니다. 탭마다 필요한 입력 필드와 공식이 달라집니다.",
-          why: "성장률·변화율·목표 성장률·필요 증가량·역산·퍼센트 차이를 계산하려고 서로 다른 도구를 오갈 필요 없이, 수기 계산 없이 정확한 값을 한 번에 얻어 보고서 작성과 목표 관리 시간을 줄일 수 있습니다.",
+          why: "보고서에 쓰는 증감률을 손으로 계산하다 틀리는 일을 줄이고, 목표 성장률이나 지난 값 역산처럼 거꾸로 푸는 계산도 같은 화면에서 끝낼 수 있습니다.",
         },
         guide: [
           {
@@ -7795,7 +7828,7 @@ export const TOOLS: Tool[] = [
             heading: "성장률을 읽는 법과 활용",
             body: [
               "계산기는 증감률(%)과 함께 절대 차이, 배수를 같이 보여줍니다. 배수는 현재 값이 이전 값의 몇 배인지를 뜻하며(예: 1.25×), 증감률과 함께 보면 변화의 크기를 더 직관적으로 파악할 수 있습니다. 이전 값이 0이면 0으로 나누게 되어 성장률을 계산할 수 없으므로, 이 경우 시작점을 0이 아닌 값으로 잡아야 합니다.",
-              "매출·트래픽·구독자·전환 수 등 어떤 수치든 넣어 보고서의 성장 지표를 채우거나, 목표 대비 진척을 점검할 때 활용하세요. 모든 계산은 브라우저 안에서만 이루어지며 입력한 숫자는 서버로 전송되지 않습니다.",
+              "매출·트래픽·구독자·전환 수 등 어떤 수치든 넣어 보고서의 성장 지표를 채우거나, 목표 대비 진척을 점검할 때 활용하세요. 계산은 이 기기 안에서 이루어지고, 입력한 숫자는 이 기기 밖으로 나가지 않으며 저장되지도 않습니다.",
             ],
           },
           {
@@ -7881,15 +7914,20 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Growth rate, MoM, YoY from two values. Goal growth, required increase, reverse, and % difference too, via tabs.",
+        card: "Get percentage change, MoM or YoY from two values, and work out the growth needed to hit a goal or the original value behind a result.",
         description:
-          "Enter a previous and current value to instantly calculate growth rate (%), percentage change, difference, and multiplier. Percentage increase and decrease, plus month-over-month (MoM), year-over-year (YoY), quarter-over-quarter (QoQ), and week-over-week (WoW) growth all share the same formula, so this one calculator covers them all. Switch tabs on the same page to find the growth rate needed to hit a goal, the required increase and progress toward it, the original value behind a known result, or a plain percent difference. Works for revenue, users, traffic, or any metric, entirely in your browser.",
-        howItWorks: ["Pick a calculation from the tabs (growth rate, goal, required increase, reverse, % difference)", "Enter the values it needs", "Read or copy the result"],
+          "Get the percentage change, difference and multiple between two values, for MoM, YoY or any period. Tabs add goal growth, progress, reverse and percent difference.",
+        howItWorks: [
+          "Calculation tab: pick Growth Rate, Percent Difference, Goal Growth, Required Increase or Reverse to match your question",
+          "Enter values: the earlier and later values in the same unit",
+          "Change rate: increases show with +, decreases with −",
+          "Difference and multiple: check the absolute change and how many times larger the value became, then copy",
+        ],
         aeo: {
-          what: "A Growth Rate Calculator is a unified tool covering five calculations about the change between two values: growth rate, percentage change, MoM, YoY, QoQ, and WoW growth, plus goal growth rate, required increase, reverse calculation, and percent difference. Growth rate, MoM, YoY, QoQ, WoW, and percentage increase/decrease all use the same (Current − Previous) / Previous × 100 formula; goal growth, required increase, and reverse calculation solve that same relationship for a target value or a final value instead.",
+          what: "A Growth Rate Calculator is a tool that turns a previous and a current value into the percentage change, difference and multiple. MoM, YoY, QoQ and WoW growth use the same (Current − Previous) / Previous × 100 formula, and other tabs work out the growth needed to hit a goal, the increase left and progress, the original value behind a result, and percent difference.",
           who: "It is for PMs, marketers, analysts, small business owners, and developers who measure changes in revenue, users, traffic, or any metric: especially anyone reporting monthly (MoM), yearly (YoY), quarterly (QoQ), or weekly (WoW) growth, checking progress toward a goal, or working backward from a known result.",
           how: "Pick what you want to calculate from the tabs (growth rate, goal growth, required increase, reverse, percent difference), enter the values it needs, and the result appears instantly in your browser. Each tab has its own inputs and formula.",
-          why: "Instead of hopping between separate tools for growth rate, percentage change, goal growth, required increase, reverse calculation, and percent difference, you get an accurate number in one place with no manual math: saving time on reports and goal tracking.",
+          why: "It avoids hand-calculation slips in the percentages that go into reports, and handles the backward questions, such as the growth needed for a goal or last period's value, on the same page.",
         },
         guide: [
           {
@@ -7910,7 +7948,7 @@ export const TOOLS: Tool[] = [
             heading: "Reading and using the result",
             body: [
               "Alongside the percentage change, the calculator shows the absolute difference and the multiplier. The multiplier tells you how many times the previous value the current value is (e.g. 1.25×), which makes the size of the change easier to grasp. If the previous value is zero, the growth rate is undefined because it would divide by zero, so pick a non-zero starting point.",
-              "Use it with any metric: revenue, traffic, subscribers, conversions: to fill in the growth figures in a report or to check progress toward a goal. Every calculation runs in your browser and the numbers you enter are never sent to a server.",
+              "Use it with any metric: revenue, traffic, subscribers, conversions: to fill in the growth figures in a report or to check progress toward a goal. Calculations happen on this device, and the numbers you enter stay here and are not saved.",
             ],
           },
           {
@@ -8006,8 +8044,8 @@ export const TOOLS: Tool[] = [
         { question: "퍼센트 차이는 성장률과 뭐가 다른가요?", answer: "성장률은 이전 값에서 현재 값으로 가는 방향이 있는 계산이라 두 값을 바꾸면 결과 부호가 바뀝니다. 퍼센트 차이는 방향이 없어 두 값을 바꿔도 같은 결과가 나오며, 어느 쪽이 기준인지 정할 필요가 없는 비교에 씁니다." },
         { question: "목표 성장률과 필요 증가량 탭은 어떻게 다른가요?", answer: "둘 다 현재 값과 목표 값을 입력받지만, 목표 성장률 탭은 결과를 퍼센트(몇 % 성장해야 하는가)로, 필요 증가량 탭은 절대적인 크기(얼마나 남았는가·몇 % 채웠는가)로 보여줍니다." },
         { question: "역산 탭은 언제 쓰나요?", answer: "최종 값과 그 값에 적용된 성장률만 알고 원래 값을 모를 때 씁니다. 원래 값 = 최종 값 ÷ (1 + 성장률 / 100)으로 계산하며, 성장률이 −100%이면 계산할 수 없습니다." },
-        { question: "탭을 바꾸면 입력했던 값이 사라지나요?", answer: "네. 탭마다 입력 필드의 의미(이전값·현재값, 현재값·목표값, 최종값·성장률 등)가 달라 이전 탭의 값을 그대로 이어 쓰면 오히려 혼동을 줄 수 있어 기본값으로 초기화됩니다." },
-        { question: "입력한 숫자가 서버로 전송되나요?", answer: "아니요. 모든 계산은 브라우저 안에서 처리되며 입력값은 서버로 전송·저장되지 않습니다." },
+        { question: "탭을 바꾸면 입력했던 값이 사라지나요?", answer: "네. 탭마다 입력 칸의 의미(이전 값·현재 값, 현재 값·목표 값, 최종 값·성장률 등)가 달라, 다른 탭의 값을 이어 쓰면 혼동하기 쉬워 칸을 비웁니다. 빠른 예시를 누르면 그 탭의 예시 값이 채워집니다." },
+        { question: "입력한 숫자가 어딘가에 저장되나요?", answer: "아니요. 계산은 모두 이 기기 안에서 이루어지며, 입력한 숫자를 Kitfolio 서버로 보내거나 저장하지 않습니다. 사이트 방문 통계(Google Analytics)에도 입력한 숫자는 담기지 않습니다. 페이지를 닫거나 새로 고치면 칸이 비워집니다." },
       ],
       en: [
         { question: "What is growth rate?", answer: "Growth rate is the percentage change between two values, calculated as (Current − Previous) / Previous × 100. It is the same calculation as percentage change." },
@@ -8018,12 +8056,12 @@ export const TOOLS: Tool[] = [
         { question: "How is percent difference different from growth rate?", answer: "Growth rate is directional, from a previous value to a current one, so swapping the two flips the sign of the result. Percent difference has no direction: swapping the two values gives the same result, and it's for comparisons where neither value is naturally the baseline." },
         { question: "What's the difference between the Goal Growth and Required Increase tabs?", answer: "Both take a current value and a target value, but Goal Growth reports the answer as a percentage (how much growth is needed), while Required Increase reports it as absolute amounts (how much is left, and what percent of the goal is already filled)." },
         { question: "When would I use the Reverse tab?", answer: "When you know a final value and the growth rate that produced it, but not the original value. It computes Original Value = Final Value / (1 + Growth Rate / 100); the calculation is undefined when the growth rate is −100%." },
-        { question: "Does switching tabs clear the values I entered?", answer: "Yes. Each tab's fields mean something different (previous/current, current/target, final value/growth rate, and so on), so carrying a value over from another tab would likely cause confusion; fields reset to their defaults instead." },
-        { question: "Are the numbers I enter sent to a server?", answer: "No. Every calculation happens in your browser and your inputs are never uploaded or stored." },
+        { question: "Does switching tabs clear the values I entered?", answer: "Yes. Each tab's fields mean something different (previous/current, current/target, final value/growth rate, and so on), so carrying a value over would likely cause confusion; the fields are cleared instead. Tap a quick example to fill in that tab's sample values." },
+        { question: "Are the numbers I enter saved anywhere?", answer: "No. Every calculation happens on this device, and the numbers you enter are not sent to Kitfolio or stored. The site uses visit statistics (Google Analytics), but the numbers you enter are not included. Closing or reloading the page clears the fields." },
       ],
     },
     og: {
-      ko: { title: "성장률 계산기", subtitle: "성장률·MoM·YoY부터 목표·역산·퍼센트 차이까지 한 페이지" },
+      ko: { title: "성장률 계산기", subtitle: "증감률·MoM·YoY부터 목표 성장률·역산·퍼센트 차이까지" },
       en: { title: "Growth Rate Calculator", subtitle: "Growth rate, MoM, YoY, goal, reverse and % diff in one place" },
     },
   },
@@ -8033,8 +8071,8 @@ export const TOOLS: Tool[] = [
     category: "ads-growth",
     actions: ["calculate"],
     searchTerms: {
-      ko: ["연평균 성장률", "복리 미래값", "몇 년 뒤 매출 예측"],
-      en: ["compound annual growth rate", "future value forecast"],
+      ko: ["CAGR 계산", "연평균 성장률", "연평균 성장률 계산", "연평균 증가율", "복리 성장", "복리 미래값", "몇 년 뒤 매출 예측"],
+      en: ["cagr calculator", "compound annual growth rate", "average annual growth rate", "compound growth calculator", "future value forecast"],
     },
     ico: "cagr",
     ready: true,
@@ -8043,15 +8081,15 @@ export const TOOLS: Tool[] = [
     relatedTools: ["growth-rate-calculator", "ad-budget-pacing-calculator", "salary-calculator"],
     seo: {
       ko: {
-        title: "CAGR 계산기 | 연평균 성장률·복리 계산기",
+        title: "CAGR 계산기 | 연평균 성장률과 몇 년 뒤 예상 값까지",
         description:
-          "시작값·종료값·기간을 입력하면 연평균 성장률(CAGR)을 즉시 계산합니다. 탭을 전환하면 초기값·성장률·기간으로 복리 최종값과 미래 예측값도 같은 페이지에서 구할 수 있습니다. 투자 수익률·매출 성장률 분석과 성장 시나리오 플래닝에 활용하세요.",
-        keywords: ["CAGR 계산기", "CAGR calculator", "연평균 성장률", "복리 성장 계산기", "미래값 계산기", "성장 예측 계산기", "annual growth rate calculator", "compound growth calculator", "복리 계산기", "연평균 증가율 계산"],
+          "시작 값과 종료 값, 기간을 넣으면 연평균 성장률(CAGR)과 총 성장률을 계산합니다. 복리 성장 탭에서는 초기 값과 성장률, 기간으로 몇 년 뒤 예상 값을 구해 매출 계획이나 투자 수익 시나리오를 비교할 수 있습니다.",
+        keywords: ["CAGR 계산기", "연평균 성장률 계산", "연평균 성장률", "연평균 증가율 계산", "CAGR 공식", "복리 성장 계산기", "미래값 계산기", "성장 예측 계산기", "CAGR calculator", "compound growth calculator"],
       },
       en: {
         title: "CAGR Calculator | Annual Growth Rate & Compound Projection",
         description:
-          "Enter a start value, end value, and number of years to instantly calculate the Compound Annual Growth Rate (CAGR). Switch tabs to project a compounded final value from an initial value, growth rate, and number of periods, on the same page. Use it for investment returns, revenue growth analysis, and scenario planning.",
+          "Calculate CAGR and total growth from a start value, end value and number of years, or project a future value at a steady rate on the Compound Growth tab.",
         keywords: [
           "CAGR calculator", "compound annual growth rate calculator", "CAGR formula", "annual growth rate calculator",
           "compound growth calculator", "future value calculator", "growth projection calculator",
@@ -8060,12 +8098,17 @@ export const TOOLS: Tool[] = [
     },
     content: {
       ko: {
-        card: "시작값·종료값·기간으로 CAGR 즉시 계산. 탭 전환으로 복리 최종값·미래 예측값도.",
+        card: "시작 값·종료 값·기간으로 연평균 성장률(CAGR)을 구하고, 복리 성장 탭에서 몇 년 뒤 예상 값도 계산합니다.",
         description:
-          "시작값·종료값·기간을 입력하면 연평균 성장률(CAGR)을 즉시 계산합니다. 탭을 전환하면 초기값·성장률·기간으로 복리 최종값과 미래 예측값도 같은 페이지에서 구할 수 있습니다. 두 계산은 서로 반대 방향으로 같은 수식을 풉니다: CAGR은 시작·종료값에서 연율을 역산하고, 복리 성장은 초기값과 연율에서 미래값을 구합니다. 투자 수익률·매출 성장률 분석과 성장 시나리오 플래닝에 활용하세요.",
-        howItWorks: ["상단 탭에서 CAGR 또는 복리 성장 선택", "필요한 값(시작·종료·기간 또는 초기값·성장률·기간) 입력", "CAGR 또는 최종값·총 성장률 확인"],
+          "시작 값과 종료 값, 기간을 넣으면 연평균 성장률(CAGR)과 총 성장률을 계산합니다. 복리 성장 탭에서는 초기 값과 성장률, 기간으로 몇 년 뒤 예상 값을 구해 매출 계획이나 투자 수익 시나리오를 비교할 수 있습니다.",
+        howItWorks: [
+          "계산 탭: 과거 성장의 연평균은 CAGR, 몇 년 뒤 값 예측은 복리 성장 고르기",
+          "시작 값과 종료 값: 첫해와 마지막 해 값을 같은 단위로 넣기",
+          "기간: 두 값 사이의 햇수(구간 수) 넣기",
+          "CAGR과 총 성장률: 연평균 성장률을 총 성장률·최종 배수와 함께 확인",
+        ],
         aeo: {
-          what: "CAGR 계산기는 시작값과 종료값, 기간을 사용해 연평균 복리 성장률(CAGR)을 계산하고, 탭을 전환하면 초기값·성장률·기간으로 복리 최종값·미래 예측값도 계산하는 통합 도구입니다. CAGR은 Compound Annual Growth Rate의 약자이며, 두 계산 모두 최종값 = 초기값 × (1 + 연율/100)^기간이라는 같은 관계식을 반대 방향으로 풉니다.",
+          what: "CAGR 계산기는 시작 값과 종료 값, 기간으로 연평균 성장률(CAGR, Compound Annual Growth Rate)을 구하는 도구입니다. 복리 성장 탭에서는 초기 값과 성장률, 기간으로 몇 년 뒤 예상 값을 계산하며, 두 계산은 최종 값 = 초기 값 × (1 + 성장률/100)^기간이라는 같은 식을 반대 방향으로 풉니다.",
           who: "투자 수익률을 분석하거나 다년간의 비즈니스 성장률을 비교하려는 PM, 투자자, 소상공인, 그리고 매출·사용자 수의 미래값을 시나리오별로 예측해야 하는 스타트업 창업자를 위한 도구입니다.",
           how: "CAGR 탭에서는 CAGR = (종료 ÷ 시작)^(1÷기간) − 1 공식으로 연평균 성장률을 계산합니다. 복리 성장 탭에서는 최종값 = 초기값 × (1 + 성장률/100)^기간 공식으로 미래 값을 계산합니다.",
           why: "단순 성장률과 달리 복리 효과를 반영해 여러 해에 걸친 성장을 단일 연율로 표현하므로 비교가 쉽고, 그 연율로 미래를 내다보는 계산까지 같은 페이지에서 오갈 수 있어 성장 시나리오 검토가 빠릅니다.",
@@ -8111,7 +8154,7 @@ export const TOOLS: Tool[] = [
             heading: "복리 성장 탭의 기간 단위와 활용",
             body: [
               "기간 단위는 성장률과 일치시키면 무엇이든 됩니다. 성장률이 월 기준이면 기간도 개월 수로, 연 기준이면 연수로 넣으세요. 같은 초기값이라도 성장률과 기간을 조금만 바꾸면 최종값이 크게 달라지므로, 낙관·기본·보수 시나리오를 각각 넣어 비교하면 계획의 폭을 가늠할 수 있습니다.",
-              "미래 예측은 '성장률이 매 기간 일정하다'는 가정에 기반하므로, 성장률이 변동한다면 구간을 나눠 계산하세요. 모든 계산은 브라우저 안에서만 이루어지며 입력한 숫자는 서버로 전송되지 않습니다.",
+              "미래 예측은 '성장률이 매 기간 일정하다'는 가정에 기반하므로, 성장률이 변동한다면 구간을 나눠 계산하세요.",
             ],
           },
         ],
@@ -8144,7 +8187,7 @@ export const TOOLS: Tool[] = [
             title: "사업계획서의 성장 시나리오 비교",
             input: "같은 초기값에 성장률 8% / 12% / 20%를 각각 입력 (복리 성장 탭)",
             result: "5년 뒤 약 73,466,000 / 88,117,000 / 124,416,000",
-            note: "보수·기본·공격 세 가지 시나리오를 나란히 두면, 목표 숫자가 어느 가정에 기대고 있는지 한눈에 보입니다.",
+            note: "보수·기본·공격 세 가지 시나리오를 나란히 두면, 목표 숫자가 어느 가정에 기대고 있는지 바로 보입니다.",
           },
         ],
         limitations: [
@@ -8156,15 +8199,20 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Calculate CAGR (Compound Annual Growth Rate) from start, end, and years.",
+        card: "Get CAGR from a start value, end value and years, or project a future value at a steady rate on the Compound Growth tab.",
         description:
-          "Enter a start value, end value, and number of years to instantly calculate CAGR. Use it for investment returns, revenue growth analysis, and business planning.",
-        howItWorks: ["Enter the start value", "Enter the end value", "Enter the number of years, then read CAGR and total growth"],
+          "Calculate CAGR and total growth from a start value, end value and number of years, or project a future value at a steady rate on the Compound Growth tab.",
+        howItWorks: [
+          "Calculation tab: CAGR to annualize past growth, Compound Growth to project a future value",
+          "Start and end values: the first and last year's values in the same unit",
+          "Number of years: the periods between the two values",
+          "CAGR and total growth: the annual rate, alongside total growth and the final multiplier",
+        ],
         aeo: {
-          what: "A CAGR Calculator computes the Compound Annual Growth Rate: the smoothed annual growth rate that describes how much a value grew each year on a compounded basis.",
-          who: "It is for investors, PMs, and business owners who need to compare multi-year growth across different time periods or asset sizes.",
-          how: "CAGR = (End / Start) ^ (1 / Years) − 1. The result is the annualized growth rate assuming constant compounding.",
-          why: "CAGR normalizes growth across different time spans, making it the standard metric for comparing investment returns or business growth rates.",
+          what: "A CAGR Calculator is a tool that works out the compound annual growth rate (CAGR) from a start value, an end value and the number of years. Its Compound Growth tab projects a future value from an initial value, a rate and periods, solving the same Final = Initial × (1 + Rate / 100) ^ Periods equation in the other direction.",
+          who: "It is for investors, PMs, and business owners who need to compare multi-year growth across different time periods or asset sizes, or to project revenue and users under different growth scenarios.",
+          how: "The CAGR tab uses CAGR = (End / Start) ^ (1 / Years) − 1. The Compound Growth tab uses Final Value = Initial × (1 + Rate / 100) ^ Periods.",
+          why: "CAGR puts growth over different time spans on a common annual basis, and the same page lets you run that rate forward to test growth scenarios.",
         },
               guide: [
           {
@@ -8207,7 +8255,7 @@ export const TOOLS: Tool[] = [
             heading: "Period units on the Compound Growth tab",
             body: [
               "Any period unit works as long as it matches the rate: use months if your rate is monthly, years if it's annual. Because the same starting value can end up very differently with small changes to rate or periods, entering optimistic, base, and conservative scenarios side by side helps you size the range of outcomes.",
-              "A projection assumes a constant rate every period, so if growth varies, split the horizon into segments and calculate each. Everything runs in your browser and your inputs are never sent to a server.",
+              "A projection assumes a constant rate every period, so if growth varies, split the horizon into segments and calculate each.",
             ],
           },
         ],
@@ -8255,23 +8303,23 @@ export const TOOLS: Tool[] = [
     faq: {
       ko: [
         { question: "CAGR이란 무엇인가요?", answer: "CAGR(Compound Annual Growth Rate)은 연평균 복리 성장률입니다. 시작값에서 종료값까지 매년 동일한 비율로 성장했다면 그 비율이 CAGR입니다." },
-        { question: "CAGR과 단순 성장률의 차이는 무엇인가요?", answer: "단순 성장률은 시작과 끝 두 시점만 비교합니다. CAGR은 복리를 적용해 매년 균등한 성장률을 구하므로, 다년간 비교에 더 정확합니다." },
+        { question: "CAGR과 단순 성장률의 차이는 무엇인가요?", answer: "단순(총) 성장률은 기간 전체의 변화를 한 숫자로 보여 주고, CAGR은 그 변화를 해마다 같은 비율로 복리 성장했다고 볼 때의 연 성장률로 바꿉니다. 기간이 다른 성장을 비교할 때는 CAGR이 맞습니다. 둘 다 시작 값과 종료 값만 쓰므로 중간 등락은 반영하지 않습니다." },
         { question: "CAGR과 복리 성장 탭은 어떻게 다른가요?", answer: "같은 관계식을 반대 방향으로 풉니다. CAGR 탭은 시작값과 종료값을 알 때 연율을 역산하고, 복리 성장 탭은 초기값과 연율을 알 때 미래 값을 구합니다. 알고 있는 것이 무엇이냐에 따라 탭을 고르면 됩니다." },
         { question: "복리 성장 탭으로 미래 예측(성장 시나리오)도 할 수 있나요?", answer: "네. '초기 값' 칸에 현재 매출·사용자 수 같은 지표를 넣으면 성장 예측이 되고, 성장률·기간을 여러 값으로 바꿔가며 낙관·기본·보수 시나리오를 비교할 수 있습니다." },
-        { question: "탭을 바꾸면 입력했던 값이 사라지나요?", answer: "네. CAGR 탭은 시작값·종료값·기간을, 복리 성장 탭은 초기값·성장률·기간을 입력받아 필드 구성 자체가 달라 기본값으로 초기화됩니다." },
-        { question: "입력한 숫자가 서버로 전송되나요?", answer: "아니요. 모든 계산은 브라우저 안에서 처리되며 입력값은 서버로 전송·저장되지 않습니다." },
+        { question: "탭을 바꾸면 입력했던 값이 사라지나요?", answer: "네. CAGR 탭은 시작 값·종료 값·기간을, 복리 성장 탭은 초기 값·성장률·기간을 받아 입력 칸 구성이 달라 칸을 비웁니다. 빠른 예시를 누르면 그 탭의 예시 값이 채워집니다." },
+        { question: "입력한 숫자가 어딘가에 저장되나요?", answer: "아니요. 계산은 모두 이 기기 안에서 이루어지며, 입력한 숫자를 Kitfolio 서버로 보내거나 저장하지 않습니다. 사이트 방문 통계(Google Analytics)에도 입력한 숫자는 담기지 않습니다. 페이지를 닫거나 새로 고치면 칸이 비워집니다." },
       ],
       en: [
         { question: "What does CAGR mean?", answer: "CAGR stands for Compound Annual Growth Rate. It is the constant annual rate at which a value would have grown from the start value to the end value over a given number of years." },
-        { question: "How is CAGR different from simple growth rate?", answer: "Simple growth rate compares only two points in time. CAGR compounds the growth evenly across each year, making it more useful for comparing growth over different time periods." },
+        { question: "How is CAGR different from simple growth rate?", answer: "Simple (total) growth shows the whole period's change as one number; CAGR turns that change into the annual rate it would take if growth compounded evenly each year. Use CAGR to compare growth over different time spans. Both use only the start and end values, so neither reflects ups and downs in between." },
         { question: "How is the CAGR tab different from the Compound Growth tab?", answer: "They solve the same relationship in opposite directions. The CAGR tab derives an annual rate when you know a start and end value; the Compound Growth tab derives a future value when you know an initial value and a rate. Pick the tab based on what you already know." },
         { question: "Can I use the Compound Growth tab to project a future value or scenario?", answer: "Yes. Put a current metric like revenue or users in the initial value field to get a projection, and vary the rate and periods to compare optimistic, base, and conservative scenarios." },
-        { question: "Does switching tabs clear the values I entered?", answer: "Yes. The CAGR tab takes a start value, end value and years, while the Compound Growth tab takes an initial value, rate and periods, so the field set itself changes and resets to defaults." },
-        { question: "Are the numbers I enter sent to a server?", answer: "No. Every calculation happens in your browser and your inputs are never uploaded or stored." },
+        { question: "Does switching tabs clear the values I entered?", answer: "Yes. The CAGR tab takes a start value, end value and years, while the Compound Growth tab takes an initial value, rate and periods, so the fields are cleared. Tap a quick example to fill in that tab's sample values." },
+        { question: "Are the numbers I enter saved anywhere?", answer: "No. Every calculation happens on this device, and the numbers you enter are not sent to Kitfolio or stored. The site uses visit statistics (Google Analytics), but the numbers you enter are not included. Closing or reloading the page clears the fields." },
       ],
     },
     og: {
-      ko: { title: "CAGR 계산기", subtitle: "연평균 성장률(CAGR)과 복리 미래값 예측을 한 페이지에서" },
+      ko: { title: "CAGR 계산기", subtitle: "연평균 성장률(CAGR)과 몇 년 뒤 예상 값 계산" },
       en: { title: "CAGR Calculator", subtitle: "CAGR and compound growth projection in one place" },
     },
   },
