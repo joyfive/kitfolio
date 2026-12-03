@@ -2326,8 +2326,8 @@ export const TOOLS: Tool[] = [
     category: "docs-images",
     actions: ["generate", "edit"],
     searchTerms: {
-      ko: ["경력기술서 만들기", "이력서 PDF 만들기", "회사별 이력서 관리", "경력기술서 양식"],
-      en: ["make a resume pdf", "tailor resume per company", "resume template a4", "build resume in browser"],
+      ko: ["경력기술서 작성", "경력기술서 만들기", "경력기술서 양식", "경력기술서 템플릿", "경력기술서 PDF", "이력서 PDF 만들기", "회사별 이력서 관리", "영문 경력기술서"],
+      en: ["resume builder", "resume builder free no sign up", "make a resume pdf", "tailor resume per company", "resume template a4", "build resume in browser"],
     },
     ico: "CV",
     ready: true,
@@ -2336,32 +2336,33 @@ export const TOOLS: Tool[] = [
     relatedTools: ["portfolio-builder", "pdf-tools", "character-counter"],
     seo: {
       ko: {
-        title: "경력기술서 빌더 | 회사별 이력서를 A4 PDF로",
+        title: "경력기술서 작성 | 회사별 버전을 A4 PDF로, 가입 없이",
         description:
-          "공통 프로필은 한 번만 쓰고 지원하는 회사마다 헤드라인·핵심 역량·프로젝트만 바꿔 A4 경력기술서를 만듭니다. 폼이나 yml로 편집하면 미리보기가 바로 바뀌고, 강조색을 회사 색으로 바꾼 뒤 PDF로 저장할 수 있습니다. 로그인 없이 브라우저에서 동작하며 내용은 이 브라우저에만 저장됩니다.",
-        keywords: ["경력기술서", "경력기술서 양식", "이력서 만들기", "이력서 PDF", "경력기술서 작성", "resume builder"],
+          "경력기술서를 웹에서 작성하고 A4 PDF로 저장합니다. 이름·경력·학력은 공통 프로필에 한 번만 쓰고, 지원하는 회사마다 헤드라인·핵심 역량·프로젝트만 바꿔 회사별 버전을 만듭니다. 가입 없이 쓰고, 작성한 내용은 이 브라우저에만 저장됩니다.",
+        keywords: ["경력기술서 작성", "경력기술서", "경력기술서 양식", "경력기술서 템플릿", "경력기술서 PDF", "이력서 PDF"],
       },
       en: {
-        title: "Resume Builder | Tailored A4 Resumes as PDF",
+        title: "Resume Builder | Tailor an A4 PDF per Company, No Sign-Up",
         description:
-          "Write your shared profile once, then change only the headline, strengths and projects for each company to produce an A4 resume. Edit with a form or YAML and watch the preview update, switch the accent color to the company's, and save as PDF. No login: it runs in your browser and saves only in this browser.",
-        keywords: ["resume builder", "resume pdf", "a4 resume template", "tailored resume", "cv builder", "resume yaml"],
+          "Write a resume in your browser and save it as an A4 PDF. Keep one shared profile and change only the headline and projects for each company. No sign-up.",
+        keywords: ["resume builder", "resume builder no sign up", "resume pdf", "a4 resume template", "tailored resume", "cv builder"],
       },
     },
     content: {
       ko: {
-        card: "공통 프로필 하나로 회사별 경력기술서를 만들고 A4 PDF로 저장합니다.",
+        card: "공통 프로필 하나로 회사별 경력기술서를 작성하고 A4 PDF로 저장합니다.",
         description:
-          "이름·연락처·경력처럼 바뀌지 않는 내용은 공통 프로필에 한 번 쓰고, 지원하는 회사마다 헤드라인·핵심 역량·스킬·프로젝트만 따로 씁니다. 폼이나 yml로 고치면 A4 미리보기가 바로 바뀌고, 회사 색을 강조색으로 넣어 브라우저 인쇄로 PDF를 저장합니다. 모든 내용은 이 브라우저에만 저장됩니다.",
+          "경력기술서를 웹에서 작성하고 A4 PDF로 저장합니다. 이름·경력·학력은 공통 프로필에 한 번만 쓰고, 지원하는 회사마다 헤드라인·핵심 역량·프로젝트만 바꿔 회사별 버전을 만듭니다. 가입 없이 쓰고, 작성한 내용은 이 브라우저에만 저장됩니다.",
         howItWorks: [
-          "'지원처'에 회사명과 강조색을 넣고, '기본 정보'와 '경력'에 공통 프로필을 채웁니다.",
-          "'핵심 역량'과 '프로젝트'를 회사에 맞게 고치며 오른쪽 A4 미리보기를 확인합니다.",
-          "다른 회사용은 '복제'로 문서를 만들고, 완성되면 'PDF로 저장'을 눌러 인쇄 창에서 PDF로 저장합니다.",
+          "지원 문서 · 문서 언어: 지원하는 회사마다 문서를 하나씩 만들고(새 문서·복제) 한국어와 English 중 문서 언어 고르기",
+          "폼 · yml: 폼의 칸을 채우거나, yml 탭에서 같은 내용을 텍스트로 고치기",
+          "지원처 · 섹션 입력: 회사명·강조색·글꼴을 정하고 기본 정보·핵심 역량·경력·프로젝트 채우기 (입력하는 대로 미리보기가 바뀜)",
+          "저장: 'PDF로 저장'을 눌러 인쇄 창에서 PDF로 저장하고, 보관할 내용은 yml로 내려받기",
         ],
         aeo: {
-          what: "경력기술서 빌더는 공통 프로필과 회사별 내용을 합쳐 A4 경력기술서를 만들고 PDF로 저장하는 브라우저 도구입니다.",
+          what: "경력기술서 빌더는 공통 프로필 하나로 회사별 경력기술서를 작성해 A4 PDF로 저장하는 도구입니다. 작성한 내용은 이 브라우저에만 저장됩니다.",
           who: "여러 회사에 지원하면서 회사마다 강조할 역량과 프로젝트를 바꿔 내야 하는 구직자를 위한 도구입니다.",
-          how: "공통 프로필 위에 회사별 문서를 덮어써 A4 레이아웃으로 렌더하고, 브라우저 인쇄 기능으로 PDF를 만듭니다. 내용은 localStorage에 저장됩니다.",
+          how: "공통 프로필 위에 회사별 문서를 덮어써 A4 레이아웃으로 그리고, 브라우저 인쇄 기능으로 PDF를 만듭니다. 내용은 이 브라우저의 localStorage에 저장됩니다.",
           why: "같은 경력을 회사마다 다시 쓰거나 파일을 여러 벌 복사해 관리하지 않아도 되고, 문서 구조와 디자인이 일정하게 유지됩니다.",
         },
         guide: [
@@ -2376,7 +2377,7 @@ export const TOOLS: Tool[] = [
             heading: "프로젝트 블록을 읽히게 쓰는 법",
             body: [
               "프로젝트는 역할 · 문제 정의 · 솔루션 · 성과 네 칸으로 나뉩니다. 각 칸은 그냥 쓰면 문단, 줄머리에 '- '를 붙이면 리스트가 되고, 두 칸 들여쓰면 하위 항목이 됩니다. 성과 칸은 강조색 박스로 표시되므로 숫자가 있는 결과 하나를 앞에 두면 눈에 잘 띕니다.",
-              "입력칸 위의 B · I · U 버튼(또는 Ctrl/⌘+B · I · U)으로 고른 글자를 굵게 · 기울임 · 밑줄로 바꿀 수 있고, 입력한 줄바꿈은 문서에도 그대로 들어갑니다. 굵게는 한 프로젝트에 한두 곳만 쓰는 편이 좋습니다. 강조가 많으면 오히려 아무것도 강조되지 않습니다.",
+              "입력칸 위의 B · I · U 버튼(또는 Ctrl/⌘+B · I · U)으로 고른 글자를 굵게 · 기울임 · 밑줄로 바꿀 수 있고, 입력한 줄바꿈은 문서에도 그대로 들어갑니다. 굵게는 한 프로젝트에 한두 곳, 숫자가 있는 결과에만 쓰는 편이 잘 읽힙니다.",
             ],
           },
           {
@@ -2402,26 +2403,28 @@ export const TOOLS: Tool[] = [
           },
         ],
         limitations: [
-          "내용은 이 브라우저의 localStorage에만 저장됩니다. 다른 기기와 동기화되지 않고, 브라우저 데이터를 지우면 사라지므로 '전체 백업'으로 파일을 보관하세요.",
+          "작성한 내용은 이 브라우저(localStorage)에만 저장됩니다. 다른 기기와 동기화되지 않고 브라우저 데이터를 지우면 사라지므로, '전체 백업'으로 파일을 받아 두세요.",
           "한국어 페이지와 영문 페이지는 저장 공간이 따로입니다. 다른 언어 페이지로 옮기려면 '전체 백업'으로 내려받아 그 페이지에서 '불러오기'하세요.",
           "PDF는 브라우저 인쇄 기능으로 만듭니다. 글꼴 렌더링과 페이지 나눔은 브라우저마다 조금 다를 수 있으며, 데스크톱 Chrome·Edge에서 가장 안정적입니다.",
+          "hwp·워드 양식 파일은 만들지 않습니다. 결과는 PDF이고, 내용은 yml 파일로 내려받아 보관합니다.",
           "레이아웃은 A4 한 가지입니다. 섹션 순서와 디자인은 바꿀 수 없고, 비어 있는 섹션만 자동으로 빠집니다.",
           "맞춤법 검사나 문장 첨삭, 채용 공고 분석 같은 AI 기능은 없습니다.",
         ],
       },
       en: {
-        card: "Turn one shared profile into a resume per company and save it as an A4 PDF.",
+        card: "Turn one shared profile into a resume for each company and save it as an A4 PDF.",
         description:
-          "Write what never changes, such as your name, contacts and experience, once in a shared profile. For each company, write only the headline, strengths, skills and projects. Edit with a form or YAML to update the A4 preview instantly, use the company's color as the accent, and save a PDF with your browser's print dialog. Everything stays in this browser.",
+          "Write a resume in your browser and save it as an A4 PDF. Keep one shared profile and change only the headline and projects for each company. No sign-up.",
         howItWorks: [
-          "Enter the company name and accent color under 'Target company', then fill your shared profile in 'Basics' and 'Experience'.",
-          "Adjust 'Core strengths' and 'Projects' for the company while checking the A4 preview on the right.",
-          "Use 'Duplicate' for the next company, then press 'Save as PDF' and choose PDF in the print dialog.",
+          "Document · Document language: make one document per company you apply to (New or Duplicate) and choose 한국어 or English as its language",
+          "Form · YAML: fill in the form fields, or edit the same content as text in the YAML tab",
+          "Target company · Sections: set the company, accent color and font, then fill in Basics, Core strengths, Experience and Projects (the preview updates as you type)",
+          "Save: press 'Save as PDF' and save from the print dialog, and download YAML to keep your content",
         ],
         aeo: {
-          what: "Resume Builder is a browser tool that combines a shared profile with company-specific content into an A4 resume and saves it as PDF.",
+          what: "Resume Builder is a tool for writing a resume for each company from one shared profile and saving it as an A4 PDF. Your work is saved in this browser only.",
           who: "It is for job seekers applying to several companies who need to emphasize different strengths and projects for each one.",
-          how: "It layers each company document over the shared profile, renders an A4 layout, and creates the PDF with the browser's print feature. Content is saved in localStorage.",
+          how: "It layers each company document over the shared profile, draws an A4 layout, and creates the PDF with the browser's print feature. Content is saved in this browser's localStorage.",
           why: "You no longer rewrite the same experience or juggle copies of a file per company, and the structure and design stay consistent.",
         },
         guide: [
@@ -2436,7 +2439,7 @@ export const TOOLS: Tool[] = [
             heading: "Writing project blocks that read well",
             body: [
               "Each project has four parts: role, problem, solution and impact. Plain text becomes a paragraph, a line starting with '- ' becomes a list item, and indenting two spaces makes a sub-item. Impact appears in an accent-colored box, so lead with one result that has a number.",
-              "The B, I and U buttons above each field (or Ctrl/⌘+B, I, U) make the selected text bold, italic or underlined, and line breaks you type carry over to the document. Keep bold to one or two places per project: when everything is bold, nothing stands out.",
+              "The B, I and U buttons above each field (or Ctrl/⌘+B, I, U) make the selected text bold, italic or underlined, and line breaks you type carry over to the document. A project reads best with bold in one or two places, on results that have a number.",
             ],
           },
           {
@@ -2462,9 +2465,10 @@ export const TOOLS: Tool[] = [
           },
         ],
         limitations: [
-          "Content is saved only in this browser's localStorage. It does not sync across devices and is lost if you clear browser data, so keep a 'Full backup' file.",
+          "Your work is saved in this browser only (localStorage). It does not sync to other devices and is lost if you clear browser data, so download a 'Full backup' file.",
           "The English and Korean pages keep separate saves. To move your work between them, download a 'Full backup' and use 'Import' on the other page.",
           "The PDF is made with the browser's print feature. Font rendering and page breaks can differ slightly between browsers; desktop Chrome and Edge are the most reliable.",
+          "It does not produce Word or HWP template files. The output is a PDF, and you keep your content as a YAML file.",
           "There is one A4 layout. Section order and design cannot be changed; empty sections are simply left out.",
           "There are no AI features such as proofreading, rewriting or job-posting analysis.",
         ],
@@ -2475,7 +2479,12 @@ export const TOOLS: Tool[] = [
         {
           question: "작성한 내용은 어디에 저장되나요?",
           answer:
-            "지금 쓰는 브라우저의 localStorage에만 저장되고 서버로 전송되지 않습니다. 다른 기기나 브라우저에서는 보이지 않으니 '전체 백업'으로 yml 파일을 내려받아 두고, 다른 곳에서 '불러오기'로 복원하세요.",
+            "지금 쓰는 브라우저(localStorage)에만 저장되고, Kitfolio 서버나 다른 곳으로 보내지 않습니다. 방문 통계(Google Analytics)에도 작성한 내용은 담기지 않습니다. SUIT·나눔 글꼴을 고르면 글꼴 파일만 글꼴 배포 서비스(jsDelivr·Google Fonts)에서 받아 옵니다. 다른 기기나 브라우저에서는 보이지 않으니 '전체 백업'으로 yml 파일을 내려받아 두고, 다른 곳에서 '불러오기'로 복원하세요.",
+        },
+        {
+          question: "경력기술서 양식 파일(hwp·워드)도 받을 수 있나요?",
+          answer:
+            "아니요. 이 도구는 웹에서 작성한 내용을 A4 PDF로 저장합니다. hwp·워드 파일은 만들지 않으며, 내용은 'yml 내려받기'나 '전체 백업'으로 받아 다시 불러올 수 있습니다. 회사가 정한 양식이 있다면 그 양식을 따르세요.",
         },
         {
           question: "PDF에 강조색이나 표 배경이 안 나와요.",
@@ -2490,7 +2499,7 @@ export const TOOLS: Tool[] = [
         {
           question: "영문 경력기술서도 만들 수 있나요?",
           answer:
-            "'문서 언어'를 English로 바꾸면 섹션 제목이 영문으로 바뀝니다. 내용은 직접 영문으로 써야 하며, 영문용 공통 프로필이 따로 필요하면 yml 탭의 '이 문서'에 영문 이름·경력을 적어 덮어쓰세요.",
+            "'문서 언어'를 English로 바꾸면 섹션 제목이 영문으로 바뀝니다. 내용은 직접 영문으로 써야 합니다. 영문 이름·경력을 한 문서에서만 쓰려면 yml 탭의 '이 문서'에 적어 덮어쓰고, 영문 프로필을 따로 두려면 영문 페이지(English)를 쓰세요. 영문 페이지는 저장 공간이 따로입니다.",
         },
         {
           question: "yml 탭은 꼭 써야 하나요?",
@@ -2502,7 +2511,12 @@ export const TOOLS: Tool[] = [
         {
           question: "Where is my content saved?",
           answer:
-            "Only in this browser's localStorage; nothing is sent to a server. It will not appear on other devices or browsers, so download a 'Full backup' YAML file and use 'Import' to restore it elsewhere.",
+            "Only in this browser (localStorage). It is not sent to Kitfolio or anywhere else, and site analytics (Google Analytics) does not include what you write. If you choose the SUIT or Nanum fonts, only the font files are fetched from a font service (jsDelivr or Google Fonts). Your work will not appear on other devices or browsers, so download a 'Full backup' YAML file and use 'Import' to restore it elsewhere.",
+        },
+        {
+          question: "Can I download a Word template?",
+          answer:
+            "No. This tool saves what you write as an A4 PDF and does not create Word or HWP files. You can keep your content with 'Download YAML' or 'Full backup' and import it again later. If a company requires its own template, use that template.",
         },
         {
           question: "The accent color or table shading is missing from the PDF.",
@@ -2517,7 +2531,7 @@ export const TOOLS: Tool[] = [
         {
           question: "Can I write the resume in Korean?",
           answer:
-            "Set 'Document language' to 한국어 to switch the section titles to Korean. Write the content in Korean yourself; to use a Korean name or experience for one document only, override those fields under 'This document' in the YAML tab.",
+            "Set 'Document language' to 한국어 to switch the section titles to Korean. Write the content in Korean yourself. To use a Korean name or experience in one document only, override those fields under 'This document' in the YAML tab; to keep a separate Korean profile, use the Korean page, which has its own save.",
         },
         {
           question: "Do I have to use the YAML tab?",
@@ -2527,8 +2541,8 @@ export const TOOLS: Tool[] = [
       ],
     },
     og: {
-      ko: { title: "경력기술서 빌더", subtitle: "공통 프로필 하나로 회사별 A4 경력기술서 PDF" },
-      en: { title: "Resume Builder", subtitle: "One shared profile, a tailored A4 resume PDF per company" },
+      ko: { title: "경력기술서 빌더", subtitle: "경력기술서 작성, 회사별 버전을 A4 PDF로" },
+      en: { title: "Resume Builder", subtitle: "One shared profile, an A4 resume PDF for each company" },
     },
   },
   {
