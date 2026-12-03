@@ -3440,8 +3440,8 @@ export const TOOLS: Tool[] = [
     category: "date-time",
     actions: ["convert", "generate"],
     searchTerms: {
-      ko: ["유닉스 시간 날짜로", "슬랙 날짜 표시 만들기", "epoch 변환"],
-      en: ["unix time to date", "slack date token", "epoch converter"],
+      ko: ["타임스탬프 변환", "유닉스 타임스탬프 변환", "유닉스 시간 날짜로", "epoch 변환", "슬랙 타임스탬프", "슬랙 날짜 표시 만들기"],
+      en: ["unix timestamp converter", "epoch converter", "unix time to date", "slack timestamp", "slack date token"],
     },
     ico: "ts",
     ready: true,
@@ -3450,139 +3450,141 @@ export const TOOLS: Tool[] = [
     relatedTools: ["kst-utc-converter", "slack-message-builder", "lunar-solar-converter"],
     seo: {
       ko: {
-        title: "타임스탬프 변환기 | Unix 시간 ↔ 날짜·슬랙 date 구문",
+        title: "타임스탬프 변환기 | Unix 시간 ↔ 날짜, 슬랙 날짜 구문까지",
         description:
-          "Slack에서 쓰는 Unix 타임스탬프를 읽기 쉬운 날짜·시간으로 변환합니다. UTC·로컬 타임존·상대 시간 표시와 Slack date 구문 생성을 지원합니다.",
-        keywords: ["슬랙 타임스탬프", "유닉스 타임스탬프", "타임스탬프 변환", "슬랙 날짜", "unix time 변환", "타임스탬프 변환기", "유닉스 시간 변환", "epoch 변환", "timestamp 날짜 변환"],
+          "Unix 타임스탬프(epoch)를 UTC와 내 시간대의 날짜·시간으로 바꿉니다. 초·밀리초 단위와 Slack 메시지의 ts 값을 자동으로 구분하고, 읽는 사람마다 자기 시간대로 보이는 Slack 날짜 구문도 만들어 줍니다.",
+        keywords: ["타임스탬프 변환", "타임스탬프 변환기", "유닉스 타임스탬프", "유닉스 타임스탬프 변환", "유닉스 시간 변환", "epoch 변환", "timestamp 날짜 변환", "unix time 변환", "슬랙 타임스탬프", "슬랙 날짜"],
       },
       en: {
-        title: "Slack Timestamp Converter | Unix Epoch to Date and Slack Date Format",
+        title: "Unix Timestamp Converter | Epoch to Date and Slack Date Syntax",
         description:
-          "Convert Slack Unix timestamps into readable dates and times. Supports UTC, local timezone, relative time, and Slack date syntax generation.",
-        keywords: ["slack timestamp", "unix timestamp", "timestamp converter", "slack date format", "unix time to date", "epoch converter", "unix timestamp to date", "epoch to date", "slack date formatting"],
+          "Convert Unix timestamps (epoch) to dates in UTC and your time zone. Detects seconds, milliseconds and Slack ts values, and builds Slack date syntax.",
+        keywords: ["unix timestamp converter", "epoch converter", "unix timestamp to date", "epoch to date", "unix time to date", "timestamp converter", "slack timestamp", "slack date format", "slack date formatting"],
       },
     },
     content: {
       ko: {
-        card: "Unix 타임스탬프 ↔ 날짜 ↔ Slack date 구문 양방향 변환. 현재 타임스탬프 실시간 표시.",
+        card: "Unix 타임스탬프를 날짜로, 날짜를 타임스탬프와 Slack 날짜 구문으로 바꿉니다.",
         description:
-          "Slack에서 쓰는 Unix 타임스탬프를 읽기 쉬운 날짜·시간으로 변환합니다. UTC·로컬 타임존·상대 시간 표시와 Slack date 구문 생성을 지원합니다.",
-        howItWorks: ["타임스탬프 또는 날짜 입력", "자동 변환 결과 확인", "원하는 형식 복사"],
+          "Unix 타임스탬프(epoch)를 UTC와 내 시간대의 날짜·시간으로 바꿉니다. 초·밀리초 단위와 Slack 메시지의 ts 값을 자동으로 구분하고, 읽는 사람마다 자기 시간대로 보이는 Slack 날짜 구문도 만들어 줍니다.",
+        howItWorks: ["입력: 타임스탬프나 날짜 붙여 넣기", "변환 결과: UTC·내 시간대·상대 시간 확인", "Slack 구문: 원하는 형식을 복사해 메시지에 붙이기"],
         aeo: {
-          what: "슬랙 타임스탬프 변환기는 Slack에서 쓰는 Unix 타임스탬프를 사람이 읽을 수 있는 날짜·시간으로 바꾸고, Slack date 구문까지 생성해주는 변환 도구입니다.",
-          who: "Slack API·웹훅을 다루는 개발자, 타임존이 다른 글로벌 팀에 시간 공지를 보내는 PM을 위한 도구입니다.",
-          how: "타임스탬프나 날짜를 입력하면 형식을 자동으로 감지해 UTC·로컬 시간·상대 시간과 Slack <!date> 구문으로 한 번에 변환합니다.",
-          why: "타임존 계산 실수를 막아주고, 받는 사람의 시간대에 맞춰 표시되는 Slack 구문을 클릭 한 번으로 만들 수 있습니다.",
+          what: "슬랙 타임스탬프 변환기는 Unix 타임스탬프를 UTC와 내 시간대의 날짜·시간으로 바꾸고, 읽는 사람마다 자기 시간대로 보이는 Slack 날짜 구문을 만들어 주는 도구입니다. 날짜·시간을 넣으면 거꾸로 Unix 타임스탬프를 구할 수 있습니다.",
+          who: "Slack API·웹훅을 다루는 개발자, 시간대가 다른 팀에 회의·배포 시각을 공지하는 PM을 위한 도구입니다.",
+          how: "타임스탬프나 날짜를 입력하면 형식을 자동으로 감지해 UTC·내 시간대·상대 시간과 Slack <!date> 구문으로 한 번에 변환합니다.",
+          why: "시간대를 머릿속으로 계산하다 생기는 실수를 줄이고, 읽는 사람마다 자기 시간대로 보이는 Slack 구문을 바로 복사할 수 있기 때문입니다.",
         },
         guide: [
           {
             heading: "Slack이 Unix 타임스탬프를 쓰는 이유",
             body: [
-              "Slack API와 웹훅 응답의 `ts` 필드는 사람이 읽는 날짜가 아니라 1970년 1월 1일 자정(UTC)부터 흐른 초를 나타내는 Unix 타임스탬프입니다. 예를 들어 메시지 객체의 `\"ts\": \"1718071200.123456\"`처럼 소수부에 마이크로초까지 붙어 나오기도 합니다. 서버·로그·API 사이에서는 타임존 표기 없이 값을 주고받을 수 있어 이 형식을 쓰지만, 로그를 눈으로 확인하거나 디버깅할 때는 바로 읽을 수가 없습니다.",
-              "이 변환기는 이런 원시 타임스탬프를 붙여넣으면 UTC·로컬 시간·상대 시간(예: 3시간 전)으로 동시에 보여줘, 로그에 찍힌 시각이 실제로 언제인지 바로 확인할 수 있게 합니다.",
+              "Slack API와 웹훅 응답의 `ts` 필드는 1970년 1월 1일 자정(UTC)부터 흐른 초를 센 Unix 타임스탬프입니다. 메시지 객체에는 `\"ts\": \"1718071200.123456\"`처럼 소수점 아래 여섯 자리가 붙어 나옵니다. 시간대 표기 없이 숫자 하나로 주고받을 수 있어 서버·로그·API가 이 형식을 쓰지만, 로그를 보며 디버깅할 때는 언제인지 바로 읽히지 않습니다.",
+              "이런 값을 붙여 넣으면 UTC, 이 브라우저의 시간대, 지금으로부터 얼마나 지났는지(예: 3 hours ago)를 함께 보여 줍니다. 소수점 아래 자리는 버리고 초 단위로 읽습니다.",
             ],
           },
           {
-            heading: "Slack date 구문으로 타임존 문제를 없애는 법",
+            heading: "Slack 날짜 구문으로 시간대 혼동 줄이기",
             body: [
-              "여러 시간대에 흩어진 팀에 회의나 배포 시각을 공지할 때, 고정된 텍스트로 \"오후 3시\"라고 쓰면 어느 타임존 기준인지 매번 오해가 생깁니다. Slack의 `<!date^...>` 구문은 다릅니다: 메시지 안에 Unix 타임스탬프와 표시 형식을 심어두면, Slack이 그 메시지를 읽는 사람의 로컬 타임존에 맞춰 자동으로 다시 표시합니다.",
-              "이 도구는 같은 시각을 `{date_short_pretty} at {time}`, `{date_long_pretty} at {time_secs}`처럼 자주 쓰는 형식별로 미리 만들어 보여주므로, 원하는 형식을 그대로 복사해 메시지에 붙여넣기만 하면 됩니다.",
+              "여러 시간대에 흩어진 팀에 회의나 배포 시각을 \"오후 3시\"라고 적으면 어느 시간대 기준인지 매번 되묻게 됩니다. Slack의 `<!date^...>` 구문은 메시지 안에 Unix 타임스탬프와 표시 형식을 넣어 두는 방식이라, Slack이 읽는 사람의 시간대에 맞춰 시각을 다시 보여 줍니다.",
+              "이 도구는 같은 시각으로 날짜와 시간(`{date_short_pretty} at {time}`), 날짜만, 시간만, 긴 날짜와 초(`{date_long_pretty} at {time_secs}`) 네 가지 구문을 만듭니다. `|` 뒤에는 구문을 지원하지 않는 화면에서 대신 보일 UTC 기준 날짜(예: Jun 11, 2024)가 들어갑니다.",
             ],
           },
           {
-            heading: "입력 형식을 자동으로 구분합니다",
+            heading: "입력 형식은 자동으로 구분합니다",
             body: [
-              "Unix 초·밀리초·마이크로초 타임스탬프는 자릿수만 다를 뿐 겉보기엔 비슷한 숫자라 헷갈리기 쉽습니다(10자리 vs 13자리 vs 16자리). 이 도구는 입력값의 자릿수를 보고 세 형식을 자동으로 구분하며, ISO 8601 같은 일반 날짜·시간 문자열이나 이미 만들어진 `<!date^...>` Slack 구문을 붙여넣어도 그대로 인식합니다.",
-              "그래서 Slack 메시지에 이미 박혀 있는 구문을 역으로 붙여넣어 원래 시각이 언제였는지 확인하는 용도로도 쓸 수 있습니다.",
+              "숫자만 넣으면 자릿수로 단위를 구분합니다. 12자리 이하는 초, 13자리 이상은 밀리초로 읽고, `1718071200.123456`처럼 소수점이 있으면 초로 읽습니다. ISO 8601 같은 날짜·시간 문자열이나 이미 만든 `<!date^...>` 구문을 붙여 넣어도 알아봅니다.",
+              "그래서 Slack 메시지에 들어 있는 구문을 그대로 붙여 넣어 원래 시각을 확인할 수 있습니다. 16자리 마이크로초 정수는 밀리초로 잘못 읽으므로 앞 10자리만 넣으세요.",
             ],
           },
         ],
         examples: [
           {
-            title: "Slack API 응답의 ts 필드 해석",
+            title: "Slack API 응답의 ts 값 읽기",
             input: "1718071200.123456 (Slack 메시지 객체의 ts 필드)",
-            result: "2024-06-11 02:00:00 UTC · 소수부는 마이크로초",
-            note: "Slack API 응답을 로그로 찍어보면 ts 필드가 이런 형식으로 나옵니다. 소수점 아래 자리는 초 미만 정밀도이며, 그대로 붙여넣으면 자동으로 인식됩니다.",
+            result: "2024-06-11 02:00:00 UTC (한국 시간 오전 11시)",
+            note: "로그에 찍힌 ts 값을 그대로 붙여 넣으면 됩니다. 소수점 아래 자리는 버리고 초 단위로 읽습니다.",
           },
           {
-            title: "글로벌 팀 공지에 쓸 Slack 구문 만들기",
-            input: "2026-06-11T15:00:00 (한국 시간 기준 회의 시각)",
-            result: "<!date^1749621600^{date_short_pretty} at {time}|Jun 11, 2026 3:00 PM> 형식의 구문",
-            note: "이 구문을 메시지에 붙여넣으면, 뉴욕에 있는 동료에게는 뉴욕 시간으로, 서울에 있는 동료에게는 서울 시간으로 각자 다르게 표시됩니다.",
+            title: "시간대가 다른 팀 공지에 쓸 Slack 구문 만들기",
+            input: "2026-06-11T15:00:00+09:00 (한국 시간 오후 3시 회의)",
+            result: "<!date^1781157600^{date_short_pretty} at {time}|Jun 11, 2026>",
+            note: "메시지에 붙이면 서울 동료에게는 오후 3시, 뉴욕 동료에게는 같은 날 오전 2시로 보입니다. 시간대 표기(+09:00)를 빼면 이 브라우저의 시간대로 읽습니다.",
           },
           {
             title: "초 단위와 밀리초 단위 타임스탬프 구분하기",
-            input: "1718071200 (10자리, 초) vs 1718071200000 (13자리, 밀리초)",
+            input: "1718071200 (10자리, 초) · 1718071200000 (13자리, 밀리초)",
             result: "둘 다 같은 시각(2024-06-11 02:00:00 UTC)으로 변환",
-            note: "JavaScript의 Date.now()는 밀리초를, 대부분의 서버 로그는 초를 씁니다. 자릿수를 세지 않아도 도구가 자동으로 구분해 같은 결과를 냅니다.",
+            note: "JavaScript의 Date.now()는 밀리초를, 많은 서버 로그는 초를 씁니다. 자릿수를 세지 않아도 도구가 단위를 구분해 같은 결과를 냅니다.",
           },
         ],
         limitations: [
-          "Slack 구문 미리보기는 근사치입니다. 실제 렌더링 결과(요일 표기, 12/24시간제 등)는 메시지를 읽는 사람의 Slack 클라이언트 언어·지역 설정에 따라 달라지며, 최종 확인은 실제 Slack에서 해야 합니다.",
-          "초·밀리초·마이크로초 판별은 입력값의 자릿수를 보는 휴리스틱입니다. 극단적으로 과거이거나 미래인 날짜의 초 단위 타임스탬프는 밀리초로 잘못 판별될 수 있습니다.",
-          "상대 시간(예: 3시간 전)은 이 페이지를 보는 기기의 시스템 시계를 기준으로 계산됩니다. 기기 시간이 실제 시간과 어긋나 있으면 상대 시간도 함께 어긋납니다.",
-          "로컬 시간은 브라우저에 설정된 타임존만 보여줍니다. UTC 외에 제3의 타임존을 지정해 미리 보는 기능은 제공하지 않습니다.",
+          "Slack 구문 미리보기는 근사치입니다. 실제 표시(요일 표기, 12·24시간제 등)는 읽는 사람의 Slack 언어·지역 설정에 따라 달라지므로 최종 모습은 Slack에서 확인하세요.",
+          "단위는 자릿수로 판별합니다. 13자리 이상은 밀리초로 읽기 때문에 16자리 마이크로초 정수(예: 1718071200123456)는 잘못 변환됩니다. 앞 10자리만 넣거나 1718071200.123456처럼 소수점 형식으로 넣으세요.",
+          "시간대 표기가 없는 날짜·시간(예: 2026-06-11T15:00:00)은 이 브라우저의 시간대로 읽습니다. 다른 시간대의 시각이라면 +09:00 같은 오프셋을 붙여 넣으세요.",
+          "상대 시간(예: 3 hours ago)은 이 기기의 시스템 시계를 기준으로 계산합니다. 기기 시간이 틀려 있으면 상대 시간도 함께 틀립니다.",
+          "내 시간대는 브라우저에 설정된 시간대만 보여 줍니다. UTC 외에 다른 시간대를 골라 미리 보는 기능은 없습니다.",
         ],
       },
       en: {
-        card: "Convert Unix timestamps to dates and Slack date syntax. Live current timestamp.",
+        card: "Turn Unix timestamps into dates, and dates into timestamps and Slack date syntax.",
         description:
-          "Convert Slack Unix timestamps into readable dates and times. Supports UTC, local timezone, relative time, and Slack date syntax generation.",
-        howItWorks: ["Paste timestamp or date", "See converted results", "Copy the format you need"],
+          "Convert Unix timestamps (epoch) to dates in UTC and your time zone. Detects seconds, milliseconds and Slack ts values, and builds Slack date syntax.",
+        howItWorks: ["Input: paste a timestamp or date", "Output: check UTC, your time zone and relative time", "Slack syntax: copy the format you want into a message"],
         aeo: {
-          what: "A Slack Timestamp Converter converts Unix timestamps used by Slack into human-readable dates and times, and generates Slack's <!date> syntax.",
-          who: "It is for developers working with the Slack API and webhooks, and for PMs announcing times to teams across timezones.",
-          how: "Enter a timestamp or date and the format is auto-detected, then converted to UTC, your local time, relative time and Slack date syntax all at once.",
-          why: "It prevents timezone mistakes and produces Slack syntax that renders in each reader's own timezone with a single click.",
+          what: "A Slack Timestamp Converter turns Unix timestamps into dates and times in UTC and your time zone, and builds Slack date syntax that each reader sees in their own time zone. Enter a date and time to get the Unix timestamp back.",
+          who: "It is for developers working with the Slack API and webhooks, and for PMs announcing meeting or deploy times to teams across time zones.",
+          how: "Enter a timestamp or date and the format is detected automatically, then shown in UTC, your local time, relative time and Slack <!date> syntax at once.",
+          why: "It cuts the mistakes that come from doing time zone math in your head, and gives you Slack syntax that shows each reader their own local time.",
         },
         guide: [
           {
             heading: "Why Slack uses Unix timestamps",
             body: [
-              "The `ts` field in Slack API and webhook responses isn't a human-readable date: it's a Unix timestamp, the number of seconds since midnight UTC on January 1, 1970. A message object might show `\"ts\": \"1718071200.123456\"`, with microsecond precision after the decimal point. Servers, logs, and APIs pass this format around because it needs no timezone notation, but you can't read it at a glance when you're staring at a log or debugging.",
-              "Paste a raw timestamp like that into this converter and it shows UTC, your local time, and relative time (like \"3 hours ago\") side by side, so you can immediately tell what a logged moment actually was.",
+              "The `ts` field in Slack API and webhook responses is a Unix timestamp: the number of seconds since midnight UTC on January 1, 1970. A message object shows it with six digits after the decimal point, as in `\"ts\": \"1718071200.123456\"`. Servers, logs and APIs pass this format around because a single number needs no time zone marker, but you can't tell when it was at a glance while debugging.",
+              "Paste a value like that and the tool shows UTC, your browser's time zone and how long ago it was (such as \"3 hours ago\") side by side. Digits after the decimal point are dropped and the value is read in whole seconds.",
             ],
           },
           {
-            heading: "Eliminating timezone confusion with Slack date syntax",
+            heading: "Avoiding time zone confusion with Slack date syntax",
             body: [
-              "When you announce a meeting or deploy time to a team spread across timezones, writing a fixed \"3 PM\" invites confusion about whose 3 PM you mean. Slack's `<!date^...>` syntax solves this differently: embed a Unix timestamp and a display format in the message, and Slack re-renders it in each reader's own local timezone automatically.",
-              "This tool pre-builds the same instant in commonly used formats, like `{date_short_pretty} at {time}` and `{date_long_pretty} at {time_secs}`, so you can copy whichever one you need straight into your message.",
+              "When you announce a meeting or deploy time to a team spread across time zones, a fixed \"3 PM\" leaves people asking whose 3 PM. Slack's `<!date^...>` syntax embeds a Unix timestamp and a display format in the message, and Slack shows the time in each reader's own time zone.",
+              "The tool builds four versions for the same instant: date and time (`{date_short_pretty} at {time}`), date only, time only, and long date with seconds (`{date_long_pretty} at {time_secs}`). The text after `|` is the UTC date (such as Jun 11, 2024) shown where the syntax is not supported.",
             ],
           },
           {
-            heading: "It auto-detects the input format",
+            heading: "The input format is detected automatically",
             body: [
-              "Unix timestamps in seconds, milliseconds, and microseconds look like similar numbers at a glance and are easy to mix up (10 digits vs. 13 vs. 16). This tool reads the digit count and tells the three apart automatically, and it also recognizes plain date-time strings like ISO 8601 or an already-built `<!date^...>` Slack syntax pasted back in.",
-              "That means you can paste a syntax already embedded in a Slack message to check exactly what moment it originally referred to.",
+              "For plain numbers the tool uses the digit count: 12 digits or fewer are read as seconds, 13 or more as milliseconds, and a value with a decimal point like `1718071200.123456` as seconds. It also recognizes date-time strings such as ISO 8601 and an existing `<!date^...>` token.",
+              "That means you can paste a token from a Slack message to check the moment it refers to. A 16-digit microsecond integer is misread as milliseconds, so enter only the first 10 digits.",
             ],
           },
         ],
         examples: [
           {
-            title: "Reading the ts field from a Slack API response",
+            title: "Reading the ts value from a Slack API response",
             input: "1718071200.123456 (the ts field of a Slack message object)",
-            result: "2024-06-11 02:00:00 UTC, with sub-second precision",
-            note: "Logging a Slack API response shows the ts field in this shape. The digits after the decimal are sub-second precision, and pasting the value as-is is recognized automatically.",
+            result: "2024-06-11 02:00:00 UTC (11:00 AM in Korea)",
+            note: "Paste the ts value from your log as it is. Digits after the decimal point are dropped and the value is read in whole seconds.",
           },
           {
-            title: "Building Slack syntax for a global team announcement",
-            input: "2026-06-11T15:00:00 (a meeting time in Korea Standard Time)",
-            result: "A syntax like <!date^1749621600^{date_short_pretty} at {time}|Jun 11, 2026 3:00 PM>",
-            note: "Paste this into a message and a colleague in New York sees New York time while one in Seoul sees Seoul time, each rendered locally.",
+            title: "Building Slack syntax for a team in several time zones",
+            input: "2026-06-11T15:00:00+09:00 (a 3 PM meeting in Korea time)",
+            result: "<!date^1781157600^{date_short_pretty} at {time}|Jun 11, 2026>",
+            note: "Paste it into a message and a colleague in Seoul sees 3:00 PM while one in New York sees 2:00 AM the same day. Without the +09:00 offset, the time is read in your browser's time zone.",
           },
           {
             title: "Telling second and millisecond timestamps apart",
-            input: "1718071200 (10 digits, seconds) vs. 1718071200000 (13 digits, milliseconds)",
+            input: "1718071200 (10 digits, seconds) · 1718071200000 (13 digits, milliseconds)",
             result: "Both convert to the same instant (2024-06-11 02:00:00 UTC)",
-            note: "JavaScript's Date.now() returns milliseconds while most server logs use seconds. You don't have to count digits yourself; the tool tells them apart and lands on the same result.",
+            note: "JavaScript's Date.now() returns milliseconds while many server logs use seconds. You don't have to count digits: the tool tells the units apart and gives the same result.",
           },
         ],
         limitations: [
-          "The Slack syntax preview is an approximation. The actual rendering (weekday format, 12- vs 24-hour clock, and so on) depends on each reader's Slack client language and locale settings, so verify the final look inside Slack itself.",
-          "Detecting seconds vs. milliseconds vs. microseconds is a heuristic based on digit count. A seconds-based timestamp for an extremely distant past or future date can be misread as milliseconds.",
-          "Relative time (like \"3 hours ago\") is computed from the system clock of the device viewing this page. If that clock is off, the relative time will be off too.",
-          "Local time only reflects the timezone set in your browser. There is no way to preview an arbitrary third timezone.",
+          "The Slack syntax preview is an approximation. The actual display (weekday format, 12- or 24-hour clock and so on) depends on each reader's Slack language and region settings, so check the final look in Slack.",
+          "Units are detected by digit count. Values of 13 digits or more are read as milliseconds, so a 16-digit microsecond integer (such as 1718071200123456) converts incorrectly. Enter only the first 10 digits or use the decimal form 1718071200.123456.",
+          "A date and time without a time zone marker (such as 2026-06-11T15:00:00) is read in your browser's time zone. For a time in another zone, include an offset such as +09:00.",
+          "Relative time (such as \"3 hours ago\") is calculated from this device's system clock. If that clock is wrong, the relative time is wrong too.",
+          "Local time shows only the time zone set in your browser. You cannot pick another time zone to preview besides UTC.",
         ],
       },
     },
@@ -3591,53 +3593,65 @@ export const TOOLS: Tool[] = [
         {
           question: "어떤 입력 형식을 인식하나요?",
           answer:
-            "Unix 초·밀리초·마이크로초 타임스탬프, ISO 8601 같은 일반 날짜·시간 문자열, 그리고 <!date^...> Slack date 구문을 자동으로 감지해 변환합니다.",
+            "Unix 초·밀리초 타임스탬프, 1718071200.123456 같은 Slack ts 값, ISO 8601 같은 날짜·시간 문자열, <!date^...> Slack 구문을 자동으로 알아봅니다. 16자리 마이크로초 정수는 앞 10자리만 넣으세요.",
         },
         {
-          question: "Slack date 구문은 어디에 쓰나요?",
+          question: "Slack 날짜 구문은 어디에 쓰나요?",
           answer:
-            "변환 결과의 Slack 구문을 메시지에 붙여넣으면, 받는 사람의 타임존과 언어 설정에 맞춰 날짜·시간이 자동으로 표시됩니다. 타임존이 다른 글로벌 팀 공지에 유용합니다.",
+            "메시지에 붙여 넣으면 Slack이 읽는 사람의 시간대와 언어 설정에 맞춰 날짜·시간을 보여 줍니다. 시간대가 다른 동료에게 회의나 배포 시각을 공지할 때 씁니다.",
         },
         {
-          question: "타임존은 어떻게 처리되나요?",
+          question: "시간대는 어떻게 처리되나요?",
           answer:
-            "같은 시각을 UTC와 현재 브라우저의 로컬 타임존으로 동시에 보여주고, 지금 시점 기준의 상대 시간(예: 3시간 전)도 함께 표시합니다.",
+            "같은 시각을 UTC와 이 브라우저의 시간대로 나란히 보여 주고, 지금 기준 상대 시간(예: 3 hours ago)도 함께 표시합니다. 시간대 표기가 없는 날짜·시간을 넣으면 이 브라우저의 시간대로 읽습니다.",
         },
         {
-          question: "입력한 값이 서버로 전송되나요?",
-          answer: "아니요. 모든 변환은 브라우저 안에서 처리되며 입력한 값은 서버로 전송되지 않습니다.",
+          question: "날짜를 Unix 타임스탬프로 바꿀 수도 있나요?",
+          answer:
+            "네. 2026-06-11T15:00:00+09:00 같은 날짜·시간을 넣으면 변환 결과의 Unix (초) 줄에 1781157600처럼 초 단위 타임스탬프가 나옵니다. 화면 위쪽의 현재 타임스탬프도 바로 복사할 수 있습니다.",
+        },
+        {
+          question: "입력한 값이 어딘가에 저장되나요?",
+          answer:
+            "아니요. 변환은 이 기기의 브라우저 안에서 끝나고, 입력한 타임스탬프와 날짜는 어디로도 보내지 않고 저장하지도 않습니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 입력한 값은 담기지 않습니다.",
         },
       ],
       en: [
         {
           question: "Which input formats are recognized?",
           answer:
-            "Unix timestamps in seconds, milliseconds or microseconds, common date-time strings such as ISO 8601, and Slack's <!date^...> syntax are all auto-detected and converted.",
+            "Unix timestamps in seconds or milliseconds, Slack ts values such as 1718071200.123456, date-time strings such as ISO 8601, and Slack's <!date^...> syntax are detected automatically. For a 16-digit microsecond integer, enter only the first 10 digits.",
         },
         {
           question: "What is the Slack date syntax for?",
           answer:
-            "Paste the generated Slack syntax into a message and Slack renders the date and time in each reader's own timezone and locale: handy for announcements across global teams.",
+            "Paste it into a message and Slack shows the date and time in each reader's own time zone and language. Use it to announce meeting or deploy times to colleagues in other time zones.",
         },
         {
-          question: "How are timezones handled?",
+          question: "How are time zones handled?",
           answer:
-            "The same instant is shown in UTC and in your browser's local timezone side by side, along with a live relative time such as “3 hours ago”.",
+            "The same instant is shown in UTC and in your browser's time zone side by side, along with a relative time such as \"3 hours ago\". A date and time without a time zone marker is read in your browser's time zone.",
         },
         {
-          question: "Is anything I enter sent to a server?",
-          answer: "No. Every conversion happens inside your browser and the values you enter are never uploaded.",
+          question: "Can I convert a date to a Unix timestamp?",
+          answer:
+            "Yes. Enter a date and time such as 2026-06-11T15:00:00+09:00 and the Unix (seconds) row shows the timestamp, here 1781157600. The current timestamp at the top of the tool can be copied too.",
+        },
+        {
+          question: "Is anything I enter saved anywhere?",
+          answer:
+            "No. Conversion happens in your browser on this device, and the timestamps and dates you enter are not sent or saved. The site uses visit statistics (Google Analytics), but your input is not included.",
         },
       ],
     },
     og: {
       ko: {
         title: "슬랙 타임스탬프 변환기",
-        subtitle: "Slack Unix Timestamp를 읽기 쉬운 날짜로 변환",
+        subtitle: "Unix 타임스탬프를 날짜로, 날짜를 Slack 날짜 구문으로",
       },
       en: {
         title: "Slack Timestamp Converter",
-        subtitle: "Convert Slack Unix Timestamps into readable dates",
+        subtitle: "Unix timestamps to dates, dates to Slack date syntax",
       },
     },
   },
