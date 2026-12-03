@@ -228,13 +228,13 @@ export const HUB = {
     ko: {
       title: "Kitfolio | 계산·변환·생성·점검을 위한 작은 웹 도구 모음",
       description:
-        "연봉 실수령액, PDF 병합, 사진 용량 줄이기, JSON 정리처럼 자주 하는 작업을 바로 끝내는 작은 웹 도구 모음. 문서·이미지, 날짜·시간, 급여·세금, 코드·웹 등 주제별로 찾고 설치·가입 없이 브라우저에서 무료로 사용하세요.",
+        "연봉 실수령액, PDF 합치기, 사진 용량 줄이기, JSON 정리처럼 자주 하는 작업을 바로 끝내는 작은 웹 도구 모음. 문서·이미지, 날짜·시간, 급여·세금, 코드·웹 등 주제별로 찾고 설치·가입 없이 브라우저에서 무료로 사용하세요.",
       keywords: ["무료 웹 도구", "업무 계산기", "온라인 유틸리티"],
     },
     en: {
       title: "Kitfolio | Small web tools to calculate, convert, create and check",
       description:
-        "Small web tools that finish everyday tasks fast: take-home pay, merging PDFs, shrinking photos, formatting JSON and more. Browse by topic such as docs and images, date and time, pay and tax, or code and web. No login, no installation, runs in your browser.",
+        "Small web tools that finish everyday tasks fast: take-home pay, merging PDFs, compressing images, formatting JSON and more. Browse by topic such as docs and images, date and time, pay and tax, or code and web. No login, no installation, runs in your browser.",
       keywords: ["free web tools", "work calculators", "online utilities"],
     },
   },
@@ -243,7 +243,7 @@ export const HUB = {
       eyebrow: "설치 없이 · 가입 없이 · 브라우저에서 바로",
       h1: { pre: "", accent: "PDF 합치기", post: "부터 연봉 계산까지" },
       subtitle:
-        "설치와 가입 없이 쓰는 웹 도구 모음. 입력한 자료는 브라우저에서 처리합니다.",
+        "설치와 가입 없이 쓰는 웹 도구 모음. 입력한 내용은 이 기기 밖으로 나가지 않습니다.",
       stat: "개 도구",
     },
     en: {
@@ -254,7 +254,7 @@ export const HUB = {
         post: " to estimating take-home pay",
       },
       subtitle:
-        "Web tools with no setup or sign-up. Your inputs are processed in your browser.",
+        "Web tools with no setup or sign-up. What you enter stays on this device.",
       stat: " tools",
     },
   },
@@ -265,11 +265,11 @@ export const HUB = {
       sections: [
         {
           h: "바로 쓰는 작은 도구 모음",
-          p: "Kitfolio는 프로그램을 설치하거나 복잡한 작업을 시작하지 않고 필요한 결과를 바로 얻으려는 사람을 위한 브라우저 기반 도구 모음입니다. 글자 수를 세거나, JSON을 정리하거나, 연봉 실수령액을 계산하거나, QR 코드를 만들거나, PDF를 병합하는 것처럼 자주 필요하지만 매번 검색해서 찾기는 번거로운 작업들을 한 곳에 모았습니다. 무거운 프로그램을 설치할 필요도, 회원가입을 할 필요도 없이 페이지를 열면 바로 씁니다.",
+          p: "Kitfolio는 프로그램을 설치하거나 복잡한 작업을 시작하지 않고 필요한 결과를 바로 얻으려는 사람을 위한 브라우저 기반 도구 모음입니다. 글자 수를 세거나, JSON을 정리하거나, 연봉 실수령액을 계산하거나, QR 코드를 만들거나, PDF를 합치는 것처럼 자주 필요하지만 매번 검색해서 찾기는 번거로운 작업들을 한 곳에 모았습니다. 무거운 프로그램을 설치할 필요도, 회원가입을 할 필요도 없이 페이지를 열면 바로 씁니다.",
         },
         {
-          h: "모든 처리는 브라우저 안에서",
-          p: "Kitfolio의 모든 도구는 서버가 아니라 여러분의 브라우저 안에서 동작합니다. 도구에 입력한 텍스트·숫자·파일은 Kitfolio 서버로 업로드되지 않으며, 계산과 변환은 전부 기기 내부에서 끝납니다. 민감한 문서를 다룰 때도 그 내용 자체는 기기 밖으로 나가지 않고, 네트워크가 느린 환경에서도 빠르게 반응합니다. 다만 이는 '도구에 입력한 내용'에 대한 이야기입니다. 사이트를 여는 과정에서는 웹 폰트·방문 통계·광고 같은 제3자 서비스로의 네트워크 요청이 별도로 발생할 수 있으며, 무엇이 전송되지 않고 무엇이 처리될 수 있는지는 개인정보처리방침에 구분해 두었습니다.",
+          h: "입력한 내용은 이 기기 안에서",
+          p: "Kitfolio 도구는 계산과 변환을 지금 쓰는 기기 안에서 합니다. 입력한 글·숫자와 고른 파일은 Kitfolio 서버로 올라가지 않으므로, 민감한 문서를 다룰 때도 그 내용은 기기 밖으로 나가지 않고 네트워크가 느려도 빠르게 반응합니다. 작업을 이어서 쓰는 웹접근성 체크리스트와 경력기술서·포트폴리오 빌더는 내용을 이 브라우저에만 저장하고, 이미지 주소를 넣는 도구는 그 주소에서 이미지를 직접 불러옵니다. 다만 이는 '도구에 입력한 내용'에 대한 이야기입니다. 사이트를 여는 과정에서는 웹 폰트·방문 통계·광고 같은 제3자 서비스로의 네트워크 요청이 별도로 발생할 수 있으며, 무엇이 전송되지 않고 무엇이 처리될 수 있는지는 개인정보처리방침에 구분해 두었습니다.",
         },
         {
           h: "필요한 도구를 빠르게 찾기",
@@ -285,8 +285,8 @@ export const HUB = {
           p: "Kitfolio is a collection of browser-based tools for anyone who wants a result now, without installing software or starting a complicated workflow. Counting characters, formatting JSON, calculating take-home pay, generating a QR code, merging PDFs: tasks you need often but would rather not search for every time are gathered in one place. There's nothing to install and no account to create; open the page and start using it.",
         },
         {
-          h: "Everything runs in your browser",
-          p: "Every Kitfolio tool runs inside your browser, not on a server. The text, numbers, and files you enter are never uploaded to Kitfolio's servers: all calculation and conversion happens on your device. That means the contents of a sensitive document stay on your machine, and the tools stay fast even on a slow connection. That promise is about what you enter into the tools. Loading the site itself still makes separate network requests to third-party services such as web fonts, analytics, and advertising, and the Privacy Policy sets out which is which.",
+          h: "What you enter stays on this device",
+          p: "Kitfolio tools do their calculating and converting on the device you are using. The text and numbers you enter and the files you choose are never uploaded to Kitfolio's servers, so the contents of a sensitive document stay on your machine and the tools stay fast even on a slow connection. Tools you come back to, the accessibility checklist and the resume and portfolio builders, save your work in this browser only, and tools that take an image address load the image straight from that address. That promise is about what you enter into the tools. Loading the site itself still makes separate network requests to third-party services such as web fonts, analytics, and advertising, and the Privacy Policy sets out which is which.",
         },
         {
           h: "Find the right tool fast",

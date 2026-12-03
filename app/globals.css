@@ -880,7 +880,8 @@ textarea#text::placeholder { color: var(--color-blue-gray-300); }
 .bar > i.near { background: #d9a23a; }
 .bar > i.over { background: #d05c58; }
 
-.privacy { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-small); color: var(--color-blue-gray-400); margin-top: var(--space-1); padding: 0 2px; }
+/* 안심 문구: 모든 도구 공용. 흰 면·blue-gray-50 면 모두 AA(4.5:1) 이상인 blue-gray-700 */
+.privacy { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-small); color: var(--color-blue-gray-700); margin-top: var(--space-1); padding: 0 2px; }
 .privacy svg { width: 14px; height: 14px; color: var(--color-blue-primary-500); flex-shrink: 0; }
 
 /* ============================================================
@@ -1009,7 +1010,6 @@ textarea#text::placeholder { color: var(--color-blue-gray-300); }
 .ku-formats-lbl { font-family: var(--font-mono); font-size: var(--text-caption); font-weight: var(--fw-medium); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-blue-gray-400); }
 .ku-formats ul { margin-top: var(--space-2); display: flex; flex-direction: column; gap: var(--space-1); }
 .ku-formats code { font-family: var(--font-mono); font-size: var(--text-small); color: var(--color-blue-gray-700); }
-.ku-privacy { margin-top: auto; padding-top: var(--space-3); font-size: var(--text-small); color: var(--color-blue-gray-500); }
 
 /* 결과 패널 */
 .ku-out-body { min-height: 240px; }
@@ -1122,7 +1122,7 @@ textarea#text::placeholder { color: var(--color-blue-gray-300); }
 .sm-fallback-head { display: flex; align-items: center; gap: var(--space-3); }
 .sm-auto { padding: 2px var(--space-2); border-radius: var(--radius-pill); font-size: var(--text-caption); font-weight: var(--fw-medium); background: var(--color-blue-primary-100); color: var(--color-blue-primary-700); }
 /* 안심 문구: 메시지 작성 영역 맨 위 */
-.privacy.sm-privacy { margin: 0; padding: 0; color: var(--color-blue-gray-700); align-items: flex-start; }
+.privacy.sm-privacy { margin: 0; padding: 0; align-items: flex-start; }
 .privacy.sm-privacy svg { margin-top: 3px; }
 
 /* 출력 패널 */
@@ -1259,8 +1259,8 @@ textarea#text::placeholder { color: var(--color-blue-gray-300); }
 .ccc-fielderr svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 1px; }
 .ccc-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .ccc-actions .btn { min-height: 40px; }
-/* 안심 문구: 색 입력 바로 아래. 명도대비 도구라 글자색도 AA(4.5:1) 이상 */
-.privacy.ccc-privacy { margin: 0; line-height: 1.6; color: var(--color-blue-gray-700); }
+/* 안심 문구: 색 입력 바로 아래 */
+.privacy.ccc-privacy { margin: 0; line-height: 1.6; }
 
 /* 결과 패널: 그레이 */
 .ccc-result {
@@ -1466,7 +1466,7 @@ textarea#text::placeholder { color: var(--color-blue-gray-300); }
 .cbs-drop-title { margin: 0; font-size: var(--text-lead); font-weight: var(--fw-ui); color: var(--color-blue-gray-800); text-align: center; }
 .cbs-drop-hint { font-size: var(--text-body-sm); color: var(--color-blue-gray-500); text-align: center; }
 /* 안심 문구: 이미지 고르기 영역 바로 아래 (.cbs-intro gap 을 줄여 붙인다) */
-.privacy.cbs-privacy { margin: calc(-1 * var(--space-4)) 0 0; color: var(--color-blue-gray-700); }
+.privacy.cbs-privacy { margin: calc(-1 * var(--space-4)) 0 0; }
 .cbs-sample { min-height: 44px; }
 
 /* 컨트롤 패널 */
@@ -3338,7 +3338,7 @@ p.sv-hint { margin-top: -8px; }
 }
 .og-link-btn { font-family: var(--font-inter); font-size: var(--text-small); font-weight: var(--fw-ui); color: var(--color-blue-primary-700); }
 /* 안심 문구: 이미지 소스 입력 바로 아래 */
-.privacy.og-privacy { line-height: 1.55; color: var(--color-blue-gray-700); margin: calc(-1 * var(--space-4)) 0 0; padding: 0; align-items: flex-start; }
+.privacy.og-privacy { line-height: 1.55; margin: calc(-1 * var(--space-4)) 0 0; padding: 0; align-items: flex-start; }
 .privacy.og-privacy svg { margin-top: 3px; }
 
 /* 프리뷰 패널 */
@@ -4070,7 +4070,7 @@ a.qr-tab:hover { color: var(--color-blue-gray-900); background: var(--color-blue
 /* 안심 문구: 코드 입력창 바로 아래, 안내 문구와 같은 면 */
 .privacy.a11y-privacy {
   margin: 0; padding: var(--space-2) var(--space-4) 0; flex-shrink: 0;
-  color: var(--color-blue-gray-700); background: var(--color-blue-gray-50);
+  background: var(--color-blue-gray-50);
 }
 .a11y-input-note {
   margin: 0; padding: var(--space-2) var(--space-4); flex-shrink: 0;
@@ -4305,7 +4305,7 @@ textarea.ts-code {
 textarea.ts-code::placeholder { color: var(--color-blue-gray-700); }
 
 /* 안심 문구: 코드 입력창 바로 아래 (시간 도구의 .ts-privacy 와 이름이 겹치지 않게 ts-code-) */
-.privacy.ts-code-privacy { margin: 0; padding: var(--space-2) var(--space-5); background: var(--white); color: var(--color-blue-gray-700); }
+.privacy.ts-code-privacy { margin: 0; padding: var(--space-2) var(--space-5); background: var(--white); }
 
 .ts-editor-foot {
   display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; padding: var(--space-3) var(--space-3);
@@ -4518,7 +4518,7 @@ textarea.ts-code::placeholder { color: var(--color-blue-gray-700); }
 
 /* 저장 안내: 프로젝트명 입력(체크리스트 만들기) 바로 위. 이 도구는 브라우저에 저장한다 */
 .privacy.ac-privacy {
-  margin: var(--space-4) 0 0; align-items: flex-start; line-height: 1.6; color: var(--color-blue-gray-700);
+  margin: var(--space-4) 0 0; align-items: flex-start; line-height: 1.6;
 }
 .privacy.ac-privacy svg { margin-top: var(--space-1); }
 
@@ -4935,7 +4935,6 @@ textarea.ts-code::placeholder { color: var(--color-blue-gray-700); }
 .io-run { width: 100%; }
 .io-run:disabled { opacity: .5; cursor: not-allowed; }
 
-.io-privacy { margin: 0; font-size: var(--text-caption); line-height: 1.55; color: var(--color-blue-gray-500); }
 
 /* ---------- 결과 영역 ---------- */
 .io-results {
@@ -5072,7 +5071,7 @@ textarea.ts-code::placeholder { color: var(--color-blue-gray-700); }
 }
 .irc-drop-hint { font-size: var(--text-small); color: var(--color-blue-primary-700); }
 
-.irc-limits, .irc-privacy, .irc-device-hint {
+.irc-limits, .irc-device-hint {
   margin: 0; font-size: var(--text-caption); line-height: 1.55; color: var(--color-blue-gray-500);
 }
 
@@ -5530,7 +5529,7 @@ textarea.ts-code::placeholder { color: var(--color-blue-gray-700); }
 .json-ide .pane-in :is(.pane-tab, .pane-act, .in-gutter) { color: var(--color-blue-gray-700); }
 .json-ide .pane-out .gutter { color: var(--color-blue-gray-300); }
 /* 안심 문구: 입력창 바로 아래 */
-.privacy.json-privacy { flex-shrink: 0; margin: 0; padding: var(--space-2) var(--space-5) var(--space-4); color: var(--color-blue-gray-700); }
+.privacy.json-privacy { flex-shrink: 0; margin: 0; padding: var(--space-2) var(--space-5) var(--space-4); }
 
 /* Tool help: working area first, then steps, troubleshooting and context. */
 .kf-support { display: grid; grid-template-columns: 170px minmax(0, 1fr); grid-template-areas: "nav body"; align-items: start; gap: var(--space-7); margin: var(--space-10) 0; }
