@@ -15,6 +15,8 @@ const DICT: Dict = {
     "tc.mUnit": "분",
     "tc.sUnit": "초",
     "tc.addRow": "항목 추가",
+    "tc.reset": "초기화",
+    "tc.privacy": "입력한 시간은 이 기기 밖으로 나가지 않고 저장되지도 않습니다.",
     "tc.totalLabel": "합계",
     "tc.formatsTitle": "다른 형식",
     "tc.fmtHMS": "시:분:초",
@@ -29,6 +31,8 @@ const DICT: Dict = {
     "tc.mUnit": "m",
     "tc.sUnit": "s",
     "tc.addRow": "Add row",
+    "tc.reset": "Reset",
+    "tc.privacy": "The times you enter stay on this device and are not saved.",
     "tc.totalLabel": "Total",
     "tc.formatsTitle": "Other formats",
     "tc.fmtHMS": "H:M:S",
@@ -127,7 +131,7 @@ export default function TimeCalculator() {
               >
                 <path d="M3 4h10M5.5 4V3a1 1 0 011-1h3a1 1 0 011 1v1M6 7v4M10 7v4M4 4l.7 8a1 1 0 001 .9h4.6a1 1 0 001-.9L12 4" />
               </svg>
-              <span>{t("common.clear")}</span>
+              <span>{t("tc.reset")}</span>
             </button>
           </div>
 
@@ -212,6 +216,15 @@ export default function TimeCalculator() {
               {t("tc.addRow")}
             </button>
           </div>
+
+          {/* 안심 문구: 시간을 넣는 입력 카드 바로 아래 (copy-rewrite-plan 3-2) */}
+          <div className="privacy">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+              <path d="M6 8l1.5 1.5L10.5 6.5" />
+            </svg>
+            <span>{t("tc.privacy")}</span>
+          </div>
         </div>
 
         {/* Right: results */}
@@ -260,19 +273,6 @@ export default function TimeCalculator() {
                 </button>
               </div>
             ))}
-          </div>
-
-          <div className="privacy">
-            <svg
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            >
-              <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
-              <path d="M6 8l1.5 1.5L10.5 6.5" />
-            </svg>
-            <span>{t("common.privacy")}</span>
           </div>
         </div>
       </div>

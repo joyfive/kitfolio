@@ -3661,8 +3661,8 @@ export const TOOLS: Tool[] = [
     category: "date-time",
     actions: ["calculate"],
     searchTerms: {
-      ko: ["근무시간 합계", "시간 더하기", "청구 시간 계산"],
-      en: ["add up hours", "timesheet total", "billable hours"],
+      ko: ["시간 계산기", "시간 더하기 계산기", "시간 빼기 계산기", "시간 더하기", "시간 합계", "소수점 시간 변환", "청구 시간 계산"],
+      en: ["time calculator", "hours calculator", "add up hours", "timesheet total", "billable hours", "decimal hours"],
     },
     ico: "±h",
     ready: true,
@@ -3671,50 +3671,50 @@ export const TOOLS: Tool[] = [
     relatedTools: ["time-converter", "flex-work-calculator", "slack-timestamp-converter"],
     seo: {
       ko: {
-        title: "시간 계산기 | 시간 더하기 빼기·근무시간 합산",
+        title: "시간 계산기 | 시간 더하기 빼기, 소수점 시간·총 분까지",
         description:
-          "여러 시간 블록을 더하거나 빼서 총 근무시간을 계산합니다. 타임시트 작성, 청구 시간 합산, 초과·조기퇴근 계산에 사용하세요. 결과를 시:분:초, 소수점 시간, 분, 초로 한 번에 확인할 수 있습니다. 모든 계산은 브라우저 안에서만 이루어집니다.",
-        keywords: ["시간 더하기 계산기", "시간 빼기 계산기", "근무시간 합산", "타임시트 계산기", "시간 계산", "시간 계산기", "시간 합계 계산", "분 더하기 계산기"],
+          "시·분·초로 적은 시간을 여러 줄 더하고 빼서 합계를 구합니다. 오전·오후 근무를 합치거나 휴게시간을 빼고, 결과를 시:분:초, 소수점 시간(1.50h), 총 분, 총 초로 바로 복사할 수 있습니다.",
+        keywords: ["시간 계산기", "시간 더하기 계산기", "시간 빼기 계산기", "시간 계산", "시간 합계 계산", "분 더하기 계산기", "소수점 시간", "타임시트 계산기"],
       },
       en: {
-        title: "Hours and Minutes Calculator | Add and Subtract Time, Decimal Hours",
+        title: "Time Calculator | Add Hours and Minutes, Get Decimal Hours",
         description:
-          "Add or subtract multiple time blocks to calculate total work hours. Perfect for timesheets, billing hours, overtime and break calculations. Results shown in H:M:S, decimal hours, minutes and seconds all at once. Everything runs in your browser.",
-        keywords: ["time calculator", "add subtract hours minutes", "timesheet calculator", "hours minutes calculator", "work hours calculator", "hours and minutes calculator", "decimal hours calculator", "timesheet hours calculator"],
+          "Add and subtract hours, minutes and seconds across rows. Total shifts, take out breaks, and copy the result as H:M:S, decimal hours, minutes or seconds.",
+        keywords: ["time calculator", "hours calculator", "hours and minutes calculator", "add subtract hours minutes", "decimal hours calculator", "timesheet calculator", "timesheet hours calculator"],
       },
     },
     content: {
       ko: {
-        card: "시간 블록을 자유롭게 더하고 빼서 총 근무시간 계산. 타임시트·청구 시간에 유용.",
+        card: "시·분·초를 여러 줄 더하고 빼서 합계를 구하고, 소수점 시간·총 분으로도 복사합니다.",
         description:
-          "여러 시간 블록을 더하거나 빼서 총 근무시간을 계산합니다. 타임시트 작성, 청구 시간 합산, 초과·조기퇴근 계산에 사용하세요. 결과를 시:분:초, 소수점 시간, 분, 초로 한 번에 확인할 수 있습니다. 모든 계산은 브라우저 안에서만 이루어집니다.",
-        howItWorks: ["시간 블록 입력(+/- 선택)", "항목 추가·삭제로 조정", "합계 결과 확인 및 복사"],
+          "시·분·초로 적은 시간을 여러 줄 더하고 빼서 합계를 구합니다. 오전·오후 근무를 합치거나 휴게시간을 빼고, 결과를 시:분:초, 소수점 시간(1.50h), 총 분, 총 초로 바로 복사할 수 있습니다.",
+        howItWorks: ["시간 블록: 한 줄에 시·분·초를 넣고 +·− 고르기", "항목 추가: 줄을 늘리거나 지우기", "합계: 시:분:초로 확인", "다른 형식: 소수점 시간·총 분·총 초 복사"],
         aeo: {
-          what: "시간 더하기 빼기 계산기는 여러 시간값(시·분·초)을 더하거나 빼서 총 합계를 시:분:초, 소수점 시간, 총 분, 총 초 형식으로 보여주는 계산 도구입니다.",
-          who: "타임시트를 작성하는 프리랜서, 청구 시간을 집계하는 PM, 출퇴근 시간이나 휴게 시간을 계산해야 하는 직장인을 위한 도구입니다.",
-          how: "시간 블록(시·분·초)을 입력하고 각 항목에 더하기(+) 또는 빼기(-) 연산자를 선택하면, 실시간으로 총 합계를 계산해 여러 형식으로 보여줍니다. 항목을 자유롭게 추가하거나 삭제할 수 있습니다.",
-          why: "머릿속에서 시간을 계산하다 실수하는 일 없이, 여러 근무 블록의 합계를 정확하게 구할 수 있고 청구 시간이나 타임시트 작성 시간을 줄여줍니다.",
+          what: "시간 더하기 빼기 계산기는 시·분·초로 적은 시간을 여러 줄 더하고 빼서 합계를 시:분:초, 소수점 시간, 총 분, 총 초로 보여 주는 도구입니다.",
+          who: "타임시트를 작성하는 프리랜서, 청구 시간을 집계하는 PM, 휴게시간을 뺀 근무시간을 확인하려는 직장인을 위한 도구입니다.",
+          how: "줄마다 시·분·초를 넣고 더하기(+) 또는 빼기(−)를 고르면 합계를 바로 계산해 여러 형식으로 보여 줍니다. 줄은 필요한 만큼 늘리거나 지울 수 있습니다.",
+          why: "60분 자리올림을 손으로 계산하다 틀리는 일을 막고, 타임시트나 인보이스에 필요한 형식의 숫자를 바로 복사할 수 있기 때문입니다.",
         },
         guide: [
           {
             heading: "시:분:초는 60진법이라 암산이 자주 틀립니다",
             body: [
-              "시간은 10진법이 아니라 60진법입니다. 1시간 45분에 40분을 더하면 1시간 85분이 아니라 2시간 25분이어야 하는데, 여러 블록을 손으로 더하다 보면 이런 자리올림을 놓치기 쉽습니다. 특히 오전·오후 근무를 나눠 기록했거나 휴게시간을 뺀 실근무시간을 따로 계산해야 할 때, 블록이 3~4개만 넘어가도 암산 오류가 잦아집니다.",
-              "이 계산기는 각 시간 블록에 +/- 부호만 정해주면 60진법 자리올림을 자동으로 처리해 정확한 합계를 냅니다.",
+              "시간은 60진법입니다. 1시간 45분에 40분을 더하면 2시간 25분인데, 여러 블록을 손으로 더하다 보면 1시간 85분처럼 자리올림을 놓치기 쉽습니다. 오전·오후 근무를 나눠 기록했거나 휴게시간을 빼야 할 때는 블록이 3~4개만 돼도 암산이 자주 틀립니다.",
+              "이 계산기는 줄마다 +·− 부호만 정하면 60분·60초 자리올림을 알아서 처리합니다.",
             ],
           },
           {
             heading: "형식을 바꿔가며 결과를 확인하는 이유",
             body: [
-              "같은 합계를 시:분:초, 소수점 시간, 총 분, 총 초로 동시에 보여주는 이유는 쓰임새가 다르기 때문입니다. 타임시트에는 시:분:초가, 시급 계산이나 인보이스에는 1시간 30분 = 1.5h처럼 소수점 시간이 필요합니다. 회의 시간을 분 단위로 예약 시스템에 입력해야 할 때는 총 분이 바로 쓰기 편합니다.",
-              "매번 단위를 손으로 환산하는 대신, 필요한 형식을 그 자리에서 골라 복사하면 됩니다.",
+              "같은 합계를 시:분:초, 소수점 시간, 총 분, 총 초로 함께 보여 주는 이유는 쓰는 곳이 다르기 때문입니다. 타임시트에는 시:분:초가, 시급 계산이나 인보이스에는 1시간 30분 = 1.50h 같은 소수점 시간이 필요합니다. 회의 시간을 분 단위로 예약 시스템에 넣을 때는 총 분이 편합니다.",
+              "소수점 시간은 소수 둘째 자리까지 반올림해 보여 줍니다. 필요한 형식 옆의 복사 버튼을 누르면 그 값만 복사됩니다.",
             ],
           },
           {
             heading: "빼기 항목으로 초과·부족 근무를 확인하는 법",
             body: [
-              "더하기(+) 항목만 쓰면 단순 합산 계산기지만, 빼기(-) 항목을 섞으면 목표 시간 대비 초과·부족분을 계산하는 용도로도 쓸 수 있습니다. 예를 들어 하루 8시간을 더하기로 넣고 실제 근무를 마친 시각까지의 시간을 빼기로 넣으면, 남은 근무 시간(또는 이미 초과한 시간)이 바로 나옵니다.",
-              "뺄 항목이 더할 항목보다 크면 합계가 음수로 표시되어, 조기 퇴근인지 초과 근무인지도 부호로 바로 구분됩니다.",
+              "빼기(−) 줄을 섞으면 목표 시간과 실제 시간의 차이를 구할 수 있습니다. 하루 목표 8시간을 더하기로, 지금까지 일한 시간을 빼기로 넣으면 남은 시간이 나옵니다.",
+              "뺀 시간이 더 크면 합계 앞에 −가 붙습니다. 결과가 −면 목표보다 더 일한 것이고, +면 아직 남은 시간입니다.",
             ],
           },
         ],
@@ -3722,60 +3722,60 @@ export const TOOLS: Tool[] = [
           {
             title: "오전·오후로 나눠 기록한 근무시간 합산",
             input: "오전 4시간 15분(+) · 오후 3시간 50분(+)",
-            result: "8시간 5분 (8.083h · 485분)",
-            note: "분 단위가 60을 넘는 자리올림(15+50=65분 → 1시간 5분)을 자동으로 처리합니다. 손으로 더하면 놓치기 쉬운 부분입니다.",
+            result: "8:05:00 (8.08h · 485분)",
+            note: "15분 + 50분 = 65분은 1시간 5분으로 자리올림됩니다. 손으로 더하면 놓치기 쉬운 부분입니다.",
           },
           {
             title: "휴게시간을 뺀 실근무시간 계산",
             input: "출근~퇴근 9시간(+) · 점심 휴게 1시간(-)",
-            result: "8시간 (8.0h)",
-            note: "전체 재실 시간에서 휴게시간을 빼는 방식으로, 급여 계산 기준이 되는 실근무시간을 구합니다.",
+            result: "8:00:00 (8.00h)",
+            note: "회사에 있던 전체 시간에서 휴게시간을 빼면 실제로 일한 시간이 나옵니다.",
           },
           {
             title: "목표 근무시간 대비 초과분 확인",
             input: "목표 8시간(+) · 실제 근무 9시간 20분(-)",
-            result: "−1시간 20분",
-            note: "결과가 음수면 목표보다 더 일했다는 뜻입니다. 부호만 보면 초과인지 부족인지 바로 판단할 수 있어 주간 근무시간 정산에 씁니다.",
+            result: "−1:20:00 (−1.33h)",
+            note: "결과가 −면 목표보다 그만큼 더 일했다는 뜻입니다. 부호로 초과인지 부족인지 구분할 수 있습니다.",
           },
         ],
         limitations: [
-          "이 도구는 시간의 '길이'(duration)를 더하고 빼는 계산기입니다. 특정 시각(예: 오후 3시)에 몇 시간을 더해 몇 시가 되는지 구하는 시각 계산과는 다릅니다.",
-          "날짜 경계를 넘는 계산(예: 자정을 넘겨 다음 날까지 근무)은 시·분·초 값만으로 처리하므로, 날짜가 바뀌는 지점을 직접 반영해 입력해야 합니다.",
-          "표준 근무 정책(연장·야간·휴일 근로수당 배율 등)은 계산하지 않습니다. 이 도구는 시간의 합계만 구하며, 급여 산정이 필요하면 연봉 실수령액 계산기를 함께 사용하세요.",
-          "입력한 항목은 새로고침하거나 탭을 닫으면 저장되지 않습니다. 여러 날짜의 근무시간을 누적 기록하려면 결과를 별도로 옮겨 적어야 합니다.",
+          "시간의 길이를 더하고 빼는 계산기입니다. 오후 3시에서 5시간 뒤가 몇 시인지 같은 시각 계산이나, 출근·퇴근 시각을 넣어 근무시간을 구하는 기능은 없습니다. 출퇴근 사이의 시간을 직접 구해 한 줄로 넣으세요.",
+          "자정을 넘기는 근무도 시·분·초 길이로만 다룹니다. 밤 10시부터 다음 날 새벽 2시까지라면 4시간으로 넣으세요.",
+          "연장·야간·휴일 근로수당 배율은 계산하지 않습니다. 이 도구는 시간의 합계만 구합니다.",
+          "입력한 항목은 새로고침하거나 탭을 닫으면 사라집니다. 여러 날의 시간을 쌓아 기록하려면 결과를 따로 옮겨 적어야 합니다.",
         ],
       },
       en: {
-        card: "Add and subtract time blocks to total up work hours. Built for timesheets and billing.",
+        card: "Add and subtract hours and minutes across rows, then copy the total as decimal hours or minutes.",
         description:
-          "Add or subtract multiple time blocks to calculate total work hours. Perfect for timesheets, billing hours, overtime and break calculations. Results shown in H:M:S, decimal hours, minutes and seconds all at once. Everything runs in your browser.",
-        howItWorks: ["Enter time blocks with + or −", "Add or remove rows freely", "Copy the total in any format"],
+          "Add and subtract hours, minutes and seconds across rows. Total shifts, take out breaks, and copy the result as H:M:S, decimal hours, minutes or seconds.",
+        howItWorks: ["Time blocks: enter hours, minutes and seconds per row and pick + or −", "Add row: add or remove rows", "Total: read the result as H:M:S", "Other formats: copy decimal hours, total minutes or total seconds"],
         aeo: {
-          what: "Time Calculator is a tool that adds or subtracts multiple time values (hours, minutes, seconds) and displays the total as H:M:S, decimal hours, total minutes and total seconds.",
-          who: "It is for freelancers filling out timesheets, PMs tallying billable hours, and office workers calculating shifts, breaks or overtime.",
-          how: "Enter each time block in hours, minutes and seconds, choose + or − for each row, and the running total updates instantly in multiple formats. Add or remove rows as needed.",
-          why: "It eliminates mental arithmetic errors when summing multiple time blocks, making timesheet entry and billing calculations faster and more accurate.",
+          what: "A Time Calculator adds and subtracts hours, minutes and seconds across several rows and shows the total as H:M:S, decimal hours, total minutes and total seconds.",
+          who: "It is for freelancers filling out timesheets, PMs tallying billable hours, and anyone checking work time after taking out breaks.",
+          how: "Enter hours, minutes and seconds on each row and choose + or −. The total updates as you type and appears in several formats. Add or remove rows as needed.",
+          why: "It avoids the carry mistakes that come from adding minutes by hand, and gives you the number in the format your timesheet or invoice expects.",
         },
         guide: [
           {
             heading: "H:M:S is base 60, and mental math slips on it",
             body: [
-              "Time isn't base 10; it's base 60. Adding 40 minutes to 1 hour 45 minutes should give 2 hours 25 minutes, not 1 hour 85 minutes, but that carry is easy to miss once you're adding several blocks by hand. Once you're past three or four rows, splitting morning and afternoon shifts or subtracting a break from total time on-site, mental math errors creep in fast.",
-              "This calculator only needs a + or − sign per block; it handles the base-60 carrying automatically and lands on an exact total.",
+              "Time is base 60. Adding 40 minutes to 1 hour 45 minutes gives 2 hours 25 minutes, but when you add several blocks by hand it is easy to end up with 1 hour 85 minutes. With morning and afternoon shifts logged separately or a break to take out, three or four rows are enough for mental math to slip.",
+              "Set a + or − sign on each row and the calculator carries minutes and seconds over 60 for you.",
             ],
           },
           {
             heading: "Why the same total is shown in several formats",
             body: [
-              "The same total appears as H:M:S, decimal hours, total minutes, and total seconds because each suits a different use. A timesheet wants H:M:S; an hourly rate calculation or invoice wants decimal hours, where 1 hour 30 minutes becomes 1.5h. Entering a meeting length into a booking system in minutes is easiest with the total-minutes figure.",
-              "Instead of converting units by hand each time, pick whichever format you need and copy it straight from the result.",
+              "The same total appears as H:M:S, decimal hours, total minutes and total seconds because each is used somewhere different. A timesheet wants H:M:S; an hourly rate or invoice wants decimal hours, where 1 hour 30 minutes is 1.50h. Total minutes is easiest when a booking system asks for a meeting length in minutes.",
+              "Decimal hours are rounded to two places. The copy button next to each format copies just that value.",
             ],
           },
           {
             heading: "Using subtraction to check overtime or a shortfall",
             body: [
-              "With only + rows, this is a plain adder, but mixing in − rows turns it into a way to check actual time against a target. Add your target (say, 8 hours) as a + row and subtract the time you actually worked, and what's left (or how much you went over) comes out directly.",
-              "When the subtracted rows outweigh the added ones, the total goes negative, so the sign alone tells you whether you left early or worked overtime.",
+              "Mixing in − rows gives you the gap between a target and actual time. Enter a daily target of 8 hours as + and the time worked so far as −, and the total is what is left.",
+              "If the subtracted time is larger, the total gets a − sign. A negative total means you worked that much more than the target; a positive one is time still to go.",
             ],
           },
         ],
@@ -3783,27 +3783,27 @@ export const TOOLS: Tool[] = [
           {
             title: "Totaling a shift logged as morning and afternoon blocks",
             input: "Morning 4h 15m (+), afternoon 3h 50m (+)",
-            result: "8h 5m (8.083h, 485 minutes)",
-            note: "The carry when minutes pass 60 (15 + 50 = 65 minutes, i.e. 1h 5m) is handled automatically: exactly the kind of thing that's easy to miss adding by hand.",
+            result: "8:05:00 (8.08h, 485m)",
+            note: "15 + 50 = 65 minutes carries over to 1h 5m, the step that is easy to miss when adding by hand.",
           },
           {
             title: "Calculating actual worked time minus a break",
             input: "Clock-in to clock-out 9h (+), lunch break 1h (−)",
-            result: "8h (8.0h)",
-            note: "Subtracting the break from total time on-site gives the actual worked time that pay is usually based on.",
+            result: "8:00:00 (8.00h)",
+            note: "Taking the break out of the total time on site gives the time actually worked.",
           },
           {
             title: "Checking overtime against a target shift length",
             input: "Target 8h (+), actual worked 9h 20m (−)",
-            result: "−1h 20m",
-            note: "A negative result means more was worked than the target. The sign alone tells you overtime from a shortfall, handy for a weekly hours reconciliation.",
+            result: "−1:20:00 (−1.33h)",
+            note: "A negative result means 1h 20m more than the target was worked. The sign tells overtime from a shortfall.",
           },
         ],
         limitations: [
-          "This tool adds and subtracts durations (lengths of time). It is not a clock-time calculator that answers \"what time is it 5 hours after 3 PM\".",
-          "Calculations that cross a date boundary (a shift that runs past midnight into the next day) are handled purely as hour/minute/second values, so you need to account for the date change yourself in what you enter.",
-          "It does not apply labor policy multipliers (overtime, night-shift, or holiday pay rates). This tool only totals durations; pair it with the Salary Calculator if you need an actual pay figure.",
-          "Entries are not saved across a page reload or a closed tab. To track hours across multiple days, copy each result out somewhere else.",
+          "It adds and subtracts lengths of time. It does not answer clock questions such as \"what time is 5 hours after 3 PM\", and it has no clock-in and clock-out fields. Work out the time between them and enter it as one row.",
+          "A shift past midnight is handled as a length only. From 10 PM to 2 AM the next day, enter 4 hours.",
+          "It does not apply overtime, night or holiday pay multipliers. It only totals time.",
+          "Entries disappear when you reload or close the tab. To keep hours across several days, copy each result somewhere else.",
         ],
       },
     },
@@ -3812,12 +3812,12 @@ export const TOOLS: Tool[] = [
         {
           question: "소수점 시간 형식은 어디에 쓰나요?",
           answer:
-            "청구 시간(billable hours) 계산에 주로 쓰입니다. 예를 들어 1시간 30분은 1.5h로 표시됩니다. 프리랜서 인보이스나 시급 계산 시 편리하게 활용하세요.",
+            "시급 계산이나 인보이스의 청구 시간에 씁니다. 1시간 30분은 1.50h, 8시간 5분은 8.08h로 표시되며 소수 둘째 자리까지 반올림합니다.",
         },
         {
-          question: "시간이 음수(마이너스)가 될 수 있나요?",
+          question: "결과가 마이너스가 될 수 있나요?",
           answer:
-            "네. 빼기(-) 항목이 더하기(+) 항목보다 크면 결과가 음수로 표시됩니다. 예를 들어 초과 근무한 시간보다 조기 퇴근 시간이 많으면 마이너스로 나타납니다.",
+            "네. 빼기(−) 줄의 합이 더하기(+) 줄의 합보다 크면 결과 앞에 −가 붙습니다. 목표 8시간에서 실제 근무 9시간 20분을 빼면 −1:20:00으로, 목표보다 1시간 20분 더 일했다는 뜻입니다.",
         },
         {
           question: "초(seconds)도 입력할 수 있나요?",
@@ -3825,21 +3825,21 @@ export const TOOLS: Tool[] = [
             "네. 각 시간 블록에 시·분·초를 모두 입력할 수 있습니다. 초 단위가 필요 없는 경우 0으로 두면 됩니다.",
         },
         {
-          question: "입력한 데이터가 서버로 전송되나요?",
+          question: "입력한 시간이 어딘가에 저장되나요?",
           answer:
-            "아니요. 모든 계산은 브라우저 안에서 처리되며 입력한 데이터는 서버로 전송되거나 저장되지 않습니다. 탭을 닫으면 입력값도 사라집니다.",
+            "아니요. 계산은 이 기기의 브라우저 안에서 끝나고, 입력한 시간은 어디로도 보내지 않고 저장하지도 않습니다. 탭을 닫으면 입력값도 사라집니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 입력한 값은 담기지 않습니다.",
         },
       ],
       en: [
         {
           question: "What is the decimal hours format used for?",
           answer:
-            "Decimal hours are mainly used for billing calculations. For example, 1 hour 30 minutes is shown as 1.5h: handy for freelance invoices and hourly rate calculations.",
+            "For hourly rates and billable hours on invoices. 1 hour 30 minutes shows as 1.50h and 8 hours 5 minutes as 8.08h, rounded to two decimal places.",
         },
         {
           question: "Can the total go negative?",
           answer:
-            "Yes. If the subtracted time exceeds the added time the result goes negative. This is useful when calculating whether you left early versus overtime.",
+            "Yes. If the − rows add up to more than the + rows, the total gets a − sign. Subtracting 9h 20m worked from an 8-hour target gives −1:20:00, meaning 1h 20m more than the target.",
         },
         {
           question: "Can I include seconds in a time block?",
@@ -3847,20 +3847,20 @@ export const TOOLS: Tool[] = [
             "Yes. Each row accepts hours, minutes and seconds. If you don't need seconds, just leave them at 0.",
         },
         {
-          question: "Is anything I enter sent to a server?",
+          question: "Is the time I enter saved anywhere?",
           answer:
-            "No. Every calculation runs in your browser and the data you enter is never uploaded or stored. Close the tab and your inputs are gone.",
+            "No. Calculation happens in your browser on this device, and the times you enter are not sent or saved. Close the tab and they are gone. The site uses visit statistics (Google Analytics), but your input is not included.",
         },
       ],
     },
     og: {
       ko: {
         title: "시간 더하기 빼기 계산기",
-        subtitle: "시간 블록을 더하고 빼서 총 근무시간을 계산",
+        subtitle: "시·분·초를 더하고 빼서 합계와 소수점 시간 구하기",
       },
       en: {
         title: "Time Calculator",
-        subtitle: "Add and subtract time blocks to get the total",
+        subtitle: "Add and subtract hours and minutes, get decimal hours",
       },
     },
   },
