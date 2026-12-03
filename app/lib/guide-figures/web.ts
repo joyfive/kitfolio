@@ -1,7 +1,8 @@
 /* 코드·웹 제작 */
 import type { GuideFigureMap } from "./types";
 
-const BLUE = ["#f1f3fd", "#e3e7fc", "#c4cdf9", "#a7b6f6", "#899ff3", "#6486ef", "#3a70eb", "#2d5dc8", "#22499f", "#18377c", "#0a1d48"];
+// Tailwind 팔레트 생성기에 #3A70EB 를 넣었을 때의 실제 출력 (TailwindPalette.generatePalette, 입력색은 500 에 고정)
+const PALETTE_3A70EB = ["#F4F8FF", "#E5EDFD", "#C2D5FC", "#9ABAF9", "#6F9CF7", "#3A70EB", "#1A55EA", "#1140B4", "#092B81", "#031851", "#020F38"];
 const STOPS = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
 
 export const WEB_FIGURES: GuideFigureMap = {
@@ -142,9 +143,9 @@ export const WEB_FIGURES: GuideFigureMap = {
       caption: "베이스 HEX 하나로 11단계 팔레트를 만들고, 쓰는 형식의 코드로 복사합니다.",
       parts: [
         { t: "fields", items: [{ label: "베이스 색상", value: "#3A70EB" }, { label: "색상 이름", value: "brand" }], m: 1 },
-        { t: "swatches", colors: BLUE, labels: STOPS, m: 2 },
+        { t: "swatches", colors: PALETTE_3A70EB, labels: STOPS, m: 2 },
         { t: "tabs", items: ["Tailwind v4", "Tailwind v3", "CSS"], m: 3 },
-        { t: "code", lines: ["@theme {", "  --color-brand-50: #F1F3FD;", "  …", "  --color-brand-600: #3A70EB;", "}"], m: 4 },
+        { t: "code", lines: ["@theme {", "  --color-brand-50: #F4F8FF;", "  …", "  --color-brand-500: #3A70EB;", "}"], m: 4 },
       ],
       notes: [
         { title: "베이스 색상 · 이름", body: "브랜드 색의 HEX를 넣고, 코드에 쓸 색상 이름을 정하세요." },
@@ -157,9 +158,9 @@ export const WEB_FIGURES: GuideFigureMap = {
       caption: "Turn one base HEX into an 11-shade palette and copy it in the format you use.",
       parts: [
         { t: "fields", items: [{ label: "Base color", value: "#3A70EB" }, { label: "Color name", value: "brand" }], m: 1 },
-        { t: "swatches", colors: BLUE, labels: STOPS, m: 2 },
+        { t: "swatches", colors: PALETTE_3A70EB, labels: STOPS, m: 2 },
         { t: "tabs", items: ["Tailwind v4", "Tailwind v3", "CSS"], m: 3 },
-        { t: "code", lines: ["@theme {", "  --color-brand-50: #F1F3FD;", "  …", "  --color-brand-600: #3A70EB;", "}"], m: 4 },
+        { t: "code", lines: ["@theme {", "  --color-brand-50: #F4F8FF;", "  …", "  --color-brand-500: #3A70EB;", "}"], m: 4 },
       ],
       notes: [
         { title: "Base color and name", body: "Enter your brand HEX and the color name to use in code." },

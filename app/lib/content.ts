@@ -9256,8 +9256,8 @@ export const TOOLS: Tool[] = [
     category: "code-web",
     actions: ["generate"],
     searchTerms: {
-      ko: ["브랜드 색 팔레트", "Tailwind 색상 단계 만들기"],
-      en: ["brand color palette", "tailwind color shades"],
+      ko: ["Tailwind 팔레트", "테일윈드 컬러", "브랜드 색 팔레트", "Tailwind 색상 단계 만들기"],
+      en: ["tailwind color generator", "tailwind palette generator", "tailwind color palette generator", "tailwind v4 palette generator", "brand color palette", "tailwind color shades"],
     },
     ico: "◧",
     ready: true,
@@ -9266,26 +9266,26 @@ export const TOOLS: Tool[] = [
     relatedTools: ["css-gradient", "json-formatter", "character-counter"],
     seo: {
       ko: {
-        title: "Tailwind 컬러 팔레트 생성기 | HEX로 50~950 색상 만들기",
+        title: "Tailwind 컬러 팔레트 생성기 | HEX 하나로 50~950, v4 @theme까지",
         description:
-          "베이스 색상 하나(HEX)를 입력하면 Tailwind용 11단계 팔레트(50~950)를 자동으로 생성합니다. 각 색상을 클릭해 복사하거나, Tailwind v4 @theme · v3 config · CSS 변수 형태로 코드를 바로 복사하세요. 모든 처리는 브라우저 안에서 이루어집니다.",
+          "베이스 HEX 하나로 Tailwind용 50~950 11단계 팔레트를 만듭니다. OKLCH 명도로 단계를 나눠 색 계열이 달라도 단계별 밝기가 고르고, 입력한 색은 명도가 가장 가까운 단계에 그대로 남습니다. Tailwind v4 @theme·v3 config·CSS 변수로 복사할 수 있습니다.",
         keywords: ["Tailwind 팔레트 생성기", "Tailwind 색상 생성", "11단계 색상 팔레트", "테일윈드 컬러", "tailwind color generator", "tailwind 색상 팔레트"],
       },
       en: {
-        title: "Tailwind Color Palette Generator | 50-950 Shades from One HEX",
+        title: "Tailwind Color Generator | 50-950 Shades via OKLCH, v4 @theme",
         description:
-          "Enter a single base color (HEX) and instantly generate an 11-shade Tailwind palette (50-950). Click any shade to copy it, or copy the whole palette as a Tailwind v4 @theme block, v3 config or CSS variables. Everything runs in your browser.",
-        keywords: ["tailwind palette generator", "tailwind color shades", "11 color palette", "tailwind color generator", "tailwind v4 colors", "tailwind custom color palette"],
+          "Turn one HEX into an 11-shade Tailwind palette (50-950) spaced by OKLCH lightness, keeping your color. Copy as v4 @theme, v3 config or CSS variables.",
+        keywords: ["tailwind color palette generator", "tailwind palette generator", "tailwind color shades", "11 color palette", "tailwind color generator", "tailwind v4 colors", "tailwind custom color palette"],
       },
     },
     content: {
       ko: {
-        card: "베이스 HEX 하나로 Tailwind용 11단계 팔레트(50~950)를 만들고 코드로 복사.",
+        card: "베이스 HEX 하나로 Tailwind용 50~950 11단계 팔레트를 만들고 코드로 복사합니다.",
         description:
-          "베이스 색상 하나(HEX)를 입력하면 Tailwind용 11단계 팔레트(50~950)를 자동으로 생성합니다. OKLCH 명도 스케일을 사용해 밝은 50부터 어두운 950까지 고르게 펼치고, 입력한 색은 가장 가까운 단계에 그대로 고정됩니다. 각 색을 클릭해 HEX를 복사하거나 Tailwind v4 @theme · v3 config · CSS 변수로 한 번에 복사하세요.",
-        howItWorks: ["베이스 색상(HEX) 입력", "11단계 팔레트 자동 생성", "스와치 클릭 또는 코드 복사"],
+          "베이스 HEX 하나로 Tailwind용 50~950 11단계 팔레트를 만듭니다. OKLCH 명도로 단계를 나눠 색 계열이 달라도 단계별 밝기가 고르고, 입력한 색은 명도가 가장 가까운 단계에 그대로 남습니다. Tailwind v4 @theme·v3 config·CSS 변수로 복사할 수 있습니다.",
+        howItWorks: ["베이스 색상 · 이름: 브랜드 HEX와 코드에 쓸 이름 입력", "팔레트 (50~950): 단계 확인, 스와치를 눌러 HEX 복사", "코드 형식: v4 @theme·v3 config·CSS 변수 중 선택", "코드: 전체를 복사해 설정 파일에 붙이기"],
         aeo: {
-          what: "Tailwind 팔레트 생성기는 베이스 색상 하나로 Tailwind CSS용 11단계 색상 팔레트(50~950)를 만들어주는 도구입니다.",
+          what: "Tailwind 팔레트 생성기는 베이스 HEX 하나로 Tailwind CSS용 50~950 11단계 팔레트를 만드는 도구입니다. 단계는 OKLCH 명도로 나누고, 입력한 색은 가장 가까운 단계에 그대로 둡니다.",
           who: "Tailwind CSS로 작업하는 프론트엔드 개발자와, 디자인 토큰·컬러 스케일을 정의해야 하는 디자이너를 위한 도구입니다.",
           how: "베이스 HEX를 입력하면 OKLCH 명도 스케일을 따라 50부터 950까지 색이 생성되고, 결과를 스와치 클릭으로 복사하거나 Tailwind config·@theme·CSS 변수 코드로 복사합니다.",
           why: "색상 단계를 손으로 맞출 필요 없이 일관된 명암 스케일을 즉시 얻을 수 있어, 디자인 시스템과 테마 토큰 작업이 빨라집니다.",
@@ -9317,7 +9317,7 @@ export const TOOLS: Tool[] = [
           {
             title: "브랜드 블루로 전체 팔레트 만들기",
             input: "#3A70EB",
-            result: "50부터 950까지 11단계가 생성되고, 입력한 색은 명도가 가장 가까운 단계(여기서는 600 부근)에 원본 그대로 배치",
+            result: "50부터 950까지 11단계가 생성되고, 입력한 색은 명도가 가장 가까운 500에 원본 그대로 들어갑니다 (50은 #F4F8FF, 950은 #020F38).",
             note: "생성 후 자기 브랜드 컬러가 팔레트 안에 그대로 있는지 확인하세요. 있어야 기존 디자인 자산과 색이 어긋나지 않습니다.",
           },
           {
@@ -9328,7 +9328,7 @@ export const TOOLS: Tool[] = [
           },
           {
             title: "Tailwind v4 프로젝트에 적용",
-            input: "팔레트 이름을 brand로 지정 후 CSS 형식 복사",
+            input: "색상 이름을 brand로 두고 Tailwind v4 형식 복사",
             result: "--color-brand-50 … --color-brand-950 토큰 선언 블록",
             note: "globals.css의 @theme 블록에 붙여 넣으면 bg-brand-600, text-brand-900 같은 클래스가 바로 동작합니다.",
           },
@@ -9337,16 +9337,17 @@ export const TOOLS: Tool[] = [
           "생성된 팔레트는 출발점이지 최종안이 아닙니다. 실제 제품에서는 특정 단계만 미세 조정하는 경우가 많으므로, 접근성 대비를 확인한 뒤 손으로 다듬는 과정을 건너뛰지 마세요.",
           "무채색(회색) 계열은 채도가 거의 0이라 단계별 차이가 밝기로만 나타납니다. 브랜드 톤이 살짝 섞인 중성 회색을 원한다면 채도가 아주 낮은 색을 입력해야 합니다.",
           "OKLCH 계산 결과가 sRGB 색역을 벗어나면 표현 가능한 범위로 당겨집니다. 형광에 가까운 원색을 넣으면 일부 단계의 채도가 기대보다 낮게 나올 수 있습니다.",
+          "코드의 색 값은 HEX로 나옵니다. oklch() 값으로 내보내는 기능은 없습니다.",
           "Tailwind 기본 팔레트와 정확히 같은 값을 재현하지는 않습니다. Tailwind의 기본 색상은 수작업으로 조정된 값이라 어떤 알고리즘으로도 그대로 나오지 않습니다.",
         ],
       },
       en: {
-        card: "Generate an 11-shade Tailwind palette (50-950) from one base HEX and copy the code.",
+        card: "Turn one base HEX into an 11-shade Tailwind palette (50-950) and copy the code.",
         description:
-          "Enter a single base color (HEX) and instantly generate an 11-shade Tailwind palette (50-950). It uses an OKLCH lightness scale to spread shades evenly from a light 50 to a dark 950, pinning your input color to its nearest step. Click any shade to copy its HEX, or copy the whole palette as a Tailwind v4 @theme block, v3 config or CSS variables.",
-        howItWorks: ["Enter a base color (HEX)", "Get an 11-shade palette", "Click a swatch or copy the code"],
+          "Turn one HEX into an 11-shade Tailwind palette (50-950) spaced by OKLCH lightness, keeping your color. Copy as v4 @theme, v3 config or CSS variables.",
+        howItWorks: ["Base color and name: enter your brand HEX and a name for the code", "Palette (50-950): check the steps, click a swatch to copy its HEX", "Code format: choose v4 @theme, v3 config or CSS variables", "Code: copy it all into your config"],
         aeo: {
-          what: "Tailwind Palette Generator is a tool that builds an 11-shade Tailwind CSS color palette (50-950) from a single base color.",
+          what: "Tailwind Palette is a tool that builds an 11-shade Tailwind CSS palette (50-950) from one base HEX. Steps are spaced by OKLCH lightness, and your color stays unchanged at its nearest step.",
           who: "It is for front-end developers working with Tailwind CSS and designers who need to define color scales and design tokens.",
           how: "Enter a base HEX and shades from 50 to 950 are generated along an OKLCH lightness scale; copy a shade by clicking it, or copy the palette as Tailwind config, an @theme block or CSS variables.",
           why: "You get a consistent light-to-dark scale instantly without hand-tuning each step, speeding up design systems and theme tokens.",
@@ -9378,7 +9379,7 @@ export const TOOLS: Tool[] = [
           {
             title: "Building a full ramp from a brand blue",
             input: "#3A70EB",
-            result: "Eleven steps from 50 to 950, with your color placed unchanged at the step closest in lightness (around 600 here)",
+            result: "Eleven steps from 50 to 950, with your color placed unchanged at 500, the step closest in lightness (50 is #F4F8FF, 950 is #020F38)",
             note: "After generating, confirm your brand color is still present verbatim. That is what keeps the palette consistent with existing brand assets.",
           },
           {
@@ -9389,7 +9390,7 @@ export const TOOLS: Tool[] = [
           },
           {
             title: "Applying it in a Tailwind v4 project",
-            input: "Name the palette brand and copy the CSS format",
+            input: "Keep the color name brand and copy the Tailwind v4 format",
             result: "A block declaring --color-brand-50 through --color-brand-950",
             note: "Paste it into the @theme block in globals.css and classes like bg-brand-600 and text-brand-900 work immediately.",
           },
@@ -9398,6 +9399,7 @@ export const TOOLS: Tool[] = [
           "The generated palette is a starting point, not a finished system. Real products usually nudge individual steps, so do not skip the pass where you check accessible contrast and adjust by hand.",
           "Near-grey inputs have almost no chroma, so the steps differ by lightness alone. For a neutral grey that carries a hint of the brand hue, feed in a color with very low but non-zero saturation.",
           "Where the OKLCH result falls outside the sRGB gamut it is clamped back into range. Very vivid, near-fluorescent inputs can therefore produce steps less saturated than expected.",
+          "Color values in the code are HEX. There is no option to export oklch() values.",
           "It does not reproduce Tailwind's built-in palettes exactly. Those default colors were hand-tuned, so no algorithm reconstructs them precisely.",
         ],
       },
@@ -9407,7 +9409,7 @@ export const TOOLS: Tool[] = [
         {
           question: "팔레트는 어떻게 생성되나요?",
           answer:
-            "입력한 베이스 색상의 색조(hue)와 채도(chroma)를 유지한 채, OKLCH 색공간의 명도(lightness) 스케일을 따라 50(가장 밝음)부터 950(가장 어두움)까지 11단계를 만듭니다. 입력한 색은 명도가 가장 가까운 단계에 그대로 고정됩니다.",
+            "입력한 베이스 색상의 색조(hue)는 유지하고, OKLCH 색공간의 명도(lightness) 스케일을 따라 50(가장 밝음)부터 950(가장 어두움)까지 11단계를 만듭니다. 채도(chroma)는 600에서 가장 높고 양 끝으로 갈수록 줄어드는 곡선으로 나눕니다. 입력한 색은 명도가 가장 가까운 단계에 그대로 고정됩니다.",
         },
         {
           question: "왜 500이 입력한 색과 다를 수 있나요?",
@@ -9420,16 +9422,16 @@ export const TOOLS: Tool[] = [
             "스와치를 클릭하면 해당 HEX가 복사됩니다. 전체 팔레트는 Tailwind v4 @theme 블록, Tailwind v3 config 객체, 일반 CSS 변수 세 가지 형식으로 복사할 수 있습니다.",
         },
         {
-          question: "데이터가 서버로 전송되나요?",
+          question: "입력한 색이 어딘가에 저장되나요?",
           answer:
-            "아니요. 색 계산은 전부 브라우저 안에서 이루어지며, 입력한 색상값은 서버로 전송되거나 저장되지 않습니다.",
+            "아니요. 색 계산은 이 기기의 브라우저 안에서 끝나고, 입력한 색과 이름은 어디로도 보내지 않고 저장하지도 않습니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 입력한 값은 담기지 않습니다.",
         },
       ],
       en: [
         {
           question: "How is the palette generated?",
           answer:
-            "It keeps the hue and chroma of your base color and walks an OKLCH lightness scale to build 11 steps from 50 (lightest) to 950 (darkest). Your input color is pinned to the step whose lightness is closest to it.",
+            "It keeps the hue of your base color and walks an OKLCH lightness scale to build 11 steps from 50 (lightest) to 950 (darkest). Chroma follows a curve that peaks at 600 and drops toward both ends. Your input color is pinned to the step whose lightness is closest to it.",
         },
         {
           question: "Why can 500 differ from the color I entered?",
@@ -9442,20 +9444,20 @@ export const TOOLS: Tool[] = [
             "Click a swatch to copy its HEX. The full palette can be copied as a Tailwind v4 @theme block, a Tailwind v3 config object, or plain CSS variables.",
         },
         {
-          question: "Is any data sent to a server?",
+          question: "Is the color I enter saved anywhere?",
           answer:
-            "No. All color math runs in your browser; the color values you enter are never uploaded or stored.",
+            "No. The color math runs in your browser on this device, and the color and name you enter are not sent or saved. The site uses visit statistics (Google Analytics), but your input is not included.",
         },
       ],
     },
     og: {
       ko: {
         title: "Tailwind 팔레트 생성기",
-        subtitle: "HEX 하나로 11단계 색상 + 코드 복사",
+        subtitle: "HEX 하나로 50~950 11단계, v4 @theme 코드까지 복사",
       },
       en: {
         title: "Tailwind Palette",
-        subtitle: "11 shades from one HEX, ready to copy",
+        subtitle: "50-950 shades from one HEX, copied as v4 @theme",
       },
     },
   },
