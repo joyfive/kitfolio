@@ -5806,3 +5806,71 @@ textarea.ts-code::placeholder { color: var(--color-blue-gray-700); }
     .adm-grid, .bp-work, .fn-work, .og-preview-work, .qr-gen-work, .qr-read-work, .pdf-work, .io-work, .panes) { direction: rtl; }
 :is(.cv-work, .cc-work, .ccc-work, .fw-work, .sc-work, .sv-work, .tc-work, .tv-work, .lc-body, .uc-work, .gc-work,
     .adm-grid, .bp-work, .fn-work, .og-preview-work, .qr-gen-work, .qr-read-work, .pdf-work, .io-work, .panes) > * { direction: ltr; }
+
+/* ---------- 접기·펼치기(details/summary): 토스 스타일 ----------
+   삼각형 마커 대신 오른쪽 셰브런, 테두리 없는 흰 면, 열림은 셰브런 회전 + 높이 전환.
+   대상: 도구 지원 영역(FAQ · 더 많은 예시 · 제약사항), 고급 옵션(.it-advanced · .sc-options). */
+:is(.kf-support-content details, .it-advanced, .sc-options) > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg);
+  list-style: none; cursor: pointer;
+  min-height: var(--h-xl); padding: var(--space-lg) var(--space-xl);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-t6); font-weight: var(--fw-ui); color: var(--color-blue-gray-900); line-height: 1.5;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+:is(.kf-support-content details, .it-advanced, .sc-options) > summary::-webkit-details-marker { display: none; }
+:is(.kf-support-content details, .it-advanced, .sc-options) > summary::after {
+  content: ""; flex: none; width: 20px; height: 20px;
+  background: var(--color-blue-gray-500);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform var(--dur-base) var(--ease);
+}
+:is(.kf-support-content details, .it-advanced, .sc-options)[open] > summary::after { transform: rotate(180deg); }
+:is(.kf-support-content details, .it-advanced, .sc-options) > summary:focus-visible { outline: none; box-shadow: var(--ring); }
+
+/* 카드형(기본): 항목마다 흰 면, 사이 간격 */
+.kf-support-content details { padding: 0; border-radius: var(--radius-lg); background: var(--white); }
+.kf-support-content details + details { margin-top: var(--space-lg); }
+.kf-support-content details > summary:hover { background: var(--color-blue-gray-50); }
+.kf-support-content details[open] > summary:hover { background: transparent; }
+.kf-support-content details > :not(summary) { margin: 0; padding: 0 var(--space-xl) var(--space-xl); color: var(--color-blue-gray-700); }
+.kf-support-content details > ul { padding-inline-start: calc(var(--space-xl) + var(--space-xl)); }
+.kf-support-content details > .kf-guide-examples { padding-inline-start: var(--space-xl); list-style: none; }
+
+/* 고급 옵션: 폼 안이라 회색 면 */
+:is(.it-advanced, .sc-options) { border-radius: var(--radius-lg); background: var(--color-blue-gray-50); }
+:is(.it-advanced, .sc-options) > summary { font-size: var(--text-body-sm); }
+:is(.it-advanced, .sc-options) > summary:hover { background: var(--color-blue-gray-100); }
+.it-advanced .fw-form, .sc-options-fields { padding: 0 var(--space-xl) var(--space-xl); }
+
+/* 부드러운 펼침: 지원 브라우저(Chromium 131+)만, 동작 줄이기 설정이면 끈다 */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.kf-support-content details, .it-advanced, .sc-options) { interpolate-size: allow-keywords; }
+  :is(.kf-support-content details, .it-advanced, .sc-options)::details-content {
+    block-size: 0; overflow: hidden;
+    transition: block-size var(--dur-base) var(--ease), content-visibility var(--dur-base) allow-discrete;
+  }
+  :is(.kf-support-content details, .it-advanced, .sc-options)[open]::details-content { block-size: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.kf-support-content details, .it-advanced, .sc-options) > summary::after { transition: none; }
+}
+
+/* 시안 B(고스트형, 비교용): <html data-acc="ghost"> 일 때만. 닫힌 항목은 면 없이, 열린 항목만 흰 면 */
+html[data-acc="ghost"] .kf-support-content details { background: transparent; transition: background-color var(--dur-base) var(--ease); }
+html[data-acc="ghost"] .kf-support-content details + details { margin-top: var(--space-xs); }
+html[data-acc="ghost"] .kf-support-content details > summary:hover { background: var(--color-blue-gray-100); }
+html[data-acc="ghost"] .kf-support-content details[open] { background: var(--white); }
+details.sc-options > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-lg); }
+details.sc-options > summary > * { grid-column: 1; }
+/* 화살표는 제목(공제 조건) 줄의 세로 중앙 */
+details.sc-options > summary::after { grid-column: 2; grid-row: 1; align-self: center; }
+.sc-options > summary span { font-weight: var(--fw-body); }
+
+/* 지원 영역 간격 통일: 섹션 제목과 첫 내용 24px, 같은 층위 항목 사이 16px */
+.kf-support-content > section > h2 + * { margin-top: var(--space-xl); }
+.kf-support-content .kf-support-topic { margin-block: var(--space-lg); }
+.kf-support-content > section > h2 + .kf-support-topic { margin-top: var(--space-xl); }
+.kf-support-content .kf-support-topic + details, .kf-support-content p + details { margin-top: var(--space-lg); }
