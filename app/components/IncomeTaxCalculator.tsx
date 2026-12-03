@@ -29,8 +29,9 @@ const DICT: Dict = {
     "it.yearSuffix": "년 소득",
     "it.revenue": "올해 수입금액",
     "it.revenueHint": "3.3%를 떼기 전 1년 동안 받은 금액의 합계입니다.",
+    "it.privacy": "입력한 금액은 이 기기 밖으로 나가지 않고 저장되지도 않습니다.",
     "it.prevRevenue": "직전연도 수입금액",
-    "it.isNew": "올해 처음 시작했어요 (신규사업자)",
+    "it.isNew": "올해 처음 시작한 신규사업자",
     "it.prevHint": "단순경비율·기준경비율은 직전연도 수입으로 정해집니다.",
     "it.ratesHead": "업종 경비율",
     "it.industry": "업종코드",
@@ -105,7 +106,7 @@ const DICT: Dict = {
     "it.basisRates": "세율",
     "it.basisRatesValue": "기본세율 6%~45% (8단계, 누진공제)",
     "it.basisNotice": "경비율",
-    "it.basisVerified": "최근 검증",
+    "it.basisVerified": "법령 확인일",
     "it.basisNote": "결정세액과 지방소득세는 10원 미만을 버립니다. 지방소득세는 소득세 결정세액의 10%로 근사합니다.",
     "it.disclaimer":
       "3.3% 원천징수를 받은 인적용역 사업소득만 있는 경우의 참고용 예상 계산입니다. 근로·기타·금융소득 합산, 자녀·노란우산·연금계좌 공제, 결손금은 반영하지 않습니다. 실제 신고는 홈택스에서 하세요.",
@@ -117,8 +118,9 @@ const DICT: Dict = {
     "it.yearSuffix": " income",
     "it.revenue": "Revenue this year",
     "it.revenueHint": "Total fees received during the year, before the 3.3% withholding.",
+    "it.privacy": "The amounts you enter stay on this device and are not saved.",
     "it.prevRevenue": "Revenue last year",
-    "it.isNew": "I started this year (new business)",
+    "it.isNew": "Started this year (new business)",
     "it.prevHint": "Whether the simple or standard expense rate applies depends on last year's revenue.",
     "it.ratesHead": "Industry expense rates",
     "it.industry": "Industry code",
@@ -161,7 +163,7 @@ const DICT: Dict = {
     "it.m.standard": "Standard rate",
     "it.m.ledger": "Simplified books",
     "it.tag.ok": "Available",
-    "it.tag.no": "Not for you",
+    "it.tag.no": "Not available",
     "it.tag.best": "Best",
     "it.ledgerEmpty": "Enter actual expenses",
     "it.why.prevOver": "Last year's revenue is at or above the {n} simple-rate threshold, so the standard rate applies.",
@@ -193,7 +195,7 @@ const DICT: Dict = {
     "it.basisRates": "Rates",
     "it.basisRatesValue": "Basic rates 6%-45% (8 brackets, progressive deduction)",
     "it.basisNotice": "Expense rates",
-    "it.basisVerified": "Last verified",
+    "it.basisVerified": "Law last checked",
     "it.basisNote": "Tax due and local income tax drop anything under 10 won. Local income tax is approximated as 10% of the income tax due.",
     "it.disclaimer":
       "A reference estimate for freelancers in Korea whose only income is personal-service business income with 3.3% withheld. Salary, other or financial income, child, Yellow Umbrella and pension account credits, and loss carry-forwards are not included. File the actual return on Hometax.",
@@ -445,6 +447,15 @@ export default function IncomeTaxCalculator() {
               hint: t("it.revenueHint"),
               placeholder: lang === "ko" ? "예) 30,000,000" : "e.g. 30,000,000",
             })}
+
+            {/* 안심 문구: 첫 금액 입력란 바로 아래 (copy-rewrite-plan 3-2) */}
+            <div className="privacy">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                <path d="M6 8l1.5 1.5L10.5 6.5" />
+              </svg>
+              <span>{t("it.privacy")}</span>
+            </div>
 
             {moneyField(t("it.prevRevenue"), isNew ? "" : prevRevenue, setPrevRevenue, {
               disabled: isNew,
@@ -719,14 +730,6 @@ export default function IncomeTaxCalculator() {
               <p className="sc-disclaimer">{t("it.disclaimer")}</p>
             </>
           )}
-
-          <div className="privacy">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
-              <path d="M6 8l1.5 1.5L10.5 6.5" />
-            </svg>
-            <span>{t("common.privacy")}</span>
-          </div>
         </div>
       </div>
 

@@ -115,10 +115,10 @@ export const PAY_FIGURES: GuideFigureMap = {
         { t: "result", label: "5월 예상 환급", value: "455,180원", sub: "소득세 413,800 · 지방소득세 41,380", m: 4 },
       ],
       notes: [
-        { title: "수입금액", body: "3.3%를 떼기 전 1년 동안 받은 금액의 합계를 넣으세요. 직전연도 수입이 단순경비율과 기준경비율 중 무엇을 쓸지 정합니다." },
+        { title: "수입금액", body: "3.3%를 떼기 전 1년 동안 받은 금액의 합계를 넣으세요. 직전연도 수입이 단순경비율과 기준경비율 중 무엇을 쓸지 정하고, 입력한 금액은 이 기기 밖으로 나가지 않고 저장되지도 않습니다." },
         { title: "업종 경비율", body: "인적용역 940909의 고시 경비율이 들어 있습니다. 홈택스에서 조회한 내 업종 값이 다르면 직접 고칠 수 있습니다." },
-        { title: "공제", body: "부양가족, 70세 이상·장애인 여부, 1년간 낸 국민연금을 넣습니다. 장부를 쓴다면 실제 경비도 넣어 간편장부와 비교하세요." },
-        { title: "방식별 비교", body: "단순경비율·기준경비율·간편장부의 결정세액과 환급(−)·납부(+)가 나란히 나오고, 가장 유리한 방식이 표시됩니다." },
+        { title: "공제", body: "부양가족, 70세 이상·장애인 인원, 1년간 낸 국민연금을 넣습니다. 장부를 쓴다면 '경비 · 기납부세액 직접 입력'을 펼쳐 실제 경비도 넣고 간편장부와 비교하세요." },
+        { title: "방식별 비교", body: "단순경비율·기준경비율·간편장부의 결정세액과 환급(−)·납부(+)가 나란히 나오고, 신고할 수 있는 방식 중 낼 세금이 가장 적은 방식에 '가장 유리' 표시가 붙습니다." },
       ],
     },
     en: {
@@ -130,10 +130,10 @@ export const PAY_FIGURES: GuideFigureMap = {
         { t: "result", label: "Estimated May refund", value: "KRW 455,180", sub: "Income tax 413,800 · local income tax 41,380", m: 4 },
       ],
       notes: [
-        { title: "Revenue", body: "Enter the total fees received during the year, before the 3.3% withholding. Last year's revenue decides whether the simple or standard expense rate applies." },
+        { title: "Revenue", body: "Enter the total fees received during the year, before the 3.3% withholding. Last year's revenue decides whether the simple or standard expense rate applies, and the amounts you enter stay on this device and are not saved." },
         { title: "Industry expense rates", body: "The published rates for personal services code 940909 are filled in. If your code on Hometax differs, edit them directly." },
-        { title: "Deductions", body: "Enter dependents, anyone aged 70+ or with a disability, and the national pension paid in the year. If you keep books, add actual expenses to compare simplified bookkeeping." },
-        { title: "Methods compared", body: "Shows tax due and the refund (−) or payment (+) for the simple rate, standard rate and simplified books side by side, with the best option marked." },
+        { title: "Deductions", body: "Enter dependents, anyone aged 70+ or with a disability, and the national pension paid in the year. If you keep books, open 'Enter expenses and tax withheld' and add actual expenses to compare simplified books." },
+        { title: "Methods compared", body: "Shows tax due and the refund (−) or payment (+) for the simple rate, standard rate and simplified books side by side, and tags the cheapest method you can file with 'Best'." },
       ],
     },
   },

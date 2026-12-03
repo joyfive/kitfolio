@@ -5757,8 +5757,26 @@ export const TOOLS: Tool[] = [
     category: "pay-tax",
     actions: ["calculate"],
     searchTerms: {
-      ko: ["5월 종소세 환급", "프리랜서 세금 환급", "단순경비율 계산"],
-      en: ["freelancer tax refund in May", "simple expense rate"],
+      ko: [
+        "3.3 환급 계산",
+        "3.3 환급",
+        "종합소득세 환급 계산",
+        "종소세 환급",
+        "5월 종소세 환급",
+        "프리랜서 세금 환급",
+        "단순경비율 계산기",
+        "기준경비율 계산",
+        "간편장부 경비",
+        "무기장가산세",
+      ],
+      en: [
+        "3.3% tax refund",
+        "freelancer tax refund in May",
+        "global income tax return",
+        "simple expense rate",
+        "standard expense rate",
+        "bookkeeping penalty",
+      ],
     },
     scope: { ko: "대한민국 소득세법", en: "South Korea · Income Tax Act" },
     ico: "Tax",
@@ -5769,26 +5787,28 @@ export const TOOLS: Tool[] = [
     relatedTools: ["freelancer-tax-calculator", "vat-calculator", "salary-calculator"],
     seo: {
       ko: {
-        title: "종합소득세 계산기 | 프리랜서 3.3% 환급·추가 납부 예상",
+        title: "종합소득세 계산기 | 3.3% 환급과 경비율·장부 비교까지",
         description:
-          "3.3%를 떼인 프리랜서가 1년 수입금액을 넣으면 5월 종합소득세 신고에서 환급받을 금액이나 추가로 낼 금액을 계산합니다. 직전연도 수입으로 단순경비율·기준경비율 대상을 판정하고, 간편장부와 나란히 비교해 어느 방식이 유리한지, 실제 경비가 얼마 이상이면 장부가 나은지까지 보여줍니다. 모든 계산은 브라우저 안에서만 이루어집니다.",
+          "3.3%를 떼인 프리랜서의 1년 수입으로 5월 종합소득세 신고 때 돌려받을 금액이나 더 낼 금액을 계산합니다. 단순경비율·기준경비율·간편장부 결과를 나란히 비교하고, 실제 경비가 얼마를 넘으면 장부로 신고하는 편이 유리한지 알려 줍니다. 입력한 금액은 저장하지 않습니다.",
         keywords: [
           "종합소득세 계산기",
           "프리랜서 종합소득세",
           "3.3 환급 계산",
           "종소세 환급 계산",
+          "종합소득세 환급 계산",
           "종합소득세 환급금 계산",
           "단순경비율 계산기",
           "기준경비율 계산",
           "프리랜서 경비율",
           "5월 종합소득세",
+          "간편장부 계산",
           "무기장가산세",
         ],
       },
       en: {
-        title: "Korea Income Tax Calculator for Freelancers | 3.3% Refund",
+        title: "Korea Income Tax Calculator | 3.3% Refund and Expense Rates",
         description:
-          "Enter a year of freelance revenue taxed at 3.3% in Korea to estimate the refund or extra payment on the May global income tax return. It checks whether the simple or standard expense rate applies from last year's revenue, compares both with simplified bookkeeping, and shows the actual expenses at which keeping books pays off. Everything runs in your browser.",
+          "Estimate your May income tax refund or payment as a freelancer in Korea with 3.3% withheld, and find when books beat expense rates. Amounts are not saved.",
         keywords: [
           "korea income tax calculator freelancer",
           "korea comprehensive income tax calculator",
@@ -5801,26 +5821,27 @@ export const TOOLS: Tool[] = [
     },
     content: {
       ko: {
-        card: "3.3% 프리랜서의 1년 수입으로 5월 종합소득세 환급·추가 납부액을 계산하고, 단순·기준경비율과 간편장부를 비교.",
+        card: "3.3%를 떼인 프리랜서의 1년 수입으로 5월 환급액이나 추가 납부액을 계산하고, 경비율 신고와 장부 신고를 비교합니다.",
         description:
-          "3.3%를 떼인 프리랜서가 1년 수입금액을 넣으면 5월 종합소득세 신고에서 환급받을 금액이나 추가로 낼 금액을 계산합니다. 직전연도 수입으로 단순경비율·기준경비율 대상을 판정하고, 간편장부와 나란히 비교해 어느 방식이 유리한지, 실제 경비가 얼마 이상이면 장부가 나은지까지 보여줍니다. 모든 계산은 브라우저 안에서만 이루어집니다.",
+          "3.3%를 떼인 프리랜서의 1년 수입으로 5월 종합소득세 신고 때 돌려받을 금액이나 더 낼 금액을 계산합니다. 단순경비율·기준경비율·간편장부 결과를 나란히 비교하고, 실제 경비가 얼마를 넘으면 장부로 신고하는 편이 유리한지 알려 줍니다. 입력한 금액은 저장하지 않습니다.",
         howItWorks: [
-          "올해 수입금액과 직전연도 수입금액 입력",
-          "업종 경비율·부양가족·국민연금 확인 (필요하면 실제 경비 입력)",
-          "방식별 결정세액과 5월 예상 환급·추가 납부액 비교",
+          "수입금액: 올해와 직전연도 수입금액 입력 (올해 시작했다면 신규사업자 선택)",
+          "업종 경비율: 업종코드를 고르고, 홈택스 조회값과 다르면 경비율 직접 수정",
+          "공제: 부양가족·70세 이상·장애인 인원과 1년간 낸 국민연금 입력",
+          "방식별 비교: 단순경비율·기준경비율·간편장부의 5월 환급·추가 납부액 확인 (간편장부는 실제 경비를 넣어야 계산)",
         ],
         aeo: {
-          what: "종합소득세 계산기는 3.3% 원천징수를 받은 인적용역 프리랜서의 1년 수입금액으로 종합소득세를 계산하고, 이미 떼인 세금과 비교해 5월 신고 때 환급받을 금액 또는 추가로 낼 금액을 보여주는 도구입니다.",
-          who: "외주로 일하는 디자이너·개발자·PM, 강사·작가처럼 사업자등록 없이 3.3%를 떼고 대가를 받는 프리랜서가 5월 신고 전에 결과를 미리 확인할 때 씁니다.",
+          what: "종합소득세 계산기는 3.3%를 떼인 프리랜서의 1년 수입으로 5월 신고 때 돌려받을 세금이나 더 낼 세금을 계산하는 도구입니다. 인적용역 사업소득을 단순경비율·기준경비율·간편장부 세 방식으로 계산해 나란히 보여 주고, 장부 신고가 유리해지는 실제 경비를 역산합니다.",
+          who: "외주로 일하는 디자이너·개발자·PM, 강사·작가처럼 사업자등록 없이 3.3%를 떼고 대가를 받는 프리랜서가 5월 신고 전에 결과를 미리 볼 때 씁니다.",
           how: "수입금액에서 단순경비율·기준경비율 또는 실제 경비를 빼 사업소득금액을 구하고, 인적공제와 국민연금을 뺀 과세표준에 6%~45% 기본세율을 적용합니다. 표준세액공제와 무기장가산세를 반영한 결정세액에서 원천징수된 3%를 빼 환급 또는 납부액을 구하고, 지방소득세도 같은 방식으로 정산합니다.",
-          why: "직전연도 수입이 기준을 넘으면 단순경비율에서 기준경비율로 바뀌어 같은 수입에도 세금이 크게 달라지고, 장부를 쓰면 유리한지도 경비 규모에 따라 다릅니다. 홈택스에 로그인하기 전에 몇 초 만에 방식별 결과를 비교할 수 있습니다.",
+          why: "직전연도 수입이 3,600만 원 이상이면 단순경비율 대신 기준경비율을 써서 같은 수입에도 세금이 크게 달라집니다. 940909 업종 연 수입 3,000만 원이면 약 45만 원 환급이 약 159만 원 추가 납부로 바뀝니다. 장부를 쓰는 편이 나은지도 실제 경비에 따라 달라서, 홈택스에서 신고하기 전에 방식별 결과를 비교해 볼 수 있습니다.",
         },
         guide: [
           {
             heading: "3.3%는 왜 5월에 다시 정산되나요",
             body: [
               "외주비에서 떼인 3.3%는 소득세 3%와 지방소득세 0.3%를 미리 낸 것입니다. 최종 세금은 다음 해 5월 종합소득세 신고에서 1년 동안의 수입금액, 필요경비, 공제를 모두 반영해 다시 계산합니다. 이렇게 계산한 결정세액이 미리 낸 세금(기납부세액)보다 적으면 차이를 돌려받고, 많으면 추가로 냅니다.",
-              "필요경비가 핵심입니다. 같은 3,000만 원을 벌어도 경비를 얼마로 인정받느냐에 따라 사업소득금액이 1,000만 원이 되기도 하고 2,600만 원이 되기도 합니다. 소득금액이 낮으면 세율 6% 구간에 머물고 공제만으로 세금이 크게 줄어 환급이 나오기 쉽습니다.",
+              "결과는 필요경비에 따라 크게 달라집니다. 같은 3,000만 원을 벌어도 경비를 얼마로 인정받느냐에 따라 사업소득금액이 1,000만 원이 되기도 하고 2,600만 원이 되기도 합니다. 소득금액이 낮으면 세율 6% 구간에 머물고 공제만으로 세금이 크게 줄어 환급이 나오기 쉽습니다.",
               "개인지방소득세는 소득세와 따로 계산하지만, 프리랜서의 일반적인 경우 소득세 결정세액의 10% 수준입니다. 원천징수된 0.3%와 비교해 지방소득세도 별도로 환급받거나 추가로 냅니다. 이 계산기는 두 금액을 나눠 보여주고 합계도 함께 표시합니다.",
             ],
           },
@@ -5828,15 +5849,15 @@ export const TOOLS: Tool[] = [
             heading: "단순경비율·기준경비율·간편장부는 어떻게 다른가요",
             body: [
               "장부를 쓰지 않은 사업자는 국세청이 업종별로 고시한 경비율로 필요경비를 추정해 신고합니다(추계 신고). 직전연도 수입금액이 인적용역 기준 3,600만 원 미만이거나 올해 처음 시작했다면 단순경비율 대상입니다. 수입금액에 단순경비율을 곱한 만큼을 경비로 보고, 4,000만 원을 넘는 수입에는 더 낮은 초과율을 씁니다.",
-              "단순경비율 대상이 아니면 기준경비율로 신고합니다. 매입비용·임차료·인건비처럼 증빙이 있는 주요경비를 먼저 빼고, 나머지는 수입금액에 기준경비율을 곱한 만큼만 경비로 봅니다. 인적용역 프리랜서는 주요경비가 거의 없고 기준경비율이 단순경비율보다 훨씬 낮아, 같은 수입에도 소득금액이 크게 올라갑니다. 다만 단순경비율로 계산한 소득금액의 일정 배수를 넘지 않도록 상한이 있습니다.",
-              "간편장부는 실제로 쓴 경비를 기록해 수입금액에서 빼는 방식입니다. 노트북·소프트웨어 구독·작업실 임차료·통신비처럼 업무 관련 지출이 많다면 추계보다 유리할 수 있습니다. 이 계산기는 지금 쓸 수 있는 추계 방식과 간편장부가 같아지는 실제 경비 금액을 역산해 장부를 쓸지 판단하도록 돕습니다.",
+              "단순경비율 대상이 아니면 기준경비율로 신고합니다. 매입비용·임차료·인건비처럼 증빙이 있는 주요경비를 먼저 빼고, 나머지는 수입금액에 기준경비율을 곱한 만큼만 경비로 봅니다. 인적용역 프리랜서는 주요경비가 거의 없고 기준경비율이 단순경비율보다 훨씬 낮아, 같은 수입에도 소득금액이 크게 올라갑니다. 다만 간편장부대상자는 단순경비율로 계산한 소득금액의 2.8배를 넘지 않도록 상한이 있습니다.",
+              "간편장부는 실제로 쓴 경비를 기록해 수입금액에서 빼는 방식입니다. 노트북·소프트웨어 구독·작업실 임차료·통신비처럼 업무 관련 지출이 많다면 추계보다 유리할 수 있습니다. 이 계산기는 간편장부 결과가 지금 쓸 수 있는 추계 방식과 같아지는 실제 경비를 역산해 보여 줍니다.",
             ],
           },
           {
             heading: "수입이 기준을 넘으면 세금이 왜 크게 오르나요",
             body: [
               "단순경비율 대상 여부는 올해가 아니라 직전연도 수입금액으로 정합니다. 그래서 작년에 3,600만 원 이상 벌었다면 올해 수입이 줄어도 기준경비율로 신고하고, 작년 수입이 적었다면 올해 수입이 늘어도 단순경비율을 씁니다. 다만 올해 수입이 7,500만 원 이상이면 단순경비율은 쓸 수 없습니다.",
-              "기준경비율로 바뀌면 경비로 인정되는 금액이 수입의 60%대에서 10%대로 떨어지는 경우가 많습니다. 예를 들어 940909 업종 연 수입 3,000만 원이면 단순경비율일 때 약 45만 원을 돌려받지만, 기준경비율이면 약 159만 원을 더 내는 결과가 됩니다. 수입이 기준 근처라면 증빙을 모아 간편장부로 신고하는 편이 나은지 미리 확인하는 것이 좋습니다.",
+              "940909 업종이라면 기준경비율로 바뀔 때 경비로 인정되는 비율이 수입의 64.1%에서 13.4%로 떨어집니다(2024년 귀속 고시). 연 수입 3,000만 원이면 단순경비율일 때 약 45만 원을 돌려받지만, 기준경비율이면 약 159만 원을 더 냅니다. 수입이 기준 근처라면 증빙을 모아 간편장부로 신고하는 편이 나은지 미리 확인해 두세요.",
               "직전연도 수입이 4,800만 원 이상이고 신규사업자도 아니면 소규모사업자가 아니어서, 장부 없이 추계로 신고할 때 무기장가산세가 붙습니다. 산출세액의 20%와 수입금액의 0.07% 중 큰 금액입니다. 직전연도 수입이 7,500만 원 이상이면 복식부기의무자가 되어 규칙이 더 달라지므로 이 계산기의 범위를 벗어납니다.",
             ],
           },
@@ -5872,26 +5893,27 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "May income tax refund or payment for 3.3% freelancers in Korea, comparing simple and standard expense rates with keeping books.",
+        card: "Estimates the May refund or payment for freelancers in Korea with 3.3% withheld, and compares expense rates with keeping books.",
         description:
-          "Enter a year of freelance revenue taxed at 3.3% in Korea to estimate the refund or extra payment on the May global income tax return. It checks whether the simple or standard expense rate applies from last year's revenue, compares both with simplified bookkeeping, and shows the actual expenses at which keeping books pays off. Everything runs in your browser.",
+          "Estimate your May income tax refund or payment as a freelancer in Korea with 3.3% withheld, and find when books beat expense rates. Amounts are not saved.",
         howItWorks: [
-          "Enter this year's and last year's revenue",
-          "Check the industry expense rates, dependents and national pension (add actual expenses if you have them)",
-          "Compare the tax due and the estimated May refund or payment for each method",
+          "Revenue: enter this year's and last year's revenue (tick new business if you started this year)",
+          "Industry expense rates: pick your industry code, and edit the rates if Hometax shows different values",
+          "Deductions: enter dependents, anyone aged 70+ or with a disability, and the national pension paid in the year",
+          "Methods compared: check the May refund or payment for the simple rate, standard rate and simplified books (simplified books need actual expenses)",
         ],
         aeo: {
-          what: "A Korea Income Tax Calculator for Freelancers estimates global income tax on a year of personal-service revenue that had 3.3% withheld, and compares it with the tax already withheld to show the refund or extra payment due on the May return.",
+          what: "A Korea Income Tax Calculator for Freelancers works out the refund or extra payment due in May on a year of freelance revenue that had 3.3% withheld. It calculates personal-service business income with the simple expense rate, the standard expense rate and simplified books side by side, and works back to the actual expenses at which keeping books pays off.",
           who: "It is for freelance designers, developers and PMs in Korea, and instructors or writers paid with 3.3% withheld without a business registration, who want the result before they file in May.",
           how: "It subtracts expenses from revenue using the simple expense rate, the standard expense rate or actual expenses, deducts personal allowances and national pension, and applies Korea's 6%-45% basic rates. After the standard tax credit and any bookkeeping penalty it subtracts the 3% withheld to get the refund or payment, and settles local income tax the same way.",
-          why: "Crossing last year's revenue threshold moves a freelancer from the simple to the standard expense rate and can change the result sharply, and whether keeping books pays off depends on how much you actually spend. It compares the methods in seconds, before you log in to Hometax.",
+          why: "With last year's revenue at 36 million won or more, a freelancer files at the standard expense rate instead of the simple rate, and the same revenue can produce a very different tax. For industry code 940909 and 30 million won of revenue, a refund of about 455,000 won becomes a payment of about 1.59 million won. Whether keeping books pays off depends on your actual expenses, so you can compare the methods before you file on Hometax.",
         },
         guide: [
           {
             heading: "Why the 3.3% is settled again in May",
             body: [
               "The 3.3% taken from a freelance fee in Korea is a prepayment of 3% income tax and 0.3% local income tax. The final tax is recalculated on the global income tax return filed in May of the following year, using the whole year's revenue, expenses and deductions. If the tax due is lower than what was withheld you are refunded the difference; if higher, you pay the rest.",
-              "Expenses decide most of it. On the same 30 million won of revenue, business income can be about 10 million or 26 million won depending on how expenses are recognised. Lower income stays in the 6% bracket, where the personal deduction alone cuts the tax enough to produce a refund.",
+              "The result depends mostly on expenses. On the same 30 million won of revenue, business income can be about 10 million or 26 million won depending on how expenses are recognised. Lower income stays in the 6% bracket, where the personal deduction alone cuts the tax enough to produce a refund.",
               "Local income tax is calculated separately, but for a typical freelancer it is about 10% of the income tax due. It is compared with the 0.3% withheld and refunded or paid on its own. This calculator shows both amounts and their total.",
             ],
           },
@@ -5899,15 +5921,15 @@ export const TOOLS: Tool[] = [
             heading: "Simple rate, standard rate and simplified books",
             body: [
               "A business that kept no books files an estimated return, using an expense rate the National Tax Service publishes for each industry. If last year's revenue was under 36 million won for personal services, or you started this year, the simple expense rate applies: revenue times the rate is treated as expenses, with a lower excess rate for revenue above 40 million won.",
-              "Otherwise the standard expense rate applies. Major expenses backed by receipts (purchases, rent, payroll) come off first, and only revenue times the standard rate is allowed on top. Freelancers in personal services have few major expenses and the standard rate is far lower than the simple rate, so income rises sharply. A cap keeps it from exceeding a multiple of the simple-rate income.",
-              "Simplified bookkeeping records what you actually spent and subtracts it from revenue. With significant work costs such as a laptop, software subscriptions, studio rent or phone bills, it can beat an estimated return. This calculator works out the actual expenses at which books match your estimated method, so you can decide whether to keep them.",
+              "Otherwise the standard expense rate applies. Major expenses backed by receipts (purchases, rent, payroll) come off first, and only revenue times the standard rate is allowed on top. Freelancers in personal services have few major expenses and the standard rate is far lower than the simple rate, so income rises sharply. For those eligible for simplified books, a cap keeps it at no more than 2.8 times the simple-rate income.",
+              "Simplified bookkeeping records what you actually spent and subtracts it from revenue. With significant work costs such as a laptop, software subscriptions, studio rent or phone bills, it can beat an estimated return. This calculator works out the actual expenses at which simplified books match the estimated method open to you.",
             ],
           },
           {
             heading: "Why the tax jumps when revenue crosses a threshold",
             body: [
               "Eligibility for the simple rate depends on last year's revenue, not this year's. If you earned 36 million won or more last year you file at the standard rate even if this year was smaller, and the reverse also holds. If this year's revenue reaches 75 million won, though, the simple rate is not available.",
-              "Moving to the standard rate often drops recognised expenses from the 60% range to the 10% range of revenue. For industry code 940909 with 30 million won of revenue, the simple rate gives a refund of about 455,000 won while the standard rate means paying about 1.59 million won more. Near the threshold, check early whether keeping books with receipts would be better.",
+              "For industry code 940909, moving to the standard rate drops recognised expenses from 64.1% to 13.4% of revenue (2024 published rates). With 30 million won of revenue, the simple rate gives a refund of about 455,000 won while the standard rate means paying about 1.59 million won more. Near the threshold, check early whether keeping books with receipts would be better.",
               "If last year's revenue was 48 million won or more and you are not new, you are not a small business, so an estimated return without books adds a bookkeeping penalty: the larger of 20% of the calculated tax and 0.07% of revenue. From 75 million won of last year's revenue you must keep double-entry books, which follows different rules and is outside this calculator.",
             ],
           },
@@ -5971,9 +5993,9 @@ export const TOOLS: Tool[] = [
             "이 계산기는 3.3% 사업소득만 있는 경우를 계산합니다. 근로소득이 함께 있으면 두 소득을 합산해 더 높은 세율 구간이 적용되고 연말정산 세액도 반영해야 하므로 결과가 달라집니다. 이런 경우는 홈택스 신고 화면이나 세무 전문가를 통해 확인하세요.",
         },
         {
-          question: "입력한 금액이 서버로 전송되나요?",
+          question: "입력한 금액이 어딘가에 저장되나요?",
           answer:
-            "아니요. 모든 계산은 브라우저 안에서만 이루어지며, 입력한 수입·경비·가족 정보는 서버로 전송되거나 저장되지 않습니다.",
+            "아니요. 수입·경비·가족 정보는 지금 쓰는 기기 안에서만 계산하고, 이 사이트의 서버로 보내거나 저장하지 않습니다. 페이지를 새로 열면 기본값(올해 수입 3,000만 원, 직전연도 2,800만 원)으로 돌아갑니다. 사이트가 쓰는 방문 통계(Google Analytics)에도 입력한 금액은 담기지 않습니다.",
         },
       ],
       en: [
@@ -6003,20 +6025,20 @@ export const TOOLS: Tool[] = [
             "This calculator covers only 3.3% business income. With a salary as well, both incomes are combined into a higher bracket and the year-end settlement has to be taken into account, so the result is different. Check those cases on Hometax or with a tax professional.",
         },
         {
-          question: "Is what I enter sent to a server?",
+          question: "Is what I enter saved anywhere?",
           answer:
-            "No. Every calculation runs in your browser, and the revenue, expenses and family details you enter are never sent to or stored on a server.",
+            "No. Revenue, expenses and family details are calculated on the device you are using and are not sent to this site's server or saved. Reopen the page and the inputs go back to the defaults (30,000,000 won this year, 28,000,000 won last year). The visitor statistics the site uses (Google Analytics) do not include the amounts you enter either.",
         },
       ],
     },
     og: {
       ko: {
         title: "종합소득세 계산기",
-        subtitle: "3.3% 프리랜서의 5월 환급과 경비율 비교",
+        subtitle: "3.3% 환급액과 단순·기준경비율·장부 비교",
       },
       en: {
         title: "Korea Income Tax Calculator",
-        subtitle: "3.3% freelancer refund and expense-rate comparison",
+        subtitle: "3.3% refund, expense rates and simplified books compared",
       },
     },
   },
