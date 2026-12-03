@@ -48,7 +48,7 @@ Only the National Pension has a ceiling and a floor. From July 2026 through June
 
 **Tax** is withheld each month according to the National Tax Service's simplified withholding table, with local income tax following automatically at 10% of the income tax.
 
-Running the numbers takes one input in the [salary net pay calculator](/en/salary-calculator). Every figure in the table above came from it, and the page shows which date's rules were applied and when the data was last verified.
+Running the numbers takes one input in the [Korea Salary Calculator](/en/salary-calculator). Every figure in the table above came from it, and the page shows which date's rules were applied and when the data was last verified.
 
 ## Three things people get wrong
 

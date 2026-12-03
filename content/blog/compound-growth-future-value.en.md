@@ -4,7 +4,7 @@ description: The difference between simple and compound growth, why compound gro
 date: 2026-08-03
 cover: /blog/compound-growth-future-value.png
 coverAlt: Illustration of a compound growth curve
-relatedTools: compound-growth-calculator, cagr-calculator, growth-rate-calculator
+relatedTools: cagr-calculator, growth-rate-calculator
 tags: growth, compounding, forecasting
 ---
 

@@ -6,7 +6,7 @@ updated: 2026-08-18
 reviewedAt: 2026-08-18
 cover: /blog/growth-rate-explained.png
 coverAlt: 성장률 계산 개념을 나타낸 대표 이미지
-relatedTools: growth-rate-calculator, cagr-calculator, compound-growth-calculator
+relatedTools: growth-rate-calculator, cagr-calculator
 tags: 성장률, 지표, 데이터
 ---
 

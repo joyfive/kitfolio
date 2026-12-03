@@ -6,7 +6,7 @@ updated: 2026-08-18
 reviewedAt: 2026-08-18
 cover: /blog/ad-metrics-explained.png
 coverAlt: Illustration representing advertising performance metrics
-relatedTools: roas-calculator, cpa-calculator, ctr-calculator, funnel-conversion-calculator
+relatedTools: ad-metrics-calculator, ad-budget-pacing-calculator, funnel-conversion-calculator
 tags: marketing, advertising, metrics
 ---
 

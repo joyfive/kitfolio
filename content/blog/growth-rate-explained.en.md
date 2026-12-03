@@ -6,7 +6,7 @@ updated: 2026-08-18
 reviewedAt: 2026-08-18
 cover: /blog/growth-rate-explained.png
 coverAlt: Illustration representing the concept of calculating a growth rate
-relatedTools: growth-rate-calculator, cagr-calculator, compound-growth-calculator
+relatedTools: growth-rate-calculator, cagr-calculator
 tags: growth, metrics, data
 ---
 
