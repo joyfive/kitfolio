@@ -9042,98 +9042,100 @@ export const TOOLS: Tool[] = [
     category: "code-web",
     actions: ["generate"],
     searchTerms: {
-      ko: ["배경 그라디언트 만들기", "CSS 그라데이션 코드"],
-      en: ["make background gradient", "css gradient code"],
+      ko: ["CSS 그라데이션", "그라데이션 만들기", "그라데이션 코드", "배경 그라데이션", "CSS 그라디언트", "linear gradient"],
+      en: ["css gradient generator", "linear gradient", "make background gradient", "css gradient code"],
     },
     ico: "",
     icoClass: "ico-grad",
     ready: true,
     indexable: true,
-    name: { ko: "그라디언트 생성기", en: "CSS Gradient" },
+    name: { ko: "CSS 그라데이션 생성기", en: "CSS Gradient Generator" },
     relatedTools: ["tailwind-palette-generator", "character-counter", "json-formatter"],
     seo: {
       ko: {
-        title: "CSS 그라데이션 생성기 | linear·radial·conic 코드 복사",
+        title: "CSS 그라데이션 생성기 | 정지점 끌어 맞추고 코드 복사",
         description:
-          "linear·radial·conic 그라데이션(그라디언트)을 시각적으로 편집합니다. 정지점을 드래그해 색과 위치를 맞추고 각도·중심을 조절한 뒤, 완성된 CSS 코드를 바로 복사하세요. 배경 그라데이션이나 버튼·배너 색상을 만들 때 쓸 수 있고, 모든 처리는 브라우저 안에서 이루어집니다.",
-        keywords: ["CSS 그라디언트", "그라디언트 생성기", "linear gradient", "CSS 그라데이션", "그라데이션 만들기", "그라데이션 코드", "gradient generator"],
+          "CSS 그라데이션을 눈으로 보며 만들고 background 코드를 복사합니다. linear·radial·conic 중 타입을 고르고, 각도·중심과 색상 정지점을 끌어 맞추면 미리보기와 코드가 함께 바뀝니다. 배경·버튼·배너 색을 만들 때 씁니다.",
+        keywords: ["CSS 그라데이션", "그라데이션 만들기", "그라데이션 코드", "CSS 그라데이션 생성기", "배경 그라데이션", "linear gradient", "CSS 그라디언트", "gradient generator"],
       },
       en: {
         title: "CSS Gradient Generator | Linear, Radial and Conic",
         description:
-          "Edit linear, radial and conic gradients visually. Drag the stops to set colors and positions, tune the angle and center, then copy the finished CSS. Everything runs in your browser.",
+          "Build a CSS gradient by eye and copy the background code. Pick linear, radial or conic, drag the angle and stops, and the preview and CSS update together.",
         keywords: ["css gradient generator", "linear gradient", "conic gradient", "radial gradient generator", "conic gradient generator", "css background gradient"],
       },
     },
     content: {
       ko: {
-        card: "linear·radial·conic 그라디언트를 시각적으로 편집하고 CSS 코드를 즉시 복사.",
+        card: "linear·radial·conic 그라데이션을 미리보기로 만들고 CSS 코드를 복사합니다.",
         description:
-          "linear·radial·conic 그라디언트를 시각적으로 편집합니다. 정지점을 드래그해 색과 위치를 맞추고 각도·중심을 조절한 뒤, 완성된 CSS 코드를 바로 복사하세요. 모든 처리는 브라우저 안에서 이루어집니다.",
-        howItWorks: ["타입·각도 선택", "정지점 드래그로 색 조절", "CSS 복사"],
+          "CSS 그라데이션을 눈으로 보며 만들고 background 코드를 복사합니다. linear·radial·conic 중 타입을 고르고, 각도·중심과 색상 정지점을 끌어 맞추면 미리보기와 코드가 함께 바뀝니다. 배경·버튼·배너 색을 만들 때 씁니다.",
+        howItWorks: ["타입: linear·radial·conic 선택", "각도 · 중심 위치: 방향과 중심 조절", "색상 정지점: 끌어서 위치를 옮기고 색 고르기", "CSS 복사: background 선언 복사"],
         aeo: {
-          what: "CSS 그라디언트 생성기는 linear·radial·conic 그라디언트를 시각적으로 편집하고, 완성된 CSS 코드를 만들어주는 디자인 도구입니다.",
+          what: "CSS 그라데이션 생성기는 linear·radial·conic 그라데이션을 미리보기로 보며 만들고 background CSS 코드로 복사하는 도구입니다. 각도·중심 위치와 색상 정지점을 끌어서 조절합니다.",
           who: "웹사이트 배경·버튼·배너를 만드는 디자이너와 프론트엔드 개발자를 위한 도구입니다.",
           how: "타입과 각도를 고르고 트랙에서 색상 정지점을 드래그하면 미리보기가 실시간으로 갱신되고, 결과 CSS를 바로 복사할 수 있습니다.",
-          why: "그라디언트 문법을 외울 필요 없이 눈으로 확인하며 만들 수 있어 시안 작업과 코드 작성이 모두 빨라집니다.",
+          why: "그라데이션 문법을 외울 필요 없이 눈으로 확인하며 만들 수 있어 시안 작업과 코드 작성이 모두 빨라집니다.",
         },
         guide: [
           {
-            heading: "세 가지 그라디언트 타입 이해하기",
+            heading: "세 가지 그라데이션 타입",
             body: [
-              "CSS 그라디언트는 크게 세 종류입니다. linear-gradient는 지정한 각도를 따라 색이 직선으로 번지는 가장 흔한 형태로, 버튼·배경·히어로 섹션에 두루 쓰입니다. radial-gradient는 한 점에서 바깥으로 퍼지는 원형으로 은은한 조명 효과나 스포트라이트 느낌을 낼 때 좋고, conic-gradient는 중심을 축으로 각도에 따라 색이 도는 원뿔형으로 파이 차트나 컬러 휠 같은 표현에 적합합니다.",
-              "이 도구에서는 타입을 바꿀 때마다 조절 가능한 옵션(각도, 중심 위치 등)이 함께 바뀌고, 미리보기가 실시간으로 갱신됩니다. 세 타입을 직접 전환해 보며 어떤 형태가 원하는 느낌에 가까운지 눈으로 비교하는 것이 가장 빠릅니다.",
+              "CSS 그라데이션은 크게 세 종류입니다. linear-gradient는 지정한 각도를 따라 색이 직선으로 번지는 가장 흔한 형태로, 버튼·배경·히어로 섹션에 두루 쓰입니다. radial-gradient는 한 점에서 바깥으로 퍼지는 원형으로 은은한 조명 효과나 스포트라이트 느낌을 낼 때 좋고, conic-gradient는 중심을 축으로 각도에 따라 색이 도는 원뿔형으로 파이 차트나 컬러 휠 같은 표현에 적합합니다.",
+              "이 도구에서는 타입을 바꿀 때마다 조절 가능한 옵션(각도, 중심 위치 등)이 함께 바뀌고, 미리보기가 실시간으로 갱신됩니다. 세 타입을 바꿔 보며 어떤 형태가 원하는 느낌에 가까운지 눈으로 비교해 보세요.",
             ],
           },
           {
             heading: "색상 정지점으로 분위기 만들기",
             body: [
-              "그라디언트의 인상은 색상 정지점(color stop)의 개수와 위치에서 결정됩니다. 두 색만 부드럽게 잇는 2정지점 그라디언트는 차분하고 신뢰감 있는 느낌을 주고, 정지점을 여러 개 두면 화려하고 생동감 있는 배경을 만들 수 있습니다. 정지점 위치를 한쪽으로 몰면 색 전환이 급해지고, 고르게 벌리면 전환이 완만해집니다.",
-              "자연스러운 그라디언트를 만드는 요령은 명도뿐 아니라 색상(hue)도 함께 조금씩 옮기는 것입니다. 같은 색의 밝기만 바꾸면 칙칙해 보이기 쉬우므로, 인접한 색상으로 살짝 이동시키면 훨씬 생기 있는 결과가 나옵니다.",
+              "그라데이션의 인상은 색상 정지점(color stop)의 개수와 위치에서 결정됩니다. 두 색만 잇는 2정지점 그라데이션은 차분해 보이고, 정지점을 여러 개 두면 색이 많은 배경이 됩니다. 정지점 위치를 한쪽으로 몰면 색 전환이 급해지고, 고르게 벌리면 전환이 완만해집니다.",
+              "자연스러운 그라데이션을 만드는 요령은 명도뿐 아니라 색상(hue)도 함께 조금씩 옮기는 것입니다. 같은 색의 밝기만 바꾸면 칙칙해 보이기 쉬우므로, 인접한 색상 쪽으로 조금 옮기면 덜 탁해 보입니다.",
             ],
           },
           {
             heading: "복사한 CSS를 바로 쓰기",
             body: [
-              "완성된 그라디언트는 background 속성에 그대로 넣을 수 있는 CSS 코드로 복사됩니다. 별도의 이미지 파일이 아니라 코드이기 때문에 화면 크기에 따라 깨지지 않고, 용량 부담도 없으며, 나중에 색만 살짝 바꾸기도 쉽습니다.",
-              "linear·radial 그라디언트는 모든 모던 브라우저에서 동작하고 conic-gradient도 최신 브라우저에서 폭넓게 지원됩니다. 만든 그라디언트를 보관하고 싶다면 생성된 CSS 코드를 복사해 두면 됩니다. 같은 코드를 다시 붙여넣으면 언제든 동일한 결과를 재현할 수 있습니다.",
+              "완성된 그라데이션은 background 속성에 그대로 넣을 수 있는 CSS 코드로 복사됩니다. 별도의 이미지 파일이 아니라 코드이기 때문에 화면 크기에 따라 깨지지 않고, 용량 부담도 없으며, 나중에 색만 살짝 바꾸기도 쉽습니다.",
+              "linear·radial 그라데이션은 모든 모던 브라우저에서 동작하고 conic-gradient도 최신 브라우저에서 폭넓게 지원됩니다. 이 페이지는 만든 그라데이션을 저장하지 않습니다. 만든 그라데이션을 보관하고 싶다면 생성된 CSS 코드를 복사해 두면 됩니다. 같은 코드를 다시 붙여넣으면 언제든 동일한 결과를 재현할 수 있습니다.",
             ],
           },
         ],
               examples: [
           {
-            title: "히어로 섹션 배경용 부드러운 대각선 그라디언트",
+            title: "히어로 섹션 배경용 부드러운 대각선 그라데이션",
             input: "linear · 135deg · #3A70EB → #6486EF, 정지점 2개",
             result: "background: linear-gradient(135deg, #3A70EB 0%, #6486EF 100%);",
             note: "두 색의 명도 차가 작을수록 배경으로 쓰기 편합니다. 명도 차가 크면 그 위에 올라가는 텍스트의 대비가 위치마다 달라져 가독성이 떨어집니다.",
           },
           {
-            title: "카드 위 이미지에 겹칠 어두운 오버레이",
-            input: "linear · 180deg · rgba(0,0,0,0) 40% → rgba(0,0,0,0.7) 100%",
-            result: "아래쪽으로 갈수록 어두워지는 투명 그라디언트 코드",
-            note: "이미지 위 흰 텍스트를 읽히게 하는 표준적인 방법입니다. 투명한 쪽을 검정 투명(rgba(0,0,0,0))으로 지정해야 하며, transparent 키워드를 쓰면 일부 브라우저에서 회색기가 도는 중간색이 생깁니다.",
+            title: "카드 한쪽에서 퍼지는 원형 하이라이트",
+            input: "radial · 중심 30% 20% · #C4CDF9 → #3A70EB, 정지점 2개",
+            result: "background: radial-gradient(circle at 30% 20%, #C4CDF9 0%, #3A70EB 100%);",
+            note: "중심을 모서리 쪽으로 옮기면 빛이 한쪽에서 들어오는 듯한 배경이 됩니다. 이미지 위에 겹칠 반투명 오버레이는 이 도구가 HEX 색만 다루므로, 복사한 코드의 색을 rgba()로 직접 바꿔 만드세요.",
           },
           {
-            title: "도넛 차트 느낌의 conic 그라디언트",
-            input: "conic · 중심 50% 50% · 정지점 3개를 각도 단위로 배치",
-            result: "background: conic-gradient(...); 코드와 실시간 미리보기",
-            note: "border-radius: 50% 와 함께 쓰면 라이브러리 없이 간단한 진행률 원형 그래프를 만들 수 있습니다.",
+            title: "원형 진행률 느낌의 conic 그라데이션",
+            input: "conic · 각도 0° · 중심 50% 50% · #3A70EB 0% → #C4CDF9 100%",
+            result: "background: conic-gradient(from 0deg at 50% 50%, #3A70EB 0%, #C4CDF9 100%);",
+            note: "conic에서 정지점의 %는 한 바퀴에 대한 비율입니다(25% = 90°). border-radius: 50%와 함께 쓰면 라이브러리 없이 원형 그래픽을 만들 수 있습니다.",
           },
         ],
         limitations: [
           "생성되는 코드는 표준 CSS 문법입니다. -webkit- 같은 벤더 프리픽스는 붙이지 않으므로, 아주 오래된 브라우저를 지원해야 한다면 별도로 추가하세요.",
-          "conic-gradient는 Internet Explorer와 구형 모바일 브라우저에서 동작하지 않습니다. 폴백이 필요하면 background-color를 먼저 선언한 뒤 그라디언트를 덮어쓰세요.",
-          "그라디언트는 sRGB 색공간에서 보간됩니다. 보색에 가까운 두 색을 이으면 중간에 탁한 회색 구간이 생길 수 있는데, 이때는 중간 정지점을 하나 추가해 경로를 지정하는 편이 낫습니다.",
+          "conic-gradient는 Internet Explorer와 구형 모바일 브라우저에서 동작하지 않습니다. 폴백이 필요하면 background-color를 먼저 선언한 뒤 그라데이션을 덮어쓰세요.",
+          "색은 HEX(#RRGGBB)로만 넣을 수 있어 투명도(rgba·알파)가 있는 색은 만들 수 없습니다. 투명한 오버레이가 필요하면 복사한 코드의 색을 직접 바꾸세요.",
+          "정지점 끌기와 각도 다이얼은 마우스로 조작합니다. 터치 화면에서는 정지점의 % 위치와 각도 슬라이더를 쓰세요.",
+          "그라데이션은 sRGB 색공간에서 보간됩니다. 보색에 가까운 두 색을 이으면 중간에 탁한 회색 구간이 생길 수 있는데, 이때는 중간 정지점을 하나 추가해 경로를 지정하는 편이 낫습니다.",
           "미리보기는 화면 표시용입니다. 인쇄물이나 색 프로파일이 다른 디스플레이에서는 같은 코드라도 다르게 보일 수 있습니다.",
         ],
       },
       en: {
-        card: "Edit linear, radial and conic gradients visually and copy the CSS instantly.",
+        card: "Build linear, radial and conic gradients with a live preview and copy the CSS.",
         description:
-          "Edit linear, radial and conic gradients visually. Drag the stops to set colors and positions, tune the angle and center, then copy the finished CSS. Everything runs in your browser.",
-        howItWorks: ["Pick type & angle", "Drag stops to set colors", "Copy the CSS"],
+          "Build a CSS gradient by eye and copy the background code. Pick linear, radial or conic, drag the angle and stops, and the preview and CSS update together.",
+        howItWorks: ["Type: choose linear, radial or conic", "Angle or center: set the direction and center", "Color stops: drag to move them and pick colors", "Copy the CSS: copy the background declaration"],
         aeo: {
-          what: "CSS Gradient Generator is a design tool for editing linear, radial and conic gradients visually and producing ready-to-use CSS code.",
+          what: "CSS Gradient Generator is a tool that builds linear, radial and conic gradients with a live preview and copies them as background CSS. You drag the angle, center and color stops to adjust them.",
           who: "It is for designers and front-end developers building website backgrounds, buttons and banners.",
           how: "Pick a type and angle, drag color stops on the track, watch the live preview update, then copy the resulting CSS.",
           why: "You can build gradients by eye without memorizing the syntax, speeding up both mockups and code.",
@@ -9149,15 +9151,15 @@ export const TOOLS: Tool[] = [
           {
             heading: "Setting the mood with color stops",
             body: [
-              "A gradient's character comes from the number and placement of its color stops. A two-stop gradient that eases between two colors feels calm and trustworthy, while several stops can build a vivid, energetic background. Bunching the stops to one side makes the color transition abrupt; spreading them evenly makes it gradual.",
-              "The trick to a natural-looking gradient is to shift the hue a little, not just the brightness. Changing only the lightness of a single color tends to look muddy, so nudging toward an adjacent hue gives a far livelier result.",
+              "A gradient's character comes from the number and placement of its color stops. A two-stop gradient between two colors looks calm, while several stops give a more colorful background. Bunching the stops to one side makes the color transition abrupt; spreading them evenly makes it gradual.",
+              "The trick to a natural-looking gradient is to shift the hue a little, not just the brightness. Changing only the lightness of a single color tends to look muddy, so nudging toward an adjacent hue keeps it from looking dull.",
             ],
           },
           {
             heading: "Putting the copied CSS to work",
             body: [
               "The finished gradient copies out as CSS you can drop straight into a background property. Because it's code rather than an image file, it never pixelates at different screen sizes, adds no file weight, and is easy to re-tint later.",
-              "Linear and radial gradients work in every modern browser, and conic-gradient is widely supported in current ones. To keep a gradient you like, just copy the generated CSS: pasting the same code reproduces the exact result any time.",
+              "Linear and radial gradients work in every modern browser, and conic-gradient is widely supported in current ones. This page does not save your gradient, so copy the generated CSS to keep it. The same code reproduces the exact result any time.",
             ],
           },
         ],
@@ -9169,21 +9171,23 @@ export const TOOLS: Tool[] = [
             note: "The smaller the lightness gap between the two colors, the easier the gradient is to use as a background. A large gap makes text contrast vary across the surface and hurts readability.",
           },
           {
-            title: "A dark overlay to sit on top of a card image",
-            input: "linear · 180deg · rgba(0,0,0,0) 40% → rgba(0,0,0,0.7) 100%",
-            result: "A transparent-to-dark gradient you can layer over the image",
-            note: "This is the standard way to keep white text legible over photos. Specify the transparent end as rgba(0,0,0,0): using the transparent keyword produces a washed-out grey midpoint in some browsers.",
+            title: "A round highlight spreading from one corner of a card",
+            input: "radial · center 30% 20% · #C4CDF9 → #3A70EB, two stops",
+            result: "background: radial-gradient(circle at 30% 20%, #C4CDF9 0%, #3A70EB 100%);",
+            note: "Moving the center toward a corner makes light seem to come from one side. For a semi-transparent overlay on an image, change the colors in the copied code to rgba() yourself, because this tool works with HEX colors only.",
           },
           {
-            title: "A conic gradient for a donut-chart look",
-            input: "conic · center 50% 50% · three stops placed by angle",
-            result: "background: conic-gradient(...) with a live preview",
-            note: "Combined with border-radius: 50% this gives you a simple circular progress graphic without pulling in a charting library.",
+            title: "A conic gradient for a circular progress look",
+            input: "conic · angle 0° · center 50% 50% · #3A70EB 0% → #C4CDF9 100%",
+            result: "background: conic-gradient(from 0deg at 50% 50%, #3A70EB 0%, #C4CDF9 100%);",
+            note: "In a conic gradient, a stop's % is a share of the full turn (25% = 90°). Combined with border-radius: 50% it gives a circular graphic without a charting library.",
           },
         ],
         limitations: [
           "The generated code is standard CSS. Vendor prefixes such as -webkit- are not added, so add them yourself if you must support very old browsers.",
           "conic-gradient does not work in Internet Explorer or older mobile browsers. If you need a fallback, declare a background-color first and let the gradient override it.",
+          "Colors are entered as HEX (#RRGGBB) only, so colors with transparency (rgba or alpha) cannot be made here. For a transparent overlay, edit the colors in the copied code.",
+          "Dragging stops and the angle dial use the mouse. On a touch screen, type the stop's % position and use the angle slider.",
           "Gradients interpolate in the sRGB color space. Blending two near-complementary colors can produce a muddy grey band in the middle; adding an intermediate stop to steer the path usually fixes it.",
           "The preview is for on-screen use. The same code can look different in print or on a display with a different color profile.",
         ],
@@ -9192,24 +9196,24 @@ export const TOOLS: Tool[] = [
     faq: {
       ko: [
         {
-          question: "어떤 그라디언트 타입을 지원하나요?",
+          question: "어떤 그라데이션 타입을 지원하나요?",
           answer:
             "linear(선형)·radial(원형)·conic(원뿔형) 세 가지 타입을 지원합니다. 타입을 바꾸면 각도·중심 위치 등 조절할 수 있는 옵션이 함께 바뀝니다.",
         },
         {
           question: "색상 정지점은 어떻게 추가하고 옮기나요?",
           answer:
-            "그라디언트 트랙의 빈 곳을 클릭하거나 ‘정지점 추가’ 버튼을 누르면 추가됩니다. 정지점을 드래그해 위치를 옮길 수 있고, HEX 색상값과 % 위치를 직접 입력할 수도 있습니다.",
+            "그라데이션 트랙의 빈 곳을 클릭하거나 ‘정지점 추가’ 버튼을 누르면 추가됩니다. 정지점을 드래그해 위치를 옮길 수 있고, HEX 색상값과 % 위치를 직접 입력할 수도 있습니다.",
         },
         {
           question: "복사한 CSS는 모든 브라우저에서 동작하나요?",
           answer:
-            "linear·radial 그라디언트는 모든 모던 브라우저에서 동작합니다. conic-gradient도 최신 브라우저에서 폭넓게 지원되지만, 매우 오래된 브라우저에서는 표시되지 않을 수 있습니다.",
+            "linear·radial 그라데이션은 모든 모던 브라우저에서 동작합니다. conic-gradient도 최신 브라우저에서 폭넓게 지원되지만, 매우 오래된 브라우저에서는 표시되지 않을 수 있습니다.",
         },
         {
-          question: "만든 그라디언트를 저장할 수 있나요?",
+          question: "만든 그라데이션을 저장할 수 있나요?",
           answer:
-            "생성된 CSS 코드를 복사해 프로젝트나 메모에 보관하는 방식을 권장합니다. 같은 코드를 다시 붙여넣으면 언제든 동일한 그라디언트를 재현할 수 있습니다.",
+            "이 페이지는 만든 그라데이션을 저장하지 않아 새로고침하면 기본값으로 돌아갑니다. 생성된 CSS 코드를 복사해 프로젝트나 메모에 보관하세요. 코드를 다시 붙여 넣는 기능은 없으니, 다시 고칠 때는 코드의 색과 % 값을 보고 정지점을 맞추세요.",
         },
       ],
       en: [
@@ -9231,18 +9235,18 @@ export const TOOLS: Tool[] = [
         {
           question: "Can I save a gradient I made?",
           answer:
-            "Copy the generated CSS and keep it in your project or notes: pasting the same code reproduces the exact gradient any time.",
+            "This page does not save it, so a reload returns to the default. Copy the generated CSS into your project or notes. There is no way to paste code back in, so to edit it later, set the stops from the colors and % values in the code.",
         },
       ],
     },
     og: {
       ko: {
-        title: "CSS 그라디언트 생성기",
-        subtitle: "시각적으로 편집하고 CSS 코드를 바로 복사",
+        title: "CSS 그라데이션 생성기",
+        subtitle: "linear·radial·conic 그라데이션을 보며 만들고 CSS 복사",
       },
       en: {
         title: "CSS Gradient Generator",
-        subtitle: "Edit gradients visually and copy the CSS instantly",
+        subtitle: "Build linear, radial and conic gradients, then copy the CSS",
       },
     },
   },
