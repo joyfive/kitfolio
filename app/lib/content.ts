@@ -1887,7 +1887,7 @@ export const TOOLS: Tool[] = [
         {
           question: "고른 사진이 어딘가에 올라가거나 저장되나요?",
           answer:
-            "아니요. 사진은 이 기기 안에서만 열고 다시 저장하며, Kitfolio 서버나 외부 이미지 처리 서비스로 보내지 않습니다. 사이트 방문 통계(Google Analytics)에도 파일 이름과 사진 내용은 담기지 않고, 추가한 장 수, 파일 형식, 품질 설정, 전체 용량 합계 같은 사용 정보만 집계됩니다.",
+            "아니요. 사진은 이 기기 안에서만 열고 다시 저장하며, Kitfolio 서버나 외부 이미지 처리 서비스로 보내지 않습니다. 사이트 방문 통계(Google Analytics)에도 파일 이름과 사진 내용은 담기지 않고, 추가한 장 수, 파일 형식, 품질 설정, 전체 용량이 속한 구간(100KB 미만·1MB 미만 등) 같은 사용 정보만 집계됩니다.",
         },
       ],
       en: [
@@ -1924,7 +1924,7 @@ export const TOOLS: Tool[] = [
         {
           question: "Are my images uploaded or stored anywhere?",
           answer:
-            "No. Images are opened and saved again on your device, and they are not sent to Kitfolio servers or external image-processing services. Site analytics (Google Analytics) never receives file names or image content, only usage details such as the number of images, file formats, the quality setting and total file size.",
+            "No. Images are opened and saved again on your device, and they are not sent to Kitfolio servers or external image-processing services. Site analytics (Google Analytics) never receives file names or image content, only usage details such as the number of images, file formats, the quality setting and a size range for the total (such as under 100 KB or under 1 MB).",
         },
       ],
     },

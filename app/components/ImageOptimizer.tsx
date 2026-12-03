@@ -284,7 +284,7 @@ export default function ImageOptimizer() {
           input_formats: Array.from(new Set(accepted.map((i) => i.format)))
             .sort()
             .join(","),
-          total_input_bytes: accepted.reduce((s, i) => s + i.bytes, 0),
+          total_input_size_bucket: fileSizeBucket(accepted.reduce((s, i) => s + i.bytes, 0)),
         });
       }
     },
@@ -374,8 +374,8 @@ export default function ImageOptimizer() {
       success_count: successCount,
       error_count: errorCount,
       output_format: format,
-      total_input_bytes: inputBytes,
-      total_output_bytes: outputBytes,
+      total_input_size_bucket: fileSizeBucket(inputBytes),
+      total_output_size_bucket: fileSizeBucket(outputBytes),
     });
 
     runningRef.current = false;
