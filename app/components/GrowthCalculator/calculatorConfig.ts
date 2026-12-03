@@ -61,7 +61,7 @@ const TABS_GROWTH: TabDef[] = [
 // 다기간 복리(CAGR·복리 성장·미래값 예측) 2종은 cagr-calculator 한 페이지(?mode=)로 통합.
 const TABS_CAGR: TabDef[] = [
   { mode: "cagr",            label: { ko: "CAGR",     en: "CAGR" } },
-  { mode: "compound-growth", label: { ko: "복리 성장", en: "Compound" } },
+  { mode: "compound-growth", label: { ko: "복리 성장", en: "Compound Growth" } },
 ];
 
 // ── Shared output blocks ──────────────────────────────────

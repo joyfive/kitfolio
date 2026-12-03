@@ -8067,8 +8067,8 @@ export const TOOLS: Tool[] = [
     category: "ads-growth",
     actions: ["calculate"],
     searchTerms: {
-      ko: ["연평균 성장률", "복리 미래값", "몇 년 뒤 매출 예측"],
-      en: ["compound annual growth rate", "future value forecast"],
+      ko: ["CAGR 계산", "연평균 성장률", "연평균 성장률 계산", "연평균 증가율", "복리 성장", "복리 미래값", "몇 년 뒤 매출 예측"],
+      en: ["cagr calculator", "compound annual growth rate", "average annual growth rate", "compound growth calculator", "future value forecast"],
     },
     ico: "cagr",
     ready: true,
@@ -8077,15 +8077,15 @@ export const TOOLS: Tool[] = [
     relatedTools: ["growth-rate-calculator", "ad-budget-pacing-calculator", "salary-calculator"],
     seo: {
       ko: {
-        title: "CAGR 계산기 | 연평균 성장률·복리 계산기",
+        title: "CAGR 계산기 | 연평균 성장률과 몇 년 뒤 예상 값까지",
         description:
-          "시작값·종료값·기간을 입력하면 연평균 성장률(CAGR)을 즉시 계산합니다. 탭을 전환하면 초기값·성장률·기간으로 복리 최종값과 미래 예측값도 같은 페이지에서 구할 수 있습니다. 투자 수익률·매출 성장률 분석과 성장 시나리오 플래닝에 활용하세요.",
-        keywords: ["CAGR 계산기", "CAGR calculator", "연평균 성장률", "복리 성장 계산기", "미래값 계산기", "성장 예측 계산기", "annual growth rate calculator", "compound growth calculator", "복리 계산기", "연평균 증가율 계산"],
+          "시작 값과 종료 값, 기간을 넣으면 연평균 성장률(CAGR)과 총 성장률을 계산합니다. 복리 성장 탭에서는 초기 값과 성장률, 기간으로 몇 년 뒤 예상 값을 구해 매출 계획이나 투자 수익 시나리오를 비교할 수 있습니다.",
+        keywords: ["CAGR 계산기", "연평균 성장률 계산", "연평균 성장률", "연평균 증가율 계산", "CAGR 공식", "복리 성장 계산기", "미래값 계산기", "성장 예측 계산기", "CAGR calculator", "compound growth calculator"],
       },
       en: {
         title: "CAGR Calculator | Annual Growth Rate & Compound Projection",
         description:
-          "Enter a start value, end value, and number of years to instantly calculate the Compound Annual Growth Rate (CAGR). Switch tabs to project a compounded final value from an initial value, growth rate, and number of periods, on the same page. Use it for investment returns, revenue growth analysis, and scenario planning.",
+          "Calculate CAGR and total growth from a start value, end value and number of years, or project a future value at a steady rate on the Compound Growth tab.",
         keywords: [
           "CAGR calculator", "compound annual growth rate calculator", "CAGR formula", "annual growth rate calculator",
           "compound growth calculator", "future value calculator", "growth projection calculator",
@@ -8094,12 +8094,17 @@ export const TOOLS: Tool[] = [
     },
     content: {
       ko: {
-        card: "시작값·종료값·기간으로 CAGR 즉시 계산. 탭 전환으로 복리 최종값·미래 예측값도.",
+        card: "시작 값·종료 값·기간으로 연평균 성장률(CAGR)을 구하고, 복리 성장 탭에서 몇 년 뒤 예상 값도 계산합니다.",
         description:
-          "시작값·종료값·기간을 입력하면 연평균 성장률(CAGR)을 즉시 계산합니다. 탭을 전환하면 초기값·성장률·기간으로 복리 최종값과 미래 예측값도 같은 페이지에서 구할 수 있습니다. 두 계산은 서로 반대 방향으로 같은 수식을 풉니다: CAGR은 시작·종료값에서 연율을 역산하고, 복리 성장은 초기값과 연율에서 미래값을 구합니다. 투자 수익률·매출 성장률 분석과 성장 시나리오 플래닝에 활용하세요.",
-        howItWorks: ["상단 탭에서 CAGR 또는 복리 성장 선택", "필요한 값(시작·종료·기간 또는 초기값·성장률·기간) 입력", "CAGR 또는 최종값·총 성장률 확인"],
+          "시작 값과 종료 값, 기간을 넣으면 연평균 성장률(CAGR)과 총 성장률을 계산합니다. 복리 성장 탭에서는 초기 값과 성장률, 기간으로 몇 년 뒤 예상 값을 구해 매출 계획이나 투자 수익 시나리오를 비교할 수 있습니다.",
+        howItWorks: [
+          "계산 탭: 과거 성장의 연평균은 CAGR, 몇 년 뒤 값 예측은 복리 성장 고르기",
+          "시작 값과 종료 값: 첫해와 마지막 해 값을 같은 단위로 넣기",
+          "기간: 두 값 사이의 햇수(구간 수) 넣기",
+          "CAGR과 총 성장률: 연평균 성장률을 총 성장률·최종 배수와 함께 확인",
+        ],
         aeo: {
-          what: "CAGR 계산기는 시작값과 종료값, 기간을 사용해 연평균 복리 성장률(CAGR)을 계산하고, 탭을 전환하면 초기값·성장률·기간으로 복리 최종값·미래 예측값도 계산하는 통합 도구입니다. CAGR은 Compound Annual Growth Rate의 약자이며, 두 계산 모두 최종값 = 초기값 × (1 + 연율/100)^기간이라는 같은 관계식을 반대 방향으로 풉니다.",
+          what: "CAGR 계산기는 시작 값과 종료 값, 기간으로 연평균 성장률(CAGR, Compound Annual Growth Rate)을 구하는 도구입니다. 복리 성장 탭에서는 초기 값과 성장률, 기간으로 몇 년 뒤 예상 값을 계산하며, 두 계산은 최종 값 = 초기 값 × (1 + 성장률/100)^기간이라는 같은 식을 반대 방향으로 풉니다.",
           who: "투자 수익률을 분석하거나 다년간의 비즈니스 성장률을 비교하려는 PM, 투자자, 소상공인, 그리고 매출·사용자 수의 미래값을 시나리오별로 예측해야 하는 스타트업 창업자를 위한 도구입니다.",
           how: "CAGR 탭에서는 CAGR = (종료 ÷ 시작)^(1÷기간) − 1 공식으로 연평균 성장률을 계산합니다. 복리 성장 탭에서는 최종값 = 초기값 × (1 + 성장률/100)^기간 공식으로 미래 값을 계산합니다.",
           why: "단순 성장률과 달리 복리 효과를 반영해 여러 해에 걸친 성장을 단일 연율로 표현하므로 비교가 쉽고, 그 연율로 미래를 내다보는 계산까지 같은 페이지에서 오갈 수 있어 성장 시나리오 검토가 빠릅니다.",
@@ -8145,7 +8150,7 @@ export const TOOLS: Tool[] = [
             heading: "복리 성장 탭의 기간 단위와 활용",
             body: [
               "기간 단위는 성장률과 일치시키면 무엇이든 됩니다. 성장률이 월 기준이면 기간도 개월 수로, 연 기준이면 연수로 넣으세요. 같은 초기값이라도 성장률과 기간을 조금만 바꾸면 최종값이 크게 달라지므로, 낙관·기본·보수 시나리오를 각각 넣어 비교하면 계획의 폭을 가늠할 수 있습니다.",
-              "미래 예측은 '성장률이 매 기간 일정하다'는 가정에 기반하므로, 성장률이 변동한다면 구간을 나눠 계산하세요. 모든 계산은 브라우저 안에서만 이루어지며 입력한 숫자는 서버로 전송되지 않습니다.",
+              "미래 예측은 '성장률이 매 기간 일정하다'는 가정에 기반하므로, 성장률이 변동한다면 구간을 나눠 계산하세요.",
             ],
           },
         ],
@@ -8178,7 +8183,7 @@ export const TOOLS: Tool[] = [
             title: "사업계획서의 성장 시나리오 비교",
             input: "같은 초기값에 성장률 8% / 12% / 20%를 각각 입력 (복리 성장 탭)",
             result: "5년 뒤 약 73,466,000 / 88,117,000 / 124,416,000",
-            note: "보수·기본·공격 세 가지 시나리오를 나란히 두면, 목표 숫자가 어느 가정에 기대고 있는지 한눈에 보입니다.",
+            note: "보수·기본·공격 세 가지 시나리오를 나란히 두면, 목표 숫자가 어느 가정에 기대고 있는지 바로 보입니다.",
           },
         ],
         limitations: [
@@ -8190,15 +8195,20 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Calculate CAGR (Compound Annual Growth Rate) from start, end, and years.",
+        card: "Get CAGR from a start value, end value and years, or project a future value at a steady rate on the Compound Growth tab.",
         description:
-          "Enter a start value, end value, and number of years to instantly calculate CAGR. Use it for investment returns, revenue growth analysis, and business planning.",
-        howItWorks: ["Enter the start value", "Enter the end value", "Enter the number of years, then read CAGR and total growth"],
+          "Calculate CAGR and total growth from a start value, end value and number of years, or project a future value at a steady rate on the Compound Growth tab.",
+        howItWorks: [
+          "Calculation tab: CAGR to annualize past growth, Compound Growth to project a future value",
+          "Start and end values: the first and last year's values in the same unit",
+          "Number of years: the periods between the two values",
+          "CAGR and total growth: the annual rate, alongside total growth and the final multiplier",
+        ],
         aeo: {
-          what: "A CAGR Calculator computes the Compound Annual Growth Rate: the smoothed annual growth rate that describes how much a value grew each year on a compounded basis.",
-          who: "It is for investors, PMs, and business owners who need to compare multi-year growth across different time periods or asset sizes.",
-          how: "CAGR = (End / Start) ^ (1 / Years) − 1. The result is the annualized growth rate assuming constant compounding.",
-          why: "CAGR normalizes growth across different time spans, making it the standard metric for comparing investment returns or business growth rates.",
+          what: "A CAGR Calculator is a tool that works out the compound annual growth rate (CAGR) from a start value, an end value and the number of years. Its Compound Growth tab projects a future value from an initial value, a rate and periods, solving the same Final = Initial × (1 + Rate / 100) ^ Periods equation in the other direction.",
+          who: "It is for investors, PMs, and business owners who need to compare multi-year growth across different time periods or asset sizes, or to project revenue and users under different growth scenarios.",
+          how: "The CAGR tab uses CAGR = (End / Start) ^ (1 / Years) − 1. The Compound Growth tab uses Final Value = Initial × (1 + Rate / 100) ^ Periods.",
+          why: "CAGR puts growth over different time spans on a common annual basis, and the same page lets you run that rate forward to test growth scenarios.",
         },
               guide: [
           {
@@ -8241,7 +8251,7 @@ export const TOOLS: Tool[] = [
             heading: "Period units on the Compound Growth tab",
             body: [
               "Any period unit works as long as it matches the rate: use months if your rate is monthly, years if it's annual. Because the same starting value can end up very differently with small changes to rate or periods, entering optimistic, base, and conservative scenarios side by side helps you size the range of outcomes.",
-              "A projection assumes a constant rate every period, so if growth varies, split the horizon into segments and calculate each. Everything runs in your browser and your inputs are never sent to a server.",
+              "A projection assumes a constant rate every period, so if growth varies, split the horizon into segments and calculate each.",
             ],
           },
         ],
@@ -8289,23 +8299,23 @@ export const TOOLS: Tool[] = [
     faq: {
       ko: [
         { question: "CAGR이란 무엇인가요?", answer: "CAGR(Compound Annual Growth Rate)은 연평균 복리 성장률입니다. 시작값에서 종료값까지 매년 동일한 비율로 성장했다면 그 비율이 CAGR입니다." },
-        { question: "CAGR과 단순 성장률의 차이는 무엇인가요?", answer: "단순 성장률은 시작과 끝 두 시점만 비교합니다. CAGR은 복리를 적용해 매년 균등한 성장률을 구하므로, 다년간 비교에 더 정확합니다." },
+        { question: "CAGR과 단순 성장률의 차이는 무엇인가요?", answer: "단순(총) 성장률은 기간 전체의 변화를 한 숫자로 보여 주고, CAGR은 그 변화를 해마다 같은 비율로 복리 성장했다고 볼 때의 연 성장률로 바꿉니다. 기간이 다른 성장을 비교할 때는 CAGR이 맞습니다. 둘 다 시작 값과 종료 값만 쓰므로 중간 등락은 반영하지 않습니다." },
         { question: "CAGR과 복리 성장 탭은 어떻게 다른가요?", answer: "같은 관계식을 반대 방향으로 풉니다. CAGR 탭은 시작값과 종료값을 알 때 연율을 역산하고, 복리 성장 탭은 초기값과 연율을 알 때 미래 값을 구합니다. 알고 있는 것이 무엇이냐에 따라 탭을 고르면 됩니다." },
         { question: "복리 성장 탭으로 미래 예측(성장 시나리오)도 할 수 있나요?", answer: "네. '초기 값' 칸에 현재 매출·사용자 수 같은 지표를 넣으면 성장 예측이 되고, 성장률·기간을 여러 값으로 바꿔가며 낙관·기본·보수 시나리오를 비교할 수 있습니다." },
-        { question: "탭을 바꾸면 입력했던 값이 사라지나요?", answer: "네. CAGR 탭은 시작값·종료값·기간을, 복리 성장 탭은 초기값·성장률·기간을 입력받아 필드 구성 자체가 달라 기본값으로 초기화됩니다." },
-        { question: "입력한 숫자가 서버로 전송되나요?", answer: "아니요. 모든 계산은 브라우저 안에서 처리되며 입력값은 서버로 전송·저장되지 않습니다." },
+        { question: "탭을 바꾸면 입력했던 값이 사라지나요?", answer: "네. CAGR 탭은 시작 값·종료 값·기간을, 복리 성장 탭은 초기 값·성장률·기간을 받아 입력 칸 구성이 달라 칸을 비웁니다. 빠른 예시를 누르면 그 탭의 예시 값이 채워집니다." },
+        { question: "입력한 숫자가 어딘가에 저장되나요?", answer: "아니요. 계산은 모두 이 기기 안에서 이루어지며, 입력한 숫자를 Kitfolio 서버로 보내거나 저장하지 않습니다. 사이트 방문 통계(Google Analytics)에도 입력한 숫자는 담기지 않습니다. 페이지를 닫거나 새로 고치면 칸이 비워집니다." },
       ],
       en: [
         { question: "What does CAGR mean?", answer: "CAGR stands for Compound Annual Growth Rate. It is the constant annual rate at which a value would have grown from the start value to the end value over a given number of years." },
-        { question: "How is CAGR different from simple growth rate?", answer: "Simple growth rate compares only two points in time. CAGR compounds the growth evenly across each year, making it more useful for comparing growth over different time periods." },
+        { question: "How is CAGR different from simple growth rate?", answer: "Simple (total) growth shows the whole period's change as one number; CAGR turns that change into the annual rate it would take if growth compounded evenly each year. Use CAGR to compare growth over different time spans. Both use only the start and end values, so neither reflects ups and downs in between." },
         { question: "How is the CAGR tab different from the Compound Growth tab?", answer: "They solve the same relationship in opposite directions. The CAGR tab derives an annual rate when you know a start and end value; the Compound Growth tab derives a future value when you know an initial value and a rate. Pick the tab based on what you already know." },
         { question: "Can I use the Compound Growth tab to project a future value or scenario?", answer: "Yes. Put a current metric like revenue or users in the initial value field to get a projection, and vary the rate and periods to compare optimistic, base, and conservative scenarios." },
-        { question: "Does switching tabs clear the values I entered?", answer: "Yes. The CAGR tab takes a start value, end value and years, while the Compound Growth tab takes an initial value, rate and periods, so the field set itself changes and resets to defaults." },
-        { question: "Are the numbers I enter sent to a server?", answer: "No. Every calculation happens in your browser and your inputs are never uploaded or stored." },
+        { question: "Does switching tabs clear the values I entered?", answer: "Yes. The CAGR tab takes a start value, end value and years, while the Compound Growth tab takes an initial value, rate and periods, so the fields are cleared. Tap a quick example to fill in that tab's sample values." },
+        { question: "Are the numbers I enter saved anywhere?", answer: "No. Every calculation happens on this device, and the numbers you enter are not sent to Kitfolio or stored. The site uses visit statistics (Google Analytics), but the numbers you enter are not included. Closing or reloading the page clears the fields." },
       ],
     },
     og: {
-      ko: { title: "CAGR 계산기", subtitle: "연평균 성장률(CAGR)과 복리 미래값 예측을 한 페이지에서" },
+      ko: { title: "CAGR 계산기", subtitle: "연평균 성장률(CAGR)과 몇 년 뒤 예상 값 계산" },
       en: { title: "CAGR Calculator", subtitle: "CAGR and compound growth projection in one place" },
     },
   },
