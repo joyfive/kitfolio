@@ -9709,8 +9709,8 @@ export const TOOLS: Tool[] = [
     category: "accessibility",
     actions: ["check"],
     searchTerms: {
-      ko: ["alt 누락 찾기", "label 없는 입력", "헤딩 순서 점검"],
-      en: ["find missing alt", "unlabeled form field", "heading order check"],
+      ko: ["웹접근성 검사", "HTML 접근성 검사", "웹접근성 검사 도구", "웹접근성 점검", "alt 속성 검사", "alt 누락 찾기", "이미지 대체 텍스트 검사", "label 없는 입력", "폼 레이블 검사", "헤딩 순서 점검"],
+      en: ["html accessibility checker", "paste html accessibility check", "html accessibility validator", "find missing alt", "alt attribute checker", "unlabeled form field", "heading order check"],
     },
     scope: { ko: "WCAG 2.2", en: "WCAG 2.2" },
     ico: "a11y",
@@ -9723,13 +9723,14 @@ export const TOOLS: Tool[] = [
     relatedTools: ["color-contrast-checker", "color-blindness-simulator", "accessibility-checklist"],
     seo: {
       ko: {
-        title: "HTML 접근성 검사기 | 헤딩·alt·label 구조 점검",
+        title: "HTML 웹접근성 검사 | 붙여 넣은 코드로 alt·label·헤딩 점검",
         description:
-          "HTML 접근성 검사기에 코드를 붙여넣어 헤딩 계층, 랜드마크, 이미지 alt, 폼 label 연결, 접근 가능한 이름, tabindex와 ARIA 참조를 점검하세요. 자동으로 확인할 수 있는 문제와 수동 검사 항목을 구분해 보여주며, 입력한 마크업은 로그인이나 업로드 없이 브라우저에서만 분석됩니다.",
+          "HTML 코드를 붙여 넣어 웹접근성을 검사합니다. 이미지 alt 누락, 연결되지 않은 label, 건너뛴 헤딩, 이름 없는 버튼·링크, 끊어진 ARIA 참조를 줄 위치와 수정 방향까지 보여줍니다. 붙여 넣은 코드는 이 기기 밖으로 나가지 않습니다.",
         keywords: [
+          "웹접근성 검사",
           "HTML 접근성 검사",
           "HTML 접근성 검사기",
-          "웹접근성 검사",
+          "웹접근성 검사 도구",
           "마크업 접근성 검사",
           "헤딩 구조 확인",
           "HTML 헤딩 검사",
@@ -9742,11 +9743,13 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        title: "HTML Accessibility Checker | Headings, Alt, Labels",
+        title: "HTML Accessibility Checker | Paste Markup, See Issues by Line",
         description:
-          "Paste HTML into this accessibility checker to review heading hierarchy, landmarks, image alt text, form labels, accessible name signals, ARIA references, and estimated tab order. It separates high-confidence issues from items that require manual testing, and analyzes your markup locally in the browser without sign-in or upload.",
+          "Paste HTML to find missing alt, unlinked labels, skipped headings and broken ARIA, each with its line and a suggested fix. Your code stays on this device.",
         keywords: [
           "html accessibility checker",
+          "paste html accessibility checker",
+          "html accessibility validator",
           "accessibility html validator",
           "html accessibility test",
           "heading structure checker",
@@ -9762,16 +9765,17 @@ export const TOOLS: Tool[] = [
     },
     content: {
       ko: {
-        card: "HTML을 붙여넣어 헤딩·랜드마크·alt·label·탭 순서를 정적으로 점검하고 수정 위치를 확인합니다.",
+        card: "HTML을 붙여 넣으면 alt·label·헤딩·탭 순서 문제를 줄 위치와 함께 찾습니다.",
         description:
-          "HTML을 붙여넣어 헤딩 구조, 랜드마크, 이미지 대체 텍스트, 폼 레이블과 예상 탭 순서를 확인하세요. 코드만으로 판단하기 어려운 항목은 수동 검사로 분리해 과도한 합격 판정을 피합니다. 검사는 붙여넣은 마크업을 렌더링하지 않는 파서로 이루어지며, 결과는 규칙 ID·소스 위치·수정 방향과 함께 Markdown 보고서로 복사할 수 있습니다.",
+          "HTML 코드를 붙여 넣어 웹접근성을 검사합니다. 이미지 alt 누락, 연결되지 않은 label, 건너뛴 헤딩, 이름 없는 버튼·링크, 끊어진 ARIA 참조를 줄 위치와 수정 방향까지 보여줍니다. 붙여 넣은 코드는 이 기기 밖으로 나가지 않습니다.",
         howItWorks: [
-          "컴포넌트 조각 또는 전체 문서를 선택하고 HTML 붙여넣기",
-          "헤딩·랜드마크·레이블·이미지·포커스 정적 규칙 검사",
-          "문제 위치 확인 또는 Markdown 보고서로 복사",
+          "검사 범위: 컴포넌트 일부면 컴포넌트 조각, html·head·body까지 있는 페이지면 전체 문서 고르기",
+          "검사할 HTML: 개발자 도구나 빌드 결과에서 복사한 마크업 붙여 넣기",
+          "검사하기: 헤딩·랜드마크·레이블·이미지·포커스 규칙으로 검사하기 (처음이면 예시 HTML로 먼저 보기)",
+          "결과: 오류 가능성 높음·검토 필요·수동 검사별로 위치를 확인하고 Markdown 보고서로 복사하기",
         ],
         aeo: {
-          what: "HTML 접근성 검사기는 붙여넣은 HTML의 구조, 대체 텍스트, 폼 레이블, 이름 신호와 포커스 순서를 정적으로 분석하는 브라우저 도구입니다.",
+          what: "HTML 접근성 검사기는 붙여 넣은 HTML에서 alt 누락, 연결되지 않은 label, 건너뛴 헤딩 같은 웹접근성 문제를 줄 위치와 함께 찾는 도구입니다. 코드는 실행하지 않고 구조만 읽으며, 붙여 넣은 코드는 이 기기 밖으로 나가지 않습니다.",
           who: "구현 중인 마크업을 PR이나 웹접근성 QA 전에 점검하려는 프론트엔드 개발자, 퍼블리셔, QA 담당자와 PM을 위한 도구입니다.",
           how: "HTML을 렌더링하지 않는 파서로 요소와 속성을 읽고, 규칙별 문제 위치·관련 WCAG 기준·수정 방향과 수동 검사 목록을 보여줍니다.",
           why: "설치나 배포 전에 반복되는 마크업 오류를 빠르게 찾고, 자동 검사 결과를 전체 접근성 준수로 오해하지 않도록 검사 범위를 구분하기 위해 사용합니다.",
@@ -9914,16 +9918,17 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Paste HTML to statically review headings, landmarks, alt text, labels and tab order.",
+        card: "Paste HTML to find alt, label, heading and tab-order issues with their line numbers.",
         description:
-          "Paste an HTML fragment or document to review its heading structure, landmarks, image alternatives, form labels, and estimated tab order. Checks that need rendering or human judgment stay clearly marked for manual testing. The markup is read by a parser that never renders it, and every finding comes with a rule ID, a source location and a suggested fix you can copy as a Markdown report.",
+          "Paste HTML to find missing alt, unlinked labels, skipped headings and broken ARIA, each with its line and a suggested fix. Your code stays on this device.",
         howItWorks: [
-          "Choose fragment or document scope and paste your HTML",
-          "Run static checks for headings, landmarks, labels, images and focus",
-          "Review each location and fix, or copy the Markdown report",
+          "Scope: choose HTML fragment for part of a component, or Full document for a page with html, head and body",
+          "HTML to check: paste markup copied from browser developer tools or a build",
+          "Run check: check headings, landmarks, labels, images and focus (try Sample HTML first)",
+          "Results: review locations by high-confidence issue, needs review and manual test, then copy the Markdown report",
         ],
         aeo: {
-          what: "An HTML accessibility checker statically analyzes pasted markup for structure, text alternatives, form labels, name signals, ARIA references, and focus order.",
+          what: "The HTML Accessibility Checker finds accessibility issues in pasted HTML, such as missing alt text, unlinked labels and skipped headings, with their line numbers. It reads the structure without running the code, and your code stays on this device.",
           who: "It is for front-end developers, HTML authors, QA testers, designers, and product managers reviewing markup before a pull request or accessibility QA.",
           how: "It parses HTML without rendering it and reports each issue with its source location, related WCAG criterion, suggested fix, and a separate manual-test list.",
           why: "It helps teams find repeatable markup problems before deployment while keeping checks that require rendering or human judgment outside the automatic result.",
@@ -10078,24 +10083,24 @@ export const TOOLS: Tool[] = [
             "아닙니다. 정적 HTML에서 자동으로 확인 가능한 항목만 발견되지 않았다는 뜻입니다. 키보드 조작, 포커스 표시, 색상 대비, 시각적 순서, 동적 상태와 대체 텍스트의 실제 적절성은 구현 화면에서 수동으로 확인해야 합니다.",
         },
         {
-          question: "HTML 조각과 전체 문서 중 무엇을 선택해야 하나요?",
+          question: "컴포넌트 조각과 전체 문서 중 무엇을 골라야 하나요?",
           answer:
-            "컴포넌트나 페이지 일부만 붙여넣는다면 HTML 조각을, doctype·html·head·body를 포함한 페이지 전체를 검사한다면 전체 문서를 선택하세요. 전체 문서 모드에서만 lang, title, main 같은 페이지 수준 항목을 검사합니다.",
+            "컴포넌트나 페이지 일부만 붙여 넣는다면 컴포넌트 조각을, doctype·html·head·body를 포함한 페이지 전체를 검사한다면 전체 문서를 고르세요. 전체 문서에서만 lang, title, main 같은 페이지 수준 항목을 검사합니다.",
         },
         {
           question: "React JSX나 Vue·Svelte 파일도 검사할 수 있나요?",
           answer:
-            "1차 버전은 브라우저가 해석하는 HTML만 지원합니다. JSX의 htmlFor, Vue directive, Svelte 문법처럼 빌드 전 템플릿 문법은 정확히 해석하지 않습니다. 실제 렌더링된 HTML을 복사하거나 프레임워크 전용 린터를 함께 사용하세요.",
+            "지금은 브라우저가 해석하는 HTML만 지원합니다. JSX의 htmlFor, Vue directive, Svelte 문법처럼 빌드 전 템플릿 문법은 정확히 해석하지 않습니다. 실제 렌더링된 HTML을 복사하거나 프레임워크 전용 린터를 함께 사용하세요.",
         },
         {
-          question: "붙여넣은 HTML이 실제 화면에 실행되나요?",
+          question: "붙여 넣은 HTML이 실제 화면에 실행되나요?",
           answer:
             "아닙니다. 코드는 렌더링하거나 활성 DOM에 삽입하지 않고 순수 HTML 파서로 구조만 분석합니다. script, inline event handler와 외부 이미지·iframe을 실행하거나 불러오지 않습니다.",
         },
         {
-          question: "입력한 코드나 검사 결과가 서버로 전송되나요?",
+          question: "붙여 넣은 코드나 검사 결과가 어딘가에 저장되나요?",
           answer:
-            "아닙니다. HTML 분석과 보고서 생성은 브라우저에서 이루어지며 원본 코드, 코드 조각과 요소 경로는 Kitfolio 서버나 분석 이벤트로 전송하거나 저장하지 않습니다.",
+            "아니요. 검사와 보고서 만들기는 이 기기 안에서 끝나고, 코드와 결과는 Kitfolio 서버로 보내지 않으며 브라우저에도 저장하지 않습니다. 페이지를 새로 고치면 입력과 결과가 지워집니다. 방문 통계(Google Analytics)에는 페이지 방문 같은 사용 정보만 집계되고 붙여 넣은 코드·요소 경로·결과는 담기지 않습니다.",
         },
       ],
       en: [
@@ -10117,7 +10122,7 @@ export const TOOLS: Tool[] = [
         {
           question: "Can the checker inspect React JSX, Vue, or Svelte files?",
           answer:
-            "The first release supports browser-readable HTML only. It does not accurately parse framework syntax such as the JSX htmlFor attribute, Vue directives, or Svelte templates. Paste the rendered HTML or use a framework-specific linter alongside this tool.",
+            "For now it supports browser-readable HTML only. It does not accurately parse framework syntax such as the JSX htmlFor attribute, Vue directives, or Svelte templates. Paste the rendered HTML or use a framework-specific linter alongside this tool.",
         },
         {
           question: "Does the checker execute or render the HTML I paste?",
@@ -10125,20 +10130,20 @@ export const TOOLS: Tool[] = [
             "No. It parses the structure without inserting the markup into the active page. Scripts and inline event handlers are not executed, and external image or iframe resources are not loaded by the parser.",
         },
         {
-          question: "Is my HTML or report sent to a server?",
+          question: "Is my HTML or report saved anywhere?",
           answer:
-            "No. Parsing and report generation run in your browser. The source, snippets, and element paths are not uploaded to or stored by the Kitfolio server and are not included in analytics events.",
+            "No. The check and the report are made on this device. Your code and results are not sent to Kitfolio servers or saved in the browser, and reloading the page clears them. Site analytics (Google Analytics) count usage such as page visits and never include your code, element paths or results.",
         },
       ],
     },
     og: {
       ko: {
         title: "HTML 접근성 검사기",
-        subtitle: "헤딩·alt·label·탭 순서를 코드에서 바로 점검",
+        subtitle: "붙여 넣은 HTML에서 alt·label·헤딩 문제를 줄 위치까지",
       },
       en: {
         title: "HTML Accessibility Checker",
-        subtitle: "Review headings, alt text, labels and tab order before your PR",
+        subtitle: "Paste HTML, find alt, label and heading issues by line",
       },
     },
   },
@@ -10148,8 +10153,8 @@ export const TOOLS: Tool[] = [
     category: "accessibility",
     actions: ["check"],
     searchTerms: {
-      ko: ["글자색 배경색 대비", "명도대비 4.5:1", "접근성 색상 확인"],
-      en: ["text contrast ratio", "WCAG 4.5:1 check"],
+      ko: ["명도대비 검사", "명도대비", "색상 대비 검사", "웹접근성 색상", "웹접근성 색상 검사", "WCAG 대비 비율", "글자색 배경색 대비", "명도대비 4.5:1", "접근성 색상 확인"],
+      en: ["color contrast checker", "contrast checker wcag", "wcag contrast ratio", "text contrast ratio", "WCAG 4.5:1 check", "accessible color suggestion"],
     },
     scope: { ko: "WCAG 2.2", en: "WCAG 2.2" },
     ico: "◐",
@@ -10161,27 +10166,30 @@ export const TOOLS: Tool[] = [
     relatedTools: ["color-blindness-simulator", "accessibility-checklist", "tailwind-palette-generator"],
     seo: {
       ko: {
-        title: "명도대비 검사기 | WCAG 색상 대비·팔레트 점검",
+        title: "명도대비 검사 | 미달이면 가장 가까운 통과 색 제안",
         description:
-          "전경색과 배경색의 WCAG 2.2 명도대비를 확인하고 본문·큰 글자·UI 컴포넌트의 AA·AAA 충족 여부를 비교하세요. 기준에 미달하면 원래 색의 인상을 유지한 수정 후보를 제안하고, 여러 HEX 색상은 팔레트 매트릭스로 한 번에 점검합니다. 입력한 색상값은 서버로 전송되지 않고 브라우저에서 처리됩니다.",
+          "글자색과 배경색의 명도대비를 검사해 WCAG 2.2 본문·큰 글자·UI 기준을 통과하는지 보여줍니다. 미달이면 원래 색조를 살린 가장 가까운 통과 색을 제안하고, 여러 HEX 색은 팔레트 매트릭스로 한 번에 점검합니다. 입력한 색은 이 기기 밖으로 나가지 않습니다.",
         keywords: [
           "명도대비 검사",
+          "명도대비",
           "명도 대비 검사기",
           "색상 대비 검사기",
           "WCAG 대비 비율",
           "웹접근성 색상",
+          "웹접근성 색상 검사",
           "배경색 글자색 대비",
           "팔레트 접근성 검사",
           "color contrast checker",
         ],
       },
       en: {
-        title: "Color Contrast Checker | WCAG Palette Audit",
+        title: "Color Contrast Checker | Get the Closest Passing Color",
         description:
-          "Check foreground and background colors against WCAG 2.2 contrast requirements for normal text, large text and interface components. Find a close passing color when a pair fails, or paste multiple HEX colors to audit every palette combination in a matrix. Your colors are processed locally in the browser and are never uploaded to a server.",
+          "Check text and background contrast against WCAG 2.2 for body text, large text and UI. Failing pairs get the closest passing color, and palettes get a full matrix.",
         keywords: [
           "color contrast checker",
           "wcag contrast checker",
+          "contrast checker wcag",
           "accessibility color checker",
           "contrast ratio calculator",
           "accessible color palette",
@@ -10192,16 +10200,17 @@ export const TOOLS: Tool[] = [
     },
     content: {
       ko: {
-        card: "전경색·배경색의 WCAG 명도대비를 검사하고, 미달하면 통과하는 색상 후보를 제안합니다.",
+        card: "글자색과 배경색의 WCAG 명도대비를 검사하고, 미달하면 가장 가까운 통과 색을 제안합니다.",
         description:
-          "글자색과 배경색의 대비 비율을 계산해 WCAG 2.2 AA·AAA 충족 여부를 확인하세요. 본문 텍스트·큰 텍스트·UI 컴포넌트 기준을 한 화면에서 비교하고, 기준에 미달하면 원래 색조를 유지한 수정 후보를 제안합니다. 여러 HEX 색상을 붙여넣으면 전경색과 배경색의 모든 조합을 매트릭스로 한 번에 점검할 수 있습니다.",
+          "글자색과 배경색의 명도대비를 검사해 WCAG 2.2 본문·큰 글자·UI 기준을 통과하는지 보여줍니다. 미달이면 원래 색조를 살린 가장 가까운 통과 색을 제안하고, 여러 HEX 색은 팔레트 매트릭스로 한 번에 점검합니다. 입력한 색은 이 기기 밖으로 나가지 않습니다.",
         howItWorks: [
-          "전경색·배경색 또는 HEX 팔레트 입력",
-          "WCAG 2.2 대비 비율과 사용 가능한 범위 확인",
-          "통과 색상 적용 또는 필요한 조합 선택",
+          "검사 방식: 한 쌍은 단일 색상 검사, 여러 색은 팔레트 감사 고르기",
+          "전경색·배경색: 실제 화면에 쓰는 HEX를 넣거나 색상 선택기로 고르기",
+          "대비 비율과 판정: 본문 4.5:1, 큰 텍스트·UI 3:1 중 쓰려는 용도의 줄 확인하기",
+          "통과 색상 제안: 미달이면 가장 가까운 통과 색을 적용해 다시 검사하기",
         ],
         aeo: {
-          what: "명도대비 검사기는 전경색과 배경색의 상대 휘도 차이를 계산해 WCAG 2.2 기준 충족 여부를 보여주는 브라우저 도구입니다.",
+          what: "명도대비 검사기는 글자색과 배경색의 대비 비율로 WCAG 2.2 통과 여부를 보여주고, 미달하면 가장 가까운 통과 색을 제안하는 도구입니다. 본문·큰 텍스트·UI 기준을 한 화면에서 비교하고, 여러 색은 팔레트 매트릭스로 모든 조합을 한 번에 봅니다.",
           who: "웹과 앱의 텍스트, 버튼, 입력창, 아이콘, 그래프 색상을 검수하는 디자이너와 프론트엔드 개발자를 위한 도구입니다.",
           how: "두 색의 sRGB 상대 휘도로 대비 비율을 계산하고, 여러 색상을 입력하면 모든 전경색·배경색 조합을 매트릭스로 비교합니다.",
           why: "낮은 대비로 인한 가독성 문제를 시안과 구현 단계에서 발견하고, 기준을 통과하는 대체 색상을 더 빠르게 찾기 위해 사용합니다.",
@@ -10316,14 +10325,15 @@ export const TOOLS: Tool[] = [
       en: {
         card: "Check WCAG contrast for a color pair and get a close passing color when it fails.",
         description:
-          "Calculate the contrast ratio between foreground and background colors and check WCAG 2.2 AA and AAA results. Compare the normal text, large text and interface component thresholds on one screen, and when a pair fails, get a passing alternative that keeps the original hue. Paste several HEX colors to audit every foreground and background combination in one matrix.",
+          "Check text and background contrast against WCAG 2.2 for body text, large text and UI. Failing pairs get the closest passing color, and palettes get a full matrix.",
         howItWorks: [
-          "Enter foreground and background colors or paste a HEX palette",
-          "Review the WCAG 2.2 ratio and supported use cases",
-          "Apply a passing suggestion or inspect a palette pair",
+          "Mode: choose Single pair for one combination or Palette audit for many colors",
+          "Foreground and background: enter the HEX values your design uses, or pick them",
+          "Ratio and results: check the row for your use, 4.5:1 for body text or 3:1 for large text and UI",
+          "Passing suggestions: when a pair fails, apply the closest passing color and check again",
         ],
         aeo: {
-          what: "A color contrast checker calculates the relative luminance difference between foreground and background colors and reports their WCAG 2.2 results.",
+          what: "The Color Contrast Checker shows whether a text and background pair meets WCAG 2.2 and suggests the closest passing color when it fails. It compares body text, large text and UI thresholds on one screen, and a palette matrix checks every pair at once.",
           who: "It is for designers and front-end developers reviewing text, controls, icons and data visualization colors for web or app interfaces.",
           how: "It calculates a contrast ratio from the sRGB relative luminance of two colors and compares every foreground and background pair when a palette is provided.",
           why: "It helps teams identify low-contrast combinations during design and implementation and find a close alternative that meets the selected target.",
@@ -10464,9 +10474,9 @@ export const TOOLS: Tool[] = [
             "원래 색조를 유지한 채 밝기를 우선 조정하고, sRGB 색역을 벗어날 때만 채도를 필요한 만큼 낮춥니다. 목표 대비를 만족하는 후보 중 원본과의 지각 거리가 가장 작은 색상을 제안합니다.",
         },
         {
-          question: "입력한 색상이나 팔레트가 서버로 전송되나요?",
+          question: "입력한 색상이나 팔레트가 어딘가에 저장되나요?",
           answer:
-            "아니요. 색상 파싱, 대비 계산, 수정 후보 생성은 모두 브라우저에서 처리되며 입력값 자체를 Kitfolio 서버로 전송하거나 저장하지 않습니다.",
+            "아니요. 대비 계산과 통과 색 제안은 이 기기 안에서 끝나고, 입력한 색은 Kitfolio 서버로 보내지 않으며 브라우저에도 저장하지 않습니다. 방문 통계(Google Analytics)에는 페이지 방문 같은 사용 정보만 집계되고 입력한 색은 담기지 않습니다.",
         },
       ],
       en: [
@@ -10496,20 +10506,20 @@ export const TOOLS: Tool[] = [
             "It keeps the original hue, adjusts lightness first, and reduces chroma only when required to stay inside the sRGB gamut. It selects a passing candidate with the shortest perceptual distance from the original color.",
         },
         {
-          question: "Are my colors or palette sent to a server?",
+          question: "Are my colors or palette saved anywhere?",
           answer:
-            "No. Color parsing, contrast calculations and suggestions all run in your browser. The colors you enter are never uploaded to or stored on the Kitfolio server.",
+            "No. Contrast checks and suggestions run on this device. The colors you enter are not sent to Kitfolio servers or saved in the browser, and site analytics (Google Analytics) count usage such as page visits without your colors.",
         },
       ],
     },
     og: {
       ko: {
         title: "명도대비 검사기",
-        subtitle: "WCAG 2.2 대비 검사 + 팔레트 매트릭스",
+        subtitle: "미달이면 가장 가까운 통과 색 제안 · 팔레트 매트릭스",
       },
       en: {
         title: "Color Contrast Checker",
-        subtitle: "WCAG 2.2 results and a palette audit matrix",
+        subtitle: "Get the closest passing color, or audit a whole palette",
       },
     },
   },
@@ -10519,8 +10529,8 @@ export const TOOLS: Tool[] = [
     category: "accessibility",
     actions: ["check"],
     searchTerms: {
-      ko: ["적록색약 시뮬레이션", "색맹이 보는 화면", "색약 테스트"],
-      en: ["red green color blindness view", "simulate color blindness"],
+      ko: ["색각이상 시뮬레이터", "색약 시뮬레이터", "색각이상 시뮬레이션", "적록색약 시뮬레이션", "색맹이 보는 화면", "시안 색약 검수", "색약 테스트"],
+      en: ["color blindness simulator", "colorblind simulator image", "color blindness simulator upload image", "red green color blindness view", "simulate color blindness"],
     },
     ico: "◉",
     ready: true,
@@ -10530,23 +10540,24 @@ export const TOOLS: Tool[] = [
     relatedTools: ["color-contrast-checker", "tailwind-palette-generator", "css-gradient"],
     seo: {
       ko: {
-        title: "색각이상 시뮬레이터 | 색약·적록색약 시안 미리보기",
+        title: "색각이상 시뮬레이터 | 적록색약으로 본 시안을 원본과 나란히",
         description:
-          "웹과 앱의 화면 시안·스크린샷을 Protan, Deutan, Tritan 색각 조건과 흑백 보기로 비교하세요. 강도를 조절하며 상태색, 차트, 링크, 선택 요소가 색상 없이도 구분되는지 확인할 수 있습니다. PNG·JPG·WebP 이미지는 서버에 업로드되지 않고 브라우저에서 처리됩니다.",
+          "화면 시안이나 스크린샷을 Protan·Deutan·Tritan 색각 조건과 흑백으로 바꿔 원본과 나란히 비교합니다. 빨강·초록 상태색, 차트, 링크처럼 색만으로 구분한 곳을 찾을 수 있습니다. 고른 이미지는 이 기기 안에서만 처리되고 어디에도 올라가지 않습니다.",
         keywords: [
           "색각이상 시뮬레이터",
           "색약 시뮬레이터",
           "적록색약 시뮬레이션",
           "색맹 시뮬레이터",
-          "웹접근성 색상 검사",
+          "색약 시뮬레이션",
+          "색각이상 시뮬레이션",
           "색각이상 시안 검수",
           "color blindness simulator",
         ],
       },
       en: {
-        title: "Color Blindness Simulator | Check UI Designs",
+        title: "Color Blindness Simulator | Check Any Image Side by Side",
         description:
-          "Preview a UI design or screenshot under protan, deutan and tritan color vision conditions, or remove color entirely with the grayscale check. Adjust the simulation strength and compare against the original to find status colors, charts, links and selected states that rely on color alone. PNG, JPG and WebP images are processed locally in your browser.",
+          "See a screenshot or mockup under protan, deutan, tritan and grayscale views, side by side with the original. Images stay on this device and are never uploaded.",
         keywords: [
           "color blindness simulator",
           "color vision deficiency simulator",
@@ -10555,21 +10566,24 @@ export const TOOLS: Tool[] = [
           "accessibility color checker",
           "ui color accessibility",
           "color blind screenshot preview",
+          "colorblind simulator image",
+          "color blindness simulator upload image",
         ],
       },
     },
     content: {
       ko: {
-        card: "시안·스크린샷을 색각 조건별로 변환해 색상에만 의존한 구분을 찾습니다.",
+        card: "시안·스크린샷을 색각 조건별로 바꿔 원본과 나란히 보고, 색만으로 구분한 곳을 찾습니다.",
         description:
-          "화면 시안이나 스크린샷을 여러 색각 조건으로 변환해 색상에만 의존한 정보 구분이 사라지는 지점을 확인하세요. 원본과 결과를 나란히 비교하고 상태색·차트·선택 요소의 보조 단서를 점검할 수 있습니다. Protan·Deutan·Tritan 세 유형과 흑백 점검을 제공하며, 이미지는 브라우저 안에서만 처리됩니다.",
+          "화면 시안이나 스크린샷을 Protan·Deutan·Tritan 색각 조건과 흑백으로 바꿔 원본과 나란히 비교합니다. 빨강·초록 상태색, 차트, 링크처럼 색만으로 구분한 곳을 찾을 수 있습니다. 고른 이미지는 이 기기 안에서만 처리되고 어디에도 올라가지 않습니다.",
         howItWorks: [
-          "검수할 화면 시안이나 스크린샷 올리기",
-          "색각 유형과 시뮬레이션 강도 선택",
-          "원본과 비교해 색상 없이 구분되지 않는 요소 찾기",
+          "시안 고르기: 화면 시안이나 스크린샷을 고르거나 끌어다 놓기 (없으면 예시 시안)",
+          "보기 유형: Protan·Deutan·Tritan·흑백 점검 중 고르기 (빨강·초록 상태가 있으면 Deutan부터)",
+          "시뮬레이션 강도: 100%는 완전한 경우, 낮은 값은 약한 경우로 맞추기",
+          "원본과 비교: 색만으로 구분하던 요소가 비슷해지는지 나란히 보고 아이콘·문구 더하기",
         ],
         aeo: {
-          what: "색각이상 시뮬레이터는 화면 시안이나 스크린샷의 색상을 여러 색각 조건으로 변환해 원본과 비교하는 브라우저 도구입니다.",
+          what: "색각이상 시뮬레이터는 화면 시안이나 스크린샷을 적록·청황 색각이상과 흑백 조건으로 바꿔 원본과 나란히 보여주는 도구입니다. 색만으로 구분한 상태·차트·링크를 찾는 데 쓰며, 고른 이미지는 이 기기 밖으로 나가지 않습니다.",
           who: "상태색, 차트, 지도, 링크, 선택 요소의 색상 접근성을 검수하는 디자이너, 개발자와 PM을 위한 도구입니다.",
           how: "이미지를 브라우저에서 픽셀 단위로 변환하고 Protan·Deutan·Tritan 유형과 강도 또는 흑백 보기를 원본 옆에 표시합니다.",
           why: "색상 차이가 줄어들었을 때 의미와 상태도 함께 사라지는 디자인 문제를 개발 전달이나 배포 전에 찾기 위해 사용합니다.",
@@ -10659,7 +10673,7 @@ export const TOOLS: Tool[] = [
           },
         ],
         limitations: [
-          "스크린샷에는 호버, 키보드 포커스, 로딩, 오류, 비활성, 드래그 같은 모든 상태가 담기지 않습니다. 중요한 상태마다 별도 이미지를 올리거나 실제 구현 화면에서 다시 확인해야 합니다.",
+          "스크린샷에는 호버, 키보드 포커스, 로딩, 오류, 비활성, 드래그 같은 모든 상태가 담기지 않습니다. 중요한 상태마다 별도 이미지를 고르거나 실제 구현 화면에서 다시 확인해야 합니다.",
           "이미지 안의 요소가 색상 외 단서로 충분히 구분되는지는 사람이 판단해야 하므로 이 도구는 자동 합격 점수나 접근성 준수 판정을 제공하지 않습니다.",
           "시뮬레이션은 연구 모델을 사용한 근사 결과입니다. 개인별 색 지각과 실제 디스플레이 환경을 그대로 재현할 수는 없으므로, 픽셀 단위 절대값이 아니라 구분이 사라지는 위치를 찾는 검수 자료로 쓰세요.",
           "넓은 색역으로 저장된 이미지는 브라우저 캔버스의 처리 색 공간으로 변환되면서 원본과 색이 조금 달라질 수 있습니다.",
@@ -10690,16 +10704,17 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Simulate color vision conditions on a design to find distinctions that rely on color alone.",
+        card: "See a design under color vision conditions next to the original and find what relies on color alone.",
         description:
-          "Preview a UI design or screenshot under different color vision conditions to find where information depends on color alone. Compare the original and the simulated result side by side and review status colors, chart series and selected states for non-color cues. Protan, deutan and tritan views plus a grayscale check are available, and images are processed entirely in your browser.",
+          "See a screenshot or mockup under protan, deutan, tritan and grayscale views, side by side with the original. Images stay on this device and are never uploaded.",
         howItWorks: [
-          "Add a UI design or screenshot",
-          "Choose a color vision type and simulation strength",
-          "Compare both views and find elements that rely on color alone",
+          "Add a design: choose or drop a mockup or screenshot (or try the sample design)",
+          "View: choose Protan, Deutan, Tritan or Grayscale (start with Deutan for red and green states)",
+          "Simulation strength: 100% for the full condition, lower values for a milder form",
+          "Compare with the original: find elements that only differed by color and add an icon or label",
         ],
         aeo: {
-          what: "A color blindness simulator transforms the colors in a UI design or screenshot and compares the simulated result with the original image.",
+          what: "The Color Blindness Simulator shows a mockup or screenshot under red-green, blue-yellow and grayscale conditions next to the original. Use it to find states, charts and links that rely on color alone; images stay on this device.",
           who: "It is for designers, developers and product managers reviewing color accessibility in status indicators, charts, maps, links and selected controls.",
           how: "It processes image pixels locally and displays protan, deutan, tritan or grayscale views next to the original at the selected simulation strength.",
           why: "It helps teams find places where reduced color differences also remove meaning, state or visual separation before implementation or release.",
@@ -10848,9 +10863,9 @@ export const TOOLS: Tool[] = [
             "아닙니다. 시뮬레이션은 색상에만 의존한 디자인 문제를 찾는 검수 단계입니다. 글자와 배경, UI 요소의 실제 대비 비율은 명도대비 검사기로 확인하고 키보드·구조·대체 텍스트 같은 다른 접근성 항목도 별도로 검수해야 합니다.",
         },
         {
-          question: "업로드한 시안 이미지가 서버로 전송되나요?",
+          question: "고른 시안 이미지가 어딘가에 저장되나요?",
           answer:
-            "아니요. 이미지 디코딩과 색상 변환은 브라우저에서 처리되며, 업로드한 이미지와 파일명은 Kitfolio 서버로 전송하거나 저장하지 않습니다.",
+            "아니요. 이미지를 읽고 색을 바꾸는 일은 이 기기 안에서 끝나고, 이미지와 파일명은 Kitfolio 서버로 보내지 않으며 브라우저에도 저장하지 않습니다. 방문 통계(Google Analytics)에는 페이지 방문 같은 사용 정보만 집계되고 이미지나 파일명은 담기지 않습니다.",
         },
       ],
       en: [
@@ -10880,9 +10895,9 @@ export const TOOLS: Tool[] = [
             "No. The simulation helps find design problems that rely on color alone. Measure actual foreground and background pairs with a contrast checker, and review other requirements such as keyboard support, structure and text alternatives separately.",
         },
         {
-          question: "Is my uploaded design sent to a server?",
+          question: "Is my design image saved anywhere?",
           answer:
-            "No. Image decoding and color transformation run in your browser. The image and filename you provide are not uploaded to or stored on the Kitfolio server.",
+            "No. The image is read and recolored on this device. The image and its filename are not sent to Kitfolio servers or saved in the browser, and site analytics (Google Analytics) count usage such as page visits without your image or filename.",
         },
       ],
     },
@@ -10903,8 +10918,8 @@ export const TOOLS: Tool[] = [
     category: "accessibility",
     actions: ["check"],
     searchTerms: {
-      ko: ["200% 확대 테스트", "줄 간격 접근성", "320px 리플로"],
-      en: ["200% text zoom test", "text spacing check", "320px reflow"],
+      ko: ["텍스트 확대 검사", "200% 확대 테스트", "320px 리플로", "WCAG 리플로 테스트", "웹접근성 텍스트 간격", "줄 간격 접근성", "Tailwind 리플로 테스트"],
+      en: ["text spacing bookmarklet alternative", "wcag reflow test", "wcag 1.4.12 text spacing", "200% text zoom test", "text spacing check", "320px reflow"],
     },
     scope: { ko: "WCAG 2.2", en: "WCAG 2.2" },
     ico: "200%",
@@ -10916,9 +10931,9 @@ export const TOOLS: Tool[] = [
     relatedTools: ["html-accessibility-checker", "css-unit-converter", "color-contrast-checker"],
     seo: {
       ko: {
-        title: "웹접근성 텍스트 확대 검사기 | 200%·간격 테스트",
+        title: "텍스트 확대·간격 검사 | 200%·320px 리플로를 원본과 나란히",
         description:
-          "HTML·CSS는 물론 JSX·TSX와 Tailwind 클래스를 그대로 붙여넣어 웹접근성 텍스트 확대를 검사하세요. 200% 글자 확대, 320px 리플로와 WCAG 텍스트 간격을 원본과 나란히 비교하고 가로 오버플로·고정 영역의 내용 잘림 후보를 확인할 수 있습니다. 입력한 코드는 서버로 전송되지 않고 브라우저에서만 처리됩니다.",
+          "HTML·CSS나 JSX·Tailwind 코드를 붙여 넣으면 200% 글자 확대, 320px 리플로, WCAG 텍스트 간격을 적용한 화면을 원본과 나란히 보여줍니다. 넘치거나 잘리는 요소 후보도 함께 찾습니다. 붙여 넣은 코드는 이 기기 밖으로 나가지 않습니다.",
         keywords: [
           "웹접근성 텍스트 확대",
           "웹접근성 글자 크기",
@@ -10939,9 +10954,9 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        title: "Text Scaling & Spacing Checker | WCAG Reflow Test",
+        title: "Text Scaling & Spacing Checker | Paste Code, Skip the Bookmarklet",
         description:
-          "Paste HTML and CSS, or JSX and TSX with Tailwind classes, to test 200% text resizing, a 320 CSS pixel reflow viewport, and WCAG text spacing overrides side by side. The checker highlights horizontal overflow, clipped text, fixed containers, and nowrap candidates while processing your source locally in the browser without sign-in or upload.",
+          "Paste HTML, CSS or JSX with Tailwind and compare 200% text, 320px reflow and WCAG text spacing against the original. Your code stays on this device.",
         keywords: [
           "text scaling checker",
           "wcag text resize test",
@@ -10949,6 +10964,8 @@ export const TOOLS: Tool[] = [
           "400 percent zoom accessibility",
           "320 css pixel reflow test",
           "wcag reflow checker",
+          "wcag reflow test",
+          "text spacing bookmarklet",
           "text spacing checker",
           "wcag 1.4.12 test",
           "letter spacing accessibility",
@@ -10963,16 +10980,17 @@ export const TOOLS: Tool[] = [
     },
     content: {
       ko: {
-        card: "HTML·CSS와 JSX·TSX·Tailwind에 200% 확대, 320px 리플로, WCAG 간격을 적용해 원본과 나란히 비교합니다.",
+        card: "코드를 붙여 넣으면 200% 확대, 320px 리플로, WCAG 간격을 적용한 화면을 원본과 나란히 보여줍니다.",
         description:
-          "HTML과 CSS는 물론 React 컴포넌트의 JSX·TSX와 Tailwind 클래스에도 200% 텍스트 확대, 320 CSS px 리플로, WCAG 간격값을 적용해 보세요. 원본과 비교하며 고정된 카드, 버튼, 문단과 반응형 레이아웃에서 내용이 사라지는 위치를 찾을 수 있습니다. 컴포넌트 코드는 실행하지 않고 구문만 읽어 마크업으로 바꾸며, Tailwind 스타일도 브라우저 안에서 만듭니다. 붙여넣은 코드는 정제 후 스크립트 없이 격리된 미리보기에서만 렌더링되고, 외부 이미지·웹폰트·stylesheet는 불러오지 않습니다.",
+          "HTML·CSS나 JSX·Tailwind 코드를 붙여 넣으면 200% 글자 확대, 320px 리플로, WCAG 텍스트 간격을 적용한 화면을 원본과 나란히 보여줍니다. 넘치거나 잘리는 요소 후보도 함께 찾습니다. 붙여 넣은 코드는 이 기기 밖으로 나가지 않습니다.",
         howItWorks: [
-          "소스 형식(HTML·텍스트 또는 JSX·TSX) 선택 후 코드와 CSS 입력",
-          "텍스트 200%·리플로 320px·텍스트 간격 중 선택",
-          "원본과 비교하고 오버플로·잘림 후보와 수동 확인 항목 점검",
+          "소스 형식: 마크업은 HTML·텍스트, React 컴포넌트는 JSX·TSX를 고르고 코드와 CSS 붙여 넣기",
+          "검사 프리셋: 텍스트 200%·리플로 320px·텍스트 간격 중 고르기",
+          "미리보기 적용: 원본과 검사 결과를 나란히 보기 (처음이면 예시 불러오기)",
+          "문제 후보: 넘치거나 잘릴 수 있는 요소를 미리보기에서 확인하고 수동 확인 항목 점검하기",
         ],
         aeo: {
-          what: "텍스트 확대·간격 검사기는 HTML·CSS나 JSX·TSX와 Tailwind 클래스에 웹접근성 확대·리플로·간격 조건을 적용해 원본과 비교하는 브라우저 도구입니다.",
+          what: "텍스트 확대·간격 검사기는 붙여 넣은 HTML·CSS나 JSX·Tailwind 코드에 200% 글자 확대, 320px 리플로, WCAG 텍스트 간격을 적용해 원본과 나란히 보여주는 도구입니다. 넘치거나 잘리는 요소 후보를 찾으며, 코드는 실행하지 않고 이 기기 밖으로 나가지 않습니다.",
           who: "200% 글자 확대, 320px 반응형 재배치와 사용자 텍스트 간격 변경을 검수하는 퍼블리셔, React 개발자, 디자이너와 QA 담당자를 위한 도구입니다.",
           how: "JSX는 실행하지 않고 구문만 읽어 마크업으로 바꾸고, 마크업에 쓰인 Tailwind 클래스로 CSS를 만든 뒤, 격리된 preview에 텍스트 200%·320 CSS px viewport·WCAG 간격값을 적용해 오버플로와 잘림 후보를 측정합니다.",
           why: "고정 width·height, 줄바꿈 차단과 좁은 control 때문에 확대 시 정보나 기능이 사라지는 문제를 컴포넌트 단계에서, 배포 전에 찾기 위해 사용합니다.",
@@ -11135,16 +11153,17 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Apply 200% text, 320px reflow and WCAG spacing to HTML, CSS, JSX, TSX and Tailwind classes, side by side with the original.",
+        card: "Paste code to compare 200% text, 320px reflow and WCAG spacing side by side with the original.",
         description:
-          "Apply 200% text resizing, a 320 CSS pixel reflow viewport, or WCAG text spacing values to an HTML and CSS sample, or to a React component written in JSX or TSX with Tailwind classes. Compare the original and test views to find fixed containers, controls, and responsive layouts that lose content. Component code is never executed: only its syntax is read and turned into markup, and Tailwind styles are generated in your browser. Your source is sanitized and rendered only inside an isolated preview with scripts disabled, and external images, fonts and stylesheets are never loaded.",
+          "Paste HTML, CSS or JSX with Tailwind and compare 200% text, 320px reflow and WCAG text spacing against the original. Your code stays on this device.",
         howItWorks: [
-          "Choose the source format (HTML or JSX and TSX) and paste the code plus optional CSS",
-          "Choose 200% text, 320px reflow, or WCAG text spacing",
-          "Compare both previews and inspect overflow, clipping and manual checks",
+          "Source format: choose HTML or text for markup, or JSX or TSX for React components, then paste the code and CSS",
+          "Test preset: choose 200% text, 320px reflow or text spacing",
+          "Build preview: see the original and the test result side by side (try Load sample first)",
+          "Candidates: confirm elements that may overflow or clip in the preview, then work through the manual checks",
         ],
         aeo: {
-          what: "A text scaling and spacing checker applies accessibility resize, reflow, and spacing conditions to HTML and CSS, or to JSX and TSX with Tailwind classes, and compares the result with the original.",
+          what: "The Text Scaling & Spacing Checker applies 200% text, 320px reflow and WCAG text spacing to pasted HTML, CSS or JSX with Tailwind and shows the result next to the original. It flags likely overflow and clipping, never runs the code, and keeps it on this device.",
           who: "It is for HTML authors, React developers, designers, and QA testers reviewing 200% text resize, 320px reflow, and user spacing overrides.",
           how: "It converts JSX syntax into markup without executing it, generates CSS for the Tailwind classes it finds, renders the result in isolated previews, applies one WCAG-related preset, and measures horizontal overflow and likely clipped text.",
           why: "It helps teams find fixed dimensions, blocked wrapping, and narrow controls that can hide content or functionality when text is enlarged or spaced out, while the screen is still a component.",
@@ -11345,9 +11364,9 @@ export const TOOLS: Tool[] = [
             "값을 알 수 없으므로 식 자체를 자리표시자 텍스트로 넣습니다. 빈칸으로 지우면 확대 검사에서 가장 중요한 글자 길이가 사라지기 때문입니다. 자리표시자 길이는 실제 문구와 다르므로 가장 긴 실제 문구로 한 번 더 확인하는 편이 안전합니다. 목록을 그리는 map 은 항목 3개로 반복해 좁은 화면의 줄바꿈을 볼 수 있게 합니다.",
         },
         {
-          question: "입력한 코드가 서버로 전송되나요?",
+          question: "붙여 넣은 코드가 어딘가에 저장되나요?",
           answer:
-            "아닙니다. 정제, JSX 변환, Tailwind CSS 생성, preview 렌더링과 측정이 모두 브라우저에서 이루어집니다. Tailwind 도 CDN 스크립트나 빌드 서버를 부르지 않습니다. 입력 원문, 요소 경로와 화면 문구는 Kitfolio 서버에 저장하거나 분석 이벤트로 전송하지 않습니다.",
+            "아니요. 코드 정리, JSX 변환, Tailwind 스타일 만들기, 미리보기와 측정은 이 기기 안에서 끝납니다. Tailwind도 외부 CDN이나 빌드 서버를 부르지 않고, 미리보기는 외부 이미지·웹폰트·stylesheet를 불러오지 않습니다. 코드와 결과는 Kitfolio 서버로 보내지 않으며 브라우저에도 저장하지 않습니다. 방문 통계(Google Analytics)에는 페이지 방문 같은 사용 정보만 집계되고 코드·요소 경로·화면 문구는 담기지 않습니다.",
         },
       ],
       en: [
@@ -11387,9 +11406,9 @@ export const TOOLS: Tool[] = [
             "Their values are unknown, so the expression source itself becomes placeholder text. Blanking it out would remove the text length that resize testing depends on. Placeholder length differs from real copy, so re-check with your longest real string. A mapped list is repeated as three items so you can see how the row wraps on a narrow screen.",
         },
         {
-          question: "Is my code sent to a server?",
+          question: "Is my code saved anywhere?",
           answer:
-            "No. Sanitization, JSX conversion, Tailwind CSS generation, preview rendering, and measurement all run in your browser, and the Tailwind step contacts no CDN script or build server. The source, element paths, and visible copy are not uploaded to or stored by Kitfolio and are not included in analytics events.",
+            "No. Cleanup, JSX conversion, Tailwind styling, the preview and measurement all happen on this device. The Tailwind step calls no CDN or build server, and the preview loads no external images, web fonts or stylesheets. Your code and results are not sent to Kitfolio servers or saved in the browser, and site analytics (Google Analytics) count usage such as page visits without your code, element paths or visible copy.",
         },
       ],
     },
@@ -11410,8 +11429,8 @@ export const TOOLS: Tool[] = [
     category: "accessibility",
     actions: ["generate", "check"],
     searchTerms: {
-      ko: ["웹접근성 점검표", "인증 심사 체크리스트", "KWCAG 항목"],
-      en: ["web accessibility checklist", "KWCAG checklist"],
+      ko: ["웹접근성 체크리스트", "웹접근성 점검표", "KWCAG 2.2 검사항목", "KWCAG 항목", "WCAG 2.2 체크리스트", "웹접근성 인증 준비", "인증 심사 체크리스트", "웹접근성 체크리스트 엑셀"],
+      en: ["wcag 2.2 checklist", "wcag 2.2 aa checklist", "web accessibility checklist", "wcag checklist excel", "KWCAG checklist"],
     },
     scope: { ko: "KWCAG 2.2 · WCAG 2.2", en: "KWCAG 2.2 · WCAG 2.2" },
     ico: "☑",
@@ -11428,9 +11447,9 @@ export const TOOLS: Tool[] = [
     ],
     seo: {
       ko: {
-        title: "웹접근성 체크리스트 빌더 | KWCAG·WCAG 2.2 검사항목",
+        title: "웹접근성 체크리스트 | KWCAG·WCAG 2.2 항목을 담당별로 관리",
         description:
-          "KWCAG 2.2 33개 검사항목 또는 WCAG 2.2 Level A·AA 기준을 고르고 서비스 기능에 맞는 웹접근성 체크리스트를 만드세요. 기획·디자인·퍼블리싱 역할과 검토 상태, 메모, 근거 URL을 브라우저에 저장하고 Markdown·CSV로 내보낼 수 있습니다. 로그인과 업로드 없이 전부 브라우저에서 처리됩니다.",
+          "KWCAG 2.2 33개 검사항목이나 WCAG 2.2 A·AA 기준으로 서비스 기능에 맞는 웹접근성 체크리스트를 만듭니다. 항목마다 기획·디자인·퍼블리싱 담당, 검토 상태, 메모, 근거 URL을 기록하고 Markdown·CSV로 내보냅니다. 작성한 내용은 이 브라우저에만 저장됩니다.",
         keywords: [
           "웹접근성 체크리스트",
           "KWCAG 2.2 검사항목",
@@ -11443,15 +11462,18 @@ export const TOOLS: Tool[] = [
           "WCAG AA 체크리스트",
           "접근성 검수 체크리스트",
           "웹접근성 33개 항목",
+          "웹접근성 체크리스트 엑셀",
         ],
       },
       en: {
-        title: "Web Accessibility Checklist Builder | WCAG 2.2",
+        title: "WCAG 2.2 Accessibility Checklist | Track by Role, Export CSV",
         description:
-          "Choose WCAG 2.2 Level A or AA, or the 33 KWCAG 2.2 requirements, and generate an accessibility checklist that matches the features your product actually has. Assign planning, design, and development roles, track review status, notes, and evidence in your browser, and export the result as Markdown or CSV. No sign-in and no upload.",
+          "Build a WCAG 2.2 or KWCAG 2.2 checklist for your product's features, track owner, status and evidence, and export Markdown or CSV. Saved in this browser only.",
         keywords: [
           "web accessibility checklist",
           "wcag 2.2 checklist",
+          "wcag 2.2 aa checklist",
+          "wcag checklist excel",
           "accessibility qa checklist",
           "accessibility audit checklist",
           "wcag aa checklist",
@@ -11465,16 +11487,17 @@ export const TOOLS: Tool[] = [
     },
     content: {
       ko: {
-        card: "KWCAG·WCAG 2.2 항목으로 프로젝트용 체크리스트를 만들고 역할·상태·근거를 관리합니다.",
+        card: "KWCAG·WCAG 2.2 항목으로 프로젝트 체크리스트를 만들고 담당·상태·근거를 기록합니다.",
         description:
-          "적용 기준과 목표 레벨, 테스트 환경, 서비스가 가진 기능을 선택하면 기획·디자인·퍼블리싱 담당이 함께 관리할 수 있는 접근성 검토 목록을 만듭니다. 항목마다 실무 질문과 확인 방법, 완료 근거 예시를 제공하고 상태·메모·근거 URL을 기록할 수 있습니다. 결과는 이 브라우저에만 저장되며 Markdown 또는 CSV로 내보내 전달합니다.",
+          "KWCAG 2.2 33개 검사항목이나 WCAG 2.2 A·AA 기준으로 서비스 기능에 맞는 웹접근성 체크리스트를 만듭니다. 항목마다 기획·디자인·퍼블리싱 담당, 검토 상태, 메모, 근거 URL을 기록하고 Markdown·CSV로 내보냅니다. 작성한 내용은 이 브라우저에만 저장됩니다.",
         howItWorks: [
-          "기준·목표 레벨·테스트 환경과 서비스 기능 선택",
-          "항목별 상태·메모·근거 URL 기록과 역할·축 필터",
-          "Markdown 복사·다운로드 또는 CSV 다운로드",
+          "체크리스트 만들기: 프로젝트명·적용 기준·목표 레벨·테스트 환경·운영 유형 고르기",
+          "서비스 기능: 입력 폼·동영상·인증 같은 기능이 있는지 답해 관련 없는 항목 걸러 보기",
+          "항목별 상태: 통과·이슈·검토 중·해당 없음과 메모·근거 URL 기록하기 (이 브라우저에 자동 저장)",
+          "내보내기: Markdown으로 복사·다운로드하거나 CSV로 받아 이슈 트래커나 시트로 옮기기",
         ],
         aeo: {
-          what: "웹접근성 체크리스트 빌더는 KWCAG 2.2 또는 WCAG 2.2 기준을 프로젝트에서 실행할 수 있는 검토 항목으로 구성하고, 역할·진행 상태·메모·근거를 관리해 Markdown이나 CSV로 내보내는 브라우저 도구입니다.",
+          what: "웹접근성 체크리스트 빌더는 KWCAG 2.2나 WCAG 2.2 기준을 서비스 기능에 맞는 검토 항목으로 만들고, 항목마다 담당·상태·근거를 기록해 Markdown이나 CSV로 내보내는 도구입니다. 작성한 내용은 이 브라우저에만 저장됩니다.",
           who: "프로젝트 착수부터 출시 전 QA까지 접근성 업무를 나눠야 하는 PM, 서비스 기획자, 디자이너, 퍼블리셔, 프론트엔드 개발자와 QA 담당자에게 적합합니다.",
           how: "적용 기준, WCAG 목표 레벨, 테스트 환경과 서비스 기능을 선택하면 항목이 생성됩니다. 각 항목에서 상태와 메모·근거를 기록하고 역할이나 검사 축으로 필터링한 뒤 문서로 내보냅니다.",
           why: "기준 번호만 있는 긴 목록을 역할과 실행 단계에 맞게 바꾸고, 프로젝트에 없는 기능을 해당 없음 후보로 확인하며, 검토 이력과 이슈를 한 형식으로 전달할 수 있기 때문입니다.",
@@ -11614,16 +11637,17 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Turn KWCAG or WCAG 2.2 requirements into a project checklist with roles, status and evidence.",
+        card: "Turn KWCAG or WCAG 2.2 requirements into a project checklist and track owner, status and evidence.",
         description:
-          "Pick a standard, a WCAG target level, a test environment, and the features your product actually has, then get a review list that planning, design, and development can share. Every item carries a practical question, how to check it, and what evidence to record, alongside a status, a note, and an evidence URL. Everything stays in this browser and exports as Markdown or CSV.",
+          "Build a WCAG 2.2 or KWCAG 2.2 checklist for your product's features, track owner, status and evidence, and export Markdown or CSV. Saved in this browser only.",
         howItWorks: [
-          "Choose the standard, target level, environment and product features",
-          "Record status, notes and evidence, and filter by role or axis",
-          "Copy or download Markdown, or download CSV",
+          "Build a checklist: choose the project name, standard, target level, test environment and organization type",
+          "Product features: answer whether you have forms, video, authentication and so on to set aside unrelated items",
+          "Status per item: record passed, issue, in review or not applicable with notes and evidence URLs (saved automatically in this browser)",
+          "Export: copy or download Markdown, or download CSV for an issue tracker or sheet",
         ],
         aeo: {
-          what: "A web accessibility checklist builder is a browser tool that turns KWCAG 2.2 or WCAG 2.2 requirements into project review tasks, tracks roles, status, notes, and evidence, and exports the checklist as Markdown or CSV.",
+          what: "The Web Accessibility Checklist Builder turns KWCAG 2.2 or WCAG 2.2 requirements into review items for your product's features and tracks owner, status and evidence for export to Markdown or CSV. Your work is saved in this browser only.",
           who: "It is designed for product managers, designers, front-end developers, publishers, and QA specialists coordinating accessibility work from planning through release review.",
           how: "Choose a standard, WCAG target level, test environment, and the features present in your product. Review the generated items, record status and evidence, filter the list, and export it.",
           why: "It converts standards into actionable, role-based tasks, highlights likely non-applicable items without hiding them, preserves local progress, and creates a consistent handoff document.",
@@ -11781,7 +11805,7 @@ export const TOOLS: Tool[] = [
         {
           question: "체크리스트 데이터는 어디에 저장되나요?",
           answer:
-            "현재 브라우저의 로컬 저장소에만 저장되고 서버로 전송되지 않습니다. 프로젝트명, 메모, 근거 URL은 분석 이벤트에도 포함하지 않습니다. 브라우저 데이터를 삭제하거나 다른 기기를 사용하면 복원되지 않으므로 중요한 결과는 Markdown 또는 CSV로 내려받으세요.",
+            "지금 쓰는 브라우저에만 저장되고 Kitfolio 서버로 보내지 않습니다. 방문 통계(Google Analytics)에는 고른 기준·목표 레벨·테스트 환경·운영 유형, 항목 수·이슈 수, 내보낸 형식 같은 사용 정보만 집계되고 프로젝트명·메모·근거 URL은 담기지 않습니다. 브라우저 데이터를 지우거나 다른 기기에서 열면 복원되지 않으므로 중요한 결과는 Markdown이나 CSV로 내려받으세요.",
         },
         {
           question: "모든 항목을 통과로 표시하면 웹 접근성 인증을 받을 수 있나요?",
@@ -11813,7 +11837,7 @@ export const TOOLS: Tool[] = [
         {
           question: "Where is my checklist data stored?",
           answer:
-            "It stays in local browser storage and is not sent to a server. The project name, notes, and evidence URLs are never included in analytics either. Export important work as Markdown or CSV, because clearing browser data or changing devices will remove access to the saved state.",
+            "Only in the browser you are using. It is not sent to Kitfolio servers. Site analytics (Google Analytics) count usage such as the chosen standard, target level, environment and organization type, item and issue counts and export format, and never include your project name, notes or evidence URLs. Clearing browser data or switching devices loses the saved state, so export important work as Markdown or CSV.",
         },
         {
           question: "Does a completed checklist prove accessibility certification?",

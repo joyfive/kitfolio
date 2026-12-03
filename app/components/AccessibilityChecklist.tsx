@@ -75,7 +75,7 @@ const DICT: Dict = {
     "ac.nav.checklist": "체크리스트",
 
     "ac.privacy":
-      "입력한 프로젝트 정보와 체크 상태는 이 브라우저에만 저장됩니다. 다른 기기와 동기화되지 않으므로 중요한 결과는 Markdown 또는 CSV로 보관하세요.",
+      "작성한 내용은 이 브라우저에만 저장됩니다. 다른 기기와 동기화되지 않으니 중요한 결과는 Markdown이나 CSV로 내려받아 두세요.",
 
     "ac.setup.title": "체크리스트 만들기",
     "ac.setup.editTitle": "설정 변경",
@@ -187,7 +187,7 @@ const DICT: Dict = {
     "ac.nav.checklist": "Checklist",
 
     "ac.privacy":
-      "Your project details and review status stay in this browser only. Nothing syncs to another device, so export important work as Markdown or CSV.",
+      "Your work is saved in this browser only. It does not sync to other devices, so export important work as Markdown or CSV.",
 
     "ac.setup.title": "Build a checklist",
     "ac.setup.editTitle": "Change settings",
@@ -677,7 +677,13 @@ export default function AccessibilityChecklist() {
         </ul>
       </nav>
 
-      <p className="ac-privacy">{t("ac.privacy")}</p>
+      <p className="privacy ac-privacy">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+          <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+          <path d="M6 8l1.5 1.5L10.5 6.5" />
+        </svg>
+        <span>{t("ac.privacy")}</span>
+      </p>
 
       {setupOpen && (
         <section className="ac-setup" aria-labelledby="ac-setup-title">
