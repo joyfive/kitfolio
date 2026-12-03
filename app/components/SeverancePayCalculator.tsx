@@ -25,11 +25,12 @@ const DICT: Dict = {
     "sv.wage3m": "퇴직 전 3개월 임금 총액",
     "sv.wage3mHint":
       "마지막 근무일 이전 3개월 동안 받은 기본급과 각종 수당의 세전 합계. 상여금·연차수당은 아래에 따로 입력합니다.",
+    "sv.privacy": "입력한 임금과 날짜는 이 기기 밖으로 나가지 않고 저장되지도 않습니다.",
     "sv.bonus": "최근 1년간 상여금",
     "sv.bonusHint": "퇴직 전 1년간 지급받은 상여금 총액. 계산에는 3개월분이 반영됩니다.",
-    "sv.leave": "연차수당",
+    "sv.leave": "최근 1년간 연차수당",
     "sv.leaveHint":
-      "평균임금에 반영되는 연차수당이 있다면 입력하세요. 실제 반영 여부는 지급 시점과 발생 사유에 따라 달라질 수 있습니다.",
+      "퇴직 전 1년 사이에 지급 사유가 생긴 연차수당(전년도에 생겼지만 쓰지 못한 연차의 수당 등)을 넣으세요. 퇴직하면서 처음 생기는 미사용 연차수당은 넣지 않습니다. 계산에는 3개월분이 반영됩니다.",
     "sv.ordinary": "1일 통상임금",
     "sv.ordinaryHint":
       "아는 경우에만 입력하세요. 1일 평균임금보다 통상임금이 높으면 통상임금을 기준으로 계산합니다.",
@@ -39,7 +40,7 @@ const DICT: Dict = {
     "sv.empty": "입사일·마지막 근무일과 퇴직 전 3개월 임금을 입력하면 예상 퇴직금이 표시됩니다.",
     "sv.invalidDate": "마지막 근무일이 입사일보다 빠릅니다. 날짜를 확인해 주세요.",
     "sv.severance": "예상 퇴직금",
-    "sv.severanceSub": "세전 예상액입니다. 실제 지급액과 퇴직소득세는 회사의 임금 구성, 평균임금 산정 제외기간, 퇴직급여제도에 따라 달라질 수 있습니다.",
+    "sv.severanceSub": "퇴직소득세를 빼기 전 예상액입니다. 실제 지급액은 회사의 임금 구성, 평균임금 산정 제외기간, 퇴직급여제도에 따라 달라질 수 있습니다.",
     "sv.avgDaily": "1일 평균임금",
     "sv.appliedDaily": "적용 1일 임금",
     "sv.notEligible": "지급 요건 미충족",
@@ -73,7 +74,7 @@ const DICT: Dict = {
     "sv.basisEligibilityValue": "1년 이상 · 주 15시간 이상",
     "sv.basisTax": "퇴직소득세",
     "sv.basisTaxValue": "미포함 (세전)",
-    "sv.basisVerified": "최근 검증",
+    "sv.basisVerified": "기준 확인일",
     "sv.basisNote":
       "육아휴직, 출산전후휴가, 업무상 재해로 인한 휴업 등 평균임금 산정에서 제외되는 기간이 있으면 계산 방식이 달라질 수 있습니다.",
     "sv.disclaimer":
@@ -91,12 +92,13 @@ const DICT: Dict = {
     "sv.weeklyHoursHint": "Statutory severance requires an average of 15 hours a week over four weeks.",
     "sv.wage3m": "Total wages, last 3 months",
     "sv.wage3mHint":
-      "Gross base pay plus allowances received in the three months before your last working day. Enter bonuses and unused-leave pay separately below.",
+      "Gross base pay plus allowances received in the three months before your last working day. Enter bonuses and leave pay separately below.",
+    "sv.privacy": "The pay and dates you enter stay on this device and are not saved.",
     "sv.bonus": "Bonuses, last 12 months",
     "sv.bonusHint": "Total bonuses paid in the year before leaving. Three months' worth is applied.",
-    "sv.leave": "Unused annual leave pay",
+    "sv.leave": "Leave pay, last 12 months",
     "sv.leaveHint":
-      "Enter leave pay that counts toward average wage. Whether it counts depends on when and why it was paid.",
+      "Enter leave pay that became payable in the year before you leave, such as pay for leave that arose last year and went unused. Leave out unused-leave pay that arises only because you leave. Three months' worth is applied.",
     "sv.ordinary": "Daily ordinary wage",
     "sv.ordinaryHint":
       "Only if you know it. If the ordinary wage is higher than the average daily wage, it is used instead.",
@@ -106,7 +108,7 @@ const DICT: Dict = {
     "sv.empty": "Enter your dates and the wages from your last three months to see the estimate.",
     "sv.invalidDate": "The last working day falls before the start date. Please check the dates.",
     "sv.severance": "Estimated severance pay",
-    "sv.severanceSub": "This is a pre-tax estimate. The amount actually paid and the retirement income tax depend on how your pay is structured, on periods excluded from the average wage, and on your employer's retirement benefit plan.",
+    "sv.severanceSub": "Estimate before retirement income tax. The amount actually paid depends on how your pay is structured, on periods excluded from the average wage, and on your employer's retirement benefit plan.",
     "sv.avgDaily": "Average daily wage",
     "sv.appliedDaily": "Daily wage applied",
     "sv.notEligible": "Statutory requirements not met",
@@ -140,7 +142,7 @@ const DICT: Dict = {
     "sv.basisEligibilityValue": "1 year or more · 15 hrs a week or more",
     "sv.basisTax": "Retirement income tax",
     "sv.basisTaxValue": "Not included (pre-tax)",
-    "sv.basisVerified": "Last verified",
+    "sv.basisVerified": "Rules last checked",
     "sv.basisNote":
       "If part of the period is excluded from the average wage calculation, such as parental leave, maternity leave or a work injury absence, the method changes.",
     "sv.disclaimer":
@@ -297,6 +299,15 @@ export default function SeverancePayCalculator() {
               </span>
               <span className="sv-hint">{t("sv.wage3mHint")}</span>
             </label>
+
+            {/* 안심 문구: 임금을 넣는 칸 바로 아래에 둔다 (copy-rewrite-plan 3-2) */}
+            <div className="privacy">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                <path d="M6 8l1.5 1.5L10.5 6.5" />
+              </svg>
+              <span>{t("sv.privacy")}</span>
+            </div>
 
             <label className="fw-field">
               <span className="fw-field-lbl">
@@ -506,14 +517,6 @@ export default function SeverancePayCalculator() {
               <p className="sc-disclaimer">{t("sv.disclaimer")}</p>
             </>
           )}
-
-          <div className="privacy">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
-              <path d="M6 8l1.5 1.5L10.5 6.5" />
-            </svg>
-            <span>{t("common.privacy")}</span>
-          </div>
         </div>
       </div>
 

@@ -43,14 +43,14 @@ export const PAY_FIGURES: GuideFigureMap = {
       parts: [
         { t: "fields", items: [{ label: "입사일", value: "2021-03-02" }, { label: "마지막 근무일", value: "2026-08-27" }], m: 1 },
         { t: "field", label: "퇴직 전 3개월 임금 총액", value: "12,000,000", unit: "원", m: 2 },
-        { t: "fields", items: [{ label: "최근 1년간 상여금", value: "3,000,000", unit: "원" }, { label: "연차수당", value: "500,000", unit: "원" }], m: 3 },
+        { t: "fields", items: [{ label: "최근 1년간 상여금", value: "3,000,000", unit: "원" }, { label: "최근 1년간 연차수당", value: "500,000", unit: "원" }], m: 3 },
         { t: "result", label: "예상 퇴직금", value: "23,062,334원", sub: "1일 평균임금 139,946원 · 세전", m: 4 },
       ],
       notes: [
         { title: "근무 기간", body: "입사일과 마지막으로 출근한 날을 넣으세요. 퇴직일은 그다음 날로 자동 계산되고, 주 소정근로시간도 함께 확인합니다." },
-        { title: "3개월 임금 총액", body: "퇴직 직전 3개월 동안 받은 세전 임금을 모두 더해 넣습니다. 급여명세서의 지급 합계를 쓰면 됩니다." },
-        { title: "상여금 · 연차수당", body: "1년간 받은 상여금 총액을 넣으면 3개월분만 반영됩니다. 해당이 없으면 비워 두세요." },
-        { title: "예상 퇴직금", body: "1일 평균임금 × 30 × 근속일수 ÷ 365로 계산한 세전 금액입니다. 1년 미만이거나 주 15시간 미만이면 지급 요건 미충족으로 표시됩니다." },
+        { title: "3개월 임금 총액", body: "퇴직 직전 3개월 동안 받은 세전 임금을 모두 더해 넣습니다. 급여명세서의 지급 합계에서 상여금과 연차수당은 빼고 넣으세요. 입력한 임금과 날짜는 이 기기 밖으로 나가지 않고 저장되지도 않습니다." },
+        { title: "상여금 · 연차수당", body: "최근 1년간 받은 상여금 총액과 퇴직 전 1년 사이에 지급 사유가 생긴 연차수당을 넣으면 각각 3개월분이 반영됩니다. 퇴직하면서 처음 생기는 미사용 연차수당은 넣지 않습니다. 해당이 없으면 비워 두세요." },
+        { title: "예상 퇴직금", body: "1일 평균임금 × 30 × 계속근로일수 ÷ 365로 계산한 세전 금액입니다. 1년 미만이거나 주 15시간 미만이면 지급 요건 미충족으로 표시됩니다." },
       ],
     },
     en: {
@@ -58,13 +58,13 @@ export const PAY_FIGURES: GuideFigureMap = {
       parts: [
         { t: "fields", items: [{ label: "Start date", value: "2021-03-02" }, { label: "Last working day", value: "2026-08-27" }], m: 1 },
         { t: "field", label: "Total wages, last 3 months", value: "12,000,000", unit: "KRW", m: 2 },
-        { t: "fields", items: [{ label: "Bonuses, last 12 months", value: "3,000,000", unit: "KRW" }, { label: "Unused annual leave pay", value: "500,000", unit: "KRW" }], m: 3 },
+        { t: "fields", items: [{ label: "Bonuses, last 12 months", value: "3,000,000", unit: "KRW" }, { label: "Leave pay, last 12 months", value: "500,000", unit: "KRW" }], m: 3 },
         { t: "result", label: "Estimated severance pay", value: "KRW 23,062,334", sub: "Average daily wage KRW 139,946 · pre-tax", m: 4 },
       ],
       notes: [
         { title: "Employment period", body: "Enter your start date and the last day you work. The retirement date is set to the following day, and weekly contracted hours are checked too." },
-        { title: "Wages for three months", body: "Add up the gross pay for the three months before leaving. The total on your payslips is what you need." },
-        { title: "Bonuses and leave pay", body: "Enter the bonuses paid over the year and three months' worth is applied. Leave blank if none." },
+        { title: "Wages for three months", body: "Add up the gross pay for the three months before leaving: the payslip totals minus any bonuses and leave pay. The pay and dates you enter stay on this device and are not saved." },
+        { title: "Bonuses and leave pay", body: "Enter the bonuses paid over the last 12 months and any leave pay that became payable in the year before leaving; three months' worth of each is applied. Leave out unused-leave pay that arises only because you leave. Leave blank if none." },
         { title: "Estimated severance", body: "Pre-tax amount from average daily wage × 30 × days of service ÷ 365. Under one year or under 15 hours a week shows as not meeting the requirements." },
       ],
     },
