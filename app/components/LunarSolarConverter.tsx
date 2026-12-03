@@ -7,6 +7,7 @@ import RelatedTools from "./RelatedTools";
 import PageHead from "./PageHead";
 import { useLang, useT, type Dict } from "../lib/i18n";
 import { copyText } from "../lib/clipboard";
+import { useToastOnChange } from "../lib/toast";
 
 const DICT: Dict = {
   ko: {
@@ -29,6 +30,7 @@ const DICT: Dict = {
     "lc.invalidDate": "없는 날짜입니다. 연·월·일을 다시 확인하세요.",
     "lc.outOfRange": "1901~2100년 사이 날짜만 변환합니다.",
     "lc.leapHint": "이 달에는 윤달이 없습니다",
+    "lc.emptyHint": "다른 날짜를 고르면 결과가 여기에 나옵니다.",
   },
   en: {
     "lc.modeSL": "Solar → Lunar",
@@ -50,6 +52,7 @@ const DICT: Dict = {
     "lc.invalidDate": "This date does not exist. Check the year, month and day.",
     "lc.outOfRange": "Only dates from 1901 to 2100 can be converted.",
     "lc.leapHint": "No leap month for this month",
+    "lc.emptyHint": "Pick another date to see the result here.",
   },
 };
 
@@ -83,6 +86,13 @@ function translateZodiac(z: string, lang: "ko" | "en"): string {
 function todaySolar() {
   const now = new Date();
   return { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() };
+}
+
+// Today's date on the lunar calendar (month is negative in a leap month)
+function todayLunar() {
+  const l = Solar.fromDate(new Date()).getLunar();
+  const m = l.getMonth();
+  return { year: l.getYear(), month: Math.abs(m), day: l.getDay(), isLeap: m < 0 };
 }
 
 function clamp(v: number, lo: number, hi: number) {
@@ -214,14 +224,14 @@ export default function LunarSolarConverter() {
     [mode, year, month, safeDay, effectiveLeap],
   );
 
-  // Date is reset to today; mode is intentionally preserved
+  // Date is reset to today in the input calendar; mode is intentionally preserved
   function resetToToday() {
-    const t2 = todaySolar();
+    const t2 = mode === "lunar-to-solar" ? todayLunar() : { ...todaySolar(), isLeap: false };
     setYear(t2.year);
     setYearStr(String(t2.year));
     setMonth(t2.month);
     setDay(t2.day);
-    setIsLeap(false);
+    setIsLeap(t2.isLeap);
   }
 
   // Mode switch: preserve the current date values, just clear the leap toggle
@@ -251,6 +261,8 @@ export default function LunarSolarConverter() {
     setYear(safe);
     setYearStr(String(safe));
   }
+
+  useToastOnChange(result.ok ? null : t(`lc.${result.error}` as Parameters<typeof t>[0]) || result.error, "error");
 
   // Weekday is only meaningful for the output solar date (lunar→solar mode)
   const weekdayLabel = result.ok && result.weekday !== undefined && mode === "lunar-to-solar"
@@ -412,8 +424,11 @@ export default function LunarSolarConverter() {
                     <span className="lc-meta-label">{t("lc.ganzhi")}</span>
                     <span className="lc-meta-value num">
                       {translateGanzhi(result.ganzhiYear, lang)}
-                      {lang === "ko" && "년"}
-                      <span className="lc-meta-chinese"> ({result.ganzhiYear})</span>
+                      {lang === "ko" && (
+                        <>
+                          년<span className="lc-meta-chinese"> ({result.ganzhiYear})</span>
+                        </>
+                      )}
                     </span>
                   </div>
                   <div className="lc-meta-row">
@@ -428,10 +443,10 @@ export default function LunarSolarConverter() {
             ) : (
               <div className="lc-empty">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M12 8v4m0 4h.01" />
+                  <rect x="3.5" y="5" width="17" height="15" rx="2" />
+                  <path d="M3.5 10h17M8 3v4M16 3v4" />
                 </svg>
-                <span>{t(`lc.${result.error}` as Parameters<typeof t>[0]) || result.error}</span>
+                <span>{t("lc.emptyHint")}</span>
               </div>
             )}
           </div>

@@ -4100,7 +4100,7 @@ export const TOOLS: Tool[] = [
         ],
         limitations: [
           "지원 범위는 1901년부터 2100년까지입니다. 이 범위를 벗어난 날짜는 변환되지 않으며, 조선시대 문헌의 날짜 고증 같은 용도에는 쓸 수 없습니다.",
-          "한국 음력(대한민국 표준시 기준)을 따릅니다. 중국 농력이나 베트남 음력은 시차 때문에 삭(달이 완전히 어두워지는 순간)이 다른 날에 걸리는 경우가 있어, 하루 차이가 나거나 윤달 배치가 달라질 수 있습니다.",
+          "날짜 계산은 동아시아 음력 계산 라이브러리(lunar-javascript)로 하며, 이 라이브러리는 중국 표준시(UTC+8)로 삭(달이 완전히 어두워지는 순간)의 날짜를 정합니다. 한국 음력은 한국 표준시(UTC+9) 기준이라 대부분의 날짜는 같지만, 삭이 자정 무렵에 걸리는 드문 달에는 하루 차이가 나거나 윤달 위치가 다를 수 있습니다. 중요한 날짜는 한국천문연구원 음양력 변환 서비스로 한 번 더 확인하세요.",
           "띠는 음력 정월 초하루를 기준으로 바뀝니다. 입춘을 해의 경계로 보는 사주 관습과는 결과가 다를 수 있어, 양력 1월~2월 초 출생자는 용도에 맞는 기준을 확인해야 합니다.",
           "음력 날짜에는 시각 개념이 없습니다. 자시(밤 11시 이후)를 다음 날로 치는 전통 계산이 필요하다면 이 도구의 결과에 별도 보정이 필요합니다.",
         ],
@@ -4166,7 +4166,7 @@ export const TOOLS: Tool[] = [
         ],
         limitations: [
           "The supported range is 1901 to 2100. Dates outside it are not converted, so it cannot be used for dating historical records.",
-          "It follows the Korean lunar calendar, based on Korea Standard Time. The Chinese and Vietnamese lunar calendars can place a new moon on a different day because of the time difference, giving a one-day shift or a different leap-month placement.",
+          "Dates are computed with an East Asian lunar calendar library (lunar-javascript), which fixes the day of each new moon in China Standard Time (UTC+8). The Korean lunar calendar uses Korea Standard Time (UTC+9), so most dates agree, but in rare months where the new moon falls near midnight the result can be one day off or the leap month can sit in a different place. For an important date, check it again with the Korea Astronomy and Space Science Institute's lunar calendar service.",
           "The zodiac animal changes at the first day of the first lunar month. Traditions that use Lichun as the boundary will disagree for anyone born in January or early February, so check which convention your purpose needs.",
           "Lunar dates carry no time of day. If you need the traditional rule that counts the hours after 11pm as the next day, adjust the result yourself.",
         ],
@@ -4209,6 +4209,11 @@ export const TOOLS: Tool[] = [
           answer:
             "음력 한 달은 29일이나 30일입니다. 이 변환기는 그해 그 달에 실제로 있는 날만 일 목록에 보여 주므로, 29일까지인 달에는 30일이 나오지 않습니다. 월을 바꾸면 고른 날이 그 달의 마지막 날을 넘지 않도록 자동으로 맞춰집니다.",
         },
+        {
+          question: "한국 음력 달력과 날짜가 똑같은가요?",
+          answer:
+            "거의 모든 날짜가 같습니다. 이 변환기는 중국 표준시(UTC+8)로 삭의 날짜를 정하는 계산 라이브러리를 쓰고, 한국 음력은 한국 표준시(UTC+9)를 기준으로 합니다. 삭이 자정 무렵에 걸리는 드문 달에는 두 달력의 초하루가 하루 어긋나거나 윤달 위치가 다를 수 있습니다. 중요한 날짜는 한국천문연구원 음양력 변환 서비스로 한 번 더 확인하세요.",
+        },
       ],
       en: [
         {
@@ -4242,9 +4247,9 @@ export const TOOLS: Tool[] = [
             "The animal follows the lunar year, which starts on the first day of the first lunar month (Seollal). So 20 January 2026 is the 2nd day of the 12th lunar month of 2025 and shows the 乙巳 year, the year of the Snake. Traditions that start the year at Lichun, around 4 February, can give a different animal for January and early February births.",
         },
         {
-          question: "What standard does the Korean lunar calendar follow?",
+          question: "Does it match the Korean lunar calendar exactly?",
           answer:
-            "The Korean lunisolar calendar follows the traditional East Asian calendar system based on astronomical new moons. It matches the calendar published by the Korea Astronomy and Space Science Institute (KASI).",
+            "For almost every date, yes. The converter uses a calendar library that times new moons in China Standard Time (UTC+8), while the Korean lunar calendar uses Korea Standard Time (UTC+9). In the rare months where a new moon falls near midnight, the two calendars can start the month a day apart or place a leap month differently. For a date that matters, check it again with the lunar calendar service of the Korea Astronomy and Space Science Institute (KASI).",
         },
       ],
     },
