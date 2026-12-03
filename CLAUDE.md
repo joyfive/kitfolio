@@ -341,15 +341,17 @@ Kitfolio = **a searchable library of small browser-based tools to calculate, con
 
 ---
 
-### 비주얼 언어: Toss 스타일 (2026-11-27)
+### 비주얼 언어: Toss 스타일 (2026-11-27 · 2026-12-03 토큰 개정)
 
-> 컬러 팔레트(Blue Gray · Blue Primary)는 그대로 두고, 형태·타이포·모션만 토스 디자인(TDS) 방식으로 바꾼다.
+> 컬러 팔레트(Blue Gray · Blue Primary)는 그대로 두고, 형태·타이포·간격·모션만 토스 디자인(TDS) 방식으로 바꾼다.
+> 기준 문서는 운영자가 준 Toss DESIGN.md(TDS t1~t7 타이포, 간격 4·6·8·16·24·32, 버튼 라운드 8·10·14·16, 1px+3px 포커스 링).
 > Toss 색상값(`#3182f6` 등)은 들여오지 않는다. 역할만 Kitfolio 토큰에 대응한다
-> (본문 = blue-gray-700 · 보조 = 500 · 면 = 100 · 주요 CTA = blue-primary-700).
+> (TDS foreground = `--fg` gray-950 · body = `--fg-body` gray-800 · muted = `--fg-muted` gray-700 · surface = `--surface` gray-100 · 주요 CTA = blue-primary-700).
+> TDS 가 정하지 않은 값(카드 라운드·48 이상 간격·허브 히어로 48px·모션)은 Kitfolio 확장이고 토큰 주석에 "확장"으로 적는다.
 
 - **면과 여백으로 층을 나눈다.** 카드는 테두리 없는 흰 면(`border: transparent`)이고, 그림자는 쓰지 않는다
   (`--shadow-card` · `--shadow-card-hover` 는 `none`). 그림자는 떠 있는 요소(`--shadow-pop`)만.
-- **라운드**: 카드 20px(`--radius-xl`) · 패널 16px · 필드·버튼 12~14px · 칩·배지 8px · 카테고리 칩만 pill.
+- **라운드**: 카드·패널 16px(`--radius-lg`) · 필드·버튼 14px(`--radius-md`) · 칩 8px · 배지·작은 면 6px · 카테고리 칩만 pill.
   버튼 단계 토큰 `--radius-btn-sm/md/lg/xl` = 8/10/14/16.
 - **컨트롤 높이**: `--h-sm/md/lg/xl` = 32/38/48/56. 기본 버튼 48, 텍스트 필드 52, 허브 검색 56.
   모바일 터치 영역 44px 이상(접근성)은 유지한다.
@@ -357,14 +359,19 @@ Kitfolio = **a searchable library of small browser-based tools to calculate, con
   `prefers-reduced-motion` 이면 끈다. 호버는 색만 한 단계.
 - **필드**: 회색(blue-gray-100) 채움 + 투명 테두리, 포커스 시 흰 면 + primary 테두리. 핵심 입력의 진한 테두리(접근성 보강 규칙)는 유지한다.
 - **세그먼트·탭**: 회색 트랙 + 흰 썸(활성 글자 blue-gray-950). 칩은 회색 면, 활성만 진하게.
-- **타이포**: 제목 700(페이지 타이틀·히어로·섹션 제목) · UI 컴포넌트 600 · 본문 400~500. 650 같은 중간 굵기 금지.
-  페이지 h1 34px · 허브 히어로 48px · 본문 16~17px · 줄간격 1.5~1.6.
+- **타이포 (TDS)**: 700 은 페이지 h1·허브 히어로·결과 주 숫자만. 섹션·하위 제목과 UI 컴포넌트는 600(`--fw-heading`·`--fw-ui`), 본문 400. 650 같은 중간 굵기 금지.
+  페이지 h1 30px(t1) · 섹션 h2 26px(t2) · 허브 카테고리 22px(t3) · 하위 제목·패널 제목 20px/17px · 카드 제목 17px(t5) · 본문 16px · 보조 14px · 캡션 13px(t7, 최소).
+  결과는 주 숫자 t1/700, 보조 숫자 t3/600 으로 크기 차이를 둔다. 필드 라벨은 14px/600 `--fg-body`.
+- **글자색 역할**: 글자는 `--fg`·`--fg-body`·`--fg-muted` 세 단계만. 보조 글자의 최저선은 `--fg-muted`(gray-700, 흰 면 5.9:1 · gray-100 면 4.9:1).
+  gray-400~600 은 글자에 쓰지 않는다(`--fg-subtle` = 아이콘·placeholder·비활성 전용). 파란 결과 카드 위 보조 글자는 primary-100.
 - **한국어 줄바꿈은 낱말 단위 (2026-12-03)**: `body` 에 `word-break: keep-all` · `overflow-wrap: break-word`. 어절 중간("도구입 / 니다")에서 끊기지 않고, 긴 영어·URL 만 넘칠 때 끊긴다. 컴포넌트마다 keep-all 을 다시 주지 않는다(상속).
-- **포커스 링**: `--ring` (primary-300 1px + primary-100 4px). 입력은 2px primary 아웃라인.
+- **포커스 링**: `--ring` (primary-300 1px + primary-100 3px, TDS 링 방식). 입력은 2px primary 아웃라인.
 - **디자인 토큰 단일 출처는 `app/globals.css` 의 `@theme`·`:root`**. 새 스타일에 `px` 를 직접 쓰지 않고 토큰을 쓴다.
-  - 간격 `--space-1~14` = 4·8·12·16·20·24·28·32·40·48·56·64·80·96 (여백은 시원하게: 카드 안쪽 24~28, 섹션 사이 48~64)
-  - 글자 `--text-caption~display` = 12·13·14·15·16·17·18·20·24·28·34·40·48, 굵기 `--fw-title/ui/medium/body`
-  - 라운드 `--radius-xs~2xl · pill`, 높이 `--h-sm~xl`, 모션 `--dur-fast/base/slow` + `--ease`, 표면·상태색 `--white` `--danger*` `--warning`
+  - 간격 8단계 `--space-xs/sm/md/lg/xl/2xl/3xl/4xl` = 4·6·8·16·24·32·48·64 (TDS 4~32 + 레이아웃 확장 48·64). 12·20·28 같은 사이값은 쓰지 않는다.
+    쓰임: 라벨과 필드 8 · 묶음 안 요소 16 · 카드 안쪽·필드 사이·제목과 내용 24 · 카드 사이·두 열 사이 32 · 섹션 안 큰 블록 48 · 섹션 사이 64.
+  - 글자 10단계 `--text-display · t1~t7 · body · body-sm` = 48 · 30·26·22·20·17·15·13 · 16 · 14 (TDS t1~t7 + st10·st11 + 확장 display), 행간 `--lh-*`
+  - 굵기 `--fw-title`(700) · `--fw-heading`·`--fw-ui`(600) · `--fw-medium`(500, 숫자 보조) · `--fw-body`(400)
+  - 라운드 `--radius-xs/sm/md/lg · pill` = 6·8·14·16 + 버튼 `--radius-btn-sm~xl` 8·10·14·16, 높이 `--h-sm~xl`, 모션 `--dur-fast/base/slow` + `--ease`, 글자색 `--fg*`, 표면·상태색 `--surface` `--line` `--white` `--danger*` `--warning`
   - 예외: 1~2px 헤어라인, 음수 마진 보정, 가이드 도해 목업(`.kf-gfig-*`), 고정 크기 컨트롤(아이콘·핸들).
 - **상태·에러·완료 알림은 화면에 직접 그리지 않고 토스트로 일괄 처리한다** (`app/lib/toast.ts` · `ToastHost`, 루트 레이아웃에 한 번 마운트).
   `toast.success/error/warning/info(message)`, 상태로 존재하는 메시지는 `useToastOnChange(message, kind)` · `useToastNotice({kind, message})`,
@@ -518,7 +525,7 @@ Tailwind CSS v4 `@theme` 블록에 아래 토큰을 등록해서 사용한다.
 | IDE 테마 전체, 코드 블록 | JetBrains Mono | 400 / 500 |
 | 기본 폰트 스택 | Pretendard → Inter fallback |: |
 
-- **700은 페이지·섹션 제목, 히어로 헤드라인에만** 사용. UI 컴포넌트(버튼·탭·칩·카드 제목)는 600, 본문은 400~500 (2026-11-27 개정).
+- **700은 페이지 h1, 허브 히어로, 결과 주 숫자에만** 사용. 섹션 제목과 UI 컴포넌트(버튼·탭·칩·카드 제목)는 600, 본문은 400~500 (2026-12-03 TDS 기준 개정).
 - 숫자 메트릭 (글자 수, 타임스탬프 등) 표시 시 Inter 500 사용 → 숫자 가독성 최적화.
 - IDE 테마에서는 JetBrains Mono만 사용. sans-serif 혼용 금지.
 

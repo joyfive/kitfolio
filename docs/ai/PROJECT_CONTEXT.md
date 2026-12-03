@@ -43,7 +43,7 @@ Only three layouts exist:
 
 Avoid introducing additional layouts unless absolutely necessary. Layout is chosen by the work and is independent of category.
 
-Visual language (2026-11-27): Toss (TDS) style on the unchanged Kitfolio palette. Flat white cards with no border or shadow (20px radius), filled gray fields (52px), 48px buttons with a `scale(.96)` press, gray-track segmented controls, weight 700 for titles only and 600 for UI. Never import Toss hex values. Source of truth: CLAUDE.md, tokens in `app/globals.css`.
+Visual language (2026-11-27, tokens revised 2026-12-03 from the Toss DESIGN.md): Toss (TDS) style on the unchanged Kitfolio palette. Flat white cards with no border or shadow (16px radius), filled gray fields (52px, 14px radius), 48px buttons with a `scale(.96)` press, gray-track segmented controls. Type follows TDS t1 to t7 (30/26/22/20/17/15/13px) plus body 16 and body-small 14, 13px minimum; weight 700 only for the page h1, hub hero and main result number, 600 for headings and UI. Spacing has eight steps: 4/6/8/16/24/32 from TDS plus 48/64 for layout. Text colors are `--fg`, `--fg-body`, `--fg-muted` (gray-700, AA on white and gray-100); gray-400 to 600 are for icons, placeholders and disabled states only. Never import Toss hex values. Source of truth: CLAUDE.md, tokens in `app/globals.css`.
 
 Work-area layout (2026-11-28): on desktop the preview/result sits on the left and the input on the right; on mobile the input is on top and the result below. DOM order is input-first; two-column containers are flipped on desktop only via the `direction: rtl` list at the end of `globals.css` (register new work containers there).
 
