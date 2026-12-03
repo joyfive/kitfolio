@@ -122,7 +122,7 @@ const DICT: Dict = {
     "ub.basisFloor": "1일 하한 (8시간)",
     "ub.basisMinWage": "최저임금 시급",
     "ub.basisVerified": "기준 확인일",
-    "ub.basisNote": "2026년 9월 보고된 개편안(주 6일 지급 · 상한 하한 연동)은 시행일이 정해지지 않아 반영하지 않았습니다.",
+    "ub.basisNote": "논의 중인 제도 개편은 시행 전이라 반영하지 않았습니다.",
     "ub.disclaimer": "이 계산기는 고용보험법의 일반 산식을 이용한 참고용 계산입니다. 일용근로자, 예술인·노무제공자·자영업자, 연장급여는 반영하지 않으며 수급 자격과 실제 금액은 고용센터가 결정합니다.",
   },
   en: {
@@ -231,7 +231,7 @@ const DICT: Dict = {
     "ub.basisFloor": "Daily floor (8 hrs)",
     "ub.basisMinWage": "Minimum hourly wage",
     "ub.basisVerified": "Rules last checked",
-    "ub.basisNote": "The reform reported in September 2026 (6-day payment, cap linked to the floor) has no start date yet and is not applied.",
+    "ub.basisNote": "Reforms under discussion are not applied before they take effect.",
     "ub.disclaimer": "This is a reference calculation using the standard formulas of Korea's Employment Insurance Act. Daily workers, artists, platform and special-type workers, the self-employed and extended benefits are not covered, and the job center decides eligibility and the actual amount.",
   },
 };

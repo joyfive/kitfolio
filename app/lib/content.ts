@@ -6592,8 +6592,7 @@ export const TOOLS: Tool[] = [
           {
             heading: "논의 중인 제도 개편",
             body: [
-              "2026년 9월 고용보험위원회에 구직급여를 무급휴일을 뺀 주 6일 기준으로 지급하고, 상한액을 하한액에 연동하는 개편안이 보고되었습니다. 보고된 안대로라면 소정급여일수는 같고, 매달 받는 금액이 줄어드는 대신 받는 달력 기간이 길어집니다.",
-              "개편안은 법령 개정과 시행일 확정이 남아 있어 최종 내용이 달라질 수 있습니다. 계산기는 현행 기준으로만 계산하고, 시행일이 정해지면 그 날 이후 이직자에게 새 기준을 적용하도록 갱신합니다.",
+              "구직급여의 지급 방식과 상한액을 바꾸는 개편이 논의되고 있지만, 아직 법령이 개정되지 않았고 내용도 확정되지 않았습니다. 계산기는 현행 기준으로만 계산하고, 개정 법령이 시행되면 그 기준을 반영합니다.",
             ],
           },
         ],
@@ -6629,7 +6628,7 @@ export const TOOLS: Tool[] = [
           "피보험단위기간 180일은 근무 기간과 주 근무일수로 추정한 값입니다. 정확한 일수는 고용24 피보험자격 이력에서 확인해야 합니다.",
           "일용근로자, 이직 전 3개월 안에 자격을 두 번 이상 취득한 경우의 예외 산식, 예술인·노무제공자·자영업자 고용보험은 반영하지 않습니다.",
           "개별·특별·훈련연장급여와 조기재취업수당 외의 취업촉진수당은 계산하지 않습니다.",
-          "2024년 1월 1일 이후 이직자만 계산합니다. 논의 중인 주 6일 지급·반복수급 감액 등 개편안은 시행 전이라 반영하지 않습니다.",
+          "2024년 1월 1일 이후 이직자만 계산합니다. 논의 중인 제도 개편은 시행 전이라 반영하지 않습니다.",
           "실제 지급은 실업 인정일 단위로 이뤄져 날짜와 월별 금액이 계산과 조금 다를 수 있습니다.",
         ],
       },
@@ -6693,8 +6692,7 @@ export const TOOLS: Tool[] = [
           {
             heading: "Reforms under discussion",
             body: [
-              "In September 2026 a reform plan was reported to Korea's Employment Insurance Committee: pay the benefit on a 6-day week that excludes the unpaid day off, and link the cap to the floor. As reported, the number of benefit days stays the same, but each month pays less and the payments stretch over a longer period.",
-              "The reform still needs legislation and a start date, and the final rules may differ. The calculator uses the current rules only and will be updated to apply the new rules to people who leave after the start date.",
+              "Changes to how the benefit is paid and how the cap is set are under discussion, but no law has been amended and the details are not final. The calculator uses the current rules only and will apply new rules once an amended law takes effect.",
             ],
           },
         ],
@@ -6730,7 +6728,7 @@ export const TOOLS: Tool[] = [
           "The 180 insured unit days are estimated from months worked and days per week. Check the exact count in your Work24 record.",
           "Daily workers, the special formula for people who gained coverage twice or more in the three months before leaving, and insurance for artists, platform and special-type workers and the self-employed are not covered.",
           "Extended benefits and employment promotion allowances other than the early reemployment allowance are not calculated.",
-          "Only people who left on or after 1 January 2024 are covered. Reforms under discussion, such as 6-day payment and cuts for repeated claims, are not applied before they take effect.",
+          "Only people who left on or after 1 January 2024 are covered. Reforms under discussion are not applied before they take effect.",
           "Payments are made on certification days, so actual dates and monthly amounts can differ slightly.",
         ],
       },
