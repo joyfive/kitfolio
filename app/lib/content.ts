@@ -5065,7 +5065,7 @@ export const TOOLS: Tool[] = [
         {
           question: "부양가족 수와 자녀 수는 어떻게 입력하나요?",
           answer:
-            "부양가족 수는 본인을 포함한 공제대상 가족 수이고, 기본값은 1(본인만)입니다. 20세 이하 자녀 수는 따로 입력합니다. 이 계산기는 자녀 수를 공제대상 가족 수에 더해 근로소득세를 줄이는 방식으로 간이세액표를 근사합니다.",
+            "부양가족 수는 본인을 포함한 공제대상 가족 수이고, 기본값은 1(본인만)입니다. 20세 이하 자녀는 부양가족 수에 넣지 말고 자녀 수에만 넣으세요. 이 계산기는 자녀 수를 공제대상 가족 수에 더해 1명당 150만 원씩 공제하는 방식으로 계산하므로, 두 곳에 모두 넣으면 같은 자녀가 두 번 공제됩니다. 국세청 간이세액표는 8세 이상 20세 이하 자녀에 대해 세액을 따로 빼는 방식이라, 자녀가 있으면 실제 원천징수액과 차이가 날 수 있습니다.",
         },
         {
           question: "원천징수 80%·100%·120%는 무슨 뜻인가요?",
@@ -5107,7 +5107,7 @@ export const TOOLS: Tool[] = [
         {
           question: "How do I enter dependents and children?",
           answer:
-            "Dependents is the number of qualifying family members including yourself, and defaults to 1 (just you). Children under 20 are entered separately. This calculator approximates the simplified table by adding the children to the dependent count, which lowers income tax.",
+            "Dependents is the number of qualifying family members including yourself, and defaults to 1 (just you). Enter children under 20 only in the children field, not in dependents. This calculator adds the children to the dependent count and deducts KRW 1.5 million for each, so a child entered in both fields is counted twice. The official simplified withholding table instead subtracts a separate tax amount for children aged 8 to 20, so the result can differ from actual withholding when you have children.",
         },
         {
           question: "What do the 80% / 100% / 120% withholding options mean?",

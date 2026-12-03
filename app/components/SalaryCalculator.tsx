@@ -27,8 +27,9 @@ const DICT: Dict = {
     "sc.options": "공제 조건",
     "sc.nonTaxable": "비과세 금액 (월)",
     "sc.dependents": "부양가족 수",
-    "sc.dependentsSub": "본인 포함",
+    "sc.dependentsSub": "본인 포함, 자녀 제외",
     "sc.children": "20세 이하 자녀 수",
+    "sc.childrenSub": "부양가족 수에 넣지 않은 자녀",
     "sc.withholding": "원천징수 비율",
     "sc.netMonthly": "예상 월 실수령액",
     "sc.totalDeduction": "예상 총 공제 (월)",
@@ -73,8 +74,9 @@ const DICT: Dict = {
     "sc.options": "Deduction settings",
     "sc.nonTaxable": "Non-taxable (monthly)",
     "sc.dependents": "Dependents",
-    "sc.dependentsSub": "incl. yourself",
+    "sc.dependentsSub": "incl. yourself, excl. children",
     "sc.children": "Children under 20",
+    "sc.childrenSub": "not counted in dependents",
     "sc.withholding": "Withholding rate",
     "sc.netMonthly": "Est. monthly take-home",
     "sc.totalDeduction": "Est. total deductions (monthly)",
@@ -285,7 +287,10 @@ export default function SalaryCalculator() {
                     />
                   </div>
                   <div className="fw-field">
-                    <span className="fw-field-lbl">{t("sc.children")}</span>
+                    <span className="fw-field-lbl">
+                      {t("sc.children")}
+                      <span className="sc-lbl-sub"> · {t("sc.childrenSub")}</span>
+                    </span>
                     <Stepper
                       value={children}
                       min={0}

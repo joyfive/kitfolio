@@ -15,7 +15,7 @@ export const PAY_FIGURES: GuideFigureMap = {
       notes: [
         { title: "급여 형태", body: "계약서에 연봉이 적혀 있으면 연봉, 월 급여만 안다면 월급을 고르세요." },
         { title: "세전 금액", body: "세금과 보험료를 떼기 전 금액을 넣으세요. 여러 제안을 비교할 때는 퇴직금 포함 여부 같은 기준을 맞춘 뒤 입력합니다. 입력한 금액은 이 기기 밖으로 나가지 않고 저장되지도 않습니다." },
-        { title: "공제 조건", body: "펼쳐서 식대 같은 비과세 금액, 본인 포함 부양가족 수, 20세 이하 자녀 수, 원천징수 비율(80·100·120%)을 정합니다. 모르면 기본값으로 두세요." },
+        { title: "공제 조건", body: "펼쳐서 식대 같은 비과세 금액, 본인 포함 부양가족 수, 20세 이하 자녀 수, 원천징수 비율(80·100·120%)을 정합니다. 자녀는 부양가족 수에 넣지 말고 자녀 수에만 넣으세요. 모르면 기본값으로 두세요." },
         { title: "실수령액과 공제 상세", body: "월·연 실수령액과 4대보험·소득세 항목별 금액을 확인하세요. 적용 요율의 기준일은 아래 계산 기준에 표시됩니다." },
       ],
     },
@@ -31,7 +31,7 @@ export const PAY_FIGURES: GuideFigureMap = {
       notes: [
         { title: "Pay type", body: "Choose Annual if your contract states a yearly salary, or Monthly if you only know the monthly amount." },
         { title: "Gross amount", body: "Enter the amount before tax and insurance. When comparing offers, put them on the same basis first, for example with or without severance. The amounts you enter stay on this device and are not saved." },
-        { title: "Deduction settings", body: "Open this section to set non-taxable pay such as meal allowance, dependents including yourself, children under 20 and the withholding rate (80, 100 or 120%). Leave the defaults if unsure." },
+        { title: "Deduction settings", body: "Open this section to set non-taxable pay such as meal allowance, dependents including yourself, children under 20 and the withholding rate (80, 100 or 120%). Count children only in the children field, not in dependents. Leave the defaults if unsure." },
         { title: "Take-home pay and breakdown", body: "Check monthly and yearly take-home pay and the amount for each insurance and tax item. The date and rates applied are shown under Calculation basis." },
       ],
     },
