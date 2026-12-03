@@ -45,6 +45,7 @@ import { VAT_SOURCES, VAT_VERIFIED_AT } from "./vat/sources";
 import { ANNUAL_LEAVE_SOURCES, ANNUAL_LEAVE_VERIFIED_AT } from "./annualleave/sources";
 import { UNEMPLOYMENT_SOURCES, UNEMPLOYMENT_VERIFIED_AT } from "./unemployment/sources";
 import { KST_UTC_SOURCES, KST_UTC_VERIFIED_AT } from "./kstutc/sources";
+import { LUNAR_SOURCES, LUNAR_VERIFIED_AT } from "./lunar/sources";
 import { SLACKMSG_SOURCES, SLACKMSG_VERIFIED_AT } from "./slackmsg/sources";
 
 export type Lang = "ko" | "en";
@@ -4034,13 +4035,14 @@ export const TOOLS: Tool[] = [
     ico: "☽↔",
     ready: true,
     indexable: true,
+    verifiedAt: LUNAR_VERIFIED_AT,
     name: { ko: "음력 양력 변환기", en: "Lunar Calendar Converter" },
     relatedTools: ["kst-utc-converter", "time-calculator", "time-converter"],
     seo: {
       ko: {
-        title: "음력 양력 변환기 | 음력 생일 양력 날짜·윤달·띠",
+        title: "음력 양력 변환기 | 한국천문연구원 기준, 음력 생일·윤달·띠",
         description:
-          "음력 생일이나 제사 날짜를 올해 양력 날짜로, 양력 날짜를 음력으로 바꿉니다. 윤달은 그해 그 달에 실제로 있을 때만 켤 수 있고, 결과와 함께 간지와 띠를 보여 줍니다. 1901~2100년 날짜를 변환하며, 입력한 날짜는 저장하지 않습니다.",
+          "음력 생일이나 제사 날짜를 올해 양력 날짜로, 양력 날짜를 음력으로 바꿉니다. 중국 음력과 하루씩 갈리는 날까지 한국천문연구원 기준으로 맞추고, 윤달과 간지·띠를 함께 보여 줍니다. 1901~2100년 날짜를 변환하며, 입력한 날짜는 저장하지 않습니다.",
         keywords: ["음력 양력 변환기", "음력 양력 변환", "양력 음력 변환", "음력 생일 양력 변환", "음력 생일 계산", "음력 변환기 띠", "음력 변환기", "음력 날짜 변환", "음력 계산기", "윤달 계산", "양력 음력 계산기"],
       },
       en: {
@@ -4054,7 +4056,7 @@ export const TOOLS: Tool[] = [
       ko: {
         card: "음력 생일·제사 날짜를 양력으로, 양력을 음력으로 바꾸고 윤달과 띠까지 확인합니다.",
         description:
-          "음력 생일이나 제사 날짜를 올해 양력 날짜로, 양력 날짜를 음력으로 바꿉니다. 윤달은 그해 그 달에 실제로 있을 때만 켤 수 있고, 결과와 함께 간지와 띠를 보여 줍니다. 1901~2100년 날짜를 변환하며, 입력한 날짜는 저장하지 않습니다.",
+          "음력 생일이나 제사 날짜를 올해 양력 날짜로, 양력 날짜를 음력으로 바꿉니다. 중국 음력과 하루씩 갈리는 날까지 한국천문연구원 기준으로 맞추고, 윤달과 간지·띠를 함께 보여 줍니다. 1901~2100년 날짜를 변환하며, 입력한 날짜는 저장하지 않습니다.",
         howItWorks: [
           "변환 방향 선택: 양력 → 음력 또는 음력 → 양력",
           "연·월·일 입력: 음력 생일의 올해 날짜는 연도에 올해를 넣기",
@@ -4062,7 +4064,7 @@ export const TOOLS: Tool[] = [
           "변환 결과와 간지·띠 확인",
         ],
         aeo: {
-          what: "음력 양력 변환기는 음력 생일·제사 날짜를 양력으로, 양력 날짜를 음력으로 바꾸고 윤달과 간지·띠를 함께 확인하는 도구입니다. 1901~2100년 날짜를 변환하며, 윤달은 그해 그 달에 실제로 있을 때만 고를 수 있습니다.",
+          what: "음력 양력 변환기는 음력 생일·제사 날짜를 양력으로, 양력 날짜를 음력으로 바꾸고 윤달과 간지·띠를 함께 확인하는 도구입니다. 한국천문연구원 기준의 한국 음력으로 1901~2100년 날짜를 변환하며, 윤달은 그해 그 달에 실제로 있을 때만 고를 수 있습니다.",
           who: "부모님 음력 생신이나 제사, 설·추석 같은 음력 날짜를 올해 달력에 옮기는 사람, 양력 날짜가 음력으로 며칠인지 확인하려는 사람이 씁니다.",
           how: "변환 방향을 고르고 연·월·일을 넣으면 바로 반대 달력의 날짜로 바꾸고, 그 날짜가 속한 음력 해의 간지와 띠를 함께 표시합니다. 음력을 양력으로 바꿀 때는 그해 그 달에 윤달이 있는지 확인해 윤달 선택을 열어 줍니다.",
           why: "음력 생일은 해마다 양력 날짜가 바뀌어, 달력에 반복 일정으로 넣으면 어긋납니다. 음력 3월 12일은 2026년에 양력 4월 28일, 2027년에 4월 18일이라 해마다 다시 확인해야 합니다.",
@@ -4110,9 +4112,10 @@ export const TOOLS: Tool[] = [
             note: "윤달 선택을 켤 수 없다면 그해 그 달에는 윤달이 없습니다.",
           },
         ],
+        sources: LUNAR_SOURCES.map((x) => ({ label: x.label.ko, url: x.url })),
         limitations: [
           "지원 범위는 1901년부터 2100년까지입니다. 이 범위를 벗어난 날짜는 변환되지 않으며, 조선시대 문헌의 날짜 고증 같은 용도에는 쓸 수 없습니다.",
-          "날짜 계산은 동아시아 음력 계산 라이브러리(lunar-javascript)로 하며, 이 라이브러리는 중국 표준시(UTC+8)로 삭(달이 완전히 어두워지는 순간)의 날짜를 정합니다. 한국 음력은 한국 표준시(UTC+9) 기준이라 대부분의 날짜는 같지만, 삭이 자정 무렵에 걸리는 드문 달에는 하루 차이가 나거나 윤달 위치가 다를 수 있습니다. 중요한 날짜는 한국천문연구원 음양력 변환 서비스로 한 번 더 확인하세요.",
+          "한국 음력(한국 표준시 기준)으로 변환합니다. 1901~2050년은 한국천문연구원 역서를 따르는 표를 쓰고, 한국천문연구원이 아직 발표하지 않은 2051~2100년은 같은 규칙(합삭과 중기를 한국 표준시로 판정)으로 계산합니다. 이 계산은 1912~2050년 한국천문연구원 날짜와 모든 달의 초하루가 일치하지만, 2051년 이후 날짜는 한국천문연구원이 역서를 내면 달라질 수 있습니다.",
           "띠는 음력 정월 초하루를 기준으로 바뀝니다. 입춘을 해의 경계로 보는 사주 관습과는 결과가 다를 수 있어, 양력 1월~2월 초 출생자는 용도에 맞는 기준을 확인해야 합니다.",
           "음력 날짜에는 시각 개념이 없습니다. 자시(밤 11시 이후)를 다음 날로 치는 전통 계산이 필요하다면 이 도구의 결과에 별도 보정이 필요합니다.",
         ],
@@ -4128,7 +4131,7 @@ export const TOOLS: Tool[] = [
           "Read the result with its ganzhi year and zodiac",
         ],
         aeo: {
-          what: "A Lunar Calendar Converter turns a lunar birthday or memorial date into its solar date, or a solar date into its lunar date, with leap months and zodiac. It covers 1901 to 2100, and the leap-month option opens only when that month really has a leap month in the chosen year.",
+          what: "A Lunar Calendar Converter turns a lunar birthday or memorial date into its solar date, or a solar date into its lunar date, with leap months and zodiac. It follows the Korean lunar calendar of the Korea Astronomy and Space Science Institute for 1901 to 2100, and the leap-month option opens only when that month really has a leap month in the chosen year.",
           who: "People who keep a parent's birthday, ancestral rites or holidays such as Seollal and Chuseok on the lunar calendar and need this year's solar date, or who want to know the lunar date of a solar day.",
           how: "Choose a direction and enter a year, month and day; the date in the other calendar appears at once, with the ganzhi year and zodiac animal of the lunar year it falls in. When converting lunar to solar, it checks whether that month has a leap month in that year and only then lets you turn the option on.",
           why: "A lunar birthday lands on a different solar date every year, so a repeating calendar entry drifts. The 12th day of the 3rd lunar month is 28 April in 2026 but 18 April in 2027, so it needs checking again each year.",
@@ -4176,9 +4179,10 @@ export const TOOLS: Tool[] = [
             note: "If the Leap month option cannot be turned on, that year and month has no leap month.",
           },
         ],
+        sources: LUNAR_SOURCES.map((x) => ({ label: x.label.en, url: x.url })),
         limitations: [
           "The supported range is 1901 to 2100. Dates outside it are not converted, so it cannot be used for dating historical records.",
-          "Dates are computed with an East Asian lunar calendar library (lunar-javascript), which fixes the day of each new moon in China Standard Time (UTC+8). The Korean lunar calendar uses Korea Standard Time (UTC+9), so most dates agree, but in rare months where the new moon falls near midnight the result can be one day off or the leap month can sit in a different place. For an important date, check it again with the Korea Astronomy and Space Science Institute's lunar calendar service.",
+          "It converts on the Korean lunar calendar, based on Korea Standard Time. For 1901 to 2050 it uses a table that follows the Korea Astronomy and Space Science Institute (KASI) almanac. KASI has not yet published 2051 to 2100, so those years are calculated with the same rule (new moons and principal solar terms dated in Korea Standard Time). That calculation matches KASI on the first day of every month from 1912 to 2050, but dates after 2050 may change once KASI publishes its almanac.",
           "The zodiac animal changes at the first day of the first lunar month. Traditions that use Lichun as the boundary will disagree for anyone born in January or early February, so check which convention your purpose needs.",
           "Lunar dates carry no time of day. If you need the traditional rule that counts the hours after 11pm as the next day, adjust the result yourself.",
         ],
@@ -4222,9 +4226,9 @@ export const TOOLS: Tool[] = [
             "음력 한 달은 29일이나 30일입니다. 이 변환기는 그해 그 달에 실제로 있는 날만 일 목록에 보여 주므로, 29일까지인 달에는 30일이 나오지 않습니다. 월을 바꾸면 고른 날이 그 달의 마지막 날을 넘지 않도록 자동으로 맞춰집니다.",
         },
         {
-          question: "한국 음력 달력과 날짜가 똑같은가요?",
+          question: "한국천문연구원 달력과 날짜가 같은가요?",
           answer:
-            "거의 모든 날짜가 같습니다. 이 변환기는 중국 표준시(UTC+8)로 삭의 날짜를 정하는 계산 라이브러리를 쓰고, 한국 음력은 한국 표준시(UTC+9)를 기준으로 합니다. 삭이 자정 무렵에 걸리는 드문 달에는 두 달력의 초하루가 하루 어긋나거나 윤달 위치가 다를 수 있습니다. 중요한 날짜는 한국천문연구원 음양력 변환 서비스로 한 번 더 확인하세요.",
+            "1901~2050년은 같습니다. 한국천문연구원 역서를 따르는 표로 변환하고, 중국 음력과 날짜가 갈리는 날(2027년 설날은 한국 2월 7일, 중국 2월 6일)과 윤달(2017년 한국 윤5월, 중국 윤6월)을 한국천문연구원 변환 결과와 대조해 확인했습니다. 2051~2100년은 한국천문연구원이 아직 발표하지 않아, 합삭과 중기를 한국 표준시로 판정하는 같은 규칙으로 계산합니다.",
         },
       ],
       en: [
@@ -4259,9 +4263,9 @@ export const TOOLS: Tool[] = [
             "The animal follows the lunar year, which starts on the first day of the first lunar month (Seollal). So 20 January 2026 is the 2nd day of the 12th lunar month of 2025 and shows the 乙巳 year, the year of the Snake. Traditions that start the year at Lichun, around 4 February, can give a different animal for January and early February births.",
         },
         {
-          question: "Does it match the Korean lunar calendar exactly?",
+          question: "Does it match the official Korean lunar calendar?",
           answer:
-            "For almost every date, yes. The converter uses a calendar library that times new moons in China Standard Time (UTC+8), while the Korean lunar calendar uses Korea Standard Time (UTC+9). In the rare months where a new moon falls near midnight, the two calendars can start the month a day apart or place a leap month differently. For a date that matters, check it again with the lunar calendar service of the Korea Astronomy and Space Science Institute (KASI).",
+            "From 1901 to 2050, yes. It converts with a table that follows the almanac of the Korea Astronomy and Space Science Institute (KASI), and dates where the Korean and Chinese lunar calendars differ, such as Seollal 2027 (7 February in Korea, 6 February in China) and the 2017 leap month (5th month in Korea, 6th in China), were checked against KASI's converter. KASI has not yet published 2051 to 2100, so those years are calculated with the same rule, dating new moons and principal solar terms in Korea Standard Time.",
         },
       ],
     },
