@@ -4353,8 +4353,8 @@ export const TOOLS: Tool[] = [
     category: "work-leave",
     actions: ["calculate"],
     searchTerms: {
-      ko: ["이번 달 남은 근무시간", "하루 몇 시간 일해야", "월 소정근로시간"],
-      en: ["remaining work hours this month", "hours per day needed"],
+      ko: ["유연근무 계산기", "선택근무제 계산기", "남은 근무시간 계산기", "이번 달 남은 근무시간", "하루 몇 시간 일해야", "월 소정근로시간"],
+      en: ["flexible working hours calculator", "flex work calculator", "hours left this month", "remaining work hours this month", "hours per day needed"],
     },
     ico: "Σh",
     ready: true,
@@ -4363,40 +4363,41 @@ export const TOOLS: Tool[] = [
     relatedTools: ["time-calculator", "annual-leave-calculator", "salary-calculator"],
     seo: {
       ko: {
-        title: "유연근무 계산기 | 남은 근무시간·하루 평균 필요시간",
+        title: "유연근무 계산기 | 남은 근무시간·하루 평균, 공휴일 반영",
         description:
-          "이번 달 목표 근무시간과 남은 근무시간, 남은 영업일, 하루 평균 필요 근무시간을 한 번에 계산합니다. 연차·반차·시간차를 차감하고 공휴일을 자동 반영해, 지금 페이스면 시간이 남는지 부족한지 바로 확인하세요. 모든 계산은 브라우저 안에서만 이루어집니다.",
-        keywords: ["유연근무 계산기", "남은 근무시간 계산기", "근무시간 계산기", "유연근무제", "목표 근무시간", "월 근무시간 계산", "월 근로시간 계산", "선택근무제 계산기", "근무시간 채우기 계산"],
+          "유연근무제에서 이번 달 남은 근무시간과 하루 평균 필요시간을 계산합니다. 주말·공휴일을 뺀 영업일로 월 목표를 잡고 연차·반차·시간차를 빼서, 정시 근무로 채우면 시간이 남는지 모자라는지 보여 줍니다.",
+        keywords: ["유연근무 계산기", "남은 근무시간 계산기", "선택근무제 계산기", "유연근무제", "목표 근무시간", "월 근무시간 계산", "월 근로시간 계산", "근무시간 채우기 계산"],
       },
       en: {
-        title: "Flexible Working Hours Calculator | Remaining Hours This Month",
+        title: "Flexible Working Hours Calculator | Hours Left This Month",
         description:
-          "Calculate this month's target hours, remaining hours, remaining business days and the daily average you need under a flexible work schedule. It deducts annual, half-day and hourly leave, factors in public holidays, and shows whether you're ahead or behind. Everything runs in your browser.",
-        keywords: ["flex work calculator", "remaining work hours calculator", "flexible work hours calculator", "monthly target hours", "work hours calculator", "flexible working hours calculator", "hours left this month calculator"],
+          "Work out the hours left this month on a flexible schedule and the daily average you need. Korean public holidays and your leave come off the target first.",
+        keywords: ["flexible working hours calculator", "flex work calculator", "flexible work hours calculator", "remaining work hours calculator", "hours left this month calculator", "monthly target hours"],
       },
     },
     content: {
       ko: {
-        card: "유연근무 목표·남은 근무시간과 하루 평균 필요시간을 계산. 휴가 차감·공휴일 반영.",
+        card: "휴가와 공휴일을 빼고 이번 달 남은 근무시간과 하루 평균 필요시간을 계산합니다.",
         description:
-          "이번 달 목표 근무시간과 남은 근무시간, 남은 영업일, 하루 평균 필요 근무시간을 한 번에 계산합니다. 연차·반차·시간차를 소정근로시간 기준으로 차감하고 주말과 공휴일을 영업일에서 빼, 지금 페이스면 시간이 남는지 부족한지 바로 보여줍니다. 모든 계산은 브라우저 안에서만 이루어집니다.",
+          "유연근무제에서 이번 달 남은 근무시간과 하루 평균 필요시간을 계산합니다. 주말·공휴일을 뺀 영업일로 월 목표를 잡고 연차·반차·시간차를 빼서, 정시 근무로 채우면 시간이 남는지 모자라는지 보여 줍니다.",
         howItWorks: [
-          "연·월·소정근로시간 입력",
-          "사용한 휴가·누적 근무시간 입력",
-          "하루 평균·여유/부족 확인",
+          "근무 조건: 연·월과 1일 소정근로시간 입력",
+          "사용한 휴가: 연차·반차·시간차 입력",
+          "현재 누적 근무시간: 근태 시스템의 이번 달 합계 입력",
+          "하루 평균과 여유·부족 확인",
         ],
         aeo: {
-          what: "유연근무 잔여시간 계산기는 유연근무제에서 이번 달 목표 근무시간 대비 남은 근무시간, 남은 영업일, 그리고 남은 기간 하루 평균 필요 근무시간을 계산해주는 도구입니다.",
-          who: "선택적 근로시간제·시차출퇴근제 등 유연근무제를 쓰는 직장인과, 월 단위로 근무시간을 직접 관리해야 하는 PM·개발자·디자이너를 위한 도구입니다.",
-          how: "연도·월·1일 소정근로시간을 입력하면 주말과 공휴일을 뺀 영업일로 월 목표시간을 구하고, 연차·반차·시간차를 차감해 실제 목표를 계산합니다. 현재 누적 근무시간을 넣으면 남은 목표를 남은 영업일로 나눠 하루 평균 필요시간과 여유·부족을 보여줍니다.",
-          why: "매달 엑셀이나 수기로 반복하던 계산을 30초 만에 끝낼 수 있고, 공휴일과 휴가까지 반영해 '하루에 몇 시간씩 일해야 하는지'를 정확히 알려주기 때문입니다.",
+          what: "유연근무 잔여시간 계산기는 이번 달 목표 근무시간에서 쓴 휴가와 일한 시간을 빼고, 남은 영업일마다 하루 몇 시간씩 일해야 하는지 계산하는 도구입니다. 영업일에서 주말과 대한민국 공휴일을 빼고 목표를 잡습니다.",
+          who: "선택적 근로시간제·시차출퇴근제처럼 한 달 근무시간을 스스로 맞춰야 하는 직장인을 위한 도구입니다.",
+          how: "연도·월·1일 소정근로시간을 넣으면 주말과 공휴일을 뺀 영업일로 월 목표시간을 구하고, 연차·반차·시간차를 빼 실제 목표를 계산합니다. 현재 누적 근무시간을 넣으면 남은 목표를 남은 영업일로 나눠 하루 평균 필요시간과 여유·부족을 보여 줍니다.",
+          why: "매달 엑셀이나 손으로 하던 계산을 공휴일과 휴가까지 넣어 한 화면에서 끝낼 수 있기 때문입니다.",
         },
               guide: [
           {
-            heading: "유연근무에서 진짜 어려운 건 계산이 아니라 페이스 조절",
+            heading: "유연근무는 월 중간에 남은 시간을 확인해야 합니다",
             body: [
-              "선택적 근로시간제나 시차출퇴근제를 쓰면 하루 몇 시간을 일할지는 자유롭지만, 정산 단위(보통 한 달) 안에서 총 근무시간은 맞춰야 합니다. 문제는 이 총량이 매달 다르다는 점입니다. 영업일이 20일인 달과 22일인 달은 목표가 16시간이나 차이 나고, 여기에 공휴일과 연차가 겹치면 감으로 계산하기 어려워집니다.",
-              "그래서 대부분 월말에 가서야 시간이 모자란 걸 발견하고 며칠을 몰아서 일하게 됩니다. 이 계산기는 그 반대를 위한 도구입니다. 월 중간 아무 때나 열어서 \"남은 영업일 동안 하루 평균 몇 시간씩 일하면 되는가\"를 확인하면, 마지막 주에 몰아치는 상황을 미리 피할 수 있습니다.",
+              "선택적 근로시간제나 시차출퇴근제를 쓰면 하루 몇 시간을 일할지는 자유롭지만, 정산 단위(보통 한 달) 안에서 총 근무시간은 맞춰야 합니다. 이 총량은 매달 다릅니다. 영업일이 20일인 달과 22일인 달은 하루 8시간 기준으로 목표가 16시간 차이 나고, 공휴일과 연차가 겹치면 감으로 계산하기 어려워집니다.",
+              "그래서 월말에 가서야 시간이 모자란 걸 알고 며칠을 몰아서 일하게 되기 쉽습니다. 월 중간에 이 계산기로 남은 영업일 동안 하루 평균 몇 시간씩 일하면 되는지 확인해 두면, 마지막 주에 몰아치는 일을 줄일 수 있습니다.",
             ],
           },
           {
@@ -4410,59 +4411,60 @@ export const TOOLS: Tool[] = [
           {
             heading: "결과를 읽는 법",
             body: [
-              "하루 평균 필요시간이 소정근로시간보다 크면 남은 기간에 더 일해야 한다는 뜻이고, 작으면 여유가 있다는 뜻입니다. 이 숫자가 10시간을 넘기 시작하면 한 달 안에 만회하기 어려운 구간이므로, 남은 연차 사용 계획을 조정하거나 관리자와 정산 방식을 상의하는 편이 현실적입니다.",
-              "반대로 여유가 크게 남았다면 초과분이 이월되는지 확인하세요. 회사마다 정산 규정이 달라 초과 근무시간이 다음 달로 넘어가기도 하고, 그달에 소멸하기도 합니다. 이 계산기는 목표 대비 현재 위치만 보여줄 뿐 회사의 정산 규정까지는 알 수 없습니다.",
+              "하루 평균 필요시간이 소정근로시간보다 크면 남은 기간에 더 일해야 하고, 작으면 여유가 있습니다. 하루 10시간을 넘기 시작하면 남은 날로 채우기 빠듯하므로, 남은 연차 계획을 조정하거나 관리자와 정산 방식을 상의해 보세요.",
+              "여유가 크게 남았다면 초과분이 이월되는지 확인하세요. 회사마다 정산 규정이 달라 초과 근무시간이 다음 달로 넘어가기도 하고 그달에 소멸하기도 합니다. 이 계산기는 목표 대비 현재 위치만 보여 주며 회사의 정산 규정은 반영하지 않습니다.",
             ],
           },
         ],
         examples: [
           {
             title: "월 중간에 페이스 점검",
-            input: "1일 소정근로 8시간 · 이번 달 영업일 21일 · 연차 1일 사용 · 현재까지 72시간 근무 · 남은 영업일 11일",
+            input: "2026년 11월 · 1일 소정근로 8시간 · 영업일 21일 · 연차 1일 사용 · 현재까지 72시간 근무 · 남은 영업일 11일",
             result: "목표 160시간(168 − 8), 남은 88시간, 하루 평균 8시간",
-            note: "정확히 소정근로시간과 같으면 지금 페이스를 유지하면 된다는 뜻입니다. 이 숫자가 8을 넘으면 이미 뒤처진 것이고, 밑돌면 여유가 있는 것입니다.",
+            note: "하루 평균이 소정근로시간과 같으면 지금 페이스를 유지하면 됩니다. 8을 넘으면 이미 뒤처진 것이고, 밑돌면 여유가 있는 것입니다.",
           },
           {
             title: "연휴가 낀 달의 목표 확인",
-            input: "추석 연휴가 포함된 달 · 공휴일 제외 옵션 켬",
-            result: "연휴 일수만큼 영업일이 줄어 목표 시간도 함께 감소",
-            note: "공휴일을 빼지 않으면 목표가 실제보다 20시간 넘게 부풀려집니다. 연휴가 있는 달에 \"이상하게 시간이 남는다\"고 느꼈다면 이 옵션을 확인해 보세요.",
+            input: "2026년 9월(추석 연휴) · 1일 소정근로 8시간 · 공휴일 제외 켬",
+            result: "영업일 19일, 월 기본 목표 152시간",
+            note: "공휴일 제외를 끄면 영업일 22일, 176시간으로 목표가 24시간 부풀려집니다. 연휴가 있는 달에 목표가 이상하게 크다면 이 옵션을 확인해 보세요.",
           },
           {
             title: "주 35시간제 회사에서 사용",
-            input: "1일 소정근로시간을 7시간으로 변경 · 반차 1회 사용",
-            result: "월 목표가 7시간 기준으로 재계산되고, 반차는 3.5시간만 차감",
-            note: "소정근로시간 입력 하나만 바꾸면 목표·연차·반차 계산이 모두 그 기준을 따릅니다.",
+            input: "2026년 11월 · 1일 소정근로 7시간 · 반차 1회 사용",
+            result: "월 기본 목표 147시간(21일 × 7), 반차 3.5시간 차감, 목표 143.5시간",
+            note: "소정근로시간 하나만 바꾸면 목표·연차·반차 계산이 모두 그 기준을 따릅니다.",
           },
         ],
         limitations: [
           "공휴일 데이터는 2025~2027년 대한민국 공휴일만 지원합니다. 그 밖의 연도나 다른 국가의 공휴일, 회사 창립기념일 같은 개별 휴무일은 반영되지 않으므로 직접 시간차로 차감해야 합니다.",
-          "연장·야간·휴일근로 가산(각각 통상임금의 50% 가산)은 계산하지 않습니다. 이 도구는 시간 총량만 다루며 임금 정산 도구가 아닙니다.",
-          "정산 단위를 한 달로 가정합니다. 3개월·6개월 단위 탄력근로제를 쓰는 회사라면 월별 결과를 그대로 적용할 수 없습니다.",
+          "연장·야간·휴일근로 가산수당은 계산하지 않습니다. 이 도구는 시간 총량만 다룹니다.",
+          "정산기간을 한 달로 가정합니다. 정산기간이 3개월인 선택근무제나 3개월·6개월 단위 탄력적 근로시간제라면 월별 결과를 그대로 적용할 수 없습니다.",
           "회사의 실제 근태 기록과 대조하지 않습니다. 누적 근무시간은 직접 입력한 값이므로, 근태 시스템 수치와 다르면 결과도 함께 어긋납니다.",
         ],
       },
       en: {
-        card: "Target vs. remaining hours and the daily average you need under flex work. Leave & holidays included.",
+        card: "Hours left this month and the daily average you need, with leave and holidays taken out.",
         description:
-          "Calculate this month's target hours, remaining hours, remaining business days and the daily average you need under a flexible work schedule. It deducts annual, half-day and hourly leave against your standard daily hours and removes weekends and public holidays from the business days, so you instantly see whether you're ahead or behind. Everything runs in your browser.",
+          "Work out the hours left this month on a flexible schedule and the daily average you need. Korean public holidays and your leave come off the target first.",
         howItWorks: [
-          "Enter year, month & daily hours",
-          "Add leave used & hours worked",
-          "See the daily average & balance",
+          "Your schedule: enter the year, month and daily hours",
+          "Leave used: enter full-day, half-day and hourly leave",
+          "Hours worked so far: enter this month's total from your time tracking",
+          "Check the daily average and balance",
         ],
         aeo: {
-          what: "A Flex Work Calculator works out, under a flexible work schedule, how many hours you still need this month, how many business days remain, and the daily average required to hit your target.",
-          who: "It is for office workers on flexible or flextime schedules, and for PMs, developers and designers who track their own monthly hours.",
+          what: "A Flex Work Calculator takes this month's target hours, subtracts the leave you used and the hours you worked, and shows how many hours a day you need on each remaining business day. Weekends and Korean public holidays are removed from the business days first.",
+          who: "It is for employees on flexible or flextime schedules who have to make up a monthly total of hours themselves.",
           how: "Enter the year, month and your standard daily hours; it builds the monthly target from business days (weekends and public holidays removed), then deducts annual, half-day and hourly leave. Add your hours worked so far and it divides the remaining target by the remaining business days to show the daily average and your surplus or deficit.",
-          why: "It replaces the spreadsheet math people redo every month, finishing in about 30 seconds while accounting for holidays and leave so you know exactly how many hours a day to work.",
+          why: "It does the monthly spreadsheet math, holidays and leave included, on one screen.",
         },
               guide: [
           {
-            heading: "The hard part of flex work is pacing, not arithmetic",
+            heading: "On flex time, check the hours left mid-month",
             body: [
-              "Under a flexible or flextime schedule you choose how long to work each day, but the total still has to land within the settlement period, usually a month. The catch is that the total moves every month. A 20-business-day month and a 22-day month differ by 16 hours, and once holidays and leave overlap it stops being something you can hold in your head.",
-              "That is why people usually notice the shortfall at month end and cram several long days to catch up. This calculator exists for the opposite habit: open it mid-month, see how many hours a day you need across the remaining business days, and adjust before the last week turns into a scramble.",
+              "Under a flexible or flextime schedule you choose how long to work each day, but the total still has to land within the settlement period, usually a month. That total changes every month. A 20-business-day month and a 22-day month differ by 16 hours at 8 hours a day, and once holidays and leave overlap it is hard to keep in your head.",
+              "So the shortfall often shows up at month end, followed by several long days to catch up. Check mid-month how many hours a day you need across the remaining business days, and the last week is less likely to turn into a scramble.",
             ],
           },
           {
@@ -4476,35 +4478,35 @@ export const TOOLS: Tool[] = [
           {
             heading: "Reading the result",
             body: [
-              "If the required daily average is higher than your standard daily hours, you are behind; lower means you have slack. Once that number climbs past ten hours it is rarely recoverable inside the month, so the practical move is to adjust remaining leave plans or talk to your manager about the settlement.",
-              "If you have a large surplus instead, check whether it carries over. Company rules differ: some roll excess hours into the next period, others let them expire. This tool shows only your position against the target; it does not know your employer's settlement policy.",
+              "If the required daily average is higher than your standard daily hours, you are behind; lower means you have slack. Past ten hours a day, the remaining days get tight, so consider adjusting your leave plans or talking to your manager about the settlement.",
+              "If you have a large surplus, check whether it carries over. Company rules differ: some roll excess hours into the next period, others let them expire. This tool shows only your position against the target and does not apply your employer's settlement policy.",
             ],
           },
         ],
         examples: [
           {
             title: "A mid-month pace check",
-            input: "8 standard hours · 21 business days · 1 day of annual leave used · 72 hours worked · 11 business days left",
+            input: "November 2026 · 8 standard hours · 21 business days · 1 day of annual leave used · 72 hours worked · 11 business days left",
             result: "Target 160 hours (168 − 8), 88 remaining, 8 hours per day",
-            note: "Landing exactly on your standard hours means the current pace is right. Above 8 you are already behind; below it you have room.",
+            note: "When the daily average equals your standard hours, keep the current pace. Above 8 you are already behind; below it you have room.",
           },
           {
             title: "Checking the target in a month with a long holiday",
-            input: "A month containing the Chuseok holidays, with the holiday option on",
-            result: "Business days drop by the holiday length and the target falls with them",
-            note: "Leaving holidays in inflates the target by more than 20 hours. If a holiday month ever felt oddly easy to finish, this setting is usually why.",
+            input: "September 2026 (Chuseok holidays) · 8 standard hours · holiday option on",
+            result: "19 business days, base target 152 hours",
+            note: "With the holiday option off it counts 22 business days and 176 hours, inflating the target by 24 hours. If a holiday month's target looks too high, check this option.",
           },
           {
             title: "Using it at a company on a 35-hour week",
-            input: "Standard daily hours set to 7 · one half-day of leave",
-            result: "The monthly target is rebuilt on 7 hours and the half-day deducts only 3.5 hours",
-            note: "Changing that single field makes the target, annual leave and half-day maths all follow the same basis.",
+            input: "November 2026 · 7 standard hours · one half-day of leave",
+            result: "Base target 147 hours (21 days × 7), half-day deducts 3.5 hours, target 143.5 hours",
+            note: "Changing that one field makes the target, annual leave and half-day maths all follow the same basis.",
           },
         ],
         limitations: [
           "Holiday data covers Korean public holidays for 2025-2027 only. Other years, other countries, and company-specific days off such as a founding anniversary are not included and have to be entered as hourly leave.",
-          "It does not calculate overtime, night or holiday premiums (each a 50% uplift on ordinary wages under Korean law). This tool deals in hours, not pay.",
-          "It assumes a one-month settlement period. Companies running three- or six-month flexible schemes cannot apply the monthly result directly.",
+          "It does not calculate overtime, night or holiday pay premiums. This tool deals in hours only.",
+          "It assumes a one-month settlement period. With a three-month selective hours scheme or a three- or six-month flexible hours scheme, the monthly result does not apply directly.",
           "It never checks your employer's attendance system. Hours worked is whatever you type, so if that differs from the official record the result differs too.",
         ],
       },
@@ -4514,7 +4516,7 @@ export const TOOLS: Tool[] = [
         {
           question: "공휴일은 어떻게 반영되나요?",
           answer:
-            "‘공휴일 제외’ 옵션을 켜면 대한민국 공휴일(설날·추석·대체공휴일 포함)을 영업일에서 자동으로 빼고 계산합니다. 토요일 근무 등 공휴일을 따로 챙겨야 하는 경우 옵션을 꺼서 주말만 제외할 수도 있습니다. 현재 2025~2027년 공휴일을 지원합니다.",
+            "‘공휴일 제외’ 옵션을 켜면 대한민국 공휴일(설날·추석·대체공휴일 포함)을 영업일에서 빼고 계산합니다. 공휴일에도 출근하는 회사라면 옵션을 꺼서 주말만 빼세요. 공휴일 데이터는 2025~2027년만 있어, 그 밖의 연도는 주말만 빼고 화면에 그 사실을 표시합니다.",
         },
         {
           question: "연차·반차·시간차는 어떻게 차감되나요?",
@@ -4527,16 +4529,16 @@ export const TOOLS: Tool[] = [
             "오늘 날짜를 기준으로, 이번 달 남은 영업일을 셉니다. ‘오늘 포함’ 옵션으로 오늘을 남은 영업일에 넣을지 뺄지 선택할 수 있어요. 과거 달을 선택하면 남은 영업일은 0이 되고, 미래 달은 그 달 전체 영업일을 보여줍니다.",
         },
         {
-          question: "입력한 근무시간이 서버로 전송되나요?",
+          question: "입력한 근무시간이 어딘가에 저장되나요?",
           answer:
-            "아니요. 모든 계산은 브라우저 안에서 JavaScript로 처리되며, 입력한 근무 정보는 서버로 전송되거나 저장되지 않습니다. 탭을 닫으면 입력값도 사라집니다.",
+            "아니요. 계산은 이 기기의 브라우저 안에서 끝나고, 입력한 근무시간과 휴가는 어디로도 보내지 않고 저장하지도 않습니다. 탭을 닫으면 입력값도 사라집니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 입력한 값은 담기지 않습니다.",
         },
       ],
       en: [
         {
           question: "How are public holidays handled?",
           answer:
-            "With “Exclude public holidays” on, Korean public holidays (including Seollal, Chuseok and substitute holidays) are removed from the business days automatically. If you work on holidays: say on Saturdays: turn it off to exclude weekends only. Holidays for 2025-2027 are currently supported.",
+            "With “Exclude public holidays” on, Korean public holidays (including Seollal, Chuseok and substitute holidays) are removed from the business days. If your workplace runs on public holidays, turn it off to remove weekends only. Holiday data covers 2025-2027; for other years only weekends are removed and the screen says so.",
         },
         {
           question: "How is annual, half-day and hourly leave deducted?",
@@ -4549,20 +4551,20 @@ export const TOOLS: Tool[] = [
             "They are counted from today through the end of the selected month. The “Count today” option lets you include or exclude today. Pick a past month and remaining days is 0; pick a future month and it shows that month's full business days.",
         },
         {
-          question: "Are the hours I enter sent to a server?",
+          question: "Are the hours I enter saved anywhere?",
           answer:
-            "No. Every calculation runs in your browser with JavaScript, and no work data is uploaded or stored. Close the tab and your inputs are gone.",
+            "No. Calculation happens in your browser on this device, and the hours and leave you enter are not sent or saved. Close the tab and they are gone. The site uses visit statistics (Google Analytics), but your input is not included.",
         },
       ],
     },
     og: {
       ko: {
         title: "유연근무 잔여시간 계산기",
-        subtitle: "남은 목표 · 하루 평균 · 여유/부족을 한 번에",
+        subtitle: "이번 달 남은 근무시간과 하루 평균, 휴가·공휴일 반영",
       },
       en: {
         title: "Flex Work Calculator",
-        subtitle: "Remaining target, daily average and balance at a glance",
+        subtitle: "Hours left this month and the daily average you need",
       },
     },
   },

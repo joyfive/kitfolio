@@ -172,9 +172,9 @@ export const TIME_WORK_FIGURES: GuideFigureMap = {
         { t: "stats", items: [{ label: "이번 달 목표", value: "160h" }, { label: "남은 목표", value: "88h" }, { label: "남은 영업일", value: "11일" }] },
       ],
       notes: [
-        { title: "근무 조건", body: "확인할 연·월과 하루 소정근로시간을 넣으세요. 그 달의 영업일과 공휴일은 자동으로 반영됩니다." },
+        { title: "근무 조건", body: "확인할 연·월과 하루 소정근로시간을 넣으세요. 그 달의 주말과 공휴일(2025~2027년)은 영업일에서 자동으로 빠집니다." },
         { title: "사용한 휴가", body: "연차는 하루, 반차는 절반, 시간차는 넣은 시간만큼 월 목표에서 빠집니다." },
-        { title: "현재 누적 근무시간", body: "근태 시스템에 찍힌 이번 달 누적 시간을 넣으세요. 오늘을 남은 영업일에 넣을지도 고를 수 있습니다." },
+        { title: "현재 누적 근무시간", body: "근태 시스템에 찍힌 이번 달 누적 시간을 넣으세요. 오늘을 남은 영업일에 넣을지도 고를 수 있습니다. 입력한 근무시간과 휴가는 이 기기 밖으로 나가지 않고 저장되지도 않습니다." },
         { title: "하루 평균과 여유·부족", body: "남은 영업일마다 몇 시간 일해야 목표를 채우는지, 정시 근무로 채우면 얼마나 남거나 모자라는지 확인하세요." },
       ],
     },
@@ -188,9 +188,9 @@ export const TIME_WORK_FIGURES: GuideFigureMap = {
         { t: "stats", items: [{ label: "Monthly target", value: "160h" }, { label: "Remaining", value: "88h" }, { label: "Business days left", value: "11" }] },
       ],
       notes: [
-        { title: "Your schedule", body: "Enter the year, month and your contracted daily hours. Business days and public holidays for that month are applied automatically." },
+        { title: "Your schedule", body: "Enter the year, month and your contracted daily hours. Weekends and Korean public holidays (2025-2027) are removed from that month's business days automatically." },
         { title: "Leave used", body: "A full day, half a day or the hours you enter come off the monthly target." },
-        { title: "Hours worked so far", body: "Enter this month's total from your time tracking system. You can also choose whether today counts as a remaining day." },
+        { title: "Hours worked so far", body: "Enter this month's total from your time tracking system. You can also choose whether today counts as a remaining day. The hours and leave you enter stay on this device and are not saved." },
         { title: "Daily average and balance", body: "See how many hours each remaining business day needs, and how far ahead or behind you would be by working standard hours." },
       ],
     },
