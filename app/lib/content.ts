@@ -4577,7 +4577,7 @@ export const TOOLS: Tool[] = [
             heading: "연차는 언제 며칠 생기나요",
             body: [
               "입사 후 1년이 되기 전에는 1개월을 개근할 때마다 1일의 유급휴가가 생깁니다(근로기준법 제60조 제2항). 1년이 되기 전까지 11번 생기므로 최대 11일입니다. 예를 들어 3월 1일에 입사했다면 4월 1일부터 다음 해 2월 1일까지 매월 1일씩 생깁니다.",
-              "1년 동안 80% 이상 출근하면 1년을 채운 다음 날 15일이 생깁니다(제60조 제1항). 2017년 개정 전에는 1년차에 쓴 연차를 이 15일에서 뺐지만, 2018년 5월 29일 시행된 개정으로 이 규정이 삭제되어 지금은 1년차 11일과 2년차 15일을 따로 받습니다. 입사 후 2년 동안 최대 26일입니다.",
+              "1년 동안 80% 이상 출근하면 1년을 채운 다음 날 15일이 생깁니다(제60조 제1항). 예전에는 1년차에 쓴 연차를 이 15일에서 뺐습니다. 이 차감 규정은 2017년 11월 28일 공포되고 2018년 5월 29일 시행된 개정으로 삭제되었고, 2017년 5월 30일 이후 입사자부터 적용됩니다. 그래서 지금은 1년차 11일과 2년차 15일을 따로 받아, 입사 후 2년 동안 최대 26일입니다.",
               "3년 이상 근속하면 최초 1년을 넘는 근속 2년마다 1일이 더해집니다(제60조 제4항). 근속 3년을 채우면 16일, 5년이면 17일이 되고, 21년부터는 한도인 25일입니다.",
               "기간은 달력으로 셉니다(민법 제160조). 1월 31일에 입사했다면 2월에는 31일이 없으므로 첫 1개월은 2월 말일에 끝나고 3월 1일에 첫 연차가 생깁니다. 계산기는 매번 입사일에서 다시 세어 말일 입사자도 날짜가 밀리지 않게 합니다.",
             ],
@@ -4603,7 +4603,7 @@ export const TOOLS: Tool[] = [
             body: [
               "연차는 생긴 날부터 1년 동안 쓰지 않으면 소멸합니다. 1년 미만 월 단위 연차는 2020년 개정으로 입사 후 1년이 되는 날까지만 쓸 수 있습니다. 회사 사정으로 쓰지 못한 경우에는 소멸하지 않습니다.",
               "쓰지 못하고 소멸한 연차는 1일 통상임금을 기준으로 미사용 연차수당을 청구할 수 있습니다. 다만 회사가 근로기준법 제61조의 절차대로 서면으로 사용을 촉진했는데도 쓰지 않았다면 보상 의무가 없습니다.",
-              "아직 쓸 수 있는 기간이 남은 연차를 연말에 미리 수당으로 일괄 정산하는 것은 허용되지 않습니다. 퇴사하면 남은 연차는 쓸 수 없게 되므로 그 일수만큼 수당으로 받습니다. 연차수당은 퇴직금의 평균임금에도 반영됩니다.",
+              "아직 쓸 수 있는 기간이 남은 연차를 연말에 미리 수당으로 일괄 정산하는 것은 허용되지 않습니다. 퇴사하면 남은 연차는 쓸 수 없게 되므로 그 일수만큼 수당으로 받습니다. 연차수당이 퇴직금의 평균임금에 들어가는지는 지급 사유가 언제 생겼는지에 따라 다릅니다. 고용노동부 행정해석은 퇴직 전 1년 사이에 지급 사유가 생긴 연차수당은 그 3/12을 평균임금에 넣고, 퇴직하면서 처음 생긴 미사용 연차수당은 넣지 않는 것으로 봅니다.",
             ],
           },
         ],
@@ -4670,7 +4670,7 @@ export const TOOLS: Tool[] = [
             heading: "When leave accrues and how much",
             body: [
               "Before the first anniversary, you earn 1 day of paid leave for each month of full attendance (Labor Standards Act, Art. 60(2)). That happens 11 times before the year ends, so up to 11 days. Starting on 1 March, for example, a day is added on the 1st of each month from 1 April to 1 February.",
-              "With at least 80% attendance over the year, 15 days accrue the day after the year is completed (Art. 60(1)). Before an amendment that took effect on 29 May 2018, first-year days used were deducted from these 15; that rule was removed, so the first year's 11 days and the second year's 15 are now separate, up to 26 days over two years.",
+              "With at least 80% attendance over the year, 15 days accrue the day after the year is completed (Art. 60(1)). First-year days used were once deducted from these 15. That deduction was removed by an amendment promulgated on 28 November 2017 and in force from 29 May 2018, and the change covers people hired on or after 30 May 2017. So the first year's 11 days and the second year's 15 are now separate, up to 26 days over two years.",
               "From three years of service, 1 day is added for every 2 years beyond the first (Art. 60(4)). Three years gives 16 days, five years 17, and from 21 years the 25-day cap applies.",
               "Periods follow the calendar (Civil Act, Art. 160). If you start on 31 January, February has no 31st, so the first month ends on the last day of February and the first day of leave accrues on 1 March. The calculator counts from the start date each time so month-end starters do not drift.",
             ],
@@ -4696,7 +4696,7 @@ export const TOOLS: Tool[] = [
             body: [
               "Leave expires if not used within one year of accruing. Since a 2020 amendment, first-year monthly leave can only be used until the first anniversary. Leave you could not take because of the employer does not expire.",
               "Leave that expires unused can be claimed as pay based on the daily ordinary wage. The employer owes nothing, however, if it formally promoted the leave in writing under Article 61 and you still did not use it.",
-              "Paying out leave at year end while it can still be used is not allowed. When you leave the company, the remaining days can no longer be taken, so they are paid out. Leave pay also feeds into the average wage used for severance pay.",
+              "Paying out leave at year end while it can still be used is not allowed. When you leave the company, the remaining days can no longer be taken, so they are paid out. Whether leave pay counts toward the average wage for severance pay depends on when it became payable. The Ministry of Employment and Labor's interpretation counts 3/12 of leave pay that became payable within the year before leaving, but not unused-leave pay that arises only because you leave.",
             ],
           },
         ],
