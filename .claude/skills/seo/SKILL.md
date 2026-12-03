@@ -8,6 +8,7 @@ description: SEO review checklist for KitFolio tool pages. Use when writing or r
 Each tool page should target **one** primary search intent.
 
 ## Checklist
+- h1 (`name`) uses the words people search for; title = `[primary query] | [why this page]` (see CLAUDE.md "카피 기준")
 - Unique title
 - Unique description (min ~150 chars)
 - FAQ
@@ -16,7 +17,7 @@ Each tool page should target **one** primary search intent.
 - OG metadata (unique per tool)
 - Internal links
 - Canonical URL
-- `hreflang` (ko-KR / en-US / x-default)
+- `hreflang` (ko / en / x-default)
 - H1 matches the search intent
 
 ## Principles

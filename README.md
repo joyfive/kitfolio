@@ -41,43 +41,43 @@
 
 | No | 분류 | 기능명 | KO 경로 | EN 경로 | 기능 요약 |
 |---|---|---|---|---|---|
-| 1 | 문서·이미지 | 글자 수·단어 수 카운터 / Character Counter | `/character-counter` | `/en/character-counter` | 글자·단어·문장·줄 수를 실시간 집계. SNS 글자 수 제한 안내 포함. |
-| 2 | 문서·이미지 | PDF 도구 / PDF Tools | `/pdf-tools` | `/en/pdf-tools` | PDF 병합·분할·회전·페이지 삭제를 탭 전환으로. 모든 처리는 브라우저 안에서. |
-| 3 | 문서·이미지 | 이미지 최적화 / Image Optimizer | `/image-optimizer` | `/en/image-optimizer` | PNG·JPG·WebP의 픽셀 크기는 그대로 두고 포맷과 품질만 조절해 파일 용량을 줄입니다. |
-| 4 | 문서·이미지 | 이미지 리사이즈·크롭 / Image Resizer & Cropper | `/image-resizer-cropper` | `/en/image-resizer-cropper` | 이미지를 원하는 픽셀 크기로 조절하거나 1:1·16:9 같은 비율로 잘라 저장합니다. |
-| 5 | 문서·이미지 | 경력기술서 빌더 / Resume Builder | `/resume-builder` | `/en/resume-builder` | 공통 프로필 하나로 회사별 경력기술서를 만들고 A4 PDF로 저장합니다. |
+| 1 | 문서·이미지 | 글자수 세기 / Character Counter | `/character-counter` | `/en/character-counter` | 붙여 넣은 글의 공백 포함·제외 글자 수와 바이트, 단어·문장 수를 바로 셉니다. |
+| 2 | 문서·이미지 | PDF 합치기·나누기 / Merge and Split PDF | `/pdf-tools` | `/en/pdf-tools` | 여러 PDF를 한 파일로 합치거나 페이지별로 나눕니다. 회전과 페이지 삭제도 되고, 파일은 어디에도 올라가지 않습니다. |
+| 3 | 문서·이미지 | 사진 용량 줄이기 / Compress Image | `/image-optimizer` | `/en/image-optimizer` | PNG·JPG·WebP 사진의 픽셀 크기는 그대로 두고 형식과 품질만 바꿔 용량을 줄입니다. |
+| 4 | 문서·이미지 | 사진 크기 조절·자르기 / Resize and Crop Image | `/image-resizer-cropper` | `/en/image-resizer-cropper` | 사진을 원하는 픽셀 크기로 조절하거나 1:1·16:9 같은 비율로 잘라 저장합니다. |
+| 5 | 문서·이미지 | 경력기술서 빌더 / Resume Builder | `/resume-builder` | `/en/resume-builder` | 공통 프로필 하나로 회사별 경력기술서를 작성하고 A4 PDF로 저장합니다. |
 | 6 | 문서·이미지 | 포트폴리오 빌더 / Portfolio Builder | `/portfolio-builder` | `/en/portfolio-builder` | 프로젝트 케이스를 정해진 흐름의 16:9 슬라이드로 만들고 PDF로 저장합니다. |
-| 7 | QR 코드 | QR 코드 생성기 / QR Code Generator | `/qr-code-generator` | `/en/qr-code-generator` | 링크를 QR 코드로 만들고 색상과 모양을 설정해 PNG·SVG로 다운로드합니다. |
-| 8 | QR 코드 | QR 코드 읽기 / QR Code Reader | `/qr-code-reader` | `/en/qr-code-reader` | QR 이미지를 붙여넣거나 업로드하고 카메라로 스캔해 링크와 내용을 확인합니다. |
-| 9 | 날짜·시간 | KST UTC 변환기 / KST ↔ UTC Converter | `/kst-utc-converter` | `/en/kst-utc-converter` | 한국 시간(KST)과 UTC를 양방향 변환하고, 언어별 변환 함수 코드를 함께 복사합니다. |
-| 10 | 날짜·시간 | 슬랙 타임스탬프 변환기 / Slack Timestamp Converter | `/slack-timestamp-converter` | `/en/slack-timestamp-converter` | Unix 타임스탬프 ↔ 날짜 ↔ Slack date 구문 양방향 변환. 현재 타임스탬프 실시간 표시. |
-| 11 | 날짜·시간 | 시간 더하기 빼기 계산기 / Time Calculator | `/time-calculator` | `/en/time-calculator` | 시간 블록을 자유롭게 더하고 빼서 총 근무시간 계산. 타임시트·청구 시간에 유용. |
-| 12 | 날짜·시간 | 시간 단위 변환기 / Time Converter | `/time-converter` | `/en/time-converter` | 시간·일·주·월·년 단위 즉시 변환. 근무 기준(8h/일)과 캘린더 기준 선택 가능. |
-| 13 | 날짜·시간 | 음력 양력 변환기 / Lunar-Solar Converter | `/lunar-solar-converter` | `/en/lunar-solar-converter` | 양력 ↔ 음력 날짜를 즉시 변환. 1901~2100년 범위, 윤달·갑자·띠 정보 포함. |
-| 14 | 근무·휴가 | 유연근무 잔여시간 계산기 / Flex Work Calculator | `/flex-work-calculator` | `/en/flex-work-calculator` | 유연근무 목표·남은 근무시간과 하루 평균 필요시간을 계산. 휴가 차감·공휴일 반영. |
-| 15 | 근무·휴가 | 연차 계산기 / Korea Annual Leave Calculator | `/annual-leave-calculator` | `/en/annual-leave-calculator` | 입사일로 지금까지 생긴 연차·다음 발생일·소멸일을 계산하고, 회계연도 기준과 퇴사 정산 차이를 비교. |
-| 16 | 급여·세금 | 연봉 실수령액 계산기 / Salary Net Pay Calculator | `/salary-calculator` | `/en/salary-calculator` | 세전 연봉·월급으로 4대보험·세금을 뺀 예상 실수령액과 공제 내역을 즉시 계산. |
-| 17 | 급여·세금 | 퇴직금 계산기 / Severance Pay Calculator | `/severance-pay-calculator` | `/en/severance-pay-calculator` | 입사일과 퇴직 전 3개월 임금으로 1일 평균임금과 예상 퇴직금(세전)을 계산. |
-| 18 | 급여·세금 | 프리랜서 3.3% 계산기 / Korea Freelancer Tax Calculator (3.3%) | `/freelancer-tax-calculator` | `/en/freelancer-tax-calculator` | 외주비·강연료에서 3.3%·8.8% 원천징수 후 실수령액과, 원하는 실수령액에 맞는 지급액을 계산. |
-| 19 | 급여·세금 | 종합소득세 계산기 / Korea Income Tax Calculator for Freelancers | `/income-tax-calculator` | `/en/income-tax-calculator` | 3.3% 프리랜서의 1년 수입으로 5월 종합소득세 환급·추가 납부액을 계산하고, 단순·기준경비율과 간편장부를 비교. |
-| 20 | 급여·세금 | 부가세 계산기 / Korea VAT Calculator | `/vat-calculator` | `/en/vat-calculator` | 공급가액과 부가세 포함 합계를 서로 계산하고, 간이과세자의 업종별 납부세액과 납부 면제 여부를 계산. |
-| 21 | 급여·세금 | 실업급여 계산기 / Korea Unemployment Benefit Calculator | `/unemployment-benefit-calculator` | `/en/unemployment-benefit-calculator` | 퇴직 전 임금·나이·가입기간으로 구직급여 1일 금액과 총액, 다 받기 위한 신청 마감일을 계산합니다. |
-| 22 | 광고·성과 | 광고 지표 계산기 / Ad Metrics Calculator | `/ad-metrics-calculator` | `/en/ad-metrics-calculator` | ROAS·CPA·CPC·CPM·CTR을 탭 전환으로 즉시 계산. 역산 모드로 목표 매출·예상 전환·필요 예산까지. |
-| 23 | 광고·성과 | 광고 예산 페이싱 계산기 / Ad Budget Pacing Calculator | `/ad-budget-pacing-calculator` | `/en/ad-budget-pacing-calculator` | 캠페인 기간 진행률 대비 예산 소진율을 비교해 과다·부족 집행 상태를 즉시 확인. |
-| 24 | 광고·성과 | 퍼널 전환율 계산기 / Funnel Conversion Calculator | `/funnel-conversion-calculator` | `/en/funnel-conversion-calculator` | 마케팅 퍼널 단계별 전환율·이탈률 분석과 목표 달성을 위한 필요 트래픽 역산. |
-| 25 | 광고·성과 | 성장률 계산기 / Growth Rate Calculator | `/growth-rate-calculator` | `/en/growth-rate-calculator` | 이전값·현재값으로 성장률·MoM·YoY 계산. 목표 성장률·필요 증가량·역산·퍼센트 차이도 탭 전환으로. |
-| 26 | 광고·성과 | CAGR 계산기 / CAGR Calculator | `/cagr-calculator` | `/en/cagr-calculator` | 시작값·종료값·기간으로 CAGR 즉시 계산. 탭 전환으로 복리 최종값·미래 예측값도. |
-| 27 | 코드·웹 제작 | JSON 포매터 / JSON Formatter | `/json-formatter` | `/en/json-formatter` | JSON 문자열을 들여쓰기·색상 강조로 포맷팅. 문법 오류 감지와 유효성 검사 포함. |
-| 28 | 코드·웹 제작 | 슬랙 메시지 빌더 / Slack Message Builder | `/slack-message-builder` | `/en/slack-message-builder` | 슬랙 봇 메시지를 에디터로 작성하고 Block Kit JSON과 curl·Node.js·Python 호출 코드로 변환합니다. |
-| 29 | 코드·웹 제작 | CSS 단위 변환기 / CSS Unit Converter | `/css-unit-converter` | `/en/css-unit-converter` | rem·em·vw·%·ms를 px(또는 초)로 즉시 변환. CSS 단위 변환 5종을 한 곳에서. |
-| 30 | 코드·웹 제작 | 그라디언트 생성기 / CSS Gradient | `/css-gradient` | `/en/css-gradient` | linear·radial·conic 그라디언트를 시각적으로 편집하고 CSS 코드를 즉시 복사. |
-| 31 | 코드·웹 제작 | Tailwind 팔레트 생성기 / Tailwind Palette | `/tailwind-palette-generator` | `/en/tailwind-palette-generator` | 베이스 HEX 하나로 Tailwind용 11단계 팔레트(50~950)를 만들고 코드로 복사. |
-| 32 | 코드·웹 제작 | OG 미리보기 테스트 / Open Graph Preview Tester | `/open-graph-preview` | `/en/open-graph-preview` | OG 이미지와 제목·설명이 주요 플랫폼에서 어떻게 보이는지 비교합니다. |
-| 33 | 웹 접근성 | HTML 접근성 검사기 / HTML Accessibility Checker | `/html-accessibility-checker` | `/en/html-accessibility-checker` | HTML을 붙여넣어 헤딩·랜드마크·alt·label·탭 순서를 정적으로 점검하고 수정 위치를 확인합니다. |
-| 34 | 웹 접근성 | 명도대비 검사기 / Color Contrast Checker | `/color-contrast-checker` | `/en/color-contrast-checker` | 전경색·배경색의 WCAG 명도대비를 검사하고, 미달하면 통과하는 색상 후보를 제안합니다. |
-| 35 | 웹 접근성 | 색각이상 시뮬레이터 / Color Blindness Simulator | `/color-blindness-simulator` | `/en/color-blindness-simulator` | 시안·스크린샷을 색각 조건별로 변환해 색상에만 의존한 구분을 찾습니다. |
-| 36 | 웹 접근성 | 텍스트 확대·간격 검사기 / Text Scaling & Spacing Checker | `/text-scaling-checker` | `/en/text-scaling-checker` | HTML·CSS와 JSX·TSX·Tailwind에 200% 확대, 320px 리플로, WCAG 간격을 적용해 원본과 나란히 비교합니다. |
-| 37 | 웹 접근성 | 웹접근성 체크리스트 빌더 / Web Accessibility Checklist Builder | `/accessibility-checklist` | `/en/accessibility-checklist` | KWCAG·WCAG 2.2 항목으로 프로젝트용 체크리스트를 만들고 역할·상태·근거를 관리합니다. |
+| 7 | QR 코드 | QR 코드 생성기 / QR Code Generator | `/qr-code-generator` | `/en/qr-code-generator` | 링크를 QR 코드로 만들고 모양과 색을 골라 PNG·SVG로 내려받습니다. |
+| 8 | QR 코드 | QR 코드 읽기 / QR Code Reader | `/qr-code-reader` | `/en/qr-code-reader` | 사진·캡처 속 QR 코드를 붙여 넣거나 파일로 고르거나 카메라로 읽어 링크와 내용을 확인합니다. |
+| 9 | 날짜·시간 | KST UTC 변환기 / KST ↔ UTC Converter | `/kst-utc-converter` | `/en/kst-utc-converter` | UTC와 한국 시간을 서로 바꾸고, 날짜가 넘어가는지와 언어별 변환 코드를 함께 보여 줍니다. |
+| 10 | 날짜·시간 | 슬랙 타임스탬프 변환기 / Slack Timestamp Converter | `/slack-timestamp-converter` | `/en/slack-timestamp-converter` | Unix 타임스탬프를 날짜로, 날짜를 타임스탬프와 Slack 날짜 구문으로 바꿉니다. |
+| 11 | 날짜·시간 | 시간 더하기 빼기 계산기 / Time Calculator | `/time-calculator` | `/en/time-calculator` | 시·분·초를 여러 줄 더하고 빼서 합계를 구하고, 소수점 시간·총 분으로도 복사합니다. |
+| 12 | 날짜·시간 | 시간 단위 변환기 / Time Converter | `/time-converter` | `/en/time-converter` | 분·시간·일·주·개월·년을 서로 환산하고, 하루 8시간 근무 기준으로도 계산합니다. |
+| 13 | 날짜·시간 | 음력 양력 변환기 / Lunar Calendar Converter | `/lunar-solar-converter` | `/en/lunar-solar-converter` | 음력 생일·제사 날짜를 양력으로, 양력을 음력으로 바꾸고 윤달과 띠까지 확인합니다. |
+| 14 | 근무·휴가 | 유연근무 잔여시간 계산기 / Flex Work Calculator | `/flex-work-calculator` | `/en/flex-work-calculator` | 휴가와 공휴일을 빼고 이번 달 남은 근무시간과 하루 평균 필요시간을 계산합니다. |
+| 15 | 근무·휴가 | 연차 계산기 / Korea Annual Leave Calculator | `/annual-leave-calculator` | `/en/annual-leave-calculator` | 입사일로 지금까지 생긴 연차와 다음 발생일·소멸일을 계산하고, 회계연도 기준과 비교해 퇴사 때 정산할 일수를 보여줍니다. |
+| 16 | 급여·세금 | 연봉 실수령액 계산기 / Korea Salary Calculator | `/salary-calculator` | `/en/salary-calculator` | 세전 연봉이나 월급에서 4대보험과 세금을 뺀 월 실수령액과 공제 내역을 계산합니다. |
+| 17 | 급여·세금 | 퇴직금 계산기 / Korea Severance Pay Calculator | `/severance-pay-calculator` | `/en/severance-pay-calculator` | 입사일과 퇴직 전 3개월 임금으로 예상 퇴직금(세전)과 1일 평균임금을 계산합니다. |
+| 18 | 급여·세금 | 프리랜서 3.3% 계산기 / Korea Freelancer Tax Calculator (3.3%) | `/freelancer-tax-calculator` | `/en/freelancer-tax-calculator` | 외주비·강연료에서 3.3%·8.8%를 떼고 받을 금액과, 받고 싶은 금액에 맞춰 청구할 금액을 계산합니다. |
+| 19 | 급여·세금 | 종합소득세 계산기 / Korea Income Tax Calculator for Freelancers | `/income-tax-calculator` | `/en/income-tax-calculator` | 3.3%를 떼인 프리랜서의 1년 수입으로 5월 환급액이나 추가 납부액을 계산하고, 경비율 신고와 장부 신고를 비교합니다. |
+| 20 | 급여·세금 | 부가세 계산기 / Korea VAT Calculator | `/vat-calculator` | `/en/vat-calculator` | 공급가액에 부가세를 더하거나 합계에서 공급가액을 역산하고, 간이과세자가 낼 부가세와 납부 면제 여부를 계산합니다. |
+| 21 | 급여·세금 | 실업급여 계산기 / Korea Unemployment Benefit Calculator | `/unemployment-benefit-calculator` | `/en/unemployment-benefit-calculator` | 퇴직 전 임금·나이·가입기간으로 실업급여 하루 금액과 총액을 계산하고, 다 받기 위한 마지막 신청일을 알려줍니다. |
+| 22 | 광고·성과 | ROAS·광고 지표 계산기 / ROAS and Ad Metrics Calculator | `/ad-metrics-calculator` | `/en/ad-metrics-calculator` | 광고비와 매출로 ROAS를 구하고, 목표 ROAS에서 쓸 수 있는 광고비를 거꾸로 계산합니다. CPA·CPC·CPM·CTR도 탭으로 계산합니다. |
+| 23 | 광고·성과 | 광고 예산 페이싱 계산기 / Ad Budget Pacing Calculator | `/ad-budget-pacing-calculator` | `/en/ad-budget-pacing-calculator` | 기간 진행률과 예산 소진율을 비교해 과다·부족 집행을 알려 주고, 남은 기간의 하루 예산을 계산합니다. |
+| 24 | 광고·성과 | 퍼널 전환율 계산기 / Funnel Conversion Calculator | `/funnel-conversion-calculator` | `/en/funnel-conversion-calculator` | 단계별 인원수로 전환율·이탈률과 가장 약한 구간을 찾고, 목표 전환 수에서 필요한 방문 수를 거꾸로 계산합니다. |
+| 25 | 광고·성과 | 성장률 계산기 / Growth Rate Calculator | `/growth-rate-calculator` | `/en/growth-rate-calculator` | 이전 값과 현재 값으로 증감률·MoM·YoY를 계산하고, 목표까지 필요한 성장률과 원래 값도 거꾸로 구합니다. |
+| 26 | 광고·성과 | CAGR 계산기 / CAGR Calculator | `/cagr-calculator` | `/en/cagr-calculator` | 시작 값·종료 값·기간으로 연평균 성장률(CAGR)을 구하고, 복리 성장 탭에서 몇 년 뒤 예상 값도 계산합니다. |
+| 27 | 코드·웹 제작 | JSON 포매터 / JSON Formatter | `/json-formatter` | `/en/json-formatter` | 붙여 넣은 JSON을 들여쓰기와 색으로 정렬하고, 문법 오류를 찾거나 한 줄로 압축합니다. |
+| 28 | 코드·웹 제작 | 슬랙 메시지 빌더 / Slack Message Builder | `/slack-message-builder` | `/en/slack-message-builder` | 슬랙 웹훅·봇 메시지를 블록으로 쓰고, Block Kit JSON과 curl·Node.js·Python 호출 코드로 복사합니다. |
+| 29 | 코드·웹 제작 | CSS 단위 변환기 / CSS Unit Converter | `/css-unit-converter` | `/en/css-unit-converter` | px와 rem을 서로 바꾸고, 탭을 바꿔 em·vw·%·ms도 변환합니다. |
+| 30 | 코드·웹 제작 | CSS 그라데이션 생성기 / CSS Gradient Generator | `/css-gradient` | `/en/css-gradient` | linear·radial·conic 그라데이션을 미리보기로 만들고 CSS 코드를 복사합니다. |
+| 31 | 코드·웹 제작 | Tailwind 팔레트 생성기 / Tailwind Palette | `/tailwind-palette-generator` | `/en/tailwind-palette-generator` | 베이스 HEX 하나로 Tailwind용 50~950 11단계 팔레트를 만들고 코드로 복사합니다. |
+| 32 | 코드·웹 제작 | OG 미리보기 테스트 / Open Graph Preview Tester | `/open-graph-preview` | `/en/open-graph-preview` | OG 이미지와 제목·설명이 카카오톡·X 등 7개 플랫폼 링크 카드에서 어떻게 보이는지 비교합니다. |
+| 33 | 웹 접근성 | HTML 접근성 검사기 / HTML Accessibility Checker | `/html-accessibility-checker` | `/en/html-accessibility-checker` | HTML을 붙여 넣으면 alt·label·헤딩·탭 순서 문제를 줄 위치와 함께 찾습니다. |
+| 34 | 웹 접근성 | 명도대비 검사기 / Color Contrast Checker | `/color-contrast-checker` | `/en/color-contrast-checker` | 글자색과 배경색의 WCAG 명도대비를 검사하고, 미달하면 가장 가까운 통과 색을 제안합니다. |
+| 35 | 웹 접근성 | 색각이상 시뮬레이터 / Color Blindness Simulator | `/color-blindness-simulator` | `/en/color-blindness-simulator` | 시안·스크린샷을 색각 조건별로 바꿔 원본과 나란히 보고, 색만으로 구분한 곳을 찾습니다. |
+| 36 | 웹 접근성 | 텍스트 확대·간격 검사기 / Text Scaling & Spacing Checker | `/text-scaling-checker` | `/en/text-scaling-checker` | 코드를 붙여 넣으면 200% 확대, 320px 리플로, WCAG 간격을 적용한 화면을 원본과 나란히 보여줍니다. |
+| 37 | 웹 접근성 | 웹접근성 체크리스트 빌더 / Web Accessibility Checklist Builder | `/accessibility-checklist` | `/en/accessibility-checklist` | KWCAG·WCAG 2.2 항목으로 프로젝트 체크리스트를 만들고 담당·상태·근거를 기록합니다. |
 
 ## 디렉토리 구조
 
