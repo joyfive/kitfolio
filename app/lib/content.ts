@@ -1620,196 +1620,197 @@ export const TOOLS: Tool[] = [
       en: { title: "Merge and Split PDF", subtitle: "Merge, split, rotate and delete pages without uploading files" },
     },
   },
-  // 이미지 최적화 (포맷·품질만 조절, 픽셀 크기는 유지) ──
+  // 사진 용량 줄이기 (형식·품질만 조절, 픽셀 크기는 유지) ──
   {
     slug: "image-optimizer",
     layout: "canvas",
     category: "docs-images",
     actions: ["edit", "convert"],
     searchTerms: {
-      ko: ["사진 용량 줄이기", "이미지 압축", "PNG를 WebP로"],
-      en: ["reduce photo file size", "compress image", "convert png to webp"],
+      ko: ["사진 용량 줄이기", "이미지 용량 줄이기", "이미지 압축", "사진 압축", "JPG 용량 줄이기", "증명사진 용량 줄이기", "PNG를 WebP로"],
+      en: ["compress image", "reduce image file size", "reduce photo file size", "image compressor", "compress jpg", "convert png to webp"],
     },
     ico: "IMG",
     ready: true,
     indexable: true,
-    name: { ko: "이미지 최적화", en: "Image Optimizer" },
+    name: { ko: "사진 용량 줄이기", en: "Compress Image" },
     relatedTools: ["image-resizer-cropper", "pdf-tools", "open-graph-preview"],
     seo: {
       ko: {
-        title: "이미지 용량 줄이기 | PNG·JPG·WebP 압축·최적화",
+        title: "사진 용량 줄이기 | 픽셀 크기 그대로, 업로드 없이",
         description:
-          "PNG, JPG, WebP 이미지의 원본 크기는 그대로 유지하면서 포맷과 품질을 조절해 파일 용량을 줄입니다. 여러 장을 한 번에 처리하고 개별 또는 ZIP으로 받을 수 있으며, 이미지가 서버로 업로드되지 않고 브라우저에서 바로 처리되는 무료 이미지 최적화 도구입니다.",
-        keywords: ["이미지 최적화", "이미지 용량 줄이기", "이미지 압축", "WebP 변환", "PNG WebP 변환", "JPG WebP 변환", "PNG JPG 변환", "웹 이미지 최적화", "사진 용량 줄이기", "JPG 용량 줄이기", "PNG 용량 줄이기", "사진 용량 압축"],
+          "PNG·JPG·WebP 사진의 픽셀 크기는 그대로 두고 저장 형식과 품질만 바꿔 사진 용량을 줄입니다. 여러 장을 한 번에 줄이고 원본과 결과 용량을 비교해 ZIP으로 받을 수 있으며, 고른 사진은 이 기기 밖으로 나가지 않습니다.",
+        keywords: ["사진 용량 줄이기", "이미지 용량 줄이기", "이미지 압축", "사진 압축", "JPG 용량 줄이기", "PNG 용량 줄이기", "증명사진 용량 줄이기", "WebP 변환", "PNG WebP 변환", "JPG WebP 변환", "PNG JPG 변환", "이미지 최적화"],
       },
       en: {
-        title: "Compress Images Without Uploading | PNG, JPG & WebP",
+        title: "Compress Image Without Uploading | Same Dimensions, Batch ZIP",
         description:
-          "Optimize PNG, JPG, and WebP images without changing their pixel dimensions. Adjust image format and quality to reduce file size, process several images at once, and download them individually or as a ZIP, with all processing performed locally in your browser and no image uploads.",
-        keywords: ["image optimizer", "image compressor", "compress image", "WebP converter", "PNG to WebP", "JPG to WebP", "PNG to JPG", "optimize images for web", "compress image without uploading", "reduce image file size", "bulk image compressor"],
+          "Compress PNG, JPG and WebP images by changing format and quality, never the pixel dimensions. Batch up to 30 files. They never leave your device.",
+        keywords: ["compress image", "image compressor", "reduce image file size", "compress image without uploading", "bulk image compressor", "compress jpg", "compress png", "PNG to WebP", "JPG to WebP", "PNG to JPG", "image optimizer"],
       },
     },
     content: {
       ko: {
-        card: "PNG·JPG·WebP의 픽셀 크기는 그대로 두고 포맷과 품질만 조절해 파일 용량을 줄입니다.",
+        card: "PNG·JPG·WebP 사진의 픽셀 크기는 그대로 두고 형식과 품질만 바꿔 용량을 줄입니다.",
         description:
-          "PNG, JPG, WebP 이미지의 원본 크기는 그대로 유지하면서 포맷과 품질을 조절해 파일 용량을 줄입니다. 여러 장에 같은 설정을 적용해 한 번에 처리하고, 원본과 결과 용량을 비교한 뒤 개별 또는 ZIP으로 받을 수 있습니다. 이미지는 서버로 업로드되지 않고 브라우저 안에서만 처리됩니다.",
+          "PNG·JPG·WebP 사진의 픽셀 크기는 그대로 두고 저장 형식과 품질만 바꿔 사진 용량을 줄입니다. 여러 장을 한 번에 줄이고 원본과 결과 용량을 비교해 ZIP으로 받을 수 있으며, 고른 사진은 이 기기 밖으로 나가지 않습니다.",
         howItWorks: [
-          "PNG·JPG·WebP 이미지 추가",
-          "출력 포맷과 품질 선택",
-          "용량 비교 후 개별 또는 ZIP 다운로드",
+          "사진 추가: PNG·JPG·WebP 파일을 끌어다 놓거나 고르기",
+          "저장 형식: WebP·JPG·PNG 중 하나 고르기",
+          "품질: 기본값 80에서 시작해 조절하기 (WebP·JPG)",
+          "용량 비교와 다운로드: 용량 줄이기를 누른 뒤 한 장씩 또는 ZIP으로 받기",
         ],
         aeo: {
-          what: "이미지 최적화 도구는 이미지의 가로·세로 픽셀 크기를 변경하지 않고 포맷 또는 압축 품질을 조절하여 파일 용량을 줄이는 브라우저 도구입니다.",
-          who: "웹사이트, 블로그, 앱 스토어, 포트폴리오 등에 사용할 이미지의 용량을 줄여야 하는 디자이너, 개발자, 콘텐츠 제작자에게 적합합니다.",
-          how: "PNG, JPG 또는 WebP 이미지를 추가하고 출력 포맷과 품질을 선택하면 브라우저에서 이미지를 다시 인코딩하여 결과 파일과 용량 차이를 보여줍니다.",
-          why: "이미지를 외부 서버에 업로드하거나 별도 프로그램을 설치하지 않고도 웹에 사용할 이미지의 파일 용량을 빠르게 줄일 수 있습니다.",
+          what: "사진 용량 줄이기는 PNG·JPG·WebP 사진의 가로·세로 픽셀은 그대로 두고 저장 형식과 품질만 바꿔 파일 용량을 줄이는 도구입니다. 처리는 이 기기 안에서 이루어지고, 픽셀 크기를 줄이거나 사진을 자르지는 않습니다.",
+          who: "지원서·쇼핑몰·게시판처럼 올릴 수 있는 용량이 정해진 곳에 사진을 내야 하거나, 웹페이지에 넣을 이미지를 가볍게 만들어야 하는 사람에게 맞습니다.",
+          how: "PNG, JPG, WebP 사진을 추가하고 저장 형식과 품질을 고르면 이 기기 안에서 사진을 다시 저장해 원본과 결과 용량을 나란히 보여줍니다.",
+          why: "사진을 외부 서버에 올리거나 프로그램을 설치하지 않고, 픽셀 크기를 유지한 채 파일 용량만 줄일 수 있습니다.",
         },
         guide: [
           {
-            heading: "이미지 최적화는 가장 작은 파일을 만드는 일이 아니다",
+            heading: "얼마나 줄일지는 화질을 보고 정합니다",
             body: [
-              "이미지 최적화는 단순히 파일 용량을 가장 작게 만드는 작업이 아닙니다. 이미지가 사용되는 목적에 맞는 포맷과 품질을 선택하면서 필요한 화질을 유지하고, 전송해야 하는 데이터의 양을 줄이는 과정입니다.",
-              "이 도구는 이미지의 가로·세로 픽셀 크기를 변경하지 않습니다. 원본 이미지의 크기를 유지한 상태에서 출력 포맷과 압축 품질만 바꿔 더 작은 파일을 만듭니다. 픽셀 크기 자체를 줄이거나 특정 비율로 잘라야 한다면 별도의 리사이즈·크롭 도구가 필요합니다.",
+              "용량을 줄일 때는 쓰는 곳에서 화질이 충분한 범위 안에서 가장 작은 파일을 고릅니다. 같은 사진이라도 블로그 본문, 썸네일, 제출용 증빙에 필요한 선명도가 다르기 때문입니다.",
+              "이 도구는 사진의 가로·세로 픽셀 크기를 바꾸지 않습니다. 저장 형식과 압축 품질만 바꿔 더 작은 파일을 만듭니다. 픽셀 크기를 줄이거나 특정 비율로 잘라야 한다면 사진 크기를 조절하는 도구를 따로 써야 합니다.",
             ],
           },
           {
-            heading: "PNG, JPG, WebP 중 어떤 포맷을 선택해야 하나요?",
+            heading: "PNG, JPG, WebP 중 어떤 형식으로 저장해야 하나요?",
             body: [
-              "이미지 포맷마다 적합한 용도가 다릅니다. 가장 작은 파일을 만드는 포맷을 일률적으로 선택하기보다 이미지의 특성과 사용 환경을 고려해야 합니다.",
-              "WebP는 웹사이트에 사용할 이미지라면 우선 고려할 수 있는 포맷입니다. 사진과 그래픽 이미지 모두에 쓸 수 있고 손실·무손실 압축과 투명도를 지원합니다. 기존 PNG나 JPG를 WebP로 바꾸면 비슷한 시각적 품질에서 파일 크기가 줄어드는 경우가 많습니다. 웹사이트 콘텐츠 이미지, 랜딩 페이지 이미지, 썸네일과 카드 이미지, 제품·배경 이미지가 여기에 해당합니다.",
-              "JPG는 사진처럼 색상과 명암 변화가 많은 이미지에 적합합니다. 압축 품질을 조절해 파일 크기를 크게 줄일 수 있지만 투명 배경을 지원하지 않습니다. 사진과 인물 이미지, 풍경 이미지, 투명 배경이 필요 없는 이미지에 맞습니다. PNG나 WebP의 투명 영역을 JPG로 바꾸면 투명도를 유지할 수 없고, 이 도구는 해당 영역을 흰색 배경으로 처리합니다.",
-              "PNG는 로고, 아이콘, UI 캡처처럼 선명한 경계나 투명 배경이 중요한 이미지에 적합합니다. 무손실 포맷이라 이미지 정보를 유지하는 데 유리하지만 사진처럼 복잡한 이미지에서는 파일 크기가 커질 수 있습니다. 파일 크기보다 정확한 표현이 중요하다면 PNG를 유지하는 편이 낫습니다.",
+              "형식마다 맞는 용도가 다릅니다. 가장 작은 파일이 나오는 형식을 일률적으로 고르기보다 사진의 특성과 쓰는 곳을 함께 봐야 합니다.",
+              "WebP는 웹사이트에 올릴 이미지라면 먼저 고려할 형식입니다. 사진과 그래픽 모두에 쓸 수 있고 손실·무손실 압축과 투명도를 지원합니다. 기존 PNG나 JPG를 WebP로 바꾸면 비슷한 화질에서 파일이 작아지는 경우가 많습니다. 웹사이트 본문 이미지, 랜딩 페이지 이미지, 썸네일과 카드 이미지, 제품·배경 이미지가 여기에 해당합니다.",
+              "JPG는 사진처럼 색과 명암 변화가 많은 이미지에 맞습니다. 품질을 조절해 용량을 크게 줄일 수 있지만 투명 배경을 지원하지 않습니다. 인물·풍경 사진, 증명사진처럼 투명 배경이 필요 없는 이미지에 씁니다. 제출처가 JPG만 받는다면 JPG 그대로 품질만 낮춰도 JPG 용량이 줄어듭니다. PNG나 WebP의 투명 영역을 JPG로 바꾸면 이 도구는 그 영역을 흰색으로 채웁니다.",
+              "PNG는 로고, 아이콘, 화면 캡처처럼 선명한 경계나 투명 배경이 중요한 이미지에 맞습니다. 무손실 형식이라 원래 정보를 유지하지만 사진처럼 복잡한 이미지에서는 파일이 커질 수 있습니다. 파일 크기보다 정확한 표현이 중요하다면 PNG를 유지하는 편이 낫습니다.",
             ],
           },
           {
-            heading: "이미지 품질은 몇으로 설정해야 하나요?",
+            heading: "품질은 몇으로 설정해야 하나요?",
             body: [
-              "WebP와 JPG의 품질 값은 무조건 높다고 좋은 것도, 낮다고 좋은 것도 아닙니다. 품질을 낮추면 일반적으로 파일 크기가 줄어들지만 압축 흔적이나 디테일 손실이 눈에 띌 수 있습니다. 반대로 지나치게 높은 품질은 사용자가 차이를 거의 느끼지 못하면서 파일 크기만 키웁니다. 이 도구의 기본 품질 값은 80입니다.",
-              "출발점은 이렇게 잡습니다. 90~100은 이미지 품질을 우선해야 할 때, 75~89는 일반적인 웹 이미지, 60~74는 썸네일처럼 용량 절감이 더 중요할 때, 60 미만은 화질 저하를 직접 확인한 뒤에 쓰는 구간입니다.",
-              "이 값은 절대적인 화질 기준이 아닙니다. 이미지 내용과 인코딩 방식에 따라 같은 품질 값에서도 결과가 달라지므로, 최종 파일 크기와 실제 이미지를 함께 확인하는 것이 중요합니다.",
+              "WebP와 JPG의 품질 값을 낮추면 보통 파일이 작아지지만 압축 흔적이나 디테일 손실이 눈에 띌 수 있습니다. 너무 높이면 눈으로는 차이가 거의 없는데 파일만 커집니다. 이 도구의 기본 품질 값은 80입니다.",
+              "출발점은 이렇게 잡습니다. 90~100은 화질을 우선해야 할 때, 75~89는 일반적인 웹 이미지, 60~74는 썸네일처럼 용량 절감이 더 중요할 때, 60 미만은 화질 저하를 직접 확인한 뒤에 쓰는 구간입니다.",
+              "같은 품질 값이라도 사진 내용과 인코딩 방식에 따라 결과가 달라집니다. 결과 용량과 실제 사진을 함께 확인하세요.",
             ],
           },
           {
-            heading: "이미지 용량은 얼마나 줄여야 하나요?",
+            heading: "사진 용량은 얼마나 줄여야 하나요?",
             body: [
-              "모든 웹 이미지에 적용할 수 있는 하나의 정답은 없습니다. 필요한 파일 크기는 이미지의 실제 픽셀 크기, 콘텐츠의 복잡도, 페이지에서 차지하는 중요도와 사용 환경에 따라 달라집니다.",
-              "특정 KB 이하로 만드는 것을 목표로 하기보다 다음 순서로 판단하는 편이 좋습니다. 먼저 필요한 이미지의 픽셀 크기가 이미 결정되어 있는지 확인하고, 사용 목적에 적합한 포맷을 선택합니다. WebP 또는 JPG라면 품질을 조절한 뒤 원본과 결과의 시각적 차이를 확인하고, 눈에 띄는 품질 저하가 없다면 더 작은 파일을 사용합니다.",
-              "이미지 최적화의 목적은 최소 용량이 아니라, 필요한 품질을 만족하는 최소한의 용량을 찾는 것입니다.",
+              "지원서나 게시판이 올릴 수 있는 용량을 정해 두었다면 그 숫자가 목표입니다. 이 도구는 목표 용량을 입력받지 않으므로 품질을 낮춰 가며 결과 용량이 제한 아래로 내려가는지 확인하세요. 품질을 많이 낮춰도 넘는다면 픽셀 크기부터 줄여야 합니다.",
+              "정해진 제한이 없다면 다음 순서로 판단합니다. 필요한 픽셀 크기가 이미 정해져 있는지 확인하고, 쓰는 곳에 맞는 형식을 고릅니다. WebP나 JPG라면 품질을 조절한 뒤 원본과 결과를 눈으로 비교하고, 차이가 거슬리지 않으면 더 작은 파일을 씁니다.",
             ],
           },
           {
-            heading: "이미지 용량이 웹사이트에 왜 중요한가요?",
+            heading: "사진 용량이 웹사이트에 왜 중요한가요?",
             body: [
               "웹페이지를 열 때 브라우저는 HTML과 CSS, JavaScript뿐 아니라 페이지에 표시되는 이미지도 함께 내려받습니다. 이미지 파일이 크거나 이미지가 많은 페이지에서는 사용자가 받아야 하는 데이터의 양이 늘어납니다. 특히 모바일 네트워크나 느린 연결 환경에서는 이미지가 표시되기까지 더 오래 걸립니다.",
-              "웹 이미지 최적화는 페이지가 전송하는 데이터 감소, 이미지 다운로드 시간 감소, 모바일 데이터 사용량 감소, 이미지가 많은 페이지의 로딩 부담 감소와 연결됩니다.",
-              "다만 이미지 파일을 최적화하는 것만으로 모든 웹 성능 문제가 해결되지는 않습니다. 실제 성능은 이미지가 표시되는 방식, 로딩 전략, 캐시, CDN 등 여러 요소의 영향을 함께 받습니다.",
+              "사진 용량을 줄이면 페이지가 보내는 데이터, 이미지 다운로드 시간, 모바일 데이터 사용량이 함께 줄어듭니다. 이미지가 많은 페이지일수록 차이가 큽니다.",
+              "다만 파일 용량만 줄인다고 모든 성능 문제가 풀리지는 않습니다. 이미지를 표시하는 방식, 로딩 전략, 캐시, CDN도 실제 속도에 영향을 줍니다.",
             ],
           },
           {
-            heading: "이미지 크기와 이미지 용량은 무엇이 다른가요?",
+            heading: "사진 크기와 사진 용량은 무엇이 다른가요?",
             body: [
-              "이미지 작업에서 '크기'는 서로 다른 두 의미로 쓰입니다. 이미지 크기(dimensions)는 1200 × 630 px처럼 이미지를 구성하는 가로·세로 픽셀 수이고, 파일 용량(file size)은 842 KB처럼 파일이 저장 공간이나 네트워크에서 차지하는 데이터의 양입니다.",
-              "이 도구가 바꾸는 대상은 파일 용량입니다. 1200 × 630 PNG 1.84 MB를 넣으면 1200 × 630 WebP 214 KB가 나오는 식으로, 픽셀 크기는 그대로 두고 용량만 줄입니다. 가로·세로 픽셀을 바꾸거나 특정 비율로 잘라야 한다면 별도의 리사이즈·크롭 도구를 사용해야 합니다.",
+              "이미지 작업에서 '크기'는 서로 다른 두 의미로 쓰입니다. 픽셀 크기(dimensions)는 1920 × 1080 px처럼 이미지를 이루는 가로·세로 픽셀 수이고, 파일 용량(file size)은 842 KB처럼 파일이 저장 공간이나 네트워크에서 차지하는 데이터의 양입니다.",
+              "이 도구가 바꾸는 것은 파일 용량입니다. 1920 × 1080 PNG 1.84 MB를 WebP 품질 80으로 저장하면 1920 × 1080 WebP 214 KB가 나오는 식으로, 픽셀 크기는 그대로 두고 용량만 줄입니다. 가로·세로 픽셀을 바꾸거나 특정 비율로 잘라야 한다면 사진 크기를 조절하는 도구를 쓰세요.",
             ],
           },
         ],
         examples: [
           {
             title: "큰 PNG 스크린샷을 웹용 WebP로",
-            input: "1920 × 1080 PNG 1.84 MB · 출력 WebP · 품질 80",
-            result: "1920 × 1080 WebP 214 KB · 절감 1.63 MB (88.4%)",
-            note: "사진이나 그라디언트가 많은 PNG는 WebP로 바꿀 때 절감폭이 가장 큽니다. 픽셀 크기는 그대로입니다.",
+            input: "1920 × 1080 PNG 1.84 MB · 저장 형식 WebP · 품질 80",
+            result: "1920 × 1080 WebP 214 KB · 절감 1.63 MB (88.6%)",
+            note: "사진이나 그라데이션이 많은 PNG는 WebP로 바꿀 때 가장 많이 줄어듭니다. 픽셀 크기는 그대로입니다.",
           },
           {
             title: "투명 배경 로고를 JPG로 저장",
-            input: "투명 배경 PNG · 출력 JPG · 품질 85",
+            input: "투명 배경 PNG · 저장 형식 JPG · 품질 85",
             result: "투명 영역이 흰색으로 채워진 JPG",
-            note: "흰색이 아닌 배경 위에 얹을 로고라면 JPG 대신 WebP나 PNG를 선택해야 경계가 드러나지 않습니다.",
+            note: "흰색이 아닌 배경 위에 얹을 로고라면 JPG 대신 WebP나 PNG를 골라야 흰 테두리가 드러나지 않습니다.",
           },
           {
             title: "이미 압축된 작은 JPG를 다시 저장",
-            input: "82 KB JPG · 출력 JPG · 품질 95",
+            input: "82 KB JPG · 저장 형식 JPG · 품질 95",
             result: "104 KB JPG · 원본보다 22 KB 큼",
-            note: "이미 압축된 이미지를 높은 품질로 다시 인코딩하면 커질 수 있습니다. 결과가 커지면 원본을 그대로 쓰거나 품질을 낮춰 다시 시도하세요.",
+            note: "이미 압축된 사진을 높은 품질로 다시 저장하면 커질 수 있습니다. 결과가 커지면 원본을 그대로 쓰거나 품질을 낮춰 다시 시도하세요.",
           },
           {
-            title: "블로그 이미지 12장을 한 번에",
-            input: "PNG·JPG 섞인 12장 · 출력 WebP · 품질 75",
+            title: "블로그 사진 12장을 한 번에",
+            input: "PNG·JPG 섞인 12장 · 저장 형식 WebP · 품질 75",
             result: "12개 결과를 kitfolio-optimized-images.zip 한 파일로 다운로드",
-            note: "모든 파일에 같은 설정이 적용됩니다. 특정 이미지만 다른 품질이 필요하면 그 파일만 따로 처리하세요.",
+            note: "모든 파일에 같은 설정이 적용됩니다. 특정 사진만 다른 품질이 필요하면 그 파일만 따로 처리하세요.",
           },
         ],
         limitations: [
-          "가로·세로 픽셀 크기와 비율은 바꾸지 않습니다. 이미지를 더 작은 픽셀 크기로 줄이거나 특정 비율로 자르려면 별도의 리사이즈·크롭 도구가 필요합니다.",
-          "최적화한다고 항상 용량이 줄지는 않습니다. 이미 잘 압축된 이미지나 이미지 특성과 맞지 않는 포맷을 고르면 결과가 원본보다 커질 수 있고, 이 경우 도구는 절감률 대신 '원본보다 N 큼'으로 표시합니다.",
+          "가로·세로 픽셀 크기와 비율은 바꾸지 않습니다. 픽셀 크기를 줄이거나 특정 비율로 자르려면 사진 크기를 조절하는 도구를 따로 써야 합니다.",
+          "200 KB 이하처럼 목표 용량을 입력해 맞추는 기능은 없습니다. 품질을 바꿔 가며 결과 용량을 직접 확인해야 합니다.",
+          "용량이 항상 줄지는 않습니다. 이미 잘 압축된 사진이나 내용과 맞지 않는 형식을 고르면 결과가 원본보다 커질 수 있고, 이때는 절감률 대신 '원본보다 N 큼'으로 표시합니다.",
           "PNG 출력은 브라우저의 무손실 인코더를 그대로 씁니다. 전용 PNG 최적화 프로그램만큼 줄어들지 않으며, 원본보다 커지는 경우도 있습니다.",
-          "재인코딩 과정에서 EXIF, 촬영 정보, 색 프로파일 같은 메타데이터는 결과 파일에 남지 않습니다. EXIF 회전 정보는 픽셀에 미리 적용해 보이는 방향을 유지합니다.",
-          "처리는 기기 메모리 안에서 이루어집니다. 파일당 50MB, 한 변 16383px, 전체 100메가픽셀까지를 상한으로 두지만, 기기 사양에 따라 그 이하에서도 실패할 수 있습니다. 한 변 상한은 WebP가 표현할 수 있는 최대 크기이며, 이보다 큰 이미지는 결과가 조용히 잘리지 않도록 아예 받지 않습니다.",
+          "다시 저장하는 과정에서 EXIF, 촬영 정보, 색 프로파일 같은 메타데이터는 결과 파일에 남지 않습니다. EXIF 회전 정보는 픽셀에 미리 적용해 보이는 방향을 유지합니다.",
+          "처리는 기기 메모리 안에서 이루어집니다. 파일당 50MB, 한 번에 30장·합계 300MB, 한 변 16383px, 한 장 100메가픽셀까지를 상한으로 두지만, 기기 사양에 따라 그 이하에서도 실패할 수 있습니다. 한 변 상한은 WebP가 표현할 수 있는 최대 크기이며, 이보다 큰 이미지는 결과가 조용히 잘리지 않도록 아예 받지 않습니다.",
           "GIF, SVG, AVIF, HEIC 등 PNG·JPG·WebP가 아닌 형식은 입력·출력 모두 지원하지 않습니다.",
         ],
       },
       en: {
-        card: "Reduce PNG, JPG and WebP file size by changing format and quality, never the pixel dimensions.",
+        card: "Shrink PNG, JPG and WebP files by changing format and quality. Pixel dimensions stay the same.",
         description:
-          "Optimize PNG, JPG, and WebP images without changing their pixel dimensions. Adjust the output format and quality to reduce file size, apply the same settings to several images at once, compare original and optimized sizes, and download results individually or as a ZIP. All processing happens locally in your browser and no image is ever uploaded.",
+          "Compress PNG, JPG and WebP images by changing format and quality, never the pixel dimensions. Batch up to 30 files. They never leave your device.",
         howItWorks: [
-          "Add PNG, JPG or WebP images",
-          "Pick an output format and quality",
-          "Compare sizes, then download one file or a ZIP",
+          "Add images: drop or choose PNG, JPG or WebP files",
+          "Output format: pick WebP, JPG or PNG",
+          "Quality: start at the default of 80 and adjust (WebP and JPG)",
+          "Compare and download: select Compress images, then download one file or a ZIP",
         ],
         aeo: {
-          what: "Image Optimizer is a browser-based tool that reduces image file size by changing the format or compression quality without changing the image's pixel dimensions.",
-          who: "It is designed for designers, developers, and content creators who need smaller image files for websites, blogs, app stores, portfolios, and other digital products.",
-          how: "Add PNG, JPG, or WebP images, choose an output format and quality, and the tool re-encodes the images locally in your browser while showing the resulting file size.",
-          why: "It lets you reduce image file sizes without uploading images to an external server or installing separate image-editing software.",
+          what: "Compress Image is a tool that reduces the file size of PNG, JPG and WebP images by changing their format and quality while keeping the pixel dimensions. Processing happens on your device, and it never shrinks the dimensions or crops the image.",
+          who: "It suits anyone who has to fit a photo under an upload limit on a form, shop or forum, or make images lighter for a web page.",
+          how: "Add PNG, JPG or WebP images and choose an output format and quality. The tool saves the images again on your device and shows the original and new file sizes side by side.",
+          why: "You can cut file size while keeping the pixel dimensions, without sending images to an external server or installing image-editing software.",
         },
         guide: [
           {
-            heading: "Optimization is not about making the smallest possible file",
+            heading: "Choose the smallest file that still looks right",
             body: [
-              "Image optimization is not simply the process of making a file as small as possible. It means choosing a format and quality level suited to the image's purpose while preserving acceptable visual quality and reducing the amount of data that must be transferred.",
-              "This tool does not change an image's width or height in pixels. It creates a new file by changing the output format and, where applicable, the compression quality, while preserving the original dimensions. Changing the pixel dimensions or cropping to a ratio needs a separate resizing tool.",
+              "When you compress an image, aim for the smallest file whose quality is still good enough where it will be used. A blog photo, a thumbnail and a document you submit each need a different level of detail.",
+              "This tool does not change an image's width or height in pixels. It saves a new file with a different format and, for WebP and JPG, a different compression quality. To shrink the pixel dimensions or crop to a ratio, use a separate image resizing tool.",
             ],
           },
           {
             heading: "Which format should I choose: PNG, JPG, or WebP?",
             body: [
               "Each image format is suited to different content. Instead of choosing one format solely because it produces the smallest file, consider the image itself and where it will be used.",
-              "WebP is a strong first option for images used on websites. It supports both lossy and lossless compression as well as transparency, making it useful for photographs and graphics alike. Converting a PNG or JPG to WebP can often reduce file size while keeping similar visual quality. It suits website content images, landing-page images, thumbnails and cards, and product or background images.",
-              "JPG is well suited to photographs and images with many color and tonal variations. Its adjustable compression can substantially reduce file size, but it does not support transparency. It suits photographs and portraits, landscape images, and anything that does not need a transparent background. When a transparent PNG or WebP is converted to JPG, this tool fills the transparent areas with white.",
-              "PNG is useful when crisp edges, exact pixel reproduction, or transparency matters, as with logos, icons, and interface captures. Its lossless compression preserves image data but can produce large files for complex photographic content. Keeping PNG may be appropriate when faithful reproduction matters more than the smallest file.",
+              "WebP is a strong first option for images used on websites. It supports both lossy and lossless compression as well as transparency, so it works for photographs and graphics alike. Converting a PNG or JPG to WebP often reduces file size at similar visual quality. It suits website content images, landing-page images, thumbnails and cards, and product or background images.",
+              "JPG suits photographs and images with many color and tonal variations. Its adjustable compression can cut file size substantially, but it does not support transparency. Use it for photos, portraits and anything that does not need a transparent background. If a form only accepts JPG, keep JPG and lower the quality. When a transparent PNG or WebP is converted to JPG, this tool fills the transparent areas with white.",
+              "PNG is useful when crisp edges, exact pixel reproduction, or transparency matters, as with logos, icons, and interface captures. Its lossless compression preserves image data but can produce large files for complex photographic content. Keep PNG when faithful reproduction matters more than the smallest file.",
             ],
           },
           {
             heading: "What image quality should I use?",
             body: [
-              "A higher WebP or JPG quality value is not always better, and a lower value is not always appropriate. Lower values generally reduce file size but may introduce visible compression artifacts or loss of detail. Very high values can increase file size without producing a difference most viewers can notice. The default quality here is 80.",
+              "Lowering the WebP or JPG quality value usually makes the file smaller, but compression artifacts or lost detail may become visible. Very high values can grow the file without a difference most viewers notice. The default quality here is 80.",
               "As starting points: 90-100 when preserving image quality is the priority, 75-89 for general web images, 60-74 for thumbnails or cases where a smaller file matters more, and below 60 only after checking the visible quality loss yourself.",
-              "These ranges are starting points, not absolute visual standards. Results vary with image content and encoding, so compare both the resulting file size and the actual image.",
+              "The same value gives different results depending on the image and the encoder, so check both the new file size and the image itself.",
             ],
           },
           {
-            heading: "How much should I reduce an image's file size?",
+            heading: "How much should I compress an image?",
             body: [
-              "There is no single target that applies to every web image. An appropriate file size depends on the pixel dimensions, visual complexity, importance of the image on the page, and the environment in which it will be viewed.",
-              "Instead of aiming for an arbitrary number of kilobytes, confirm that the required pixel dimensions are already correct, choose a format suited to the image and its use, adjust quality when using WebP or JPG, compare the original and optimized images visually, and use the smaller file when there is no unacceptable loss of quality.",
-              "The goal is not the lowest possible file size. It is the smallest file that still meets the required visual quality.",
+              "If a form or website sets an upload limit, that number is your target. This tool does not take a target size, so lower the quality step by step until the result falls under the limit. If it is still too large at a low quality, reduce the pixel dimensions first.",
+              "Without a fixed limit, confirm that the pixel dimensions are already right, choose a format suited to the image, adjust quality for WebP or JPG, compare the original and the result by eye, and keep the smaller file when the loss is acceptable.",
             ],
           },
           {
             heading: "Why does image file size matter for websites?",
             body: [
               "When a web page loads, the browser downloads its images along with HTML, CSS, and JavaScript. Large files and image-heavy pages increase the amount of data a visitor must receive. This can make images take longer to appear, especially on mobile or slower connections.",
-              "Optimizing web images can help reduce the amount of data transferred by a page, image download time, mobile data usage, and the loading burden on image-heavy pages.",
-              "Image optimization alone does not solve every performance issue. Delivery method, loading strategy, caching, and CDN configuration also affect real-world performance.",
+              "Smaller images cut the data a page transfers, image download time and mobile data use, and the gain grows with the number of images on the page.",
+              "File size is only one part of performance. Delivery method, loading strategy, caching, and CDN configuration also affect real-world speed.",
             ],
           },
           {
             heading: "What is the difference between image dimensions and file size?",
             body: [
-              "The word 'size' can refer to two different properties of an image. Image dimensions are the number of horizontal and vertical pixels, such as 1200 × 630 px. File size is the amount of storage or network data used by the file, such as 842 KB.",
-              "This tool changes file size, not dimensions: a 1200 × 630 PNG at 1.84 MB comes back as a 1200 × 630 WebP at 214 KB. Use a separate image resizing or cropping tool when you need to change pixel dimensions or crop to a specific aspect ratio.",
+              "The word 'size' can refer to two different properties of an image. Image dimensions are the number of horizontal and vertical pixels, such as 1920 × 1080 px. File size is the amount of storage or network data used by the file, such as 842 KB.",
+              "This tool changes file size, not dimensions: a 1920 × 1080 PNG at 1.84 MB saved as WebP at quality 80 comes back as a 1920 × 1080 WebP at 214 KB. Use a separate image resizing or cropping tool when you need to change pixel dimensions or crop to a specific aspect ratio.",
             ],
           },
         ],
@@ -1817,8 +1818,8 @@ export const TOOLS: Tool[] = [
           {
             title: "A large PNG screenshot converted to WebP for the web",
             input: "1920 × 1080 PNG at 1.84 MB, output WebP, quality 80",
-            result: "1920 × 1080 WebP at 214 KB, saving 1.63 MB (88.4%)",
-            note: "PNGs full of photographic detail or gradients gain the most from WebP. The pixel dimensions stay identical.",
+            result: "1920 × 1080 WebP at 214 KB, saving 1.63 MB (88.6%)",
+            note: "PNGs full of photographic detail or gradients shrink the most as WebP. The pixel dimensions stay identical.",
           },
           {
             title: "Saving a transparent logo as JPG",
@@ -1830,7 +1831,7 @@ export const TOOLS: Tool[] = [
             title: "Re-saving an already compressed JPG",
             input: "82 KB JPG, output JPG, quality 95",
             result: "104 KB JPG, 22 KB larger than the original",
-            note: "Re-encoding a compressed image at a high quality can grow it. When the result is larger, keep the original or try a lower quality.",
+            note: "Saving an already compressed image again at a high quality can grow it. When the result is larger, keep the original or try a lower quality.",
           },
           {
             title: "Twelve blog images in one pass",
@@ -1840,11 +1841,12 @@ export const TOOLS: Tool[] = [
           },
         ],
         limitations: [
-          "Width, height, and aspect ratio are never changed. Reducing the pixel dimensions or cropping to a ratio requires a separate resize and crop tool.",
-          "Optimizing does not always produce a smaller file. An already well-compressed image, or a format that does not match the content, can come out larger, in which case the tool reports how much larger instead of a savings percentage.",
+          "Width, height, and aspect ratio are never changed. Reducing the pixel dimensions or cropping to a ratio requires a separate image resizing tool.",
+          "There is no way to enter a target size such as 200 KB. Change the quality and check the resulting size yourself.",
+          "Compressing does not always produce a smaller file. An already well-compressed image, or a format that does not match the content, can come out larger, in which case the tool reports how much larger instead of a savings percentage.",
           "PNG output uses the browser's own lossless encoder. It will not match a dedicated PNG optimizer and can be larger than the original file.",
-          "Re-encoding drops metadata such as EXIF, capture information, and color profiles. EXIF rotation is baked into the pixels first so the image keeps the orientation you see.",
-          "Processing happens in device memory. Limits are 50MB per file, 16383px per side, and 100 megapixels in total, but very large images can still fail below those limits on lower-memory devices. The per-side limit is the largest size WebP can represent, and anything above it is rejected rather than silently cropped.",
+          "Saving the image again drops metadata such as EXIF, capture information, and color profiles. EXIF rotation is baked into the pixels first so the image keeps the orientation you see.",
+          "Processing happens in device memory. Limits are 50MB per file, 30 files and 300MB in total at a time, 16383px per side, and 100 megapixels per image, but very large images can still fail below those limits on lower-memory devices. The per-side limit is the largest size WebP can represent, and anything above it is rejected rather than silently cropped.",
           "Formats other than PNG, JPG, and WebP, such as GIF, SVG, AVIF, and HEIC, are supported neither as input nor as output.",
         ],
       },
@@ -1852,46 +1854,56 @@ export const TOOLS: Tool[] = [
     faq: {
       ko: [
         {
-          question: "이미지 크기도 줄어드나요?",
+          question: "사진의 가로·세로 크기도 줄어드나요?",
           answer:
-            "아니요. 이미지의 가로·세로 픽셀 크기는 원본 그대로 유지됩니다. 이 도구는 포맷과 압축 품질을 변경해 파일 용량을 줄입니다.",
+            "아니요. 가로·세로 픽셀 크기는 원본 그대로입니다. 저장 형식과 압축 품질을 바꿔 파일 용량만 줄입니다. 픽셀 크기를 줄이려면 사진 크기를 조절하는 도구를 따로 쓰세요.",
         },
         {
-          question: "어떤 이미지 포맷을 지원하나요?",
+          question: "200 KB 이하처럼 정해진 용량에 맞출 수 있나요?",
           answer:
-            "PNG, JPG/JPEG, WebP 이미지를 추가하고 WebP, JPG 또는 PNG 형식으로 저장할 수 있습니다.",
+            "목표 용량을 입력하는 기능은 없습니다. JPG나 WebP로 저장하면서 품질을 낮춰 가며 결과 용량이 제한 아래로 내려가는지 확인하세요. 품질을 많이 낮춰도 넘는다면 픽셀 크기를 먼저 줄여야 합니다.",
         },
         {
-          question: "투명 이미지를 JPG로 바꾸면 어떻게 되나요?",
+          question: "어떤 사진 형식을 지원하나요?",
+          answer:
+            "PNG, JPG(JPEG), WebP 사진을 추가해 WebP, JPG, PNG 중 하나로 저장할 수 있습니다. JPG 용량만 줄이고 싶다면 저장 형식을 JPG로 두고 품질을 낮추면 됩니다.",
+        },
+        {
+          question: "투명 배경 이미지를 JPG로 바꾸면 어떻게 되나요?",
           answer:
             "JPG는 투명 배경을 지원하지 않습니다. PNG 또는 WebP의 투명 영역은 흰색 배경으로 저장됩니다.",
         },
         {
-          question: "최적화하면 항상 용량이 줄어드나요?",
+          question: "용량 줄이기를 하면 항상 파일이 작아지나요?",
           answer:
-            "아니요. 이미지 내용, 원본 포맷, 기존 압축 상태와 선택한 품질에 따라 결과가 원본보다 커질 수도 있습니다. 처리 후 원본과 결과 용량을 직접 비교할 수 있습니다.",
+            "아니요. 사진 내용, 원본 형식, 기존 압축 상태와 고른 품질에 따라 결과가 원본보다 커질 수도 있습니다. 처리 후 원본과 결과 용량을 나란히 비교할 수 있습니다.",
         },
         {
-          question: "여러 이미지를 한 번에 처리할 수 있나요?",
+          question: "여러 장을 한 번에 줄일 수 있나요?",
           answer:
-            "네. 여러 이미지를 추가해 같은 설정으로 처리할 수 있으며, 완료된 결과는 개별 다운로드하거나 ZIP으로 한 번에 받을 수 있습니다.",
+            "네. 한 번에 30장까지 추가해 같은 설정으로 줄일 수 있고, 결과는 한 장씩 받거나 ZIP으로 한 번에 받을 수 있습니다.",
         },
         {
-          question: "이미지가 서버로 업로드되나요?",
+          question: "고른 사진이 어딘가에 올라가거나 저장되나요?",
           answer:
-            "아니요. 이미지 처리는 사용자의 브라우저에서 이루어지며 Kitfolio 서버나 외부 이미지 처리 서비스로 전송되지 않습니다.",
+            "아니요. 사진은 이 기기 안에서만 열고 다시 저장하며, Kitfolio 서버나 외부 이미지 처리 서비스로 보내지 않습니다. 사이트 방문 통계(Google Analytics)에도 파일 이름과 사진 내용은 담기지 않고, 추가한 장 수, 파일 형식, 품질 설정, 전체 용량 합계 같은 사용 정보만 집계됩니다.",
         },
       ],
       en: [
         {
-          question: "Does Image Optimizer change image dimensions?",
+          question: "Does compressing change the image dimensions?",
           answer:
-            "No. The original width and height in pixels are preserved. The tool changes the format or compression quality to reduce file size.",
+            "No. The original width and height in pixels are preserved. The tool changes the format or compression quality to reduce file size. Use a separate resizing tool to change the pixel dimensions.",
         },
         {
-          question: "Which image formats does Image Optimizer support?",
+          question: "Can I compress an image to a target size like 200 KB?",
           answer:
-            "You can add PNG, JPG/JPEG, and WebP images and save them as WebP, JPG, or PNG files.",
+            "There is no target-size input. Save as JPG or WebP and lower the quality step by step until the result falls under your limit. If it is still too large at a low quality, reduce the pixel dimensions first.",
+        },
+        {
+          question: "Which image formats are supported?",
+          answer:
+            "You can add PNG, JPG/JPEG, and WebP images and save them as WebP, JPG, or PNG files. To compress a JPG and keep it a JPG, leave the output format on JPG and lower the quality.",
         },
         {
           question: "What happens to transparency when I convert an image to JPG?",
@@ -1899,29 +1911,29 @@ export const TOOLS: Tool[] = [
             "JPG does not support transparency. Transparent areas in PNG or WebP images are saved with a white background.",
         },
         {
-          question: "Does image optimization always make a file smaller?",
+          question: "Does compressing always make a file smaller?",
           answer:
             "No. The result can be larger depending on the image content, original format, existing compression, and selected quality. You can compare the original and resulting file sizes after processing.",
         },
         {
-          question: "Can I optimize multiple images at once?",
+          question: "Can I compress multiple images at once?",
           answer:
-            "Yes. You can add multiple images, apply the same settings to all of them, and download completed files individually or together in a ZIP file.",
+            "Yes. You can add up to 30 images, apply the same settings to all of them, and download completed files individually or together in a ZIP file.",
         },
         {
-          question: "Are my images uploaded to a server?",
+          question: "Are my images uploaded or stored anywhere?",
           answer:
-            "No. Image processing takes place in your browser, and your files are not sent to Kitfolio servers or external image-processing services.",
+            "No. Images are opened and saved again on your device, and they are not sent to Kitfolio servers or external image-processing services. Site analytics (Google Analytics) never receives file names or image content, only usage details such as the number of images, file formats, the quality setting and total file size.",
         },
       ],
     },
     og: {
       ko: {
-        title: "이미지 최적화",
-        subtitle: "원본 크기는 그대로, 파일 용량만 줄이기",
+        title: "사진 용량 줄이기",
+        subtitle: "픽셀 크기는 그대로 두고 파일 용량만 줄이기",
       },
       en: {
-        title: "Image Optimizer",
+        title: "Compress Image",
         subtitle: "Smaller files, same pixel dimensions",
       },
     },
