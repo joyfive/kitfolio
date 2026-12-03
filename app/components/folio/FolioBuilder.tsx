@@ -1,7 +1,7 @@
 "use client";
 
 /* 경력기술서 · 포트폴리오 빌더 공용 작업 영역.
-   왼쪽: 문서 선택 + 폼/yml 편집 · 오른쪽: 미리보기 (모바일은 편집/미리보기 전환).
+   상단: 문서 선택 바 · PC 는 왼쪽 미리보기 · 오른쪽 폼/yml 편집, 모바일은 편집 위 · 미리보기 아래.
    PDF 는 브라우저 인쇄로 만든다: 인쇄할 때만 문서를 body 직속 포털로 그리고
    나머지 화면을 인쇄에서 숨긴다. 서버 렌더링(Playwright)을 쓰지 않는다. */
 import { Component, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
@@ -249,6 +249,14 @@ export default function FolioBuilder({ kind }: { kind: FolioKind }) {
           <p className="fb-hint fb-print-hint">{t("fb.printHint")}</p>
         </section>
         <section className="fb-editor" aria-label={t("fb.viewEdit")}>
+          {/* 저장 안내: 편집 영역 맨 위(첫 입력 바로 위). 이 도구는 이 브라우저에 저장한다 */}
+          <p className="privacy fb-privacy">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+              <path d="M6 8l1.5 1.5L10.5 6.5" />
+            </svg>
+            <span>{t("fb.privacy")}</span>
+          </p>
           <div className="fb-tabs" role="tablist">
             <button type="button" role="tab" aria-selected={tab === "form"} className={tab === "form" ? "is-on" : ""} onClick={() => setTab("form")}>
               {t("fb.tabForm")}
@@ -309,7 +317,6 @@ export default function FolioBuilder({ kind }: { kind: FolioKind }) {
               }}
             />
           </div>
-          <p className="fb-privacy">{t("fb.privacy")}</p>
         </section>
       </div>
 
