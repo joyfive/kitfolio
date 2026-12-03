@@ -5143,61 +5143,85 @@ export const TOOLS: Tool[] = [
     category: "pay-tax",
     actions: ["calculate"],
     searchTerms: {
-      ko: ["퇴직금 얼마", "평균임금 계산", "퇴사 퇴직금"],
-      en: ["how much severance", "average wage for severance"],
+      ko: [
+        "퇴직금 얼마",
+        "퇴직금 계산",
+        "퇴직금 계산 방법",
+        "예상 퇴직금",
+        "알바 퇴직금 계산기",
+        "아르바이트 퇴직금",
+        "퇴직금 지급 조건",
+        "퇴직금 세전",
+        "퇴직금 상여금",
+        "퇴직금 연차수당",
+        "평균임금 계산",
+        "퇴사 퇴직금",
+      ],
+      en: [
+        "how much severance",
+        "korea severance pay calculator",
+        "korea retirement pay",
+        "korea severance eligibility",
+        "severance pay part-time korea",
+        "average wage for severance",
+      ],
     },
     scope: { ko: "대한민국 근로기준법", en: "South Korea · Labor Standards Act" },
     ico: "₩30",
     ready: true,
     indexable: true,
     verifiedAt: SEVERANCE_VERIFIED_AT,
-    name: { ko: "퇴직금 계산기", en: "Severance Pay Calculator" },
+    name: { ko: "퇴직금 계산기", en: "Korea Severance Pay Calculator" },
     relatedTools: ["annual-leave-calculator", "unemployment-benefit-calculator", "salary-calculator"],
     seo: {
       ko: {
-        title: "퇴직금 계산기 | 평균임금으로 예상 퇴직금 계산",
+        title: "퇴직금 계산기 | 평균임금 계산 과정과 알바 지급 요건까지",
         description:
-          "입사일, 마지막 근무일과 퇴직 전 3개월의 세전 임금을 입력해 예상 퇴직금을 계산하세요. 1일 평균임금과 계속근로일수를 기준으로 계산 과정을 그대로 보여주고, DB·DC 퇴직연금과 개인형 IRP 계좌, 퇴직금 수령 시 세금과 연금 절세 방법도 함께 정리했습니다. 모든 계산은 브라우저 안에서만 이루어집니다.",
+          "입사일, 마지막 근무일, 퇴직 전 3개월 임금으로 예상 퇴직금(세전)과 1일 평균임금을 계산합니다. 산정기간과 대입한 숫자를 그대로 보여 줘 직접 검산할 수 있고, 알바·단시간 근무의 지급 요건(1년·주 15시간)도 함께 확인합니다.",
         keywords: [
           "퇴직금 계산기",
           "퇴직금 계산",
           "예상 퇴직금",
-          "퇴직금 계산법",
+          "퇴직금 계산 방법",
+          "알바 퇴직금 계산기",
+          "퇴직금 지급 조건",
           "평균임금 계산",
-          "퇴직금 지급기준",
           "IRP 퇴직금",
         ],
       },
       en: {
-        title: "Korea Severance Pay Calculator | Statutory Retirement Pay",
+        title: "Korea Severance Pay Calculator | Average Wage, Step by Step",
         description:
-          "Enter your start date, last working day and the gross wages from your final three months to estimate statutory severance pay in Korea. The calculator shows the average daily wage, the days of continuous service and the full formula behind the result, and the guide explains DB and DC retirement plans, IRP accounts and how retirement income is taxed. Everything runs in your browser.",
-        keywords: ["severance pay calculator", "korea severance pay", "retirement pay calculator korea", "average wage calculator korea", "statutory severance korea", "korean severance formula", "korea retirement pay calculator"],
+          "Estimate Korean severance pay from your start date, last working day and last 3 months of wages. See every step and check the 1-year, 15-hour rule.",
+        keywords: ["korea severance pay calculator", "severance pay calculator", "korea severance pay", "retirement pay calculator korea", "average wage calculator korea", "statutory severance korea", "korean severance formula"],
       },
     },
     content: {
       ko: {
-        card: "입사일과 퇴직 전 3개월 임금으로 1일 평균임금과 예상 퇴직금(세전)을 계산.",
+        card: "입사일과 퇴직 전 3개월 임금으로 예상 퇴직금(세전)과 1일 평균임금을 계산합니다.",
         description:
-          "입사일과 마지막 근무일, 퇴직 전 3개월의 세전 임금을 입력하면 1일 평균임금과 계속근로일수를 계산해 예상 법정 퇴직금(세전)을 보여줍니다. 상여금과 연차수당은 3개월분이 반영되고, 통상임금이 평균임금보다 높으면 통상임금을 기준으로 계산합니다. 산정기간과 대입한 숫자까지 그대로 보여주므로 결과를 직접 검산할 수 있습니다. 모든 계산은 브라우저 안에서만 이루어집니다.",
+          "입사일, 마지막 근무일, 퇴직 전 3개월 임금으로 예상 퇴직금(세전)과 1일 평균임금을 계산합니다. 산정기간과 대입한 숫자를 그대로 보여 줘 직접 검산할 수 있고, 알바·단시간 근무의 지급 요건(1년·주 15시간)도 함께 확인합니다.",
         howItWorks: [
-          "입사일·마지막 근무일과 주 소정근로시간 입력",
-          "퇴직 전 3개월 임금과 상여금·연차수당 입력",
-          "1일 평균임금과 예상 퇴직금(세전) 확인",
+          "근무 기간: 입사일·마지막 근무일과 주 소정근로시간 입력",
+          "3개월 임금 총액: 퇴직 전 3개월 동안 받은 세전 임금 입력 (상여금·연차수당 제외)",
+          "상여금 · 연차수당: 최근 1년간 상여금과 평균임금에 들어가는 연차수당 입력 (선택)",
+          "예상 퇴직금: 세전 예상 퇴직금과 1일 평균임금, 계산 과정 확인",
         ],
         aeo: {
-          what: "퇴직금 계산기는 입사일과 마지막 근무일, 퇴직 전 3개월의 임금을 입력하면 1일 평균임금과 계속근로일수를 계산해 예상 법정 퇴직금(세전)을 보여주는 도구입니다.",
-          who: "퇴사를 준비하는 직장인, 이직 시점을 저울질하는 사람, 계약직·단시간 근로자, 그리고 직원의 퇴직급여를 미리 가늠해야 하는 소규모 사업주를 위한 도구입니다.",
-          how: "마지막 근무일의 다음 날을 퇴직일로 잡아 계속근로일수를 세고, 퇴직일 직전 3개월의 임금에 연간 상여금과 연차수당의 3개월분을 더해 산정기간 일수로 나눠 1일 평균임금을 구합니다. 통상임금이 더 높으면 통상임금을 적용한 뒤, 적용 1일 임금 × 30 × 계속근로일수 ÷ 365 로 퇴직금을 계산합니다.",
-          why: "퇴직금은 근속연수가 아니라 마지막 3개월의 임금과 하루 단위 근속일수로 정해지기 때문에, 퇴사 시점을 며칠만 옮겨도 금액이 달라집니다. 숫자를 바꿔가며 몇 초 안에 비교해 볼 수 있습니다.",
+          what: "퇴직금 계산기는 입사일, 마지막 근무일, 퇴직 전 3개월 임금으로 1일 평균임금과 예상 법정 퇴직금(세전)을 계산하는 도구입니다. 계속근로일수와 평균임금 산정기간을 함께 보여 주고, 계속근로 1년 이상·4주 평균 주 15시간 이상의 지급 요건을 확인합니다.",
+          who: "퇴사를 준비하는 직장인, 이직 시점을 저울질하는 사람, 계약직·단시간 근로자와 아르바이트생, 그리고 직원의 퇴직급여를 미리 가늠해야 하는 소규모 사업주가 씁니다.",
+          how: "마지막 근무일의 다음 날을 퇴직일로 잡아 계속근로일수를 세고, 퇴직일 직전 3개월의 임금에 최근 1년간 상여금과 연차수당(퇴직 전 1년 사이에 지급 사유가 생긴 금액)의 3/12을 더해 산정기간 일수로 나눠 1일 평균임금을 구합니다. 통상임금이 더 높으면 통상임금을 적용하고, 적용 1일 임금 × 30 × 계속근로일수 ÷ 365 로 퇴직금을 계산합니다.",
+          why: "퇴직금은 마지막 3개월 임금과 하루 단위로 센 계속근로일수로 정해지므로, 퇴사일을 며칠만 옮겨도 금액이 달라집니다. 날짜와 금액을 바꿔 가며 바로 비교해 볼 수 있습니다.",
         },
         guide: [
           {
             heading: "퇴직금은 어떻게 계산하나요",
             body: [
-              "일반적인 법정 퇴직금은 1일 평균임금 × 30일 × 계속근로일수 ÷ 365로 계산합니다. 여기서 계속근로일수는 입사일부터 퇴직일까지의 날수이고, 퇴직일은 마지막으로 근무한 날의 다음 날입니다. 이 계산기에서 마지막 근무일만 입력받는 이유가 여기에 있습니다: 퇴직일 환산은 도구가 대신합니다.",
+              "일반적인 법정 퇴직금은 1일 평균임금 × 30일 × 계속근로일수 ÷ 365로 계산합니다. 여기서 계속근로일수는 입사일부터 퇴직일까지의 날수이고, 퇴직일은 마지막으로 근무한 날의 다음 날입니다. 그래서 이 계산기는 마지막 근무일을 받고, 퇴직일은 그다음 날로 자동 계산합니다.",
               "평균임금은 퇴직 직전 3개월 동안 지급받은 임금을 그 기간의 총일수로 나눈 금액입니다. 이때 총일수는 실제 출근한 날만 세는 것이 아니라 주말과 휴일을 포함한 달력상의 날짜입니다. 그래서 같은 임금을 받아도 산정기간이 89일인 달과 92일인 달의 평균임금이 조금씩 달라집니다.",
-              "상여금이나 연차수당처럼 일정 기간에 걸쳐 발생한 임금은 3개월분만 평균임금에 반영합니다. 이 계산기도 연간 상여금과 연차수당에 각각 3/12를 곱해 더합니다. 또한 계산된 평균임금이 통상임금보다 낮다면 통상임금을 기준으로 퇴직금을 산정하므로, 1일 통상임금을 알고 있다면 함께 입력하는 편이 정확합니다.",
+              "상여금이나 연차수당처럼 일정 기간에 걸쳐 발생한 임금은 3개월분만 평균임금에 반영합니다. 이 계산기도 최근 1년간 상여금과 입력한 연차수당에 각각 3/12를 곱해 더합니다.",
+              "연차수당이 평균임금에 들어가는지는 지급 사유가 언제 생겼는지에 따라 다릅니다. 고용노동부 행정해석은 퇴직 전 1년 사이에 지급 사유가 생긴 연차수당(전년도에 생겼지만 쓰지 못한 연차의 수당 등)은 그 3/12을 평균임금에 넣고, 퇴직하면서 처음 생긴 미사용 연차수당은 넣지 않는 것으로 봅니다. 연차수당 칸에는 앞의 금액만 넣으세요.",
+              "계산된 평균임금이 통상임금보다 낮으면 통상임금을 기준으로 퇴직금을 산정합니다. 1일 통상임금을 알고 있다면 함께 입력하는 편이 정확합니다.",
               "다만 육아휴직, 출산전후휴가, 업무상 재해로 인한 휴업 등 평균임금 산정에서 제외되는 기간이 있다면 계산 방식이 달라집니다. 이 경우 제외기간과 그 기간의 임금을 빼고 계산해야 하므로, 결과를 그대로 쓰기보다 회사 담당 부서에 확인하는 것이 좋습니다.",
             ],
           },
@@ -5247,7 +5271,7 @@ export const TOOLS: Tool[] = [
           {
             title: "5년 5개월 근무하고 2026년 8월 27일에 퇴사하는 경우",
             input:
-              "입사 2021-03-02 · 마지막 근무 2026-08-27 · 주 40시간 · 3개월 임금 12,000,000 · 연간 상여 3,000,000 · 연차수당 500,000",
+              "입사 2021-03-02 · 마지막 근무 2026-08-27 · 주 40시간 · 3개월 임금 12,000,000 · 최근 1년간 상여 3,000,000 · 전년도 미사용 연차수당 500,000",
             result:
               "1일 평균임금 139,946원 → 예상 퇴직금 23,062,334원 (세전)",
             note: "산정기간은 2026-05-28 ~ 2026-08-27로 92일이고, 상여금 750,000원과 연차수당 125,000원이 3개월분으로 반영되어 임금 총액은 12,875,000원입니다. 계속근로일수는 2,005일입니다.",
@@ -5257,7 +5281,7 @@ export const TOOLS: Tool[] = [
             input: "같은 조건에서 상여금과 연차수당을 0원으로 입력",
             result:
               "1일 평균임금 130,435원 → 예상 퇴직금 21,494,973원 (약 157만원 감소)",
-            note: "연간 상여금 300만원의 3개월분인 75만원이 92일에 나뉘어 하루 8,152원을 올리고, 그 차이가 근속 2,005일에 곱해지면서 최종 금액이 크게 벌어집니다. 상여금 항목을 빠뜨리지 않는 것이 중요합니다.",
+            note: "상여금 3개월분 75만원과 연차수당 3개월분 12만 5천원이 92일에 나뉘어 1일 평균임금이 9,511원 낮아지고, 그 차이가 계속근로 2,005일에 곱해져 최종 금액이 약 157만원 벌어집니다. 상여금 하나만 빠뜨려도 1일 평균임금이 8,153원, 퇴직금이 약 134만원 줄어듭니다.",
           },
           {
             title: "통상임금이 평균임금보다 높은 경우",
@@ -5265,13 +5289,13 @@ export const TOOLS: Tool[] = [
               "입사 2023-04-03 · 마지막 근무 2026-03-31 · 3개월 임금 10,500,000 · 1일 통상임금 125,000",
             result:
               "1일 평균임금 116,667원이지만 통상임금 125,000원이 적용되어 예상 퇴직금 11,239,726원",
-            note: "연말·연초처럼 상여나 수당이 적은 달이 산정기간에 몰리면 평균임금이 통상임금보다 낮아질 수 있습니다. 이때는 통상임금이 기준이 되므로, 아는 경우 반드시 입력하세요.",
+            note: "산정기간에 무급 결근이 있거나 수당이 적은 달이 겹치면 평균임금이 통상임금보다 낮아질 수 있습니다. 이때는 통상임금이 기준이 되므로, 1일 통상임금을 알면 입력하세요.",
           },
           {
             title: "지급 요건을 채우지 못한 단시간 근로",
             input: "입사 2025-11-03 · 마지막 근무 2026-08-27 · 주 12시간",
-            result: "계속근로 298일 · 주 15시간 미만으로 법정 퇴직금 지급 요건 미충족",
-            note: "계속근로기간 1년 이상과 4주 평균 주 15시간 이상을 모두 충족해야 법정 퇴직금 대상입니다. 두 요건 중 어느 쪽이 걸렸는지 결과 화면에 함께 표시됩니다.",
+            result: "계속근로 298일(1년 미만) · 주 12시간(15시간 미만)으로 두 지급 요건 모두 미충족",
+            note: "계속근로기간 1년 이상과 4주 평균 주 15시간 이상을 모두 충족해야 법정 퇴직금 대상입니다. 결과 화면에 어느 요건을 채우지 못했는지 표시되며, 이 경우처럼 둘 다 미달이면 둘 다 나옵니다.",
           },
         ],
         sources: SEVERANCE_SOURCES.map((x) => ({ label: x.label.ko, url: x.url })),
@@ -5279,33 +5303,36 @@ export const TOOLS: Tool[] = [
           "예상 법정 퇴직금(세전)까지만 계산합니다. 퇴직소득세와 IRP 운용수익은 계산하지 않으므로, 실제 손에 쥐는 금액은 이 결과보다 적습니다.",
           "육아휴직, 출산전후휴가, 육아기 근로시간 단축, 업무상 재해로 인한 휴업 등 평균임금 산정에서 제외되는 기간은 반영하지 않습니다. 이런 기간이 산정기간에 걸쳐 있으면 실제 평균임금과 달라집니다.",
           "DC형(확정기여형) 퇴직연금에는 맞지 않습니다. DC형은 회사가 납입한 부담금과 근로자의 운용 성과로 금액이 정해지므로, 퇴직연금 계좌 잔액을 직접 확인해야 합니다.",
-          "상여금과 연차수당은 입력한 금액의 3개월분(3/12)을 그대로 반영합니다. 실제로 평균임금에 포함되는지는 지급 시점과 발생 사유, 취업규칙에 따라 달라질 수 있습니다.",
+          "상여금과 연차수당은 입력한 금액의 3개월분(3/12)을 그대로 반영하고, 평균임금에 들어가는 금액인지는 판단하지 않습니다. 퇴직하면서 처음 생기는 미사용 연차수당처럼 평균임금에 들어가지 않는 금액은 빼고 입력하세요. 상여금의 포함 여부는 지급 조건과 취업규칙에 따라 달라질 수 있습니다.",
           "임금에 어떤 수당이 포함되는지는 판단하지 않습니다. 입력한 3개월 임금 총액을 그대로 사용하므로, 급여명세서에서 임금에 해당하는 항목을 골라 넣어야 합니다.",
           "계속근로일수는 입사일부터 퇴직일까지 달력 기준으로 셉니다. 휴직·정직 등으로 계속근로기간 산정이 달라지는 경우는 반영하지 않습니다.",
         ],
       },
       en: {
-        card: "Estimate Korean statutory severance pay from your start date and the wages of your final three months.",
+        card: "Estimate Korean statutory severance pay before tax from your start date and your last three months of wages.",
         description:
-          "Enter your start date, last working day and the gross wages from your final three months, and this calculator works out the average daily wage and the days of continuous service to estimate statutory severance pay in Korea before tax. Bonuses and unused-leave pay are counted at three months' worth, and a higher ordinary wage replaces the average wage when you provide it. The calculation period and every number used are shown so you can check the result yourself. Everything runs in your browser.",
+          "Estimate Korean severance pay from your start date, last working day and last 3 months of wages. See every step and check the 1-year, 15-hour rule.",
         howItWorks: [
-          "Enter your dates and weekly contracted hours",
-          "Enter the last 3 months of pay, bonuses and leave pay",
-          "See the average daily wage and pre-tax severance estimate",
+          "Employment period: enter your start date, last working day and weekly contracted hours",
+          "Wages for three months: enter the gross pay for the three months before leaving, without bonuses or leave pay",
+          "Bonuses and leave pay: enter bonuses from the last 12 months and any leave pay that counts toward the average wage (optional)",
+          "Estimated severance: read the pre-tax estimate, the average daily wage and the calculation steps",
         ],
         aeo: {
-          what: "A Severance Pay Calculator takes a start date, a last working day and the wages from the final three months of employment and returns the average daily wage, the days of continuous service and an estimate of Korean statutory severance pay before tax.",
-          who: "It is for employees planning to resign, people weighing when to change jobs, fixed-term and part-time workers, and small business owners who need to budget an employee's retirement payout.",
-          how: "The day after your last working day is treated as the retirement date, and continuous service is counted in days from your start date. The wages of the three calendar months before that date, plus three months' worth of annual bonuses and leave pay, are divided by the number of days in the period to give the average daily wage. If a daily ordinary wage is higher, it is used instead, and severance is the applied daily wage multiplied by 30, multiplied by days of service, divided by 365.",
-          why: "Severance in Korea depends on the wages of your final three months and on service counted by the day, not by whole years, so moving a resignation date by a few days changes the amount. This lets you compare scenarios in seconds.",
+          what: "The Korea Severance Pay Calculator estimates Korean statutory severance pay before tax from your start date, last working day and last three months of wages. It also shows the days of continuous service and the average wage period, and checks the one-year and 15-hours-a-week requirements.",
+          who: "Employees planning to resign, people weighing when to change jobs, fixed-term, part-time and hourly workers, and small business owners who need to budget an employee's retirement payout.",
+          how: "The day after your last working day is treated as the retirement date, and continuous service is counted in days from your start date. The wages of the three calendar months before that date, plus 3/12 of bonuses from the last 12 months and of leave pay that became payable in the year before leaving, are divided by the number of days in the period to give the average daily wage. If a daily ordinary wage is higher, it is used instead, and severance is the applied daily wage × 30 × days of service ÷ 365.",
+          why: "Severance in Korea depends on the wages of your final three months and on continuous service counted by the day, so moving a resignation date by a few days changes the amount. You can change dates and amounts and compare the results right away.",
         },
         guide: [
           {
             heading: "How severance pay is calculated in Korea",
             body: [
-              "Statutory severance is the average daily wage multiplied by 30 days, multiplied by the days of continuous service, divided by 365. Continuous service runs from your start date to your retirement date, and the retirement date is the day after your last working day. That is why this calculator only asks for the last working day: it converts the retirement date for you.",
+              "Statutory severance is the average daily wage multiplied by 30 days, multiplied by the days of continuous service, divided by 365. Continuous service runs from your start date to your retirement date, and the retirement date is the day after your last working day. So this calculator asks for your last working day and sets the retirement date to the day after.",
               "The average wage is the pay you received in the three months before leaving, divided by the total number of days in that period. Those days are calendar days including weekends and holidays, not the days you actually worked. So the same pay produces a slightly different average wage in a period of 89 days than in one of 92 days.",
-              "Pay that accrues over a longer span, such as an annual bonus or unused-leave allowance, counts toward the average wage at three months' worth. This calculator multiplies each by 3/12 and adds it to the period's wages. If the resulting average wage is lower than your ordinary wage, severance is calculated on the ordinary wage instead, so enter your daily ordinary wage when you know it.",
+              "Pay that accrues over a longer span, such as an annual bonus or annual leave pay, counts toward the average wage at three months' worth. This calculator multiplies the bonuses from the last 12 months and the leave pay you enter by 3/12 and adds them to the period's wages.",
+              "Whether leave pay counts toward the average wage depends on when it became payable. The Ministry of Employment and Labor's interpretation counts 3/12 of leave pay that became payable within the year before leaving (for example, pay for leave that arose the previous year and went unused), but not unused-leave pay that arises only because you leave. Enter only the first kind in the leave pay field.",
+              "If the resulting average wage is lower than your ordinary wage, severance is calculated on the ordinary wage instead. Enter your daily ordinary wage when you know it.",
               "Certain periods are excluded from the average wage calculation, including parental leave, maternity leave and absence from a work injury. When such a period overlaps your final three months, the excluded days and the pay for them are removed before the average is taken, so check with your payroll team rather than relying on this estimate.",
             ],
           },
@@ -5355,7 +5382,7 @@ export const TOOLS: Tool[] = [
           {
             title: "Leaving on 27 August 2026 after five years and five months",
             input:
-              "Started 2021-03-02 · last day 2026-08-27 · 40 hrs a week · 3-month pay 12,000,000 · annual bonus 3,000,000 · leave pay 500,000",
+              "Started 2021-03-02 · last day 2026-08-27 · 40 hrs a week · 3-month pay 12,000,000 · bonuses in the last 12 months 3,000,000 · pay for last year's unused leave 500,000",
             result: "Average daily wage 139,946 → estimated severance 23,062,334 (pre-tax)",
             note: "The calculation period runs 2026-05-28 to 2026-08-27, which is 92 days, and three months' worth of the bonus (750,000) and leave pay (125,000) bring total wages in the period to 12,875,000. Continuous service is 2,005 days.",
           },
@@ -5364,7 +5391,7 @@ export const TOOLS: Tool[] = [
             input: "The same case with bonus and leave pay entered as 0",
             result:
               "Average daily wage 130,435 → estimated severance 21,494,973 (about 1.57 million lower)",
-            note: "Three months' worth of a 3,000,000 bonus is 750,000, which spread over 92 days adds 8,152 to the daily wage. Multiplied across 2,005 days of service, that small daily difference moves the final figure a long way, so do not omit the bonus.",
+            note: "Three months' worth of the bonus (750,000) and of the leave pay (125,000), spread over 92 days, lowers the average daily wage by 9,511. Multiplied across 2,005 days of service, that gap grows to about 1.57 million. Leaving out the bonus alone lowers the daily wage by 8,153 and the severance by about 1.34 million.",
           },
           {
             title: "When the ordinary wage is higher than the average wage",
@@ -5372,13 +5399,13 @@ export const TOOLS: Tool[] = [
               "Started 2023-04-03 · last day 2026-03-31 · 3-month pay 10,500,000 · daily ordinary wage 125,000",
             result:
               "The average daily wage is 116,667, but the ordinary wage of 125,000 is applied, giving 11,239,726",
-            note: "If months with few bonuses or allowances fall inside the calculation period, the average wage can drop below the ordinary wage. The ordinary wage then becomes the basis, so enter it whenever you know it.",
+            note: "Unpaid absences or months with few allowances inside the calculation period can push the average wage below the ordinary wage. The ordinary wage then becomes the basis, so enter your daily ordinary wage if you know it.",
           },
           {
             title: "Part-time work that misses the statutory threshold",
             input: "Started 2025-11-03 · last day 2026-08-27 · 12 hrs a week",
-            result: "298 days of service and under 15 hours a week, so statutory severance does not apply",
-            note: "Both conditions must hold: one year or more of continuous service, and an average of at least 15 hours a week over four weeks. The result panel names whichever condition failed.",
+            result: "298 days of service (under one year) and 12 hours a week (under 15), so both statutory requirements fail",
+            note: "Both conditions must hold: one year or more of continuous service, and an average of at least 15 hours a week over four weeks. The result panel names each condition that failed, so here it lists both.",
           },
         ],
         sources: SEVERANCE_SOURCES.map((x) => ({ label: x.label.en, url: x.url })),
@@ -5386,7 +5413,7 @@ export const TOOLS: Tool[] = [
           "It stops at estimated statutory severance before tax. Retirement income tax and IRP investment returns are not calculated, so what reaches your account will be less than this figure.",
           "Periods excluded from the average wage calculation, such as parental leave, maternity leave, reduced hours for childcare and absence from a work injury, are not modelled. If one overlaps your final three months, the real average wage will differ.",
           "It does not fit a defined contribution (DC) plan, where the payout comes from the contributions paid in and the employee's investment results. Check the balance of the retirement pension account instead.",
-          "Bonuses and unused-leave pay are applied at exactly three months' worth (3/12) of what you enter. Whether they truly count toward the average wage depends on when and why they were paid and on your employment rules.",
+          "Bonuses and leave pay are applied at exactly three months' worth (3/12) of what you enter, and the calculator does not judge whether they count toward the average wage. Leave out amounts that do not count, such as unused-leave pay that arises only because you leave. Whether a bonus counts depends on its terms and your employment rules.",
           "It does not judge which allowances count as wages. The three-month total is used exactly as entered, so pick the qualifying items off your payslips yourself.",
           "Continuous service is counted in calendar days from the start date to the retirement date. Cases where leave of absence or suspension changes how continuous service is counted are not reflected.",
         ],
@@ -5397,7 +5424,7 @@ export const TOOLS: Tool[] = [
         {
           question: "퇴직금은 몇 년 근무해야 받을 수 있나요?",
           answer:
-            "원칙적으로 4주 평균 1주 소정근로시간이 15시간 이상이면서 계속근로기간이 1년 이상인 근로자가 법정 퇴직금 지급 대상입니다. 두 요건 중 하나라도 채우지 못하면 법정 퇴직금 대상이 아니며, 이 계산기도 어느 요건이 미달인지 결과에 표시합니다.",
+            "원칙적으로 4주 평균 1주 소정근로시간이 15시간 이상이면서 계속근로기간이 1년 이상인 근로자가 법정 퇴직금 지급 대상입니다. 아르바이트·단시간 근로자도 같은 요건으로 판단합니다. 두 요건 중 하나라도 채우지 못하면 법정 퇴직금 대상이 아니며, 이 계산기도 어느 요건이 미달인지 결과에 표시합니다.",
         },
         {
           question: "퇴직금 계산에서 평균임금은 무엇인가요?",
@@ -5415,6 +5442,11 @@ export const TOOLS: Tool[] = [
             "상여금이 임금에 해당하는 경우 평균임금에 반영될 수 있으며, 이때 연간 상여금의 3개월분(3/12)을 산정기간 임금에 더합니다. 고용노동부 퇴직금 계산기도 같은 방식으로 반영합니다. 다만 실제 포함 여부는 지급 시점과 취업규칙에 따라 달라질 수 있습니다.",
         },
         {
+          question: "연차수당도 퇴직금에 포함되나요?",
+          answer:
+            "지급 사유가 언제 생겼는지에 따라 다릅니다. 고용노동부 행정해석은 퇴직 전 1년 사이에 지급 사유가 생긴 연차수당은 그 3/12을 평균임금에 넣고, 퇴직하면서 처음 생긴 미사용 연차수당은 넣지 않는 것으로 봅니다. 이 계산기의 연차수당 칸에는 앞의 금액만 넣으세요.",
+        },
+        {
           question: "퇴직금을 꼭 IRP로 받아야 하나요?",
           answer:
             "2022년 4월 14일 이후 원칙적으로 회사는 퇴직급여를 근로자가 지정한 IRP 등의 계좌로 지급해야 합니다. 다만 55세 이후에 퇴직하거나 퇴직급여가 300만원 이하인 경우 등 법에서 정한 예외가 있습니다.",
@@ -5430,16 +5462,16 @@ export const TOOLS: Tool[] = [
             "아닙니다. 결과는 세전 예상 퇴직금입니다. 퇴직소득세는 근속연수공제와 환산급여공제 등을 순차적으로 적용해 별도로 산정되며, IRP로 받아 연금으로 수령하면 세 부담이 달라집니다. 이 계산기는 퇴직소득세를 계산하지 않습니다.",
         },
         {
-          question: "입력한 급여 정보가 서버로 전송되나요?",
+          question: "입력한 임금과 날짜가 어딘가에 저장되나요?",
           answer:
-            "아니요. 모든 계산은 브라우저 안에서 JavaScript로 처리되며, 입사일·임금 등 입력한 정보는 서버로 전송되거나 저장되지 않습니다. 탭을 닫으면 입력값도 사라집니다.",
+            "아니요. 임금과 날짜는 지금 쓰는 기기 안에서만 계산하고, 이 사이트의 서버로 보내거나 저장하지 않습니다. 페이지를 새로 열면 모든 칸이 처음 상태로 돌아갑니다. 사이트가 쓰는 방문 통계(Google Analytics)에도 입력한 임금과 날짜는 담기지 않습니다.",
         },
       ],
       en: [
         {
           question: "How long do I have to work to receive severance pay in Korea?",
           answer:
-            "As a rule, statutory severance applies to employees with at least one year of continuous service who work an average of at least 15 hours a week over four weeks. If either condition fails, statutory severance does not apply, and this calculator names the condition that failed.",
+            "As a rule, statutory severance applies to employees with at least one year of continuous service who work an average of at least 15 hours a week over four weeks. Part-time and hourly workers are judged by the same two conditions. If either condition fails, statutory severance does not apply, and this calculator names the condition that failed.",
         },
         {
           question: "What is the average wage used for severance pay?",
@@ -5457,6 +5489,11 @@ export const TOOLS: Tool[] = [
             "When a bonus qualifies as wages it can count toward the average wage, and three months' worth (3/12) of the annual bonus is added to the wages in the calculation period. The official Ministry of Employment and Labor calculator applies bonuses the same way, though whether a given bonus qualifies depends on when it was paid and on your employment rules.",
         },
         {
+          question: "Does annual leave pay count toward severance pay?",
+          answer:
+            "It depends on when the leave pay became payable. The Ministry of Employment and Labor's interpretation counts 3/12 of leave pay that became payable within the year before leaving, but not unused-leave pay that arises only because you leave. Enter only the first kind in this calculator's leave pay field.",
+        },
+        {
           question: "Must severance be paid into an IRP?",
           answer:
             "Since 14 April 2022, employers must as a rule pay retirement benefits into an IRP account nominated by the employee. Statutory exceptions include retiring at or after age 55 and a retirement benefit of 3 million won or less.",
@@ -5472,20 +5509,20 @@ export const TOOLS: Tool[] = [
             "No, the result is severance pay before tax. Retirement income tax is calculated separately, applying the service-year deduction and the converted-income deduction in sequence, and drawing the money as a pension from an IRP changes the burden again. This calculator does not compute that tax.",
         },
         {
-          question: "Is the pay information I enter sent to a server?",
+          question: "Are the pay and dates I enter saved anywhere?",
           answer:
-            "No. Every calculation runs in your browser with JavaScript, and dates or wages you enter are never uploaded or stored. Close the tab and your inputs are gone.",
+            "No. Your pay and dates are calculated on the device you are using and are not sent to this site's server or saved. Reopen the page and every field goes back to its starting value. The visitor statistics the site uses (Google Analytics) do not include the pay or dates you enter either.",
         },
       ],
     },
     og: {
       ko: {
         title: "퇴직금 계산기",
-        subtitle: "평균임금으로 예상 퇴직금을 바로 계산",
+        subtitle: "평균임금 계산 과정과 지급 요건까지",
       },
       en: {
-        title: "Severance Pay Calculator",
-        subtitle: "Average daily wage to estimated severance, instantly",
+        title: "Korea Severance Pay Calculator",
+        subtitle: "Average daily wage and severance, every step shown",
       },
     },
   },
