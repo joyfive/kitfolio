@@ -6103,7 +6103,7 @@ export const TOOLS: Tool[] = [
           what: "부가세 계산기는 공급가액과 부가세 포함 합계를 서로 계산하고, 간이과세자가 낼 부가세와 납부 면제 여부를 구하는 도구입니다. 합계에서 공급가액을 거꾸로 구할 때는 영수증 방식과 세금계산서 방식의 결과를 나란히 보여 주고, 간이과세는 업종별 부가가치율·매입공제·카드 발행세액공제를 반영합니다.",
           who: "견적서와 세금계산서를 쓰는 1인 사업자와 사업자등록한 프리랜서, 카드 영수증의 공급가액을 확인하는 실무 담당자, 신고 전에 낼 세액을 미리 보려는 간이과세자가 씁니다.",
           how: "일반과세는 공급가액에 세율 10%를 곱해 부가세를 구하고, 합계에서는 100/110을 곱해 공급가액을 역산합니다. 간이과세는 공급대가에 업종별 부가가치율과 10%를 곱한 뒤 매입공제 0.5%와 카드 발행세액공제를 빼고, 연 매출이 4,800만 원 미만이면 납부 면제로 표시합니다.",
-          why: "합계 99,999원의 공급가액은 영수증 방식이면 90,908원, 세금계산서 방식이면 90,909원으로 1원 어긋납니다. 간이과세자는 공제 전 기준으로 매출의 1.5~4%를 내므로, 매출 6,000만 원·매입 2,200만 원인 정보통신업이라면 169만 원입니다. 견적서를 보내거나 신고하기 전에 두 숫자를 맞춰 볼 수 있습니다.",
+          why: "합계 99,999원의 공급가액은 영수증 방식이면 90,908원, 세금계산서 방식이면 90,909원으로 1원 어긋납니다. 간이과세자는 공제 전 기준으로 매출의 1.5~4%를 내므로, 매출 6,000만 원·매입 2,200만 원인 소매업이라면 79만 원입니다. 견적서를 보내거나 신고하기 전에 두 숫자를 맞춰 볼 수 있습니다.",
         },
         guide: [
           {
@@ -6136,7 +6136,7 @@ export const TOOLS: Tool[] = [
             body: [
               "간이과세자는 한 해(1월~12월) 공급대가 합계가 4,800만 원 미만이면 납부 의무가 면제됩니다(부가가치세법 제69조 제1항). 면제되는 것은 납부뿐이라 신고는 해야 합니다. 면제 대상이 실수로 납부했다면 돌려받습니다(같은 조 제4항).",
               "올해 새로 시작했거나 휴업·폐업한 경우에는 실제 영업한 기간의 공급대가를 12개월로 환산해 4,800만 원 미만인지 판단하고, 1개월 미만은 1개월로 셉니다(같은 조 제3항). 6개월 동안 2,500만 원을 벌었다면 연 5,000만 원으로 보아 면제 대상이 아닙니다.",
-              "간이과세는 직전 연도 공급대가가 1억 400만 원 미만인 개인사업자에게 적용됩니다(제61조 제1항, 시행령 제109조 제1항). 기준을 넘긴 해가 끝나도 바로 바뀌지 않고 다음 해 7월 1일부터 일반과세자로 전환됩니다. 부동산임대업과 과세유흥장소는 기준이 4,800만 원이고, 도매업·전문자격사업 등 일부 업종은 매출과 관계없이 간이과세를 적용받지 못합니다(시행령 제109조 제2항).",
+              "간이과세는 직전 연도 공급대가가 1억 400만 원 미만인 개인사업자에게 적용됩니다(제61조 제1항, 시행령 제109조 제1항). 기준 미만이어도 간이과세 포기 신고를 하면, 신고한 달의 다음 달 1일부터 일반과세자가 됩니다(제70조). 기준을 넘긴 해가 끝나도 바로 바뀌지 않고 다음 해 7월 1일부터 일반과세자로 전환됩니다. 부동산임대업과 과세유흥장소는 기준이 4,800만 원이고, 도매업·전문자격사업 등 일부 업종은 매출과 관계없이 간이과세를 적용받지 못합니다(시행령 제109조 제2항).",
             ],
           },
         ],
@@ -6154,10 +6154,10 @@ export const TOOLS: Tool[] = [
             note: "같은 합계에서 공급가액이 1원 다릅니다. 장부와 세금계산서 금액이 1원씩 맞지 않을 때 대부분 이 차이입니다.",
           },
           {
-            title: "정보통신업 간이과세자, 연 매출 6,000만 원",
-            input: "간이과세 · 정보통신업(30%) · 매출 60,000,000원 · 세금계산서 매입 22,000,000원",
-            result: "납부세액 1,800,000원 · 매입공제 110,000원 · 납부할 부가세 1,690,000원",
-            note: "같은 매출·매입을 일반과세자로 계산하면 매출세액에서 매입세액을 뺀 3,454,540원입니다. 간이과세자의 부담이 절반 수준입니다.",
+            title: "소매업 간이과세자, 연 매출 6,000만 원",
+            input: "간이과세 · 소매업(15%) · 매출 60,000,000원 · 세금계산서 매입 22,000,000원",
+            result: "납부세액 900,000원 · 매입공제 110,000원 · 납부할 부가세 790,000원",
+            note: "같은 매출·매입을 일반과세자로 계산하면 매출세액에서 매입세액을 뺀 3,454,540원입니다. 간이과세자의 부담이 4분의 1 수준입니다.",
           },
           {
             title: "연 매출 4,500만 원 음식점",
@@ -6190,7 +6190,7 @@ export const TOOLS: Tool[] = [
           what: "A Korea VAT Calculator converts a supply value to a VAT-inclusive total and back at Korea's 10% rate, and works out a simplified taxpayer's VAT and whether payment is exempt. When working back from a total it shows the receipt and tax invoice methods side by side, and for simplified taxpayers it applies the value-added ratio, the purchase credit and the card credit.",
           who: "Sole proprietors and VAT-registered freelancers in Korea who write quotes and tax invoices, staff who check the supply value on card receipts, and simplified taxpayers who want to see their VAT before filing.",
           how: "For general taxpayers it multiplies the supply value by 10% to get VAT, and multiplies a total by 100/110 to get the supply value. For simplified taxpayers it multiplies sales by the value-added ratio and 10%, subtracts the 0.5% purchase credit and the card credit, and flags payment as exempt when annual sales are under 48 million won.",
-          why: "A 99,999 won total has a supply value of 90,908 won by the receipt method and 90,909 won by the tax invoice method. A simplified taxpayer pays about 1.5% to 4% of sales before credits, so an information and communications business with 60 million won in sales and 22 million won in purchases pays 1,690,000 won. You can check both numbers before you send a quote or file.",
+          why: "A 99,999 won total has a supply value of 90,908 won by the receipt method and 90,909 won by the tax invoice method. A simplified taxpayer pays about 1.5% to 4% of sales before credits, so a retail business with 60 million won in sales and 22 million won in purchases pays 790,000 won. You can check both numbers before you send a quote or file.",
         },
         guide: [
           {
@@ -6223,7 +6223,7 @@ export const TOOLS: Tool[] = [
             body: [
               "A simplified taxpayer whose sales for the year (January to December) are under 48 million won is exempt from paying (VAT Act, Art. 69(1)). Only payment is exempt: you still have to file. If you pay while exempt, the tax office refunds it (Art. 69(4)).",
               "If you opened, suspended or closed during the year, sales for the months you operated are scaled to 12 months, with a partial month counted as one (Art. 69(3)). Earning 25 million won in six months counts as 50 million a year, so you are not exempt.",
-              "Simplified taxation applies to individuals whose previous-year sales were under 104 million won (Art. 61(1), Enforcement Decree Art. 109(1)). Crossing it does not switch you right away: you become a general taxpayer from July 1 of the following year. The threshold is 48 million won for real estate leasing and taxable entertainment venues, and some businesses, such as wholesale and licensed professions, cannot use simplified taxation at any size (Enforcement Decree, Art. 109(2)).",
+              "Simplified taxation applies to individuals whose previous-year sales were under 104 million won (Art. 61(1), Enforcement Decree Art. 109(1)). Even below that, a business that files to give up simplified taxation becomes a general taxpayer from the first day of the month after filing (Art. 70). Crossing it does not switch you right away: you become a general taxpayer from July 1 of the following year. The threshold is 48 million won for real estate leasing and taxable entertainment venues, and some businesses, such as wholesale and licensed professions, cannot use simplified taxation at any size (Enforcement Decree, Art. 109(2)).",
             ],
           },
         ],
@@ -6241,10 +6241,10 @@ export const TOOLS: Tool[] = [
             note: "The same total gives supply values 1 won apart. When books and tax invoices disagree by a won, this is usually why.",
           },
           {
-            title: "Simplified taxpayer in information and communications, 60 million won sales",
-            input: "Simplified · information and communications (30%) · sales 60,000,000 · invoiced purchases 22,000,000",
-            result: "Tax 1,800,000 · purchase credit 110,000 · VAT to pay 1,690,000 won",
-            note: "The same sales and purchases as a general taxpayer give output VAT minus input VAT of 3,454,540 won, roughly double.",
+            title: "Simplified taxpayer in retail, 60 million won sales",
+            input: "Simplified · retail (15%) · sales 60,000,000 · invoiced purchases 22,000,000",
+            result: "Tax 900,000 · purchase credit 110,000 · VAT to pay 790,000 won",
+            note: "The same sales and purchases as a general taxpayer give output VAT minus input VAT of 3,454,540 won, about four times as much.",
           },
           {
             title: "A restaurant with 45 million won annual sales",
@@ -6289,7 +6289,7 @@ export const TOOLS: Tool[] = [
         {
           question: "간이과세자 부가세는 얼마나 나오나요?",
           answer:
-            "매출(공급대가) × 업종별 부가가치율 × 10%에서 매입공제 0.5%와 카드 발행세액공제를 뺀 금액입니다. 부가가치율이 15~40%라 매출 대비 1.5~4% 수준입니다. 예를 들어 정보통신업(30%)에서 연 매출 6,000만 원, 세금계산서 매입 2,200만 원이면 1,690,000원입니다.",
+            "매출(공급대가) × 업종별 부가가치율 × 10%에서 매입공제 0.5%와 카드 발행세액공제를 뺀 금액입니다. 부가가치율이 15~40%라 매출 대비 1.5~4% 수준입니다. 예를 들어 소매업(15%)에서 연 매출 6,000만 원, 세금계산서 매입 2,200만 원이면 790,000원입니다.",
         },
         {
           question: "매출이 4,800만 원 미만이면 신고를 안 해도 되나요?",
@@ -6326,7 +6326,7 @@ export const TOOLS: Tool[] = [
         {
           question: "How much VAT does a simplified taxpayer pay?",
           answer:
-            "Sales including VAT × the business type's value-added ratio × 10%, minus the 0.5% purchase credit and the card credit. With ratios of 15% to 40%, that is about 1.5% to 4% of sales. For example, an information and communications business (30%) with 60 million won in sales and 22 million won of invoiced purchases pays 1,690,000 won.",
+            "Sales including VAT × the business type's value-added ratio × 10%, minus the 0.5% purchase credit and the card credit. With ratios of 15% to 40%, that is about 1.5% to 4% of sales. For example, a retail business (15%) with 60 million won in sales and 22 million won of invoiced purchases pays 790,000 won.",
         },
         {
           question: "If my sales are under 48 million won, do I still need to file?",

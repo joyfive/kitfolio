@@ -312,7 +312,7 @@ export default function VatCalculator() {
   const [rounding, setRounding] = useState<Rounding>("floor");
   const [amount, setAmount] = useState(DEFAULT_AMOUNT);
 
-  const [industry, setIndustry] = useState<IndustryId>("construction");
+  const [industry, setIndustry] = useState<IndustryId>("retail");
   const [sales, setSales] = useState(DEFAULT_SALES);
   const [purchases, setPurchases] = useState(DEFAULT_PURCHASES);
   const [cardSales, setCardSales] = useState("");
@@ -340,7 +340,7 @@ export default function VatCalculator() {
       setRounding("floor");
       setAmount(DEFAULT_AMOUNT);
     } else {
-      setIndustry("construction");
+      setIndustry("retail");
       setSales(DEFAULT_SALES);
       setPurchases(DEFAULT_PURCHASES);
       setCardSales("");
