@@ -33,6 +33,7 @@ const DICT: Dict = {
     "vt.reset": "초기화",
     "vt.won": "원",
     "vt.quick": "빠른 입력",
+    "vt.privacy": "입력한 금액은 이 기기 밖으로 나가지 않고 저장되지도 않습니다.",
     "vt.empty": "금액을 입력하면 공급가액·부가세·합계가 표시됩니다.",
     "vt.emptySimplified": "매출(공급대가)을 입력하면 납부할 부가세가 표시됩니다.",
 
@@ -108,7 +109,7 @@ const DICT: Dict = {
     "vt.compareGeneral": "일반과세 (매출세액 − 매입세액)",
     "vt.compareRefund": "{amount} 환급",
     "vt.compareNote":
-      "과세 유형은 고르는 것이 아니라 직전 연도 매출과 업종으로 정해집니다. 일반과세 값은 카드 발행세액공제 등 다른 공제 전 금액입니다.",
+      "과세 유형은 직전 연도 매출과 업종에 따라 정해집니다. 일반과세 값은 카드 발행세액공제 같은 다른 공제를 빼기 전 금액입니다.",
 
     "vt.basisTitle": "계산 기준",
     "vt.basisRate": "세율",
@@ -119,7 +120,7 @@ const DICT: Dict = {
     "vt.basisThresholdValue": "직전 연도 공급대가 1억 400만 원 미만",
     "vt.basisExempt": "납부 면제",
     "vt.basisExemptValue": "해당 연도 공급대가 4,800만 원 미만",
-    "vt.basisVerified": "최근 검증",
+    "vt.basisVerified": "법령 확인일",
     "vt.disclaimer":
       "참고용 계산기입니다. 일반과세자의 분기 신고 세액, 의제매입세액공제·전자세금계산서 발급세액공제 등 다른 공제, 겸업 업종 안분, 영세율·면세 거래는 반영하지 않습니다.",
   },
@@ -131,6 +132,7 @@ const DICT: Dict = {
     "vt.reset": "Reset",
     "vt.won": "KRW",
     "vt.quick": "Quick amounts",
+    "vt.privacy": "The amounts you enter stay on this device and are not saved.",
     "vt.empty": "Enter an amount to see the supply value, VAT and total.",
     "vt.emptySimplified": "Enter your sales (VAT included) to see the VAT you owe.",
 
@@ -206,7 +208,7 @@ const DICT: Dict = {
     "vt.compareGeneral": "General (output VAT − input VAT)",
     "vt.compareRefund": "{amount} refund",
     "vt.compareNote":
-      "You do not choose your taxpayer type: previous-year sales and business type decide it. The general figure is before other credits such as the card credit.",
+      "Your taxpayer type follows previous-year sales and business type. The general figure is before other credits such as the card credit.",
 
     "vt.basisTitle": "Calculation basis",
     "vt.basisRate": "Rate",
@@ -217,7 +219,7 @@ const DICT: Dict = {
     "vt.basisThresholdValue": "Previous-year sales under 104 million won",
     "vt.basisExempt": "Payment exemption",
     "vt.basisExemptValue": "Sales for the year under 48 million won",
-    "vt.basisVerified": "Last verified",
+    "vt.basisVerified": "Law last checked",
     "vt.disclaimer":
       "A reference calculator for Korean VAT. It does not cover a general taxpayer's quarterly return, other credits such as the deemed input credit or e-invoice credit, apportionment across several business types, or zero-rated and exempt supplies.",
   },
@@ -310,7 +312,7 @@ export default function VatCalculator() {
   const [rounding, setRounding] = useState<Rounding>("floor");
   const [amount, setAmount] = useState(DEFAULT_AMOUNT);
 
-  const [industry, setIndustry] = useState<IndustryId>("construction");
+  const [industry, setIndustry] = useState<IndustryId>("retail");
   const [sales, setSales] = useState(DEFAULT_SALES);
   const [purchases, setPurchases] = useState(DEFAULT_PURCHASES);
   const [cardSales, setCardSales] = useState("");
@@ -338,7 +340,7 @@ export default function VatCalculator() {
       setRounding("floor");
       setAmount(DEFAULT_AMOUNT);
     } else {
-      setIndustry("construction");
+      setIndustry("retail");
       setSales(DEFAULT_SALES);
       setPurchases(DEFAULT_PURCHASES);
       setCardSales("");
@@ -368,6 +370,17 @@ export default function VatCalculator() {
 
   const roundingLabel = t(`vt.round.${rounding}`);
   const placeholder = lang === "ko" ? "예) 1,000,000" : "e.g. 1,000,000";
+
+  // 안심 문구: 첫 금액 입력란 바로 아래에 둔다 (copy-rewrite-plan 3-2)
+  const privacyNote = (
+    <div className="privacy">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+        <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+        <path d="M6 8l1.5 1.5L10.5 6.5" />
+      </svg>
+      <span>{t("vt.privacy")}</span>
+    </div>
+  );
 
   return (
     <>
@@ -432,6 +445,8 @@ export default function VatCalculator() {
                 showKorean={lang === "ko"}
               />
 
+              {privacyNote}
+
               <div className="fw-field">
                 <span className="fw-field-lbl">{t("vt.quick")}</span>
                 <div className="ft-quick">
@@ -495,6 +510,8 @@ export default function VatCalculator() {
                 showKorean={lang === "ko"}
               />
               <p className="sv-hint">{t("vt.salesHint")}</p>
+
+              {privacyNote}
 
               <MoneyInput
                 label={t("vt.purchases")}
@@ -810,14 +827,6 @@ export default function VatCalculator() {
               <p className="sc-disclaimer">{t("vt.disclaimer")}</p>
             </>
           ) : null}
-
-          <div className="privacy">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
-              <path d="M6 8l1.5 1.5L10.5 6.5" />
-            </svg>
-            <span>{t("common.privacy")}</span>
-          </div>
         </div>
       </div>
 

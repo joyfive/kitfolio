@@ -157,6 +157,7 @@ describe("간이과세", () => {
       assert.equal(r.due, truncate10(payable - credit));
     }
     assert.equal(simplified({ industry: "construction" }).due, 1_690_000);
+    assert.equal(simplified({ industry: "retail" }).due, 790_000); // content.ts examples[2] 대표 예시
   });
   test("일반과세 비교: 매출세액 − 매입세액", () => {
     const r = simplified({});

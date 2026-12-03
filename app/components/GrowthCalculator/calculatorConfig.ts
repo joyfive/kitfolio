@@ -52,16 +52,16 @@ export interface ModeConfig {
 // growth-rate-calculator 한 페이지(?mode=)로 통합.
 const TABS_GROWTH: TabDef[] = [
   { mode: "growth-rate",        label: { ko: "성장률",      en: "Growth Rate" } },
-  { mode: "percent-difference", label: { ko: "퍼센트 차이", en: "% Difference" } },
+  { mode: "percent-difference", label: { ko: "퍼센트 차이", en: "Percent Difference" } },
   { mode: "goal-growth",        label: { ko: "목표 성장률", en: "Goal Growth" } },
-  { mode: "required-growth",    label: { ko: "필요 증가량", en: "Required Growth" } },
-  { mode: "reverse-growth",     label: { ko: "역산",        en: "Reverse Growth" } },
+  { mode: "required-growth",    label: { ko: "필요 증가량", en: "Required Increase" } },
+  { mode: "reverse-growth",     label: { ko: "역산",        en: "Reverse" } },
 ];
 
 // 다기간 복리(CAGR·복리 성장·미래값 예측) 2종은 cagr-calculator 한 페이지(?mode=)로 통합.
 const TABS_CAGR: TabDef[] = [
   { mode: "cagr",            label: { ko: "CAGR",     en: "CAGR" } },
-  { mode: "compound-growth", label: { ko: "복리 성장", en: "Compound" } },
+  { mode: "compound-growth", label: { ko: "복리 성장", en: "Compound Growth" } },
 ];
 
 // ── Shared output blocks ──────────────────────────────────

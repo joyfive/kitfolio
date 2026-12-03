@@ -4,7 +4,7 @@ description: 단리와 복리의 차이, 복리 성장과 미래값 예측이 �
 date: 2026-08-03
 cover: /blog/compound-growth-future-value.png
 coverAlt: 복리 성장 곡선을 나타낸 대표 이미지
-relatedTools: compound-growth-calculator, cagr-calculator, growth-rate-calculator
+relatedTools: cagr-calculator, growth-rate-calculator
 tags: 성장, 복리, 예측
 ---
 

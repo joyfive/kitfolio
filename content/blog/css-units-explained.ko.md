@@ -4,7 +4,7 @@ description: CSS의 절대 단위와 상대 단위가 각각 무엇을 기준으
 date: 2026-08-04
 cover: /blog/css-units-explained.png
 coverAlt: CSS 길이 단위 비교를 나타낸 대표 이미지
-relatedTools: rem-to-px, em-to-px, vw-to-px, percent-to-px
+relatedTools: css-unit-converter, tailwind-palette-generator
 tags: CSS, 프론트엔드, 디자인
 ---
 

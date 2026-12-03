@@ -35,6 +35,7 @@ const DICT: Dict = {
     "ft.amount.reverse": "받고 싶은 실수령액",
     "ft.won": "원",
     "ft.quick": "빠른 입력",
+    "ft.privacy": "입력한 금액은 이 기기 밖으로 나가지 않고 저장되지도 않습니다.",
     "ft.hint.business":
       "외주·용역처럼 계속적·반복적으로 하는 일의 대가입니다. 지급액의 3%가 소득세, 그 10%가 지방소득세로 원천징수됩니다.",
     "ft.hint.other":
@@ -73,7 +74,7 @@ const DICT: Dict = {
     "ft.basisRateOther": "기타소득금액의 20% + 지방소득세 2%",
     "ft.basisRound": "끝수 처리",
     "ft.basisRoundValue": "세액별 10원 미만 버림",
-    "ft.basisVerified": "최근 검증",
+    "ft.basisVerified": "법령 확인일",
     "ft.basisNote":
       "원천징수는 미리 내는 세금입니다. 다음 해 5월 종합소득세 신고에서 연간 수입·경비·다른 소득을 반영해 환급받거나 추가로 낼 수 있습니다.",
     "ft.disclaimer":
@@ -92,6 +93,7 @@ const DICT: Dict = {
     "ft.amount.reverse": "Net pay you want",
     "ft.won": "KRW",
     "ft.quick": "Quick amounts",
+    "ft.privacy": "The amounts you enter stay on this device and are not saved.",
     "ft.hint.business":
       "Pay for ongoing, repeated work such as contract projects. 3% of the fee is withheld as income tax and 10% of that as local income tax.",
     "ft.hint.other":
@@ -130,7 +132,7 @@ const DICT: Dict = {
     "ft.basisRateOther": "20% of taxable other income + 2% local income tax",
     "ft.basisRound": "Rounding",
     "ft.basisRoundValue": "Each tax drops anything under 10 won",
-    "ft.basisVerified": "Last verified",
+    "ft.basisVerified": "Law last checked",
     "ft.basisNote":
       "Withholding is a prepayment. On the following May's global income tax return, annual revenue, expenses and other income are taken into account and you may be refunded or owe more.",
     "ft.disclaimer":
@@ -291,6 +293,15 @@ export default function FreelancerTaxCalculator() {
                 <span className="sv-hint num">{koreanAmount(value)}</span>
               ) : null}
             </label>
+
+            {/* 안심 문구: 금액을 넣는 순간 바로 아래에 둔다 (copy-rewrite-plan 3-2) */}
+            <div className="privacy">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                <path d="M6 8l1.5 1.5L10.5 6.5" />
+              </svg>
+              <span>{t("ft.privacy")}</span>
+            </div>
 
             <div className="fw-field">
               <span className="fw-field-lbl">{t("ft.quick")}</span>
@@ -476,13 +487,6 @@ export default function FreelancerTaxCalculator() {
             </>
           )}
 
-          <div className="privacy">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
-              <path d="M6 8l1.5 1.5L10.5 6.5" />
-            </svg>
-            <span>{t("common.privacy")}</span>
-          </div>
         </div>
       </div>
 

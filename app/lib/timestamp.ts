@@ -4,6 +4,8 @@ export type InputKind =
   | "unix-s"
   | "unix-ms"
   | "unix-us"
+  | "unix-ns"
+  | "unix-frac"
   | "datetime"
   | "slack"
   | "invalid";
@@ -26,19 +28,21 @@ export function parseInput(raw: string): ParseResult {
     return { kind: "slack", unixSeconds: parseInt(slackMatch[1], 10) };
   }
 
-  // Pure numeric (9-16 digits, optional decimal)
-  if (/^\d{9,16}(\.\d+)?$/.test(s)) {
-    const n = parseFloat(s);
-    if (s.includes(".")) {
-      // e.g. 1718071200.123456: seconds with sub-second fraction
-      return { kind: "unix-us", unixSeconds: Math.floor(n) };
-    }
-    if (n > 1e12) {
-      // 13+ digits → milliseconds
-      return { kind: "unix-ms", unixSeconds: Math.floor(n / 1000) };
-    }
-    // 9-10 digits → seconds
-    return { kind: "unix-s", unixSeconds: Math.floor(n) };
+  // Seconds with a sub-second fraction, e.g. Slack message ts 1718071200.123456
+  if (/^\d{9,11}\.\d+$/.test(s)) {
+    return { kind: "unix-frac", unixSeconds: Math.floor(parseFloat(s)) };
+  }
+
+  // Pure integer: unit by digit count (current-era values)
+  //   9-11 digits seconds · 12-14 milliseconds · 15-17 microseconds · 18-20 nanoseconds
+  // BigInt keeps 19-digit nanoseconds exact (beyond Number precision).
+  if (/^\d{9,20}$/.test(s)) {
+    const n = BigInt(s);
+    const d = s.length;
+    if (d <= 11) return { kind: "unix-s", unixSeconds: Number(n) };
+    if (d <= 14) return { kind: "unix-ms", unixSeconds: Number(n / BigInt(1000)) };
+    if (d <= 17) return { kind: "unix-us", unixSeconds: Number(n / BigInt(1000000)) };
+    return { kind: "unix-ns", unixSeconds: Number(n / BigInt(1000000000)) };
   }
 
   // DateTime string (ISO 8601, locale-friendly, etc.)

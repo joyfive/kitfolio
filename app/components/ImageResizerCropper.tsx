@@ -79,16 +79,16 @@ type Mode = "resize" | "crop";
 
 const DICT: Dict = {
   ko: {
-    "irc.drop": "이미지를 여기에 놓으세요",
+    "irc.drop": "사진을 여기에 놓으세요",
     "irc.formats": "PNG, JPG, WebP",
     "irc.choose": "또는 파일 선택",
-    "irc.upload": "이미지 추가",
+    "irc.upload": "사진 추가",
     "irc.limits": `파일 최대 ${LIMIT_SUMMARY.maxFileMb}MB · 한 변 ${LIMIT_SUMMARY.maxSide}px 이하`,
-    "irc.privacy": "이미지는 서버로 업로드되지 않으며 브라우저에서만 처리됩니다.",
-    "irc.modeResize": "Resize",
-    "irc.modeCrop": "Crop",
+    "irc.privacy": "고른 사진은 이 기기 안에서만 처리되고 어디에도 올라가지 않습니다.",
+    "irc.modeResize": "크기 조절",
+    "irc.modeCrop": "자르기",
     "irc.modes": "편집 모드",
-    "irc.replace": "다른 이미지 선택",
+    "irc.replace": "다른 사진 고르기",
     "irc.clearAll": "모두 지우기",
     "irc.reset": "초기화",
     "irc.retry": "다시 시도",
@@ -96,38 +96,38 @@ const DICT: Dict = {
     "irc.height": "세로 (px)",
     "irc.lock": "가로세로 비율 잠금",
     "irc.scale": "배율",
-    "irc.distortWarn": "가로세로 비율을 해제하면 이미지가 왜곡될 수 있습니다.",
-    "irc.upscaleWarn": "원본보다 크게 만들면 이미지가 흐릿해질 수 있습니다.",
+    "irc.distortWarn": "가로세로 비율 잠금을 풀면 사진이 늘어나거나 눌릴 수 있습니다.",
+    "irc.upscaleWarn": "원본보다 크게 만들면 사진이 흐릿해질 수 있습니다.",
     "irc.dimError": "1 이상의 정수로 입력해 주세요.",
     "irc.ratio": "비율",
-    "irc.ratioFree": "Free",
+    "irc.ratioFree": "자유",
     "irc.cropArea": "선택 영역",
     "irc.cropOut": "저장할 크기",
     "irc.outWidth": "결과 가로 (px)",
     "irc.outHeight": "결과 세로 (px)",
     "irc.outLock": "결과 비율 잠금",
-    "irc.cropBox": "크롭 영역. 방향키로 이동, Shift+방향키로 10px 이동, Alt+방향키로 크기 조절.",
+    "irc.cropBox": "자를 영역. 방향키로 이동, Shift+방향키로 10px 이동, Alt+방향키로 크기 조절.",
     "irc.cropHint": "미리보기에서 영역을 끌어 옮기거나 모서리를 끌어 크기를 바꿉니다. 키보드는 방향키로 이동, Alt+방향키로 크기 조절입니다.",
     "irc.zoom": "미리보기 배율",
     "irc.zoomIn": "미리보기 확대",
     "irc.zoomOut": "미리보기 축소",
     "irc.zoomNote": "미리보기 배율은 화면 표시에만 적용되며 결과 픽셀 수는 바뀌지 않습니다.",
-    "irc.format": "출력 포맷",
-    "irc.formatOriginal": "원본 유지",
+    "irc.format": "저장 형식",
+    "irc.formatOriginal": "원본 형식",
     "irc.quality": "품질",
     "irc.alphaNote": "JPG는 투명 배경을 지원하지 않습니다. 투명 영역은 흰색으로 저장됩니다.",
-    "irc.runResize": "이미지 리사이즈",
-    "irc.runCrop": "이미지 자르기",
+    "irc.runResize": "사진 크기 조절",
+    "irc.runCrop": "사진 자르기",
     "irc.rerun": "다시 적용",
-    "irc.running": "이미지를 처리하고 있습니다",
+    "irc.running": "사진을 처리하고 있습니다",
     "irc.original": "원본",
     "irc.output": "결과",
     "irc.result": "결과",
-    "irc.resultEmpty": "설정을 마친 뒤 실행하면 결과가 여기에 표시됩니다.",
+    "irc.resultEmpty": "크기를 정한 뒤 사진 크기 조절이나 사진 자르기를 누르면 결과가 여기에 나옵니다.",
     "irc.download": "다운로드",
-    "irc.staleHint": "설정이 바뀌었습니다. 다시 적용하면 새 결과를 받을 수 있습니다.",
+    "irc.staleHint": "설정이 바뀌었습니다. 다시 적용을 누르면 새 결과를 받을 수 있습니다.",
     "irc.fileSize": "파일 용량",
-    "irc.deviceHint": "브라우저 메모리는 기기마다 다릅니다. 제한 이하에서도 아주 큰 이미지는 실패할 수 있습니다.",
+    "irc.deviceHint": "브라우저 메모리는 기기마다 다릅니다. 제한 이하에서도 아주 큰 사진은 실패할 수 있습니다.",
     "irc.preview": "편집 미리보기",
   },
   en: {
@@ -136,7 +136,7 @@ const DICT: Dict = {
     "irc.choose": "or choose a file",
     "irc.upload": "Add an image",
     "irc.limits": `Up to ${LIMIT_SUMMARY.maxFileMb}MB per file · ${LIMIT_SUMMARY.maxSide}px per side`,
-    "irc.privacy": "Your image stays in your browser and is never uploaded.",
+    "irc.privacy": "Your images are processed on this device only. Nothing is uploaded.",
     "irc.modeResize": "Resize",
     "irc.modeCrop": "Crop",
     "irc.modes": "Editing mode",
@@ -175,9 +175,9 @@ const DICT: Dict = {
     "irc.original": "Original",
     "irc.output": "Output",
     "irc.result": "Result",
-    "irc.resultEmpty": "Set the dimensions and run the tool to see the result here.",
+    "irc.resultEmpty": "Set the size, then select Resize image or Crop image to see the result here.",
     "irc.download": "Download",
-    "irc.staleHint": "Settings changed. Apply again to get a new result.",
+    "irc.staleHint": "Settings changed. Select Apply again to get a new result.",
     "irc.fileSize": "File size",
     "irc.deviceHint": "Browser memory varies by device. Very large images can fail even below these limits.",
     "irc.preview": "Editing preview",
@@ -711,8 +711,14 @@ export default function ImageResizerCropper() {
               onOpen={openPicker}
             />
             {fileField}
+            <p className="privacy">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                <path d="M6 8l1.5 1.5L10.5 6.5" />
+              </svg>
+              <span>{t("irc.privacy")}</span>
+            </p>
             <p className="irc-limits">{t("irc.limits")}</p>
-            <p className="irc-privacy">{t("irc.privacy")}</p>
           </div>
         ) : (
           <>
@@ -865,6 +871,13 @@ export default function ImageResizerCropper() {
                     {FORMAT_LABEL[src.format]} · {src.width} × {src.height} px · {formatBytes(src.bytes)}
                   </span>
                 </div>
+                <p className="privacy">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                    <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                    <path d="M6 8l1.5 1.5L10.5 6.5" />
+                  </svg>
+                  <span>{t("irc.privacy")}</span>
+                </p>
 
                 {mode === "resize" ? (
                   <div className="irc-group">
@@ -1122,7 +1135,6 @@ export default function ImageResizerCropper() {
                   {t("irc.reset")}
                 </button>
 
-                <p className="irc-privacy">{t("irc.privacy")}</p>
               </div>
             </div>
           </>

@@ -41,6 +41,7 @@ const DICT: Dict = {
     "ub.months": "개월",
     "ub.wage3m": "퇴직 전 3개월 임금 총액",
     "ub.wage3mHint": "마지막 근무일 이전 3개월 동안 받은 기본급과 각종 수당의 세전 합계. 상여금·연차수당은 아래에 따로 입력합니다.",
+    "ub.privacy": "입력한 임금과 날짜는 이 기기 밖으로 나가지 않고 저장되지도 않습니다.",
     "ub.bonus": "최근 1년간 상여금",
     "ub.leave": "연차수당",
     "ub.ordinary": "1일 통상임금",
@@ -120,8 +121,8 @@ const DICT: Dict = {
     "ub.basisCap": "1일 상한",
     "ub.basisFloor": "1일 하한 (8시간)",
     "ub.basisMinWage": "최저임금 시급",
-    "ub.basisVerified": "기준 확인",
-    "ub.basisNote": "2026년 9월 보고된 개편안(주 6일 지급 · 상한 하한 연동)은 시행일이 정해지지 않아 반영하지 않았습니다.",
+    "ub.basisVerified": "기준 확인일",
+    "ub.basisNote": "논의 중인 제도 개편은 시행 전이라 반영하지 않았습니다.",
     "ub.disclaimer": "이 계산기는 고용보험법의 일반 산식을 이용한 참고용 계산입니다. 일용근로자, 예술인·노무제공자·자영업자, 연장급여는 반영하지 않으며 수급 자격과 실제 금액은 고용센터가 결정합니다.",
   },
   en: {
@@ -149,6 +150,7 @@ const DICT: Dict = {
     "ub.months": "m",
     "ub.wage3m": "Total pay, last 3 months",
     "ub.wage3mHint": "Gross base pay plus allowances in the three months before your last working day. Enter bonuses and leave pay separately below.",
+    "ub.privacy": "The pay and dates you enter stay on this device and are not saved.",
     "ub.bonus": "Bonuses, last 12 months",
     "ub.leave": "Unused annual leave pay",
     "ub.ordinary": "Daily ordinary wage",
@@ -228,8 +230,8 @@ const DICT: Dict = {
     "ub.basisCap": "Daily cap",
     "ub.basisFloor": "Daily floor (8 hrs)",
     "ub.basisMinWage": "Minimum hourly wage",
-    "ub.basisVerified": "Checked",
-    "ub.basisNote": "The reform reported in September 2026 (6-day payment, cap linked to the floor) has no start date yet and is not applied.",
+    "ub.basisVerified": "Rules last checked",
+    "ub.basisNote": "Reforms under discussion are not applied before they take effect.",
     "ub.disclaimer": "This is a reference calculation using the standard formulas of Korea's Employment Insurance Act. Daily workers, artists, platform and special-type workers, the self-employed and extended benefits are not covered, and the job center decides eligibility and the actual amount.",
   },
 };
@@ -460,6 +462,15 @@ export default function UnemploymentBenefitCalculator() {
               </span>
               <span className="sv-hint">{t("ub.wage3mHint")}</span>
             </label>
+
+            {/* 안심 문구: 임금을 넣는 칸 바로 아래에 둔다 (copy-rewrite-plan 3-2) */}
+            <div className="privacy">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                <path d="M6 8l1.5 1.5L10.5 6.5" />
+              </svg>
+              <span>{t("ub.privacy")}</span>
+            </div>
 
             <p className="fw-group-label">
               {t("ub.groupMore")}
@@ -799,14 +810,6 @@ export default function UnemploymentBenefitCalculator() {
               <p className="sc-disclaimer">{t("ub.disclaimer")}</p>
             </>
           )}
-
-          <div className="privacy">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
-              <path d="M6 8l1.5 1.5L10.5 6.5" />
-            </svg>
-            <span>{t("common.privacy")}</span>
-          </div>
         </div>
       </div>
 

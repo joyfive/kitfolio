@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Solar, Lunar } from "lunar-javascript";
+import { solarToLunar, lunarToSolar, hasLeapMonth, lunarMonthDays, yearGanzhi, isError } from "../lib/lunar/calendar";
 import ToolGuide from "./ToolGuide";
 import RelatedTools from "./RelatedTools";
 import PageHead from "./PageHead";
 import { useLang, useT, type Dict } from "../lib/i18n";
 import { copyText } from "../lib/clipboard";
+import { useToastOnChange } from "../lib/toast";
 
 const DICT: Dict = {
   ko: {
@@ -26,9 +27,10 @@ const DICT: Dict = {
     "lc.today": "오늘 날짜로",
     "lc.copy": "결과 복사",
     "lc.copied": "복사됨",
-    "lc.invalidDate": "유효하지 않은 날짜입니다.",
-    "lc.outOfRange": "1901~2100년 범위를 벗어났습니다.",
+    "lc.invalidDate": "없는 날짜입니다. 연·월·일을 다시 확인하세요.",
+    "lc.outOfRange": "1901~2100년 사이 날짜만 변환합니다.",
     "lc.leapHint": "이 달에는 윤달이 없습니다",
+    "lc.emptyHint": "다른 날짜를 고르면 결과가 여기에 나옵니다.",
   },
   en: {
     "lc.modeSL": "Solar → Lunar",
@@ -36,7 +38,7 @@ const DICT: Dict = {
     "lc.year": "Year (1901-2100)",
     "lc.month": "Month",
     "lc.day": "Day",
-    "lc.leap": "Intercalation month",
+    "lc.leap": "Leap month",
     "lc.solarLabel": "Solar (Gregorian) date",
     "lc.lunarLabel": "Lunar date",
     "lc.resultSolar": "Solar",
@@ -45,11 +47,12 @@ const DICT: Dict = {
     "lc.ganzhi": "Ganzhi",
     "lc.zodiac": "Zodiac",
     "lc.today": "Use today",
-    "lc.copy": "Copy",
+    "lc.copy": "Copy result",
     "lc.copied": "Copied",
-    "lc.invalidDate": "Invalid date.",
-    "lc.outOfRange": "Date is outside the 1901-2100 range.",
-    "lc.leapHint": "No intercalation month",
+    "lc.invalidDate": "This date does not exist. Check the year, month and day.",
+    "lc.outOfRange": "Only dates from 1901 to 2100 can be converted.",
+    "lc.leapHint": "No leap month for this month",
+    "lc.emptyHint": "Pick another date to see the result here.",
   },
 };
 
@@ -64,25 +67,27 @@ const GAN_KO: Record<string, string> = {
 const ZHI_KO: Record<string, string> = {
   子:"자",丑:"축",寅:"인",卯:"묘",辰:"진",巳:"사",午:"오",未:"미",申:"신",酉:"유",戌:"술",亥:"해",
 };
-const ZODIAC_KO: Record<string, string> = {
-  鼠:"쥐",牛:"소",虎:"호랑이",兔:"토끼",龙:"용",蛇:"뱀",马:"말",羊:"양",猴:"원숭이",鸡:"닭",狗:"개",猪:"돼지",
-};
-const ZODIAC_EN: Record<string, string> = {
-  鼠:"Rat",牛:"Ox",虎:"Tiger",兔:"Rabbit",龙:"Dragon",蛇:"Snake",马:"Horse",羊:"Goat",猴:"Monkey",鸡:"Rooster",狗:"Dog",猪:"Pig",
-};
+// 띠: yearGanzhi().animal 순서 (0 = 쥐)
+const ZODIAC_HANJA = ["鼠","牛","虎","兔","龍","蛇","馬","羊","猴","鷄","狗","豬"];
+const ZODIAC_KO = ["쥐","소","호랑이","토끼","용","뱀","말","양","원숭이","닭","개","돼지"];
+const ZODIAC_EN = ["Rat","Ox","Tiger","Rabbit","Dragon","Snake","Horse","Goat","Monkey","Rooster","Dog","Pig"];
 
 function translateGanzhi(gz: string, lang: "ko" | "en"): string {
   if (lang === "en") return gz;
   return gz.split("").map(c => GAN_KO[c] ?? ZHI_KO[c] ?? c).join("");
 }
 
-function translateZodiac(z: string, lang: "ko" | "en"): string {
-  return lang === "ko" ? (ZODIAC_KO[z] ?? z) : (ZODIAC_EN[z] ?? z);
-}
-
 function todaySolar() {
   const now = new Date();
   return { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() };
+}
+
+// Today's date on the Korean lunar calendar
+function todayLunar() {
+  const s = todaySolar();
+  const l = solarToLunar(s.year, s.month, s.day);
+  if (isError(l)) return { ...s, isLeap: false };
+  return { year: l.year, month: l.month, day: l.day, isLeap: l.leap };
 }
 
 function clamp(v: number, lo: number, hi: number) {
@@ -93,73 +98,24 @@ function solarMonthDays(year: number, month: number) {
   return new Date(year, month, 0).getDate();
 }
 
-// Determine actual days in a lunar month by round-tripping day 30
-function lunarMonthDays(year: number, month: number, isLeap: boolean): number {
-  try {
-    const m = isLeap ? -month : month;
-    const l = Lunar.fromYmd(year, m, 30);
-    const back = l.getSolar().getLunar();
-    return Math.abs(back.getMonth()) === Math.abs(m) && back.getDay() === 30 ? 30 : 29;
-  } catch {
-    return 29;
-  }
-}
-
-function hasLeapMonth(lunarYear: number, lunarMonth: number): boolean {
-  try {
-    const l = Lunar.fromYmd(lunarYear, -lunarMonth, 1);
-    const s = l.getSolar();
-    return s.getYear() >= 1901 && s.getYear() <= 2100;
-  } catch {
-    return false;
-  }
-}
-
 type Mode = "solar-to-lunar" | "lunar-to-solar";
 
 type ConvertResult =
-  | { ok: true; year: number; month: number; day: number; isLeap: boolean; ganzhiYear: string; zodiac: string; weekday?: number }
+  | { ok: true; year: number; month: number; day: number; isLeap: boolean; ganzhiYear: string; animal: number; weekday?: number }
   | { ok: false; error: string };
 
 function convertSolarToLunar(year: number, month: number, day: number): ConvertResult {
-  try {
-    if (year < 1901 || year > 2100) return { ok: false, error: "outOfRange" };
-    const solar = Solar.fromDate(new Date(year, month - 1, day));
-    const lunar = solar.getLunar();
-    const lm = lunar.getMonth();
-    return {
-      ok: true,
-      year: lunar.getYear(),
-      month: Math.abs(lm),
-      day: lunar.getDay(),
-      isLeap: lm < 0,
-      ganzhiYear: lunar.getYearInGanZhi(),
-      zodiac: lunar.getYearShengXiao(),
-    };
-  } catch {
-    return { ok: false, error: "invalidDate" };
-  }
+  const l = solarToLunar(year, month, day);
+  if (isError(l)) return { ok: false, error: l };
+  const gz = yearGanzhi(l.year);
+  return { ok: true, year: l.year, month: l.month, day: l.day, isLeap: l.leap, ganzhiYear: gz.ganzhi, animal: gz.animal };
 }
 
 function convertLunarToSolar(year: number, month: number, day: number, isLeap: boolean): ConvertResult {
-  try {
-    if (year < 1901 || year > 2100) return { ok: false, error: "outOfRange" };
-    const lunar = Lunar.fromYmd(year, isLeap ? -month : month, day);
-    const solar = lunar.getSolar();
-    if (solar.getYear() < 1901 || solar.getYear() > 2100) return { ok: false, error: "outOfRange" };
-    return {
-      ok: true,
-      year: solar.getYear(),
-      month: solar.getMonth(),
-      day: solar.getDay(),
-      isLeap: false,
-      ganzhiYear: lunar.getYearInGanZhi(),
-      zodiac: lunar.getYearShengXiao(),
-      weekday: solar.getWeek(),
-    };
-  } catch {
-    return { ok: false, error: "invalidDate" };
-  }
+  const s = lunarToSolar(year, month, day, isLeap);
+  if (isError(s)) return { ok: false, error: s };
+  const gz = yearGanzhi(year);
+  return { ok: true, year: s.year, month: s.month, day: s.day, isLeap: false, ganzhiYear: gz.ganzhi, animal: gz.animal, weekday: s.weekday };
 }
 
 function buildCopyText(result: ConvertResult & { ok: true }, mode: Mode, lang: "ko" | "en"): string {
@@ -201,7 +157,7 @@ export default function LunarSolarConverter() {
   const effectiveLeap = isLeap && leapAvailable;
 
   const maxDay = useMemo(
-    () => mode === "solar-to-lunar" ? solarMonthDays(year, month) : lunarMonthDays(year, month, effectiveLeap),
+    () => mode === "solar-to-lunar" ? solarMonthDays(year, month) : (lunarMonthDays(year, month, effectiveLeap) || 29),
     [mode, year, month, effectiveLeap],
   );
 
@@ -214,14 +170,14 @@ export default function LunarSolarConverter() {
     [mode, year, month, safeDay, effectiveLeap],
   );
 
-  // Date is reset to today; mode is intentionally preserved
+  // Date is reset to today in the input calendar; mode is intentionally preserved
   function resetToToday() {
-    const t2 = todaySolar();
+    const t2 = mode === "lunar-to-solar" ? todayLunar() : { ...todaySolar(), isLeap: false };
     setYear(t2.year);
     setYearStr(String(t2.year));
     setMonth(t2.month);
     setDay(t2.day);
-    setIsLeap(false);
+    setIsLeap(t2.isLeap);
   }
 
   // Mode switch: preserve the current date values, just clear the leap toggle
@@ -251,6 +207,8 @@ export default function LunarSolarConverter() {
     setYear(safe);
     setYearStr(String(safe));
   }
+
+  useToastOnChange(result.ok ? null : t(`lc.${result.error}` as Parameters<typeof t>[0]) || result.error, "error");
 
   // Weekday is only meaningful for the output solar date (lunar→solar mode)
   const weekdayLabel = result.ok && result.weekday !== undefined && mode === "lunar-to-solar"
@@ -412,15 +370,18 @@ export default function LunarSolarConverter() {
                     <span className="lc-meta-label">{t("lc.ganzhi")}</span>
                     <span className="lc-meta-value num">
                       {translateGanzhi(result.ganzhiYear, lang)}
-                      {lang === "ko" && "년"}
-                      <span className="lc-meta-chinese"> ({result.ganzhiYear})</span>
+                      {lang === "ko" && (
+                        <>
+                          년<span className="lc-meta-chinese"> ({result.ganzhiYear})</span>
+                        </>
+                      )}
                     </span>
                   </div>
                   <div className="lc-meta-row">
                     <span className="lc-meta-label">{t("lc.zodiac")}</span>
                     <span className="lc-meta-value">
-                      {translateZodiac(result.zodiac, lang)}
-                      <span className="lc-meta-chinese"> ({result.zodiac})</span>
+                      {lang === "ko" ? ZODIAC_KO[result.animal] : ZODIAC_EN[result.animal]}
+                      <span className="lc-meta-chinese"> ({ZODIAC_HANJA[result.animal]})</span>
                     </span>
                   </div>
                 </div>
@@ -428,10 +389,10 @@ export default function LunarSolarConverter() {
             ) : (
               <div className="lc-empty">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M12 8v4m0 4h.01" />
+                  <rect x="3.5" y="5" width="17" height="15" rx="2" />
+                  <path d="M3.5 10h17M8 3v4M16 3v4" />
                 </svg>
-                <span>{t(`lc.${result.error}` as Parameters<typeof t>[0]) || result.error}</span>
+                <span>{t("lc.emptyHint")}</span>
               </div>
             )}
           </div>

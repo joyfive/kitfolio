@@ -26,23 +26,23 @@ export class PdfError extends Error {
 
 const MESSAGES: Record<Lang, Record<PdfErrorType, string>> = {
   ko: {
-    "invalid-file": "PDF 파일만 업로드할 수 있습니다.",
+    "invalid-file": "PDF 파일만 고를 수 있습니다.",
     "encrypted-file": "암호로 보호된 PDF는 처리할 수 없습니다.",
     "corrupted-file": "PDF 파일을 읽을 수 없습니다. 다른 파일로 다시 시도해 주세요.",
-    "file-too-large": "파일 크기가 처리 가능한 범위를 초과했습니다.",
-    "too-many-pages": "페이지 수가 처리 가능한 범위를 초과했습니다.",
-    "too-many-files": "파일 수가 처리 가능한 범위를 초과했습니다.",
+    "file-too-large": "파일이 너무 큽니다. 파일 하나는 100MB, 합칠 때는 모두 더해 200MB까지 처리합니다.",
+    "too-many-pages": "페이지가 너무 많습니다. PDF 하나에 300페이지까지 처리합니다.",
+    "too-many-files": "파일이 너무 많습니다. 한 번에 30개까지 합칠 수 있습니다.",
     "memory-error":
       "브라우저 메모리가 부족합니다. 파일 수나 크기를 줄여 다시 시도해 주세요.",
     "processing-error": "PDF 처리 중 오류가 발생했습니다. 원본 파일을 확인해 주세요.",
   },
   en: {
-    "invalid-file": "Only PDF files can be uploaded.",
+    "invalid-file": "Only PDF files can be added.",
     "encrypted-file": "Password-protected PDFs cannot be processed.",
     "corrupted-file": "This PDF could not be read. Please try a different file.",
-    "file-too-large": "The file size exceeds the supported range.",
-    "too-many-pages": "The page count exceeds the supported range.",
-    "too-many-files": "The number of files exceeds the supported range.",
+    "file-too-large": "The file is too large. Each file can be up to 100 MB, and files being merged up to 200 MB in total.",
+    "too-many-pages": "Too many pages. Each PDF can have up to 300 pages.",
+    "too-many-files": "Too many files. You can merge up to 30 at a time.",
     "memory-error":
       "The browser is low on memory. Reduce the number or size of files and try again.",
     "processing-error":

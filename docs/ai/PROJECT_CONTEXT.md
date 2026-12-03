@@ -58,6 +58,15 @@ Every new tool must provide both language sets.
 ## Usage guide figures
 Each tool's usage guide is a redrawn slice of its work area with numbered markers and matching numbered notes (`GuideFigure`, data in `app/lib/guide-figures/`). Hard rule: whenever a tool page is created or changed (labels, inputs, tabs or modes, defaults, formulas, rates, results), update its ko/en figure in the same change with `/tool-guide`. Tests check that figures exist and are well formed, not that labels and values still match the screen, so reviewers check that. If a change to a component, `DICT`, engine or policy data leaves the figure untouched, say why in the commit message.
 
+## Copy rules (2026-12-03)
+- The h1 uses the words people search for ("사진 용량 줄이기" rather than "이미지 최적화"); slugs never change. Korea-specific tools start the EN name with `Korea ... Calculator`.
+- Title: `[primary query] | [why this page]` (unique feature first, then on-device privacy where true, then a real basis year).
+- `aeo.what` is a one-sentence definition starting with the tool name; its first sentence is shown under the h1.
+- Reassurance copy sits next to the sensitive input and speaks in user terms: "what you enter stays on this device". The shared `common.privacy` says exactly that; tool-specific lines add "and is not saved" only after the code is checked. Browser-saving tools (accessibility checklist, resume and portfolio builders) say "saved in this browser only". The `.privacy` text color meets AA.
+- Korean text wraps at word boundaries site-wide (`word-break: keep-all` on `body`).
+- The lunar converter uses a generated Korean lunar table (`npm run gen:lunar-table`): KASI-based data for 1901-2049, KST new-moon calculation for 2050-2100.
+Details: CLAUDE.md "카피 기준" and `docs/plans/copy-rewrite-plan.md` section 3.
+
 ## Content Philosophy
 The detail page follows Tool → Guide → FAQ → Background. Use `/build-tool` and the [detail page design](../plans/tool-page-content-design.md) to add both languages. Keep the on-page FAQ and FAQPage structured data aligned.
 

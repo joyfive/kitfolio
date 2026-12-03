@@ -44,3 +44,4 @@ The homepage should communicate one thing above all:
 - Visual identity follows the design tokens and three-layout system defined in the root `CLAUDE.md` (Card / IDE / Canvas). Do not invent new aesthetics that conflict with those tokens. Layout names (Clean, IDE, Canvas) are internal; never show them to users as tags.
 - Tool names: the page language's name is the main title, the other language is secondary (KO: 국문 메인 / EN: English main), on cards and in the h1 alike.
 - Tone: concise, factual, professional. No hype, no emoji-driven marketing copy.
+- Safety copy speaks to what the user gets ("what you enter stays on this device"), not to technology ("processed in the browser, not on a server"), and never promises no network traffic at all.

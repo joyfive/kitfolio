@@ -66,6 +66,7 @@ const DICT: Dict = {
     "gc.decrease":   "감소",
     "gc.no-change":  "변화 없음",
     "gc.empty":      "값을 입력하면 결과가 표시됩니다.",
+    "gc.privacy":    "입력한 숫자는 이 기기 밖으로 나가지 않고 저장되지도 않습니다.",
   },
   en: {
     "gc.tab.label":  "Growth Calculators",
@@ -78,6 +79,7 @@ const DICT: Dict = {
     "gc.decrease":   "Decrease",
     "gc.no-change":  "No change",
     "gc.empty":      "Enter values above to see results.",
+    "gc.privacy":    "The numbers you enter stay on this device and are not saved.",
   },
 };
 
@@ -219,6 +221,15 @@ export default function GrowthCalculator({ defaultMode }: { defaultMode: GrowthM
                 </div>
               </div>
             ))}
+
+            {/* 안심 문구: 숫자를 넣는 입력 칸 바로 아래 (copy-rewrite-plan 3-2) */}
+            <div className="privacy gc-privacy">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                <path d="M6 8l1.5 1.5L10.5 6.5" />
+              </svg>
+              <span>{t("gc.privacy")}</span>
+            </div>
           </div>
 
           <div className="uc-divider" />
@@ -227,13 +238,6 @@ export default function GrowthCalculator({ defaultMode }: { defaultMode: GrowthM
             <button className="btn btn-sm btn-outline" onClick={handleReset}>
               {t("gc.reset")}
             </button>
-            <div className="privacy" style={{ marginLeft: "auto" }}>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
-                <path d="M6 8l1.5 1.5L10.5 6.5" />
-              </svg>
-              <span>{t("common.privacy")}</span>
-            </div>
           </div>
         </div>
 

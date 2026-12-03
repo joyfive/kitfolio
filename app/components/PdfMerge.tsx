@@ -18,30 +18,28 @@ const DICT: Dict = {
     "m.dropHint": "여기에 끌어다 놓을 수도 있어요 · 최대 30개 · 파일당 100MB",
     "m.add": "파일 추가",
     "m.clearAll": "전체 초기화",
-    "m.files": "파일 목록",
     "m.up": "위로",
     "m.down": "아래로",
     "m.remove": "삭제",
-    "m.result": "병합 결과",
+    "m.result": "합친 결과",
     "m.fileCount": "파일 수",
     "m.totalPages": "총 페이지 수",
-    "m.estSize": "예상 원본 합계",
+    "m.estSize": "원본 용량 합계",
     "m.name": "출력 파일명",
-    "m.run": "PDF 병합",
-    "m.running": "PDF를 병합하고 있습니다…",
-    "m.download": "병합된 PDF 다운로드",
-    "m.needTwo": "병합하려면 PDF가 2개 이상 필요합니다.",
+    "m.run": "PDF 합치기",
+    "m.running": "PDF를 합치고 있습니다…",
+    "m.download": "합친 PDF 다운로드",
+    "m.needTwo": "합치려면 PDF가 2개 이상 필요합니다.",
     "m.pages": "페이지",
     "m.memoryHint":
       "브라우저 메모리는 기기마다 다릅니다. 제한 이하에서도 대용량 파일은 실패할 수 있습니다.",
-    "m.order": "병합 순서",
+    "m.order": "합칠 순서",
   },
   en: {
     "m.drop": "Choose PDF files",
     "m.dropHint": "Or drag files here · up to 30 · 100 MB each",
     "m.add": "Add files",
     "m.clearAll": "Clear all",
-    "m.files": "Files",
     "m.up": "Move up",
     "m.down": "Move down",
     "m.remove": "Remove",
@@ -211,7 +209,7 @@ export default function PdfMerge() {
   return (
     <>
       <div className={`pdf-work pdf-work-merge${files.length === 0 ? " pdf-work-start" : ""}`}>
-        {/* 좌: 파일 목록 · 순서 설정 */}
+        {/* 입력: 파일 추가 · 합칠 순서 */}
         <div className="pdf-panel">
           <div className="pdf-panel-inner">
             <PdfDropzone
@@ -227,7 +225,7 @@ export default function PdfMerge() {
               <>
                 <div className="pdf-list-head">
                   <span className="field-label">
-                    {t("m.files")} · {files.length}
+                    {t("m.order")} · {files.length}
                   </span>
                   <button
                     type="button"
@@ -302,7 +300,7 @@ export default function PdfMerge() {
           </div>
         </div>
 
-        {/* 우: 병합 결과 */}
+        {/* 결과: 합친 결과 요약 · 실행 · 다운로드 */}
         {files.length > 0 && <div className="pdf-result-panel">
           <div className="pdf-result-inner">
             <span className="field-label">{t("m.result")}</span>

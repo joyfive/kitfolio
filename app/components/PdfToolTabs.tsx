@@ -3,12 +3,12 @@
 import { useEffect, useRef } from "react";
 import { useT, type Dict } from "../lib/i18n";
 
-// PDF 4종 도구 공통 상단 탭. pdf-tools 한 페이지 안에서 ?mode= 쿼리로 작업을
+// PDF 합치기·나누기 페이지의 작업 탭 (합치기·나누기·회전·페이지 삭제). pdf-tools 한 페이지 안에서 ?mode= 쿼리로 작업을
 // 전환한다 (다른 통합 도구와 동일 패턴). 모바일은 가로 스크롤.
 const DICT: Dict = {
   ko: {
-    merge: "PDF 병합",
-    split: "PDF 분할",
+    merge: "PDF 합치기",
+    split: "PDF 나누기",
     rotate: "PDF 회전",
     "page-delete": "페이지 삭제",
   },

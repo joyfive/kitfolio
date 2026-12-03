@@ -1,3 +1,4 @@
+// 화면 번들은 쓰지 않는다. 한국 음력 표 생성(scripts/gen-lunar-table.ts)과 테스트 전용.
 declare module "lunar-javascript" {
   class Solar {
     static fromDate(date: Date): Solar;
@@ -8,6 +9,7 @@ declare module "lunar-javascript" {
     getWeek(): number;
     getWeekInChinese(): string;
     getLunar(): Lunar;
+    toYmd(): string;
   }
 
   class Lunar {
@@ -23,5 +25,12 @@ declare module "lunar-javascript" {
     getYearShengXiao(): string;
   }
 
-  export { Solar, Lunar };
+  /** 寿星 천문 계산 (app/lib/lunar/astro.ts 가 쓰는 함수만) */
+  const ShouXingUtil: {
+    msaLonT(w: number): number;
+    saLonT(w: number): number;
+    dtT(t: number): number;
+  };
+
+  export { Solar, Lunar, ShouXingUtil };
 }

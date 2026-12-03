@@ -27,6 +27,7 @@ import { copyText } from "../lib/clipboard";
 // 컨트롤 마이크로카피만 로컬 dict. 페이지 콘텐츠는 content.ts 레지스트리.
 const DICT: Dict = {
   ko: {
+    "cc.privacy": "입력한 색은 이 기기 밖으로 나가지 않습니다.",
     "cc.tab.single": "단일 색상 검사",
     "cc.tab.palette": "팔레트 감사",
     "cc.fg": "전경색",
@@ -73,7 +74,7 @@ const DICT: Dict = {
     "cc.copyFail": "자동 복사에 실패했습니다. HEX 값을 직접 선택해 복사해 주세요.",
     "cc.pal.label": "HEX 팔레트",
     "cc.pal.placeholder": "#0F172A\n#334155\n#64748B\n#E2E8F0\n#FFFFFF",
-    "cc.pal.hint": "줄바꿈·공백·쉼표·세미콜론으로 구분해 2~12개의 HEX 색상을 붙여넣으세요. CSS 변수 선언을 통째로 붙여넣어도 '#'으로 시작하는 색상만 인식합니다.",
+    "cc.pal.hint": "줄바꿈·공백·쉼표·세미콜론으로 구분해 2~12개의 HEX 색상을 붙여 넣으세요. CSS 변수 선언을 통째로 붙여 넣어도 '#'으로 시작하는 색상만 인식합니다.",
     "cc.pal.run": "팔레트 검사",
     "cc.pal.err.none": "인식할 수 있는 HEX 색상이 없습니다.",
     "cc.pal.err.one": "팔레트 검사를 위해 색상을 2개 이상 입력해 주세요.",
@@ -91,6 +92,7 @@ const DICT: Dict = {
     "cc.live.applied": "전경색 {fg}, 배경색 {bg} 조합을 단일 색상 검사에 적용했습니다.",
   },
   en: {
+    "cc.privacy": "The colors you enter stay on this device.",
     "cc.tab.single": "Single pair",
     "cc.tab.palette": "Palette audit",
     "cc.fg": "Foreground",
@@ -425,6 +427,13 @@ export default function ColorContrastChecker() {
               <div className="ccc-panel-inner">
                 {colorField("fg", fgErr)}
                 {colorField("bg", bgErr)}
+                <p className="privacy ccc-privacy">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                    <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                    <path d="M6 8l1.5 1.5L10.5 6.5" />
+                  </svg>
+                  <span>{t("cc.privacy")}</span>
+                </p>
                 <div className="ccc-actions">
                   <button type="button" className="btn btn-sm btn-outline" onClick={swap}>
                     {t("cc.swap")}
@@ -433,7 +442,6 @@ export default function ColorContrastChecker() {
                     {t("cc.reset")}
                   </button>
                 </div>
-                <p className="ccc-privacy">{t("common.privacy")}</p>
               </div>
             </div>
 
@@ -624,6 +632,13 @@ export default function ColorContrastChecker() {
               <p className="ccc-note" id="cc-palette-hint">
                 {t("cc.pal.hint")}
               </p>
+              <p className="privacy ccc-privacy">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                  <path d="M6 8l1.5 1.5L10.5 6.5" />
+                </svg>
+                <span>{t("cc.privacy")}</span>
+              </p>
             </div>
             <div className="ccc-actions">
               <button type="button" className="btn btn-sm btn-primary" onClick={runPaletteAudit}>
@@ -633,7 +648,6 @@ export default function ColorContrastChecker() {
                 {t("cc.reset")}
               </button>
             </div>
-            <p className="ccc-privacy">{t("common.privacy")}</p>
           </div>
 
           {palette && (

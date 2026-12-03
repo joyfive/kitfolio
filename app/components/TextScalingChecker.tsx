@@ -42,8 +42,9 @@ const CONTROLS: Record<"ko" | "en", Record<string, string>> = {
     "ts.tab.jsx": "JSX·TSX",
     "ts.tab.css": "CSS",
     "ts.tab.tailwind": "CSS·Tailwind",
+    "ts.input.privacy": "붙여 넣은 코드는 이 기기 밖으로 나가지 않습니다.",
     "ts.input.html.label": "검사할 HTML 또는 텍스트",
-    "ts.input.html.placeholder": "<section>...</section> 또는 일반 텍스트를 붙여넣으세요.",
+    "ts.input.html.placeholder": "<section>...</section> 또는 일반 텍스트를 붙여 넣으세요.",
     "ts.input.jsx.label": "검사할 JSX 또는 TSX",
     "ts.input.jsx.placeholder":
       "export default function Card() { return <section className=\"...\">...</section> }",
@@ -162,6 +163,7 @@ const CONTROLS: Record<"ko" | "en", Record<string, string>> = {
     "ts.tab.jsx": "JSX or TSX",
     "ts.tab.css": "CSS",
     "ts.tab.tailwind": "CSS · Tailwind",
+    "ts.input.privacy": "The code you paste stays on this device.",
     "ts.input.html.label": "HTML or text to check",
     "ts.input.html.placeholder": "Paste <section>...</section> or plain text.",
     "ts.input.jsx.label": "JSX or TSX to check",
@@ -798,6 +800,14 @@ export default function TextScalingChecker() {
               if (applied) setDirty(true);
             }}
           />
+
+          <p className="privacy ts-code-privacy">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+              <path d="M6 8l1.5 1.5L10.5 6.5" />
+            </svg>
+            <span>{t("ts.input.privacy")}</span>
+          </p>
 
           <div className="ts-editor-foot">
             <button

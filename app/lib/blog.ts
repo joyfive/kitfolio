@@ -259,7 +259,7 @@ export function buildBlogListMetadata(lang: Lang): Metadata {
     description: l.tagline,
     alternates: {
       canonical: url,
-      languages: { "ko-KR": koUrl, "en-US": enUrl, "x-default": koUrl },
+      languages: { ko: koUrl, en: enUrl, "x-default": koUrl },
     },
     openGraph: {
       title,
@@ -285,7 +285,7 @@ export function buildPostMetadata(slug: string, lang: Lang): Metadata {
     authors: [{ name: meta.author, url: abs(AUTHOR.path) }],
     alternates: {
       canonical: url,
-      languages: { "ko-KR": koUrl, "en-US": enUrl, "x-default": koUrl },
+      languages: { ko: koUrl, en: enUrl, "x-default": koUrl },
     },
     openGraph: {
       title: meta.title,

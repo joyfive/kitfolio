@@ -4,7 +4,7 @@ description: When each common PDF editing task: merge, split, rotate, delete pag
 date: 2026-07-31
 cover: /blog/pdf-tasks-in-browser.png
 coverAlt: Illustration representing PDF editing tasks
-relatedTools: pdf-merge, pdf-split, pdf-rotate, pdf-page-delete
+relatedTools: pdf-tools, image-optimizer, image-resizer-cropper
 tags: documents, PDF, work
 ---
 

@@ -151,18 +151,20 @@ Fill **every** field for both `ko` and `en`. Copywriting rules are baked in belo
 
 ### Field-by-field copy rules (SEO · AEO · branding all live here)
 
-- **`seo.title`**: ~50-60 chars, lead with the primary keyword (e.g. `"Meeting Cost Calculator | Cost per Meeting"`). This is `<title>`.
-- **`seo.description`**: ≥150 chars, factual, contains the primary keyword + the "runs in your browser, no login/upload" promise. Reused as meta description.
+- **`name`** (h1): the words people search for, not internal terms ("사진 용량 줄이기", not "이미지 최적화"). Korea-specific tools start the EN name and title with `Korea ... Calculator`.
+- **`seo.title`**: `[primary query] | [why this page]`; the brand is added by the template. The reason, in priority order: a feature unique to this tool, then "files/amounts never leave the device" (only where true), then a real basis year, then "no sign-up/free" only if room is left. KO about 30 chars, EN about 60. Example: `"프리랜서 3.3% 계산기 | 역산·8.8%까지, 가입 없이"`.
+- **`seo.description`**: first sentence = primary query + result, second = the differentiator (KO ~150 chars, EN ≤155). `content.description` uses the same text.
 - **`seo.keywords`**: meta keywords + hub search index: the tool-name style queries ("PDF 병합", "json formatter"). Job-style phrases go in `searchTerms` instead.
-- **`content.card`**: one sentence that names the result. `PageHead` and the hub card display it.
-- **`content.description`**: detailed editorial description, usually aligned with the SEO description. The first screen uses `content.card`.
+- **`content.card`**: one sentence that names the result, ending in 합니다체 (not a noun). The hub card and Related Tools display it.
+- **`content.description`**: not rendered; checked by the quality gate. Keep it identical to `seo.description`.
 - **Guide use case**: add `"<slug>": [situationKo, situationEn]` to `TOOL_GUIDE_CONTEXT` in `app/lib/tool-guide-context.ts`. Describe a specific task in each language, such as reducing a photo to fit a submission limit.
-- **`content.howItWorks`**: 2-4 steps using labels and actions the reader can find in the tool. Cover the first input, the action or automatic processing, and what to check, copy or download. Used for AEO/validation and as the guide fallback; the visible guide is the figure below.
+- **`content.howItWorks`**: as many steps as the guide figure has markers, each titled with the figure note title, using labels and actions the reader can find in the tool. Cover the first input, the action or automatic processing, and what to check, copy or download. Used for AEO/validation and as the guide fallback; the visible guide is the figure below.
 - **Guide figure** (required): written in Step 2.5 with `/tool-guide`, after the component exists, because it copies the component's real labels and computed values.
 - **`content.examples`**: supply at least one worked scenario with `title`, actual `input`, and expected `result`. Verify against the tool. Add a `note` when assumptions or interpretation matter. The first example is featured and the rest are expandable.
 - **`content.guide` / `limitations` / `sources`**: write background that helps users interpret results or compare options. Keep critical accuracy and applicability notices near the relevant input or result as well. For externally governed rules or data, give primary sources and `verifiedAt`. `npm run validate:content` checks the additional minimums for indexable tools.
-- **`content.aeo`**: retain factual What/Who/How/Why editorial fields for indexable validation. Put useful definitions, scenarios, instructions and reasoning in the relevant visible sections. The fields are not rendered as a second FAQ tab.
-- **`faq`**: generally 4-6 focused questions per language. Cover unresolved blockers, limits, and recovery. Put general privacy information near sensitive inputs and keep a FAQ entry when it adds useful detail. Only the visible `faq` items feed `FAQPage`.
+- **`content.aeo`**: `what` is the visible definition: its first sentence appears under the h1 and the full text becomes the WebApplication `description`. Write it as one standalone sentence that starts with the tool name. Keep factual Who/How/Why editorial fields for indexable validation. Put useful definitions, scenarios, instructions and reasoning in the relevant visible sections. The fields are not rendered as a second FAQ tab.
+- **`faq`**: generally 4-6 focused questions per language. Cover unresolved blockers, limits, and recovery. Ask the privacy question as "Is anything saved anywhere?" (not "is it sent to a server?") and say visitor analytics carries none of the input. Only the visible `faq` items feed `FAQPage`.
+- **Reassurance line**: a tool-specific `<prefix>.privacy` line right under the file picker, first sensitive input or camera button, in the user's terms ("입력한 금액은 이 기기 밖으로 나가지 않고 저장되지도 않습니다."). Add "not saved" only after checking the code for storage and `trackEvent`. Browser-saving tools say "saved in this browser only". Never imply there is no network traffic at all. Rules: CLAUDE.md "카피 기준".
 - **`og.title` / `og.subtitle`**: short, used for the dynamic 1200×630 OG image and OpenGraph meta. Subtitle = the one-line value prop.
 
 **Tone (see `/branding`):** concise, professional, trustworthy. No hype, no emoji. KO uses Pretendard-style natural Korean; EN is plain and direct. Reinforce speed · usefulness · clarity · "no login / no install / in your browser".
@@ -216,7 +218,7 @@ Reference implementations to copy structure/idiom from:
 - **ide** (dev): `JsonFormatter.tsx`, `SlackTimestampConverter.tsx`
 - **canvas** (design): `CssGradient.tsx`, `TailwindPalette.tsx`
 
-Rules: client-side only; no DB, no paid/LLM APIs, free APIs only; use `common.*` keys (copy/clear/paste/privacy) from i18n `COMMON`; include the privacy line for trust.
+Rules: client-side only; no DB, no paid/LLM APIs, free APIs only; use `common.*` keys (copy/clear/paste) from i18n `COMMON`; put a tool-specific reassurance line next to the sensitive input (see the copy rules above) and fall back to `common.privacy` ("입력한 내용은 이 기기 밖으로 나가지 않습니다.") only when nothing more specific fits.
 
 ---
 
@@ -344,7 +346,8 @@ Replace the whole table body in both files with the output and update the `N종`
 ## Final checklist
 
 - [ ] Registry entry appended, `ready: true`, all ko+en fields filled
-- [ ] `seo.title` keyword-led; `description` ≥150 chars; `keywords` are real search terms
+- [ ] h1 uses search words; `seo.title` = `[query] | [reason]`; `description` ≥150 chars; `keywords` are real search terms
+- [ ] Reassurance line sits next to the sensitive input and matches what the code actually does
 - [ ] Both locales have a guide use case, a guide figure (mock + numbered markers + notes), 2-4 actionable steps, a verified input/result example, background, and real FAQ questions. Check `aeo` and other indexable fields where required.
 - [ ] Classified per Step 0.5: one `category`, 1-3 `actions` (primary first), `searchTerms` ko/en ≥2, `scope` if jurisdiction/standard applies; no job titles or layout names used as classification
 - [ ] `og.title`/`subtitle` set; `relatedTools` = 3 valid slugs (next-step tool first)

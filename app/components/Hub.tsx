@@ -49,7 +49,7 @@ const ACTION_IDS = new Set<string>(ACTIONS.map((a) => a.id));
 
 const QUICK_TASKS = [
   { slug: "pdf-tools", mark: "PDF", ko: "PDF 합치기", en: "Merge PDFs" },
-  { slug: "image-optimizer", mark: "IMG", ko: "사진 용량 줄이기", en: "Shrink an image" },
+  { slug: "image-optimizer", mark: "IMG", ko: "사진 용량 줄이기", en: "Compress an image" },
   { slug: "salary-calculator", mark: "₩", ko: "연봉 실수령액 계산", en: "Estimate take-home pay" },
   { slug: "json-formatter", mark: "{ }", ko: "JSON 정리", en: "Format JSON" },
 ] as const;

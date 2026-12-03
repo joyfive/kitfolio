@@ -28,6 +28,7 @@ const DICT: Dict = {
     "m.copy": "복사",
     "m.copied": "복사됨",
     "m.enterValues": "값을 입력하면 결과가 표시됩니다.",
+    "m.privacy": "입력한 숫자는 이 기기 밖으로 나가지 않고 저장되지도 않습니다.",
     "m.result": "계산 결과",
     "m.formula": "계산 공식",
     "m.warning.clicksOverImpressions": "클릭 수가 노출 수보다 많습니다. 측정 기준을 확인하세요.",
@@ -127,6 +128,7 @@ const DICT: Dict = {
     "m.copy": "Copy",
     "m.copied": "Copied",
     "m.enterValues": "Enter values above to see results.",
+    "m.privacy": "The numbers you enter stay on this device and are not saved.",
     "m.result": "Result",
     "m.formula": "Formula",
     "m.warning.clicksOverImpressions": "Clicks exceed impressions. Check your measurement settings.",
@@ -436,6 +438,15 @@ export default function AdMetricCalculator({ defaultMetric }: Props) {
             {metricKey === "cpc" && <CpcInputs mode={mode} vals={vals} set={set} t={t} currency={currency} />}
             {metricKey === "cpm" && <CpmInputs mode={mode} vals={vals} set={set} t={t} currency={currency} />}
             {metricKey === "ctr" && <CtrInputs mode={mode} vals={vals} set={set} t={t} />}
+
+            {/* 안심 문구: 숫자를 넣는 입력 칸 바로 아래 (copy-rewrite-plan 3-2) */}
+            <div className="privacy adm-privacy">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                <path d="M6 8l1.5 1.5L10.5 6.5" />
+              </svg>
+              <span>{t("m.privacy")}</span>
+            </div>
           </div>
 
           {/* Result panel */}
@@ -475,14 +486,6 @@ export default function AdMetricCalculator({ defaultMetric }: Props) {
                 <span>{t("m.enterValues")}</span>
               </div>
             )}
-
-            <div className="privacy">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
-                <path d="M6 8l1.5 1.5L10.5 6.5" />
-              </svg>
-              <span>{t("common.privacy")}</span>
-            </div>
           </div>
         </div>
       </div>

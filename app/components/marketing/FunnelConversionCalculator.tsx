@@ -50,6 +50,7 @@ const DICT: Dict = {
     "fn.arrow": "→",
     "fn.copyPlan": "퍼널 계획 복사",
     "fn.copied": "복사됨",
+    "fn.privacy": "입력한 단계와 숫자는 이 기기 밖으로 나가지 않고 저장되지도 않습니다.",
   },
   en: {
     "fn.modeAnalyze": "Funnel analysis",
@@ -86,6 +87,7 @@ const DICT: Dict = {
     "fn.arrow": "→",
     "fn.copyPlan": "Copy funnel plan",
     "fn.copied": "Copied",
+    "fn.privacy": "The stages and numbers you enter stay on this device and are not saved.",
   },
 };
 
@@ -407,6 +409,15 @@ export default function FunnelConversionCalculator() {
                 )}
               </>
             )}
+
+            {/* 안심 문구: 단계와 숫자를 넣는 입력 칸 바로 아래 (copy-rewrite-plan 3-2) */}
+            <div className="privacy fn-privacy">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                <path d="M6 8l1.5 1.5L10.5 6.5" />
+              </svg>
+              <span>{t("fn.privacy")}</span>
+            </div>
           </div>
         </div>
 
@@ -477,14 +488,6 @@ export default function FunnelConversionCalculator() {
                   </svg>
                   {copied ? t("fn.copied") : t("fn.copyPlan")}
                 </button>
-
-                <div className="privacy">
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
-                    <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
-                    <path d="M6 8l1.5 1.5L10.5 6.5" />
-                  </svg>
-                  <span>{t("common.privacy")}</span>
-                </div>
               </>
             ) : (
               <div className="fn-empty">
@@ -526,14 +529,6 @@ export default function FunnelConversionCalculator() {
                   </svg>
                   {copied ? t("fn.copied") : t("fn.copyPlan")}
                 </button>
-
-                <div className="privacy">
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
-                    <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
-                    <path d="M6 8l1.5 1.5L10.5 6.5" />
-                  </svg>
-                  <span>{t("common.privacy")}</span>
-                </div>
               </>
             ) : (
               <div className="fn-empty">

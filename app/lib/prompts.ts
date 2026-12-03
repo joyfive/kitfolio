@@ -176,8 +176,10 @@ export function buildPromptListMetadata(lang: Lang): Metadata {
   const url = href(lang, "/prompts");
   const title = `${l.title} | ${SITE.name}`;
   const languages: Record<string, string> = {};
-  if (getPromptSlugs("ko").length) languages["ko-KR"] = "/prompts";
-  if (getPromptSlugs("en").length) languages["en-US"] = "/en/prompts";
+  if (getPromptSlugs("ko").length) languages.ko = "/prompts";
+  if (getPromptSlugs("en").length) languages.en = "/en/prompts";
+  // hreflang 은 사이트 전체에서 ko · en + x-default (KO 가 있으면 KO, 없으면 EN)
+  if (languages.ko || languages.en) languages["x-default"] = languages.ko ?? languages.en;
   return {
     title: { absolute: title },
     description: l.tagline,
@@ -200,8 +202,9 @@ export function buildPromptMetadata(slug: string, lang: Lang): Metadata {
   const url = href(lang, `/prompts/${slug}`);
   const languages: Record<string, string> = {};
   for (const l of ["ko", "en"] as const) {
-    if (hasPromptIn(slug, l)) languages[l === "ko" ? "ko-KR" : "en-US"] = href(l, `/prompts/${slug}`);
+    if (hasPromptIn(slug, l)) languages[l] = href(l, `/prompts/${slug}`);
   }
+  if (languages.ko || languages.en) languages["x-default"] = languages.ko ?? languages.en;
   return {
     title: { absolute: `${meta.title} | ${SITE.name}` },
     description: meta.description,

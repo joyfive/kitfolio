@@ -37,10 +37,10 @@ const CONTROLS: Record<"ko" | "en", Record<string, string>> = {
     "a11y.scope.documentHint":
       "조각 규칙에 페이지 언어, 제목, 주요 랜드마크와 우회 탐색 관련 규칙을 더해 검사합니다.",
     "a11y.input.label": "검사할 HTML",
-    "a11y.input.placeholder": "<main>...</main> 형식의 HTML을 붙여넣으세요.",
+    "a11y.input.placeholder": "<main>...</main> 형식의 HTML을 붙여 넣으세요.",
     "a11y.input.note":
-      "HTML만 지원합니다. JSX·Vue·Svelte 템플릿은 1차 출시 범위에 포함되지 않습니다.",
-    "a11y.input.privacy": "입력한 코드는 서버로 전송되지 않고 브라우저에서 분석됩니다.",
+      "HTML만 지원합니다. JSX·Vue·Svelte 템플릿은 렌더링된 HTML로 바꿔 붙여 넣으세요.",
+    "a11y.input.privacy": "붙여 넣은 코드는 이 기기 밖으로 나가지 않습니다.",
     "a11y.action.run": "검사하기",
     "a11y.action.sample": "예시 HTML",
     "a11y.action.clear": "지우기",
@@ -48,7 +48,7 @@ const CONTROLS: Record<"ko" | "en", Record<string, string>> = {
     "a11y.confirm.sample": "현재 입력과 결과를 예시 HTML로 바꿀까요?",
 
     "a11y.state.initial":
-      "HTML을 붙여넣고 검사하면 구조·레이블·이미지·포커스 관련 결과가 여기에 표시됩니다.",
+      "HTML을 붙여 넣고 검사하면 구조·레이블·이미지·포커스 관련 결과가 여기에 나옵니다.",
     "a11y.state.running": "HTML을 검사하고 있습니다.",
     "a11y.state.dirty": "입력 변경됨 · 다시 검사 필요",
     "a11y.state.summary":
@@ -133,9 +133,8 @@ const CONTROLS: Record<"ko" | "en", Record<string, string>> = {
     "a11y.input.label": "HTML to check",
     "a11y.input.placeholder": "Paste HTML such as <main>...</main>.",
     "a11y.input.note":
-      "HTML only. JSX, Vue and Svelte templates are outside the scope of this release.",
-    "a11y.input.privacy":
-      "Your markup is analyzed in the browser and is never sent to a server.",
+      "HTML only. Paste the rendered HTML for JSX, Vue and Svelte templates.",
+    "a11y.input.privacy": "The code you paste stays on this device.",
     "a11y.action.run": "Run check",
     "a11y.action.sample": "Sample HTML",
     "a11y.action.clear": "Clear",
@@ -457,7 +456,7 @@ export default function HtmlAccessibilityChecker() {
                 className="code-in"
                 spellCheck={false}
                 aria-label={t("a11y.input.label")}
-                aria-describedby="a11y-input-note"
+                aria-describedby="a11y-input-privacy a11y-input-note"
                 placeholder={t("a11y.input.placeholder")}
                 value={text}
                 onChange={(e) => {
@@ -474,8 +473,15 @@ export default function HtmlAccessibilityChecker() {
               />
             </div>
 
+            <p className="privacy a11y-privacy" id="a11y-input-privacy">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                <path d="M6 8l1.5 1.5L10.5 6.5" />
+              </svg>
+              <span>{t("a11y.input.privacy")}</span>
+            </p>
             <p className="a11y-input-note" id="a11y-input-note">
-              {t("a11y.input.note")} {t("a11y.input.privacy")}
+              {t("a11y.input.note")}
             </p>
           </div>
 

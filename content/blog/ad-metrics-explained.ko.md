@@ -6,7 +6,7 @@ updated: 2026-08-18
 reviewedAt: 2026-08-18
 cover: /blog/ad-metrics-explained.png
 coverAlt: 광고 성과 지표를 나타낸 대표 이미지
-relatedTools: roas-calculator, cpa-calculator, ctr-calculator, funnel-conversion-calculator
+relatedTools: ad-metrics-calculator, ad-budget-pacing-calculator, funnel-conversion-calculator
 tags: 마케팅, 광고, 지표
 ---
 

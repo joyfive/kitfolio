@@ -35,6 +35,7 @@ const DICT: Dict = {
     "al.asOf": "기준일",
     "al.lastWork": "마지막 근무일",
     "al.lastWorkHint": "마지막으로 출근하는 날입니다. 퇴직일(다음 날)은 자동으로 계산합니다.",
+    "al.privacy": "입력한 날짜와 금액은 이 기기 밖으로 나가지 않고 저장되지도 않습니다.",
     "al.groupWork": "근무 조건",
     "al.weeklyHours": "주 소정근로시간",
     "al.fullTimeHours": "통상 근로자 주 소정근로시간",
@@ -100,13 +101,13 @@ const DICT: Dict = {
       "회계연도 기준으로 부여받았다면 퇴사할 때 입사일 기준보다 {n} 적어, 그만큼을 수당으로 정산해야 합니다.",
     "al.compareNote":
       "회계연도 기준은 노사 합의가 있을 때 쓸 수 있고, 퇴사할 때 입사일 기준보다 적으면 부족한 만큼 수당으로 보상합니다.",
-    "al.severanceLink": "연차수당은 퇴직금 평균임금에도 반영됩니다. 퇴직금 계산기에서 확인하기",
+    "al.severanceLink": "퇴직 전 1년 사이에 생긴 연차수당은 퇴직금 평균임금에 들어갈 수 있습니다. 퇴직금 계산기에서 확인하기",
     "al.basisTitle": "계산 기준",
     "al.basisRule": "발생 일수",
     "al.basisRuleValue": "1년 미만 월 1일(최대 11일) · 1년 15일 · 2년마다 1일 가산(25일 한도)",
     "al.basisPeriod": "기간 계산",
     "al.basisPeriodValue": "민법 제160조: 입사일에서 다시 세고, 같은 날이 없으면 그 달 말일",
-    "al.basisVerified": "최근 검증",
+    "al.basisVerified": "법령 확인일",
     "al.basisNote":
       "연차는 기간을 채운 다음 날 재직하고 있어야 생깁니다. 그래서 정확히 1년 일하고 퇴사하면 15일은 생기지 않습니다.",
     "al.disclaimer":
@@ -125,6 +126,7 @@ const DICT: Dict = {
     "al.asOf": "As of",
     "al.lastWork": "Last working day",
     "al.lastWorkHint": "The last day you work. The leaving date (the next day) is worked out for you.",
+    "al.privacy": "The dates and amounts you enter stay on this device and are not saved.",
     "al.groupWork": "Working conditions",
     "al.weeklyHours": "Contracted hours per week",
     "al.fullTimeHours": "Full-time hours per week",
@@ -190,13 +192,13 @@ const DICT: Dict = {
       "If your leave was granted by calendar year, you have {n} less than the hire date basis when you leave, and that difference must be paid out.",
     "al.compareNote":
       "The calendar-year basis is allowed when agreed with employees. If it gives less than the hire date basis when you leave, the shortfall is paid out.",
-    "al.severanceLink": "Leave pay also feeds into the average wage for severance pay. Check the severance pay calculator",
+    "al.severanceLink": "Leave pay that became payable in the year before leaving can count toward the average wage for severance pay. Check the severance pay calculator",
     "al.basisTitle": "Calculation basis",
     "al.basisRule": "Days earned",
     "al.basisRuleValue": "1 per month in year one (max 11) · 15 after a year · +1 every 2 years (max 25)",
     "al.basisPeriod": "Period counting",
     "al.basisPeriodValue": "Civil Act Art. 160: counted from the start date each time, month end if the day is missing",
-    "al.basisVerified": "Last verified",
+    "al.basisVerified": "Law last checked",
     "al.basisNote":
       "Leave accrues only if you are still employed the day after the period ends, so working exactly one year and leaving does not earn the 15 days.",
     "al.disclaimer":
@@ -448,6 +450,15 @@ export default function AnnualLeaveCalculator() {
               )}
             </div>
             {status === "leaving" ? <p className="sv-hint">{t("al.lastWorkHint")}</p> : null}
+
+            {/* 안심 문구: 날짜를 넣는 칸 바로 아래에 둔다 (copy-rewrite-plan 3-2) */}
+            <div className="privacy">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                <path d="M6 8l1.5 1.5L10.5 6.5" />
+              </svg>
+              <span>{t("al.privacy")}</span>
+            </div>
 
             <p className="fw-group-label">{t("al.groupWork")}</p>
 
@@ -734,14 +745,6 @@ export default function AnnualLeaveCalculator() {
               <p className="sc-disclaimer">{t("al.disclaimer")}</p>
             </>
           )}
-
-          <div className="privacy">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
-              <path d="M6 8l1.5 1.5L10.5 6.5" />
-            </svg>
-            <span>{t("common.privacy")}</span>
-          </div>
         </div>
       </div>
 

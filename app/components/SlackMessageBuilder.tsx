@@ -120,6 +120,7 @@ const DICT: Dict = {
     "f.button.url": "버튼 URL",
     "f.button.actionId": "action_id",
     "f.button.value": "value",
+    "in.privacy": "작성한 메시지는 이 기기 밖으로 나가지 않고 저장되지도 않습니다. 토큰 없이 코드만 만들고, 실제로 보내지 않습니다.",
   },
   en: {
     "tpl.label": "Templates",
@@ -206,6 +207,7 @@ const DICT: Dict = {
     "f.button.url": "Button URL",
     "f.button.actionId": "action_id",
     "f.button.value": "value",
+    "in.privacy": "Your message stays on this device and is not saved. The tool only builds code with no token, and nothing is sent.",
   },
 };
 
@@ -335,6 +337,15 @@ export default function SlackMessageBuilder() {
               <span className="pane-meta">{fill(t("in.blocks"), { n: blocks.length })}</span>
             </div>
             <div className="pane-body sm-in-body">
+              {/* 안심 문구: 메시지를 쓰기 시작하는 자리 (copy-rewrite-plan 3-2). 저장·fetch 없음,
+                  trackEvent 는 slug·locale·tab·action 만 보낸다 (2026-12-03 확인). 토큰 입력란 없음, 발송 없음. */}
+              <div className="privacy sm-privacy">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                  <path d="M6 8l1.5 1.5L10.5 6.5" />
+                </svg>
+                <span>{t("in.privacy")}</span>
+              </div>
               {blocks.length === 0 && <p className="sm-empty">{t("in.empty")}</p>}
               <ol className="sm-blocks">
                 {blocks.map((b, i) => (
@@ -386,7 +397,6 @@ export default function SlackMessageBuilder() {
                 />
                 <p className="sm-hint">{t("fb.hint")}</p>
               </div>
-              <p className="sm-privacy">{t("common.privacy")}</p>
             </div>
           </div>
 

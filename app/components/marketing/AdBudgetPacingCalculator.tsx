@@ -15,6 +15,7 @@ const DICT: Dict = {
     "bp.inputHead": "캠페인 정보",
     "bp.reset": "초기화",
     "bp.totalBudget": "총 광고 예산",
+    "bp.privacy": "입력한 금액과 날짜는 이 기기 밖으로 나가지 않고 저장되지도 않습니다.",
     "bp.startDate": "캠페인 시작일",
     "bp.endDate": "캠페인 종료일",
     "bp.refDate": "기준일",
@@ -59,6 +60,7 @@ const DICT: Dict = {
     "bp.inputHead": "Campaign details",
     "bp.reset": "Reset",
     "bp.totalBudget": "Total budget",
+    "bp.privacy": "The amounts and dates you enter stay on this device and are not saved.",
     "bp.startDate": "Campaign start date",
     "bp.endDate": "Campaign end date",
     "bp.refDate": "Reference date",
@@ -212,6 +214,15 @@ export default function AdBudgetPacingCalculator() {
               </div>
             </div>
 
+            {/* 안심 문구: 첫 금액 입력 바로 아래 (copy-rewrite-plan 3-2) */}
+            <div className="privacy bp-privacy">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                <path d="M6 8l1.5 1.5L10.5 6.5" />
+              </svg>
+              <span>{t("bp.privacy")}</span>
+            </div>
+
             <div className="bp-row bp-row-2">
               <BpField label={t("bp.startDate")}>
                 <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
@@ -303,14 +314,6 @@ export default function AdBudgetPacingCalculator() {
                   <span className="bp-projected-val num">{fmtCurrency(result.projectedFinalSpend, currency)}</span>
                 </div>
               )}
-
-              <div className="privacy">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
-                  <path d="M6 8l1.5 1.5L10.5 6.5" />
-                </svg>
-                <span>{t("common.privacy")}</span>
-              </div>
             </>
           ) : (
             <div className="bp-empty">

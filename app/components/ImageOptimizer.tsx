@@ -38,22 +38,22 @@ const SLUG = "image-optimizer";
 
 const DICT: Dict = {
   ko: {
-    "io.upload": "이미지 추가",
-    "io.drop": "이미지를 여기에 놓으세요",
+    "io.upload": "사진 추가",
+    "io.drop": "사진을 여기에 놓으세요",
     "io.formats": "PNG, JPG, WebP",
     "io.choose": "또는 파일 선택",
     "io.limits": `파일당 최대 ${LIMIT_SUMMARY.maxFileMb}MB · 최대 ${LIMIT_SUMMARY.maxFiles}개 · 한 변 ${LIMIT_SUMMARY.maxSide}px 이하`,
     "io.settings": "출력 설정",
-    "io.format": "출력 포맷",
+    "io.format": "저장 형식",
     "io.quality": "품질",
-    "io.pngNote": "PNG는 원본 크기를 유지하며 무손실 방식으로 다시 저장합니다.",
+    "io.pngNote": "PNG는 픽셀 크기를 그대로 두고 무손실로 다시 저장합니다.",
     "io.alphaNote":
       "JPG는 투명 배경을 지원하지 않습니다. 투명 영역은 흰색으로 저장됩니다.",
-    "io.keepSize": "원본 이미지 크기 유지",
-    "io.privacy": "이미지는 서버로 업로드되지 않으며 브라우저에서만 처리됩니다.",
-    "io.run": "이미지 최적화",
-    "io.rerun": "다시 최적화",
-    "io.running": "이미지를 최적화하고 있습니다",
+    "io.keepSize": "픽셀 크기는 원본 그대로",
+    "io.privacy": "고른 사진은 이 기기 안에서만 처리되고 어디에도 올라가지 않습니다.",
+    "io.run": "용량 줄이기",
+    "io.rerun": "다시 줄이기",
+    "io.running": "용량을 줄이고 있습니다",
     "io.files": "파일",
     "io.clearAll": "전체 초기화",
     "io.remove": "제거",
@@ -70,8 +70,8 @@ const DICT: Dict = {
     "io.statusCompleted": "완료",
     "io.statusError": "오류",
     "io.statusStale": "설정 변경됨",
-    "io.staleHint": "설정이 바뀌었습니다. 다시 최적화하면 결과를 받을 수 있습니다.",
-    "io.emptyResults": "아직 결과가 없습니다. 이미지를 추가하고 최적화를 실행하세요.",
+    "io.staleHint": "설정이 바뀌었습니다. 다시 줄이기를 누르면 새 결과를 받을 수 있습니다.",
+    "io.emptyResults": "아직 결과가 없습니다. 사진을 추가하고 용량 줄이기를 누르세요.",
     "io.summary": "완료 {done}개 · 오류 {failed}개",
     "io.deviceHint":
       "브라우저 메모리는 기기마다 다릅니다. 제한 이하에서도 아주 큰 이미지는 실패할 수 있습니다.",
@@ -85,14 +85,14 @@ const DICT: Dict = {
     "io.settings": "Output settings",
     "io.format": "Output format",
     "io.quality": "Quality",
-    "io.pngNote": "PNG is re-encoded losslessly while preserving the original dimensions.",
+    "io.pngNote": "PNG is saved again losslessly at the same pixel dimensions.",
     "io.alphaNote":
       "JPG does not support transparency. Transparent areas will be saved with a white background.",
-    "io.keepSize": "Original dimensions preserved",
-    "io.privacy": "Your images stay in your browser and are never uploaded.",
-    "io.run": "Optimize images",
-    "io.rerun": "Optimize again",
-    "io.running": "Optimizing images",
+    "io.keepSize": "Pixel dimensions stay the same",
+    "io.privacy": "Your images are processed on this device only. Nothing is uploaded.",
+    "io.run": "Compress images",
+    "io.rerun": "Compress again",
+    "io.running": "Compressing images",
     "io.files": "Files",
     "io.clearAll": "Clear all",
     "io.remove": "Remove",
@@ -100,7 +100,7 @@ const DICT: Dict = {
     "io.downloadAll": "Download all",
     "io.zipping": "Building ZIP",
     "io.original": "Original",
-    "io.optimized": "Optimized",
+    "io.optimized": "Compressed",
     "io.saved": "Saved",
     "io.larger": "{size} larger than original",
     "io.same": "No change in file size",
@@ -109,8 +109,8 @@ const DICT: Dict = {
     "io.statusCompleted": "Completed",
     "io.statusError": "Error",
     "io.statusStale": "Settings changed",
-    "io.staleHint": "Settings changed. Optimize again to get new results.",
-    "io.emptyResults": "No results yet. Add images and run the optimizer.",
+    "io.staleHint": "Settings changed. Select Compress again to get new results.",
+    "io.emptyResults": "No results yet. Add images and select Compress images.",
     "io.summary": "{done} completed · {failed} failed",
     "io.deviceHint":
       "Browser memory varies by device. Very large images can fail even below these limits.",
@@ -284,7 +284,7 @@ export default function ImageOptimizer() {
           input_formats: Array.from(new Set(accepted.map((i) => i.format)))
             .sort()
             .join(","),
-          total_input_bytes: accepted.reduce((s, i) => s + i.bytes, 0),
+          total_input_size_bucket: fileSizeBucket(accepted.reduce((s, i) => s + i.bytes, 0)),
         });
       }
     },
@@ -374,8 +374,8 @@ export default function ImageOptimizer() {
       success_count: successCount,
       error_count: errorCount,
       output_format: format,
-      total_input_bytes: inputBytes,
-      total_output_bytes: outputBytes,
+      total_input_size_bucket: fileSizeBucket(inputBytes),
+      total_output_size_bucket: fileSizeBucket(outputBytes),
     });
 
     runningRef.current = false;
@@ -445,7 +445,7 @@ export default function ImageOptimizer() {
       <PageHead slug={SLUG} />
 
       <div className="io-work">
-        {/* 좌: 업로드 + 출력 설정 */}
+        {/* 입력: 사진 추가 + 저장 설정 */}
         <div className="io-panel">
           <div className="io-panel-inner">
             <div
@@ -491,6 +491,13 @@ export default function ImageOptimizer() {
                 }}
               />
             </div>
+            <p className="privacy">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                <path d="M6 8l1.5 1.5L10.5 6.5" />
+              </svg>
+              <span>{t("io.privacy")}</span>
+            </p>
             <p className="io-limits">{t("io.limits")}</p>
 
 
@@ -556,8 +563,6 @@ export default function ImageOptimizer() {
               >
                 {hasResults ? t("io.rerun") : t("io.run")}
               </button>
-
-              <p className="io-privacy">{t("io.privacy")}</p>
             </div>
           </div>
         </div>
