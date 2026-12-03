@@ -7766,8 +7766,8 @@ export const TOOLS: Tool[] = [
     category: "ads-growth",
     actions: ["calculate"],
     searchTerms: {
-      ko: ["전월 대비 증가율", "작년 대비 성장률", "증감률 계산"],
-      en: ["month over month growth", "year over year change", "percent change"],
+      ko: ["증감률 계산기", "증감률 계산", "증감률 계산 공식", "전년 대비 증감률", "전월 대비 증가율", "작년 대비 성장률", "YoY 계산기", "MoM 계산", "퍼센트 증가 계산", "목표 성장률"],
+      en: ["percentage change calculator", "percent increase", "month over month growth", "year over year change", "yoy calculator", "percent change"],
     },
     ico: "%↑",
     ready: true,
@@ -7776,29 +7776,34 @@ export const TOOLS: Tool[] = [
     relatedTools: ["cagr-calculator", "ad-budget-pacing-calculator", "funnel-conversion-calculator"],
     seo: {
       ko: {
-        title: "증감률·성장률 계산기 | 퍼센트 증감·MoM·YoY 계산",
+        title: "증감률·성장률 계산기 | MoM·YoY부터 목표 성장률·역산까지",
         description:
-          "이전 값과 현재 값을 입력하면 성장률·퍼센트 증감률·차이·배수를 즉시 계산합니다. MoM·YoY·QoQ·WoW 성장률은 물론, 목표까지 필요한 성장률·필요 증가량·역산·퍼센트 차이까지 탭 전환만으로 한 페이지에서 구합니다. 매출·사용자 수·트래픽 등 어떤 수치에도 쓰이며 브라우저 안에서만 동작합니다.",
+          "이전 값과 현재 값을 넣으면 증감률(성장률)과 차이, 배수를 계산합니다. MoM·YoY·QoQ·WoW 성장률과 증가율·감소율도 같은 공식이고, 탭을 바꿔 목표까지 필요한 성장률, 남은 증가량과 달성률, 최종 값에서 원래 값 역산, 퍼센트 차이를 구합니다.",
         keywords: ["성장률 계산기", "퍼센트 증감률 계산기", "변화율 계산기", "증가율 계산기", "감소율 계산기", "MoM 계산기", "YoY 계산기", "QoQ 계산기", "WoW 계산기", "목표 성장률 계산기", "필요 증가량 계산기", "역산 계산기", "퍼센트 차이 계산기", "growth rate calculator", "percentage change calculator", "증감률 계산기", "증감률 계산", "전년 대비 증감률", "퍼센트 증가 계산"],
       },
       en: {
         title: "Percentage Change Calculator | Growth Rate, MoM and YoY",
         description:
-          "Enter a previous and current value to instantly calculate growth rate, percentage change, difference, and multiplier. Beyond MoM, YoY, QoQ, and WoW growth, switch tabs on the same page to find the growth rate needed to hit a goal, the required increase, the reverse-calculated original value, or a plain percent difference. Works for revenue, users, traffic, or any metric, entirely in your browser.",
+          "Get the percentage change, difference and multiple between two values, for MoM, YoY or any period. Tabs add goal growth, progress, reverse and percent difference.",
         keywords: ["growth rate calculator", "percentage change calculator", "percentage increase calculator", "percentage decrease calculator", "MoM growth calculator", "YoY growth calculator", "goal growth calculator", "required growth calculator", "reverse growth calculator", "percent difference calculator", "percent change calculator", "year over year growth calculator"],
       },
     },
     content: {
       ko: {
-        card: "이전값·현재값으로 성장률·MoM·YoY 계산. 목표 성장률·필요 증가량·역산·퍼센트 차이도 탭 전환으로.",
+        card: "이전 값과 현재 값으로 증감률·MoM·YoY를 계산하고, 목표까지 필요한 성장률과 원래 값도 거꾸로 구합니다.",
         description:
-          "이전 값과 현재 값을 입력하면 성장률(%), 퍼센트 증감률, 차이, 배수를 즉시 계산합니다. 변화율·증가율·감소율은 물론 지난달 대비(MoM)·전년 대비(YoY)·전분기 대비(QoQ)·전주 대비(WoW) 성장률까지 모두 같은 공식이라 이 계산기 하나로 구할 수 있습니다. 목표까지 필요한 성장률·필요 증가량과 달성률·최종값에서 원래 값을 역산·방향 없는 퍼센트 차이까지, 상단 탭으로 전환해 같은 페이지에서 계산합니다. 매출·사용자 수·트래픽 등 어떤 수치에도 사용 가능하며, 모든 계산은 브라우저 안에서만 이루어집니다.",
-        howItWorks: ["상단 탭에서 원하는 계산(성장률·목표·필요 증가량·역산·퍼센트 차이) 선택", "필요한 값 입력", "결과 확인 및 복사"],
+          "이전 값과 현재 값을 넣으면 증감률(성장률)과 차이, 배수를 계산합니다. MoM·YoY·QoQ·WoW 성장률과 증가율·감소율도 같은 공식이고, 탭을 바꿔 목표까지 필요한 성장률, 남은 증가량과 달성률, 최종 값에서 원래 값 역산, 퍼센트 차이를 구합니다.",
+        howItWorks: [
+          "계산 탭: 성장률·퍼센트 차이·목표 성장률·필요 증가량·역산 중 질문에 맞는 탭 고르기",
+          "값 입력: 지난 기간 값과 이번 기간 값을 같은 단위로 넣기",
+          "변화율: 증가는 +, 감소는 −로 확인",
+          "차이와 배수: 절대 증가량과 몇 배가 되었는지 확인하고 복사하기",
+        ],
         aeo: {
-          what: "성장률 계산기는 성장률·퍼센트 증감률·MoM·YoY·QoQ·WoW 계산부터 목표 성장률·필요 증가량·역산·퍼센트 차이까지, 두 값 사이의 변화를 다루는 다섯 가지 계산을 한 페이지에 모은 통합 도구입니다. 성장률·MoM·YoY·QoQ·WoW·증가율·감소율은 모두 동일한 (현재−이전)÷이전×100 공식을 쓰고, 목표 성장률·필요 증가량·역산은 같은 관계식을 목표 값·최종 값 기준으로 다시 푼 것입니다.",
+          what: "성장률 계산기는 이전 값과 현재 값으로 증감률(성장률)과 차이, 배수를 구하는 도구입니다. MoM·YoY·QoQ·WoW 성장률도 같은 (현재 − 이전) ÷ 이전 × 100 공식으로 구하며, 같은 화면의 탭에서 목표까지 필요한 성장률, 남은 증가량과 달성률, 원래 값 역산, 퍼센트 차이를 계산합니다.",
           who: "매출·사용자 수·트래픽·지표 변화를 분석하는 PM, 마케터, 데이터 담당자, 소상공인, 개발자를 위한 도구입니다. 월간(MoM)·연간(YoY)·분기(QoQ)·주간(WoW) 성장률 보고, 목표 대비 진척 확인, 역산이 필요한 사람에게 특히 유용합니다.",
           how: "상단 탭에서 계산하려는 항목(성장률·목표 성장률·필요 증가량·역산·퍼센트 차이)을 고르고 값을 입력하면 브라우저 안에서 즉시 결과를 보여줍니다. 탭마다 필요한 입력 필드와 공식이 달라집니다.",
-          why: "성장률·변화율·목표 성장률·필요 증가량·역산·퍼센트 차이를 계산하려고 서로 다른 도구를 오갈 필요 없이, 수기 계산 없이 정확한 값을 한 번에 얻어 보고서 작성과 목표 관리 시간을 줄일 수 있습니다.",
+          why: "보고서에 쓰는 증감률을 손으로 계산하다 틀리는 일을 줄이고, 목표 성장률이나 지난 값 역산처럼 거꾸로 푸는 계산도 같은 화면에서 끝낼 수 있습니다.",
         },
         guide: [
           {
@@ -7819,7 +7824,7 @@ export const TOOLS: Tool[] = [
             heading: "성장률을 읽는 법과 활용",
             body: [
               "계산기는 증감률(%)과 함께 절대 차이, 배수를 같이 보여줍니다. 배수는 현재 값이 이전 값의 몇 배인지를 뜻하며(예: 1.25×), 증감률과 함께 보면 변화의 크기를 더 직관적으로 파악할 수 있습니다. 이전 값이 0이면 0으로 나누게 되어 성장률을 계산할 수 없으므로, 이 경우 시작점을 0이 아닌 값으로 잡아야 합니다.",
-              "매출·트래픽·구독자·전환 수 등 어떤 수치든 넣어 보고서의 성장 지표를 채우거나, 목표 대비 진척을 점검할 때 활용하세요. 모든 계산은 브라우저 안에서만 이루어지며 입력한 숫자는 서버로 전송되지 않습니다.",
+              "매출·트래픽·구독자·전환 수 등 어떤 수치든 넣어 보고서의 성장 지표를 채우거나, 목표 대비 진척을 점검할 때 활용하세요. 계산은 이 기기 안에서 이루어지고, 입력한 숫자는 이 기기 밖으로 나가지 않으며 저장되지도 않습니다.",
             ],
           },
           {
@@ -7905,15 +7910,20 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Growth rate, MoM, YoY from two values. Goal growth, required increase, reverse, and % difference too, via tabs.",
+        card: "Get percentage change, MoM or YoY from two values, and work out the growth needed to hit a goal or the original value behind a result.",
         description:
-          "Enter a previous and current value to instantly calculate growth rate (%), percentage change, difference, and multiplier. Percentage increase and decrease, plus month-over-month (MoM), year-over-year (YoY), quarter-over-quarter (QoQ), and week-over-week (WoW) growth all share the same formula, so this one calculator covers them all. Switch tabs on the same page to find the growth rate needed to hit a goal, the required increase and progress toward it, the original value behind a known result, or a plain percent difference. Works for revenue, users, traffic, or any metric, entirely in your browser.",
-        howItWorks: ["Pick a calculation from the tabs (growth rate, goal, required increase, reverse, % difference)", "Enter the values it needs", "Read or copy the result"],
+          "Get the percentage change, difference and multiple between two values, for MoM, YoY or any period. Tabs add goal growth, progress, reverse and percent difference.",
+        howItWorks: [
+          "Calculation tab: pick Growth Rate, Percent Difference, Goal Growth, Required Increase or Reverse to match your question",
+          "Enter values: the earlier and later values in the same unit",
+          "Change rate: increases show with +, decreases with −",
+          "Difference and multiple: check the absolute change and how many times larger the value became, then copy",
+        ],
         aeo: {
-          what: "A Growth Rate Calculator is a unified tool covering five calculations about the change between two values: growth rate, percentage change, MoM, YoY, QoQ, and WoW growth, plus goal growth rate, required increase, reverse calculation, and percent difference. Growth rate, MoM, YoY, QoQ, WoW, and percentage increase/decrease all use the same (Current − Previous) / Previous × 100 formula; goal growth, required increase, and reverse calculation solve that same relationship for a target value or a final value instead.",
+          what: "A Growth Rate Calculator is a tool that turns a previous and a current value into the percentage change, difference and multiple. MoM, YoY, QoQ and WoW growth use the same (Current − Previous) / Previous × 100 formula, and other tabs work out the growth needed to hit a goal, the increase left and progress, the original value behind a result, and percent difference.",
           who: "It is for PMs, marketers, analysts, small business owners, and developers who measure changes in revenue, users, traffic, or any metric: especially anyone reporting monthly (MoM), yearly (YoY), quarterly (QoQ), or weekly (WoW) growth, checking progress toward a goal, or working backward from a known result.",
           how: "Pick what you want to calculate from the tabs (growth rate, goal growth, required increase, reverse, percent difference), enter the values it needs, and the result appears instantly in your browser. Each tab has its own inputs and formula.",
-          why: "Instead of hopping between separate tools for growth rate, percentage change, goal growth, required increase, reverse calculation, and percent difference, you get an accurate number in one place with no manual math: saving time on reports and goal tracking.",
+          why: "It avoids hand-calculation slips in the percentages that go into reports, and handles the backward questions, such as the growth needed for a goal or last period's value, on the same page.",
         },
         guide: [
           {
@@ -7934,7 +7944,7 @@ export const TOOLS: Tool[] = [
             heading: "Reading and using the result",
             body: [
               "Alongside the percentage change, the calculator shows the absolute difference and the multiplier. The multiplier tells you how many times the previous value the current value is (e.g. 1.25×), which makes the size of the change easier to grasp. If the previous value is zero, the growth rate is undefined because it would divide by zero, so pick a non-zero starting point.",
-              "Use it with any metric: revenue, traffic, subscribers, conversions: to fill in the growth figures in a report or to check progress toward a goal. Every calculation runs in your browser and the numbers you enter are never sent to a server.",
+              "Use it with any metric: revenue, traffic, subscribers, conversions: to fill in the growth figures in a report or to check progress toward a goal. Calculations happen on this device, and the numbers you enter stay here and are not saved.",
             ],
           },
           {
@@ -8030,8 +8040,8 @@ export const TOOLS: Tool[] = [
         { question: "퍼센트 차이는 성장률과 뭐가 다른가요?", answer: "성장률은 이전 값에서 현재 값으로 가는 방향이 있는 계산이라 두 값을 바꾸면 결과 부호가 바뀝니다. 퍼센트 차이는 방향이 없어 두 값을 바꿔도 같은 결과가 나오며, 어느 쪽이 기준인지 정할 필요가 없는 비교에 씁니다." },
         { question: "목표 성장률과 필요 증가량 탭은 어떻게 다른가요?", answer: "둘 다 현재 값과 목표 값을 입력받지만, 목표 성장률 탭은 결과를 퍼센트(몇 % 성장해야 하는가)로, 필요 증가량 탭은 절대적인 크기(얼마나 남았는가·몇 % 채웠는가)로 보여줍니다." },
         { question: "역산 탭은 언제 쓰나요?", answer: "최종 값과 그 값에 적용된 성장률만 알고 원래 값을 모를 때 씁니다. 원래 값 = 최종 값 ÷ (1 + 성장률 / 100)으로 계산하며, 성장률이 −100%이면 계산할 수 없습니다." },
-        { question: "탭을 바꾸면 입력했던 값이 사라지나요?", answer: "네. 탭마다 입력 필드의 의미(이전값·현재값, 현재값·목표값, 최종값·성장률 등)가 달라 이전 탭의 값을 그대로 이어 쓰면 오히려 혼동을 줄 수 있어 기본값으로 초기화됩니다." },
-        { question: "입력한 숫자가 서버로 전송되나요?", answer: "아니요. 모든 계산은 브라우저 안에서 처리되며 입력값은 서버로 전송·저장되지 않습니다." },
+        { question: "탭을 바꾸면 입력했던 값이 사라지나요?", answer: "네. 탭마다 입력 칸의 의미(이전 값·현재 값, 현재 값·목표 값, 최종 값·성장률 등)가 달라, 다른 탭의 값을 이어 쓰면 혼동하기 쉬워 칸을 비웁니다. 빠른 예시를 누르면 그 탭의 예시 값이 채워집니다." },
+        { question: "입력한 숫자가 어딘가에 저장되나요?", answer: "아니요. 계산은 모두 이 기기 안에서 이루어지며, 입력한 숫자를 Kitfolio 서버로 보내거나 저장하지 않습니다. 사이트 방문 통계(Google Analytics)에도 입력한 숫자는 담기지 않습니다. 페이지를 닫거나 새로 고치면 칸이 비워집니다." },
       ],
       en: [
         { question: "What is growth rate?", answer: "Growth rate is the percentage change between two values, calculated as (Current − Previous) / Previous × 100. It is the same calculation as percentage change." },
@@ -8042,12 +8052,12 @@ export const TOOLS: Tool[] = [
         { question: "How is percent difference different from growth rate?", answer: "Growth rate is directional, from a previous value to a current one, so swapping the two flips the sign of the result. Percent difference has no direction: swapping the two values gives the same result, and it's for comparisons where neither value is naturally the baseline." },
         { question: "What's the difference between the Goal Growth and Required Increase tabs?", answer: "Both take a current value and a target value, but Goal Growth reports the answer as a percentage (how much growth is needed), while Required Increase reports it as absolute amounts (how much is left, and what percent of the goal is already filled)." },
         { question: "When would I use the Reverse tab?", answer: "When you know a final value and the growth rate that produced it, but not the original value. It computes Original Value = Final Value / (1 + Growth Rate / 100); the calculation is undefined when the growth rate is −100%." },
-        { question: "Does switching tabs clear the values I entered?", answer: "Yes. Each tab's fields mean something different (previous/current, current/target, final value/growth rate, and so on), so carrying a value over from another tab would likely cause confusion; fields reset to their defaults instead." },
-        { question: "Are the numbers I enter sent to a server?", answer: "No. Every calculation happens in your browser and your inputs are never uploaded or stored." },
+        { question: "Does switching tabs clear the values I entered?", answer: "Yes. Each tab's fields mean something different (previous/current, current/target, final value/growth rate, and so on), so carrying a value over would likely cause confusion; the fields are cleared instead. Tap a quick example to fill in that tab's sample values." },
+        { question: "Are the numbers I enter saved anywhere?", answer: "No. Every calculation happens on this device, and the numbers you enter are not sent to Kitfolio or stored. The site uses visit statistics (Google Analytics), but the numbers you enter are not included. Closing or reloading the page clears the fields." },
       ],
     },
     og: {
-      ko: { title: "성장률 계산기", subtitle: "성장률·MoM·YoY부터 목표·역산·퍼센트 차이까지 한 페이지" },
+      ko: { title: "성장률 계산기", subtitle: "증감률·MoM·YoY부터 목표 성장률·역산·퍼센트 차이까지" },
       en: { title: "Growth Rate Calculator", subtitle: "Growth rate, MoM, YoY, goal, reverse and % diff in one place" },
     },
   },

@@ -2689,6 +2689,7 @@ p.sv-hint { margin-top: -8px; }
 }
 
 .gc-field { display: flex; flex-direction: column; gap: var(--space-2); }
+.privacy.gc-privacy { margin-top: calc(-1 * var(--space-1)); }
 
 .gc-label {
   font-size: var(--text-small);
