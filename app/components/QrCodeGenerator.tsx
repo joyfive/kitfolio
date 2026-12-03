@@ -26,8 +26,9 @@ import { normalizeUrl } from "../lib/qr/url";
 // 컨트롤 마이크로카피만 로컬 dict. 페이지 콘텐츠(제목·설명·FAQ)는 content.ts.
 const DICT: Dict = {
   ko: {
-    "g.url": "URL",
+    "g.url": "링크 (URL)",
     "g.urlPh": "https://example.com",
+    "g.privacy": "입력한 링크는 이 기기 밖으로 나가지 않고 저장되지도 않습니다. QR 이미지도 이 기기에서 만듭니다.",
     "g.quality": "인식 품질",
     "g.q.M": "일반",
     "g.q.Q": "높음",
@@ -38,24 +39,25 @@ const DICT: Dict = {
     "g.s.rounded": "라운드",
     "g.s.arch": "아치형",
     "g.s.heart": "하트형",
-    "g.ecFixed": "감성 코드는 인식 안정성을 위해 오류 복원 ‘최고’로 고정됩니다.",
+    "g.ecFixed": "아치형·하트형은 잘 읽히도록 인식 품질이 최고로 고정됩니다.",
     "g.printNote":
-      "감성 코드는 온전한 QR에 장식을 더해 만들기 때문에 기본 코드보다 조금 크게(약 3cm 이상) 인쇄하는 것을 권장합니다.",
+      "아치형·하트형은 QR 둘레에 장식을 더하므로 기본 QR보다 조금 크게(약 3cm 이상) 인쇄하세요.",
     "g.fg": "QR 색상",
     "g.bg": "배경 색상",
     "g.png": "PNG 다운로드",
     "g.svg": "SVG 다운로드",
     "g.preview": "QR 코드 미리보기",
-    "g.contrast": "색상 대비가 낮아 인식이 어려울 수 있습니다.",
-    "g.st.ok": "이 브라우저에서 QR 코드 인식을 확인했습니다.",
+    "g.contrast": "색 대비가 낮아 읽히지 않을 수 있습니다.",
+    "g.st.ok": "이 기기에서 QR 코드가 읽히는 것을 확인했습니다.",
     "g.st.fail":
-      "현재 설정으로 QR 코드를 읽지 못했습니다. 색상 대비를 높이거나 인식 품질을 변경해 주세요.",
+      "지금 설정으로는 QR 코드를 읽지 못했습니다. 색 대비를 높이거나 인식 품질을 바꿔 보세요.",
     "g.st.unconfirmed":
-      "이 모양·URL 조합으로는 인식이 어려울 수 있습니다. 직접 모바일 카메라로 테스트 후 이용해 주세요.",
+      "이 모양과 링크 조합은 이 기기에서 읽히는지 확인하지 못했습니다. 휴대폰 카메라로 직접 읽어 본 뒤 쓰세요.",
   },
   en: {
-    "g.url": "URL",
+    "g.url": "Link (URL)",
     "g.urlPh": "https://example.com",
+    "g.privacy": "The link you enter stays on this device and is not saved. The QR image is made on this device too.",
     "g.quality": "Recognition quality",
     "g.q.M": "Normal",
     "g.q.Q": "High",
@@ -66,20 +68,20 @@ const DICT: Dict = {
     "g.s.rounded": "Rounded",
     "g.s.arch": "Arch",
     "g.s.heart": "Heart",
-    "g.ecFixed": "Styled codes are fixed to maximum error correction for reliable scanning.",
+    "g.ecFixed": "Arch and heart are fixed to Maximum quality so they scan reliably.",
     "g.printNote":
-      "Styled codes add decoration around an intact QR, so print them a little larger (about 3cm/1.2in or more).",
+      "Arch and heart add decoration around the QR, so print them a little larger than a plain code (about 3 cm / 1.2 in or more).",
     "g.fg": "QR color",
     "g.bg": "Background color",
     "g.png": "Download PNG",
     "g.svg": "Download SVG",
     "g.preview": "QR code preview",
     "g.contrast": "Low color contrast may reduce scannability.",
-    "g.st.ok": "Verified readable in this browser.",
+    "g.st.ok": "Checked: this QR code reads correctly on this device.",
     "g.st.fail":
-      "Couldn't read the QR code with the current settings. Increase color contrast or change the recognition quality.",
+      "This QR code could not be read with the current settings. Raise the color contrast or change the recognition quality.",
     "g.st.unconfirmed":
-      "This shape and URL may be hard to scan. Please test it with your phone camera before using it.",
+      "Could not confirm that this shape and link scan on this device. Test it with your phone camera before using it.",
   },
 };
 
@@ -258,7 +260,7 @@ export default function QrCodeGenerator() {
       <QrToolTabs active="generator" />
 
       <div className="qr-gen-work">
-        {/* 설정 패널 */}
+        {/* 입력: 링크 + 설정 */}
         <div className="qr-panel">
           <div className="qr-panel-inner">
             {/* URL */}
@@ -278,6 +280,13 @@ export default function QrCodeGenerator() {
                 autoComplete="off"
                 spellCheck={false}
               />
+              <p className="privacy">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                  <path d="M6 8l1.5 1.5L10.5 6.5" />
+                </svg>
+                <span>{t("g.privacy")}</span>
+              </p>
             </div>
 
             {/* 인식 품질 (감성 코드는 H 고정) */}

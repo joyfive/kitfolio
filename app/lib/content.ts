@@ -2728,8 +2728,8 @@ export const TOOLS: Tool[] = [
     category: "qr",
     actions: ["generate"],
     searchTerms: {
-      ko: ["링크 QR 만들기", "명함 QR 코드", "메뉴판 QR"],
-      en: ["make a QR code for a link", "QR code for business card"],
+      ko: ["QR코드 만들기", "큐알코드 만들기", "QR코드 생성", "무료 QR코드 만들기", "링크 QR 만들기", "청첩장 QR코드", "하트 QR코드", "명함 QR 코드", "메뉴판 QR", "유효기간 없는 QR코드"],
+      en: ["qr code generator", "make a QR code for a link", "free qr code generator", "qr code generator no expiration", "QR code for business card", "heart qr code"],
     },
     ico: "▦",
     ready: true,
@@ -2738,226 +2738,240 @@ export const TOOLS: Tool[] = [
     relatedTools: ["qr-code-reader", "open-graph-preview", "pdf-tools"],
     seo: {
       ko: {
-        title: "QR코드 만들기 | 무료 QR 코드 생성기·디자인 QR",
+        title: "QR코드 만들기 | 유효기간 없는 QR, 하트 모양·SVG까지",
         description:
-          "URL을 입력해 QR 코드를 만들고 사각형, 라운드, 아치형, 하트형 모양과 색상, 인식 품질을 설정하세요. 아치형·하트형은 온전한 QR 코어에 장식을 더한 감성 디자인 QR로, 인식 안정성을 위해 오류 복원을 최고로 고정합니다. 청첩장·인쇄물용 디자인 QR을 브라우저에서 확인한 뒤 PNG 또는 SVG로 다운로드할 수 있으며 입력한 링크는 서버로 전송되지 않습니다.",
-        keywords: ["QR 코드 생성기", "QR 만들기", "링크 QR 코드", "QR 코드 PNG", "QR 코드 SVG", "하트 QR 코드", "하트 QR", "감성 QR 생성", "디자인 QR 생성", "QR 디자인", "디자인 QR", "청첩장 QR 코드", "QR 코드 모양", "QR 코드 색상 변경", "QR코드 만들기", "큐알코드 만들기", "QR코드 생성", "링크 QR코드 만들기"],
+          "청첩장·메뉴판·명함에 넣을 QR코드를 링크만 붙여 넣어 바로 만듭니다. 사각형·라운드·아치형·하트형 모양과 색을 골라 PNG·SVG로 내려받고, 링크를 그대로 담는 QR이라 유효기간이 없습니다. 입력한 링크는 이 기기 밖으로 나가지 않습니다.",
+        keywords: ["QR코드 만들기", "QR 코드 생성기", "큐알코드 만들기", "QR코드 생성", "무료 QR코드 만들기", "링크 QR 코드", "유효기간 없는 QR코드", "QR 코드 PNG", "QR 코드 SVG", "하트 QR 코드", "디자인 QR", "청첩장 QR 코드", "QR 코드 모양", "QR 코드 색상 변경", "링크 QR코드 만들기"],
       },
       en: {
-        title: "Free QR Code Generator | No Sign-Up, Custom Shapes, PNG & SVG",
+        title: "Free QR Code Generator | No Expiration, Heart Shapes, SVG",
         description:
-          "Create a QR code from a URL and customize its color, recognition quality, and overall shape: square, rounded, arch, or heart. Arch and heart are styled codes that add decoration around an intact QR core and lock error correction to maximum for reliable scanning. The result is re-decoded in your browser before you download it as PNG or SVG, and your URL is never sent to a server.",
-        keywords: ["QR code generator", "custom QR code", "QR code PNG", "QR code SVG", "colored QR code", "heart QR code", "styled QR code", "design QR code", "heart shaped QR code", "QR code shape", "free qr code generator", "qr code generator no sign up", "qr code that does not expire", "qr code generator svg"],
+          "Turn a link into a QR code, choose a heart, arch, rounded or square shape, and download PNG or SVG. It never expires and your link stays on this device.",
+        keywords: ["QR code generator", "free qr code generator", "qr code generator no expiration", "qr code that does not expire", "qr code generator no sign up", "custom QR code", "QR code PNG", "QR code SVG", "qr code generator svg", "colored QR code", "heart QR code", "heart shaped QR code", "QR code shape"],
       },
     },
     content: {
       ko: {
-        card: "링크를 QR 코드로 만들고 색상과 모양을 설정해 PNG·SVG로 다운로드합니다.",
+        card: "링크를 QR 코드로 만들고 모양과 색을 골라 PNG·SVG로 내려받습니다.",
         description:
-          "URL을 입력해 QR 코드를 만들고 사각형, 라운드, 아치형, 하트형 모양과 색상, 인식 품질을 설정하세요. 아치형·하트형은 온전한 QR 코어에 장식을 더한 감성 디자인 QR로, 인식 안정성을 위해 오류 복원을 최고로 고정합니다. 청첩장·인쇄물용 디자인 QR을 브라우저에서 확인한 뒤 PNG 또는 SVG로 다운로드할 수 있으며 입력한 링크는 서버로 전송되지 않습니다.",
+          "청첩장·메뉴판·명함에 넣을 QR코드를 링크만 붙여 넣어 바로 만듭니다. 사각형·라운드·아치형·하트형 모양과 색을 골라 PNG·SVG로 내려받고, 링크를 그대로 담는 QR이라 유효기간이 없습니다. 입력한 링크는 이 기기 밖으로 나가지 않습니다.",
         howItWorks: [
-          "QR 코드로 만들 URL을 입력합니다.",
-          "인식 품질, 색상, 셀 모양을 설정합니다.",
-          "판독 확인 후 PNG 또는 SVG로 다운로드합니다.",
+          "링크 (URL): QR로 열릴 주소를 붙여 넣기",
+          "인식 품질: 일반·높음·최고 중 고르기 (아치형·하트형은 최고로 고정)",
+          "모양과 색상: 모양, QR 색상, 배경 색상 정하기",
+          "다운로드: 인식 확인 알림을 본 뒤 PNG 또는 SVG로 받기",
         ],
         aeo: {
-          what: "QR 코드 생성기는 URL을 QR 코드로 변환하고 사각형·라운드·아치형·하트형 등 전체 모양과 색상을 설정할 수 있는 브라우저 도구입니다.",
-          who: "웹 링크를 인쇄물, 문서, 매장 안내, 청첩장·행사 자료 또는 온라인 콘텐츠에 넣어야 하는 사용자를 위한 도구입니다.",
-          how: "URL을 온전한 QR 코어로 만든 뒤, 아치·하트 같은 모양은 코어 주위에 장식 셀을 더해 구성하고, 결과를 브라우저에서 다시 판독해 인식을 확인합니다.",
-          why: "청첩장·인쇄물에 어울리는 감성 디자인 QR을 서버 전송 없이 만들고 PNG·SVG로 바로 내려받을 수 있습니다.",
+          what: "QR 코드 생성기는 링크를 QR 코드로 만들고 모양과 색을 골라 PNG·SVG로 내려받는 도구입니다. 링크를 QR 안에 그대로 담아 유효기간이 없고, 만든 QR은 이 기기에서 다시 읽어 인식되는지 확인합니다.",
+          who: "메뉴판·포스터·명함·청첩장 같은 인쇄물이나 발표 자료에 웹페이지 링크를 넣어야 하는 사람에게 맞습니다.",
+          how: "입력한 링크로 QR 코어를 만들고, 아치형·하트형은 그 코어 둘레에 장식 셀을 더해 모양을 냅니다. 완성한 이미지를 이 기기에서 다시 판독해 링크가 그대로 읽히는지 확인합니다.",
+          why: "가입이나 구독 없이 유효기간 없는 QR을 만들 수 있고, 아직 공개하지 않은 링크도 이 기기 밖으로 보내지 않습니다.",
         },
         guide: [
           {
             heading: "QR 코드는 어디에 쓰나요",
             body: [
-              "QR 코드는 긴 링크를 카메라로 한 번에 열 수 있게 바꿔주는 사각형 코드입니다. 명함이나 전단지에 웹사이트 주소를 적어두면 사람들이 일일이 타이핑해야 하지만, QR 코드를 넣으면 스마트폰 카메라를 갖다 대는 것만으로 바로 페이지가 열립니다. 그래서 매장 메뉴판, 행사 안내, 제품 포장, 청첩장, 발표 슬라이드처럼 종이와 화면을 잇는 자리에 널리 쓰입니다.",
-              "이 생성기는 URL을 입력하면 즉시 QR 코드를 만들고, 색상과 셀 모양, 인식 품질을 원하는 대로 조절할 수 있습니다. 완성한 코드는 인쇄에 적합한 PNG나, 크기를 키워도 깨지지 않는 벡터 형식인 SVG로 내려받을 수 있습니다.",
+              "QR 코드는 링크를 휴대폰 카메라로 바로 열 수 있게 바꾼 사각형 코드입니다. 명함이나 전단지에 주소를 적으면 보는 사람이 한 글자씩 입력해야 하지만, QR 코드는 카메라를 갖다 대면 페이지가 열립니다. 그래서 매장 메뉴판, 행사 안내, 제품 포장, 청첩장, 발표 슬라이드처럼 종이나 화면에서 웹페이지로 이어지는 자리에 씁니다.",
+              "이 생성기는 링크를 입력하는 대로 QR 코드를 그리고, 인식 품질·모양·색을 바꾸면 미리보기도 바로 바뀝니다. 인쇄용은 크기를 키워도 깨지지 않는 SVG로, 화면·문서용은 512~2048px PNG로 내려받습니다.",
             ],
           },
           {
-            heading: "디자인과 인식률의 균형",
+            heading: "모양을 꾸밀수록 인식은 어려워집니다",
             body: [
-              "QR 코드는 색을 바꾸거나 모양을 꾸밀 수 있지만, 지나치게 손대면 스캔이 안 될 수 있습니다. 인식이 잘 되려면 코드의 어두운 부분과 밝은 배경 사이에 충분한 명암 대비가 있어야 하고, 코드 주변에 여백(콰이어트 존)이 남아 있어야 합니다. 배경색을 코드 색과 너무 비슷하게 두거나 여백을 없애면 카메라가 코드를 찾지 못합니다.",
-              "이 도구의 아치형·하트형 같은 감성 디자인 QR은 온전한 QR 코어는 그대로 두고 주변에만 장식을 더하는 방식이며, 인식 안정성을 위해 오류 복원 수준을 최고로 고정합니다. 오류 복원이 높을수록 코드 일부가 로고나 장식에 가려져도 내용을 복원할 수 있습니다. 그래도 인쇄 전에는 반드시 실제 스마트폰으로 스캔해 확인하는 것이 좋습니다.",
+              "QR 코드는 색을 바꾸거나 모양을 꾸밀 수 있지만, 지나치면 카메라가 코드를 읽지 못합니다. 코드의 어두운 점과 밝은 배경 사이에 명암 대비가 충분해야 하고, 코드 둘레에 빈 여백(콰이어트 존)이 남아 있어야 합니다. 배경을 코드 색과 비슷하게 두거나 여백을 잘라내면 인식이 실패합니다.",
+              "아치형·하트형은 읽히는 QR 코어를 그대로 두고 둘레에만 장식을 더하며, 인식 품질을 최고로 고정합니다. 인식 품질이 높을수록 코드 일부가 장식이나 로고에 가려져도 내용을 복원할 수 있습니다. 이 기기에서 판독을 확인했더라도 인쇄 전에는 실제 휴대폰으로 읽어 보세요.",
             ],
           },
           {
-            heading: "링크는 서버로 가지 않습니다",
+            heading: "입력한 링크는 이 기기 밖으로 나가지 않습니다",
             body: [
-              "QR 코드에는 개인 행사 초대 링크나 미공개 페이지 주소처럼 아직 알리고 싶지 않은 URL이 담기기도 합니다. 이 생성기는 코드 생성과 판독 확인을 모두 브라우저 안에서 처리하며, 입력한 링크를 서버에 전송하거나 저장하지 않습니다.",
-              "또한 여기서 만든 QR 코드는 입력한 주소를 직접 담는 정적 코드라, 중간에 다른 서비스를 거치지 않습니다. 즉 그 서비스가 사라져서 코드가 먹통이 될 걱정 없이, 코드가 인쇄된 종이가 남아 있는 한 계속 동작합니다.",
+              "QR 코드에는 초대 링크나 아직 공개하지 않은 페이지 주소가 담기기도 합니다. 이 생성기는 QR 이미지를 만들고 판독을 확인하는 과정을 모두 이 기기 안에서 처리하며, 입력한 링크를 Kitfolio 서버로 보내거나 저장하지 않습니다.",
+              "여기서 만든 QR 코드는 입력한 주소를 직접 담습니다. 중간에 거치는 단축 주소 서비스가 없으니 그 서비스가 사라지거나 구독이 끝나 코드가 멈출 일이 없고, 연결된 페이지가 살아 있는 한 계속 열립니다.",
             ],
           },
         ],
-              examples: [
+        examples: [
           {
-            title: "매장 테이블용 메뉴 링크 QR",
-            input: "메뉴 페이지 URL · 오류 정정 레벨 H · SVG 다운로드",
+            title: "매장 테이블에 둘 메뉴판 QR",
+            input: "메뉴 페이지 링크 · 인식 품질 최고 · SVG 다운로드",
             result: "인쇄해도 깨지지 않는 벡터 QR 파일",
-            note: "인쇄물에는 반드시 SVG를 쓰세요. PNG는 확대하면 가장자리가 뭉개져 인식률이 떨어집니다. 오류 정정 레벨 H는 코드의 약 30%가 손상돼도 읽히므로, 지문이나 음식물이 묻기 쉬운 테이블 QR에 적합합니다.",
+            note: "인쇄물에는 SVG를 쓰세요. PNG는 크게 확대하면 가장자리가 흐려져 인식이 떨어질 수 있습니다. 인식 품질 최고(오류 복원 H)는 코드의 약 30%가 가려져도 읽히므로, 지문이나 음식물이 묻기 쉬운 테이블 QR에 맞습니다.",
           },
           {
             title: "명함에 넣을 작은 QR",
-            input: "짧은 URL · 여백(quiet zone) 유지 · 최소 2cm 크기로 배치",
-            result: "명함 크기에서도 인식되는 QR",
-            note: "URL이 길수록 모듈이 촘촘해져 작게 인쇄하면 읽히지 않습니다. 명함처럼 작은 지면에는 단축 URL을 먼저 만든 뒤 QR로 변환하세요.",
+            input: "짧은 링크 · 둘레 여백 유지 · 2cm 이상 크기로 배치",
+            result: "명함 크기에서도 읽히는 QR",
+            note: "링크가 길수록 점이 촘촘해져 작게 인쇄하면 읽히지 않습니다. 명함처럼 작은 지면에는 짧은 주소를 먼저 만든 뒤 QR로 바꾸세요.",
           },
           {
-            title: "브랜드 컬러를 적용한 QR",
-            input: "전경색 #22499F · 배경 흰색",
-            result: "브랜드 색이 적용되면서도 인식되는 QR",
-            note: "전경색은 배경보다 반드시 어두워야 합니다. 밝은 색을 전경에 쓰거나 명암 대비가 낮으면 카메라가 모듈을 구분하지 못합니다. 색을 바꾼 뒤에는 실제 휴대폰으로 반드시 스캔 테스트를 하세요.",
+            title: "브랜드 색을 입힌 QR",
+            input: "QR 색상 #22499F · 배경 색상 #FFFFFF",
+            result: "브랜드 색을 입히고도 읽히는 QR",
+            note: "QR 색상은 배경보다 어둡게 두세요. 밝은 점에 어두운 배경을 쓰면 읽지 못하는 스캐너가 있고, 대비가 낮으면 카메라가 점을 구분하지 못합니다. 색을 바꾼 뒤에는 실제 휴대폰으로 읽어 보세요.",
           },
         ],
         limitations: [
-          "QR 코드에는 담긴 데이터가 그대로 들어갑니다. 만든 뒤에 링크를 바꿀 수 없으므로, 나중에 목적지를 변경할 가능성이 있다면 리다이렉트 가능한 단축 URL을 먼저 만들고 그 주소로 QR을 생성하세요.",
-          "전경색이 배경보다 밝거나 대비가 부족하면 스캔되지 않습니다. 그라디언트나 사진 위에 얹는 디자인도 인식률을 크게 떨어뜨립니다.",
-          "코드 주변 여백(quiet zone)을 잘라내면 인식이 실패합니다. 다른 그래픽과 붙여 배치할 때 여백을 침범하지 않도록 주의하세요.",
-          "데이터가 길수록 모듈 수가 늘어 같은 크기에서 인식이 어려워집니다. 긴 텍스트나 URL은 인쇄 크기를 키우거나 내용을 줄여야 합니다.",
-          "스캔 성공 여부는 기기 카메라·조명·인쇄 품질에 좌우됩니다. 대량 인쇄 전에 여러 기종으로 테스트하는 과정을 생략하지 마세요.",
+          "http·https 링크만 QR로 만듭니다. 와이파이 접속 정보, 연락처, 일반 텍스트를 담은 QR은 만들 수 없습니다.",
+          "QR 코드에는 링크가 그대로 들어가므로 만든 뒤에 연결 주소를 바꿀 수 없습니다. 나중에 주소가 바뀔 수 있다면 목적지를 바꿀 수 있는 단축 주소를 먼저 만들고 그 주소로 QR을 만드세요.",
+          "QR 색상이 배경보다 밝거나 대비가 낮으면 읽히지 않을 수 있습니다. 그라데이션이나 사진 위에 얹는 디자인도 인식을 크게 떨어뜨립니다.",
+          "코드 둘레 여백(콰이어트 존)을 잘라내면 인식이 실패합니다. 다른 그래픽과 붙여 배치할 때 여백을 남겨 두세요.",
+          "링크가 길수록 점이 촘촘해져 같은 크기에서 읽기 어려워집니다. 링크는 2,048자까지 넣을 수 있고, 길다면 인쇄 크기를 키우거나 짧은 주소를 쓰세요.",
+          "인식 여부는 카메라, 조명, 인쇄 품질에 따라 달라집니다. 많이 인쇄하기 전에 여러 휴대폰으로 읽어 보세요.",
         ],
       },
       en: {
-        card: "Create a QR code from a URL, customize its shape and color, and download PNG or SVG.",
+        card: "Turn a link into a QR code, pick its shape and colors, and download PNG or SVG.",
         description:
-          "Create a QR code from a URL and customize its color, recognition quality, and overall shape: square, rounded, arch, or heart. Arch and heart are styled codes that add decoration around an intact QR core and lock error correction to maximum for reliable scanning. The result is re-decoded in your browser before you download it as PNG or SVG, and your URL is never sent to a server.",
+          "Turn a link into a QR code, choose a heart, arch, rounded or square shape, and download PNG or SVG. It never expires and your link stays on this device.",
         howItWorks: [
-          "Enter the URL you want to encode.",
-          "Choose the recognition quality, colors, and module shape.",
-          "Verify the result and download it as PNG or SVG.",
+          "Link (URL): paste the address the code should open",
+          "Recognition quality: choose Normal, High or Maximum (arch and heart are fixed to Maximum)",
+          "Shape and colors: set the shape, QR color and background color",
+          "Download: once the verified message appears, save as PNG or SVG",
         ],
         aeo: {
-          what: "The QR Code Generator is a browser tool that turns a URL into a QR code and lets you customize its color and overall shape: square, rounded, arch, or heart.",
-          who: "It is for people who need to place web links in documents, printed materials, store signage, invitations, event content, or digital media.",
-          how: "It builds an intact QR core from the URL, forms arch or heart shapes by adding decorative cells around that core, and re-decodes the result in your browser to confirm it scans.",
-          why: "It makes styled QR codes suited to invitations and print without sending the URL to a server, ready to download as PNG or SVG.",
+          what: "The QR Code Generator turns a link into a QR code with the shape and colors you choose, ready to download as PNG or SVG. The link is written into the code itself, so it never expires, and each code is read back on this device to confirm it scans.",
+          who: "It suits anyone putting a web link on a menu, poster, business card, invitation or slide.",
+          how: "It builds a QR core from your link and, for arch and heart, adds decorative cells around that core. It then reads the finished image back on this device to confirm the link decodes unchanged.",
+          why: "You get a QR code that never expires without signing up or subscribing, and links you have not published yet stay on this device.",
         },
         guide: [
           {
             heading: "What QR codes are for",
             body: [
-              "A QR code is a square pattern that turns a long link into something a camera can open in one step. Print a web address on a business card or flyer and people have to type it out; add a QR code and they just point their phone's camera at it to open the page. That's why they show up wherever paper meets screen: store menus, event signage, product packaging, wedding invitations, presentation slides.",
-              "This generator creates a QR code the moment you enter a URL, and lets you adjust the color, module shape, and recognition quality. You can download the finished code as a PNG suited to printing, or as an SVG: a vector format that stays crisp at any size.",
+              "A QR code is a square pattern that lets a phone camera open a link in one step. Print a web address on a business card or flyer and people have to type it out; a QR code opens the page when they point their camera at it. That is why you see them wherever paper or a screen leads to a web page: store menus, event signs, product packaging, wedding invitations, presentation slides.",
+              "This generator draws the code as you type the link, and the preview changes as soon as you adjust recognition quality, shape or colors. Download SVG for print, since it stays sharp at any size, or a 512 to 2048 px PNG for screens and documents.",
             ],
           },
           {
-            heading: "Balancing design and scannability",
+            heading: "More decoration makes a code harder to scan",
             body: [
-              "You can recolor and decorate a QR code, but overdo it and it stops scanning. For reliable reads there needs to be enough contrast between the code's dark modules and the light background, and a margin of empty space (the quiet zone) around it. Make the background too close in color to the code, or crop away the margin, and a camera can't find it.",
-              "This tool's styled shapes like arch and heart keep the QR core intact and add decoration only around it, locking error correction to maximum for reliability. Higher error correction means the code can still be read even when part of it is covered by a logo or ornament. Even so, always scan the code with a real phone before printing.",
+              "You can recolor and decorate a QR code, but overdo it and cameras stop reading it. The dark dots need enough contrast against a light background, and an empty margin (the quiet zone) has to stay around the code. A background close to the code color, or a cropped margin, makes scanning fail.",
+              "Arch and heart keep the readable QR core intact, add decoration only around it, and fix recognition quality at Maximum. Higher recognition quality means the code can still be read when part of it is covered by decoration or a logo. Even after the check on this device, scan the code with a real phone before printing.",
             ],
           },
           {
-            heading: "Your link never leaves the browser",
+            heading: "Your link stays on this device",
             body: [
-              "A QR code sometimes carries a URL you'd rather not publicize yet: a private event invite, an unlisted page. This generator does both the encoding and the scan verification inside your browser and never transmits or stores the link you enter.",
-              "The codes it makes are also static: they embed your address directly rather than routing through another service. That means there's no third party that could shut down and leave your code dead: as long as the printed code exists, it keeps working.",
+              "A QR code sometimes carries a private invite or a page you have not published yet. This generator creates the image and checks that it scans entirely on this device, and it does not send the link to Kitfolio servers or save it.",
+              "The codes made here hold your address directly. No short-link service sits in between, so there is no service that can shut down or subscription that can lapse and stop the code; it keeps opening as long as the linked page is online.",
             ],
           },
         ],
-              examples: [
+        examples: [
           {
-            title: "A menu link QR for restaurant tables",
-            input: "Menu page URL · error correction level H · download as SVG",
-            result: "A vector QR file that stays crisp in print",
-            note: "Always use SVG for print; PNG softens at the edges when scaled up and scans less reliably. Level H stays readable with roughly 30% of the code damaged, which suits table codes that pick up fingerprints and spills.",
+            title: "A menu QR for restaurant tables",
+            input: "Menu page link · recognition quality Maximum · download as SVG",
+            result: "A vector QR file that stays sharp in print",
+            note: "Use SVG for print. A PNG blown up large gets soft edges and can scan less reliably. Maximum quality (error correction level H) still reads with roughly 30% of the code covered, which suits table codes that pick up fingerprints and spills.",
           },
           {
             title: "A small QR for a business card",
-            input: "A short URL · quiet zone preserved · printed at least 2cm across",
+            input: "A short link · quiet zone kept · printed at least 2 cm across",
             result: "A code that still scans at business-card size",
-            note: "Longer URLs pack the modules more densely and fail at small print sizes. For tight layouts, shorten the URL first and then generate the code.",
+            note: "Longer links pack the dots more densely and fail at small print sizes. For a small card, shorten the address first and then make the code.",
           },
           {
             title: "A QR in brand colors",
-            input: "Foreground #22499F on a white background",
+            input: "QR color #22499F · background color #FFFFFF",
             result: "A branded code that still scans",
-            note: "The foreground must be darker than the background. Light foregrounds or low contrast stop the camera separating the modules. After any color change, test with a real phone.",
+            note: "Keep the QR color darker than the background. Some scanners cannot read light dots on a dark background, and low contrast stops the camera telling the dots apart. After changing colors, test with a real phone.",
           },
         ],
         limitations: [
-          "A QR code carries its data literally, so the destination cannot be changed after printing. If the target might move, generate the code against a redirectable short URL instead.",
-          "Codes fail to scan when the foreground is lighter than the background or the contrast is too low. Gradients and photo backdrops behind the modules hurt reliability badly.",
-          "Trimming the quiet zone around the code breaks scanning. Watch the margin when placing the code tight against other graphics.",
-          "More data means more modules, which makes the same physical size harder to read. Long text or URLs need a larger print size or shorter content.",
-          "Whether a scan succeeds depends on the camera, lighting and print quality. Do not skip testing on several devices before a large print run.",
+          "Only http and https links can be turned into a code. Wi-Fi credentials, contact cards and plain text are not supported.",
+          "A QR code holds its link literally, so the destination cannot change after you make it. If the address might move, first create a short link you can redirect and make the code from that.",
+          "Codes may not scan when the QR color is lighter than the background or the contrast is low. Gradients and photos behind the dots hurt scanning badly.",
+          "Cropping the quiet zone around the code breaks scanning. Leave the margin when placing the code tight against other graphics.",
+          "Longer links mean denser dots, which are harder to read at the same size. Links can be up to 2,048 characters; for long ones, print larger or use a short link.",
+          "Whether a scan works depends on the camera, lighting and print quality. Test on several phones before a large print run.",
         ],
       },
     },
     faq: {
       ko: [
         {
-          question: "QR 코드 생성기에 입력한 링크가 서버로 전송되나요?",
+          question: "입력한 링크가 어딘가에 저장되나요?",
           answer:
-            "아니요. QR 코드 생성과 판독 확인은 모두 사용자의 브라우저 안에서 이루어지며 입력한 링크를 서버에 저장하거나 전송하지 않습니다.",
+            "아니요. QR 이미지를 만들고 판독을 확인하는 과정은 모두 이 기기 안에서 이루어지며, 입력한 링크를 Kitfolio 서버로 보내거나 저장하지 않습니다. 사이트 방문 통계(Google Analytics)에도 입력한 링크는 담기지 않습니다.",
         },
         {
           question: "QR 코드의 인식 품질은 무엇인가요?",
           answer:
-            "인식 품질은 QR 코드 일부가 가려지거나 손상되었을 때 내용을 복원할 수 있는 오류 복원 수준입니다. 모양과 색상을 변경할 때는 높음 또는 최고 설정을 권장합니다.",
+            "QR 코드 일부가 가려지거나 손상됐을 때 내용을 복원하는 오류 복원 수준입니다. 일반, 높음, 최고 순으로 더 많이 가려져도 읽히지만 점이 촘촘해집니다. 색이나 모양을 바꿨다면 높음이나 최고를 고르세요.",
         },
         {
           question: "하트형·아치형 QR은 무엇인가요?",
           answer:
-            "감성 디자인을 적용한 디자인 QR로, 인식 안정성을 위해 오류 복원률이 가장 높은 단계로만 생성됩니다. 실제로 스캔되는 QR 코어는 온전하게 유지하고 그 주위에 장식을 더해 모양을 만들지만, 입력한 링크와 생성된 QR의 형태에 따라 인식 오차가 생길 수 있습니다. 디자인 QR을 실제 인쇄물에 출력하기 전 반드시 모바일 카메라로 사전 테스트를 진행해 주세요.",
+            "읽히는 QR 코어를 그대로 두고 둘레에 장식 셀을 더해 하트나 아치 모양을 낸 QR입니다. 잘 읽히도록 인식 품질은 최고로 고정됩니다. 그래도 링크와 모양 조합에 따라 읽기 어려울 수 있으니 인쇄 전에 휴대폰 카메라로 꼭 읽어 보고, 기본 QR보다 조금 크게(약 3cm 이상) 인쇄하세요.",
         },
         {
-          question: "PNG와 SVG 중 어떤 형식을 사용해야 하나요?",
+          question: "PNG와 SVG 중 어떤 형식으로 받아야 하나요?",
           answer:
-            "웹 게시나 일반 문서에는 PNG가 편리하며, 인쇄물이나 크기 조절이 필요한 디자인 작업에는 확대해도 선명한 SVG가 적합합니다.",
+            "웹페이지나 문서에 넣을 때는 PNG가 편하고, 인쇄물이나 디자인 작업에는 확대해도 선명한 SVG가 맞습니다. PNG는 512·1024·2048px 중에서 해상도를 고를 수 있습니다.",
         },
         {
           question: "여기서 만든 QR 코드는 유효기간이 있나요?",
           answer:
-            "없습니다. 링크가 QR 패턴 안에 그대로 들어가고 중간에 리디렉션이나 단축 URL을 거치지 않아, 만료될 계정이나 구독이 없습니다. 연결된 페이지가 살아 있는 한 계속 인식됩니다. 대신 나중에 연결 주소를 바꿀 수는 없으니, 다른 주소가 필요하면 QR 코드를 새로 만드세요.",
+            "없습니다. 링크가 QR 패턴 안에 그대로 들어가고 중간에 단축 주소나 리디렉션을 거치지 않아, 만료될 계정이나 구독이 없습니다. 연결된 페이지가 살아 있는 한 계속 읽힙니다. 대신 나중에 연결 주소를 바꿀 수 없으니, 다른 주소가 필요하면 QR 코드를 새로 만드세요.",
         },
         {
-          question: "만든 QR 코드가 다른 기기에서도 항상 인식되나요?",
+          question: "와이파이 QR코드도 만들 수 있나요?",
           answer:
-            "생성 결과는 현재 브라우저에서 다시 판독해 확인하지만 모든 카메라와 환경의 인식을 보장하지는 않습니다. 실제 사용 전 인쇄물이나 대상 기기에서 추가로 테스트해 주세요.",
+            "아니요. 이 생성기는 http나 https로 시작하는 링크만 QR로 만듭니다. 와이파이 이름과 비밀번호, 연락처, 일반 텍스트를 담는 QR은 지원하지 않습니다.",
+        },
+        {
+          question: "만든 QR 코드가 모든 휴대폰에서 읽히나요?",
+          answer:
+            "이 기기에서 한 번 다시 읽어 확인하지만, 모든 카메라와 환경에서 읽힌다고 보장하지는 않습니다. 인쇄물이나 실제로 보여 줄 화면에서 여러 휴대폰으로 읽어 보세요.",
         },
       ],
       en: [
         {
-          question: "Is the URL entered in the QR Code Generator sent to a server?",
+          question: "Is the link I enter stored anywhere?",
           answer:
-            "No. QR code generation and validation run entirely in your browser. The URL is not uploaded or stored.",
+            "No. Creating the QR image and checking that it scans both happen on this device, and the link is not sent to Kitfolio servers or saved. Site analytics (Google Analytics) does not receive the link either.",
         },
         {
-          question: "What does QR code recognition quality mean?",
+          question: "What does recognition quality mean?",
           answer:
-            "Recognition quality controls the error correction level, which helps recover data when part of the QR code is damaged or obscured. High or maximum quality is recommended for styled QR codes.",
+            "It is the error correction level: how much of the code can be covered or damaged and still be recovered. Normal, High and Maximum tolerate progressively more damage but pack the dots more densely. If you changed the colors or shape, choose High or Maximum.",
         },
         {
           question: "What are the heart and arch QR shapes?",
           answer:
-            "They are design QR codes with a styled shape, generated only at the highest error-correction level for stability. The scannable core stays intact and decoration is added around it, but depending on your link and the resulting shape, recognition can occasionally be off. Always test a design QR with your phone camera before printing it.",
+            "They keep the readable QR core intact and add decorative cells around it to form a heart or arch. Recognition quality is fixed at Maximum so they scan reliably. Some link and shape combinations can still be hard to read, so test with your phone camera before printing, and print them a little larger than a plain code (about 3 cm or more).",
         },
         {
           question: "Should I download PNG or SVG?",
           answer:
-            "PNG is convenient for websites and documents. SVG is better for print and design work because it remains sharp when resized.",
+            "PNG is convenient for web pages and documents. SVG suits print and design work because it stays sharp when enlarged. For PNG you can choose 512, 1024 or 2048 px.",
         },
         {
           question: "Do QR codes made here expire?",
           answer:
-            "No. The link is written directly into the QR pattern, with no redirect or short link in between, so there is no account or subscription that can lapse. The code keeps working as long as the page it points to stays online. The trade-off is that you cannot change the destination later: to point somewhere else, create a new code.",
+            "No. The link is written directly into the QR pattern, with no short link or redirect in between, so there is no account or subscription that can lapse. The code keeps working as long as the linked page stays online. The trade-off is that you cannot change the destination later; to point somewhere else, make a new code.",
         },
         {
-          question: "Will the generated QR code work with every scanner?",
+          question: "Can I make a Wi-Fi QR code?",
           answer:
-            "The tool checks the result in the current browser, but it cannot guarantee recognition by every camera or scanner. Test the final QR code in its actual usage environment.",
+            "No. This generator only encodes links that start with http or https. QR codes for Wi-Fi names and passwords, contact cards or plain text are not supported.",
+        },
+        {
+          question: "Will the QR code work on every phone?",
+          answer:
+            "The tool reads the code back once on this device, but it cannot guarantee every camera and setting. Test the final code on several phones, on the print or screen where people will scan it.",
         },
       ],
     },
     og: {
       ko: {
         title: "QR 코드 생성기",
-        subtitle: "감성 모양과 색상을 설정해 PNG·SVG로 다운로드",
+        subtitle: "하트·아치 모양과 색을 골라 PNG·SVG로 저장, 유효기간 없음",
       },
       en: {
         title: "QR Code Generator",
-        subtitle: "Styled shapes and colors, download as PNG or SVG",
+        subtitle: "Heart and arch shapes, custom colors, PNG or SVG. Never expires",
       },
     },
   },

@@ -231,33 +231,33 @@ export const DOCS_FIGURES: GuideFigureMap = {
 
   "qr-code-generator": {
     ko: {
-      caption: "주소를 넣고 인식 품질과 모양을 정한 뒤, 판독 확인 후 내려받습니다.",
+      caption: "링크를 넣고 인식 품질과 모양을 정한 뒤, 인식 확인 알림을 보고 내려받습니다.",
       parts: [
-        { t: "field", label: "URL", value: "https://example.com/menu", m: 1 },
+        { t: "field", label: "링크 (URL)", value: "https://example.com/menu", m: 1 },
         { t: "tabs", label: "인식 품질", items: ["일반", "높음", "최고"], active: 2, m: 2 },
         { t: "chips", label: "모양", items: ["사각형", "라운드", "아치형", "하트형"], active: [0], m: 3 },
-        { t: "buttons", items: ["SVG 다운로드", "PNG 다운로드"], primary: 1, m: 4 },
+        { t: "buttons", items: ["PNG 다운로드", "SVG 다운로드"], primary: 0, m: 4 },
       ],
       notes: [
-        { title: "URL", body: "QR로 열릴 주소를 http 또는 https로 시작하게 입력하세요. 주소가 바뀌면 미리보기도 바로 바뀝니다." },
-        { title: "인식 품질", body: "인쇄물이 접히거나 로고가 덮일 수 있다면 높음이나 최고를 고르세요. 품질이 높을수록 점이 촘촘해집니다." },
-        { title: "모양과 색상", body: "셀 모양, QR 색상, 배경 색상을 정합니다. 대비가 낮으면 인식이 어려울 수 있다는 경고가 나옵니다." },
-        { title: "다운로드", body: "인식 확인 토스트가 뜨면 인쇄용은 SVG, 화면용은 PNG로 받으세요. 인쇄 전에 휴대폰으로 한 번 더 읽어 보세요." },
+        { title: "링크 (URL)", body: "QR로 열릴 주소를 붙여 넣으세요. http나 https로 시작하지 않으면 https를 붙여 만들고, 입력하는 대로 미리보기가 바뀝니다. 입력한 링크는 이 기기 밖으로 나가지 않습니다." },
+        { title: "인식 품질", body: "인쇄물이 접히거나 로고가 덮일 수 있다면 높음이나 최고를 고르세요. 품질이 높을수록 점이 촘촘해집니다. 아치형·하트형은 최고로 고정됩니다." },
+        { title: "모양과 색상", body: "모양, QR 색상, 배경 색상을 정합니다. 대비가 낮으면 읽히지 않을 수 있다는 경고가 나옵니다." },
+        { title: "다운로드", body: "인식을 확인했다는 알림이 뜨면 화면·문서용은 PNG, 인쇄용은 SVG로 받으세요. 인쇄 전에 휴대폰으로 한 번 더 읽어 보세요." },
       ],
     },
     en: {
-      caption: "Enter the URL, set recognition quality and shape, then download once it reads correctly.",
+      caption: "Enter the link, set recognition quality and shape, then download once the verified message appears.",
       parts: [
-        { t: "field", label: "URL", value: "https://example.com/menu", m: 1 },
-        { t: "tabs", label: "Recognition quality", items: ["Standard", "High", "Highest"], active: 2, m: 2 },
+        { t: "field", label: "Link (URL)", value: "https://example.com/menu", m: 1 },
+        { t: "tabs", label: "Recognition quality", items: ["Normal", "High", "Maximum"], active: 2, m: 2 },
         { t: "chips", label: "Shape", items: ["Square", "Rounded", "Arch", "Heart"], active: [0], m: 3 },
-        { t: "buttons", items: ["Download SVG", "Download PNG"], primary: 1, m: 4 },
+        { t: "buttons", items: ["Download PNG", "Download SVG"], primary: 0, m: 4 },
       ],
       notes: [
-        { title: "URL", body: "Enter the address the code should open, starting with http or https. The preview updates as you type." },
-        { title: "Recognition quality", body: "Choose High or Highest if the print may get folded or covered by a logo. Higher quality packs the dots more densely." },
-        { title: "Shape and colors", body: "Set the module shape, QR color and background color. A warning appears if the contrast may be too low to scan." },
-        { title: "Download", body: "Once the verified toast appears, use SVG for print and PNG for screens. Scan the code with a phone before printing." },
+        { title: "Link (URL)", body: "Paste the address the code should open. If it does not start with http or https, https is added, and the preview updates as you type. The link you enter stays on this device." },
+        { title: "Recognition quality", body: "Choose High or Maximum if the print may get folded or covered by a logo. Higher quality packs the dots more densely. Arch and heart are fixed to Maximum." },
+        { title: "Shape and colors", body: "Set the shape, QR color and background color. A warning appears if the contrast may be too low to scan." },
+        { title: "Download", body: "Once the verified message appears, use PNG for screens and documents and SVG for print. Scan the code with a phone before printing." },
       ],
     },
   },
