@@ -72,15 +72,15 @@ export const A11Y_FIGURES: GuideFigureMap = {
 
   "color-blindness-simulator": {
     ko: {
-      caption: "시안을 올리고 색각 유형을 고르면 원본과 나란히 비교할 수 있습니다.",
+      caption: "시안을 고르고 색각 유형을 정하면 원본과 나란히 비교할 수 있습니다.",
       parts: [
-        { t: "drop", title: "검수할 시안 이미지를 올려 주세요.", hint: "또는 예시 시안으로 체험", m: 1 },
+        { t: "drop", title: "검수할 시안 이미지를 골라 주세요.", hint: "또는 예시 시안으로 체험", m: 1 },
         { t: "chips", label: "보기 유형", items: ["Protan", "Deutan", "Tritan", "흑백 점검"], active: [1], m: 2 },
         { t: "slider", label: "시뮬레이션 강도", value: "100%", pct: 100, m: 3 },
         { t: "swatches", colors: ["#16A34A", "#958951", "#DC2626", "#8F801B"], labels: ["원본", "Deutan", "원본", "Deutan"], m: 4 },
       ],
       notes: [
-        { title: "시안 올리기", body: "화면 시안이나 스크린샷을 올리세요. 이미지는 서버로 보내지 않고 브라우저에서 처리합니다." },
+        { title: "시안 고르기", body: "화면 시안이나 스크린샷을 고르거나 끌어다 놓습니다. 고른 이미지는 이 기기 안에서만 처리되고 어디에도 올라가지 않습니다." },
         { title: "보기 유형", body: "적색 계열(Protan), 녹색 계열(Deutan), 청황 계열(Tritan), 흑백 점검 중 고릅니다. 빨강·초록 상태 구분이 있다면 Deutan부터 보세요." },
         { title: "시뮬레이션 강도", body: "100%는 해당 색각이 완전히 없는 경우, 낮은 값은 약한 경우에 가깝습니다." },
         { title: "원본과 비교", body: "두 화면을 나란히 보고 색만으로 구분하던 요소가 비슷해지는지 찾으세요. 예시처럼 초록과 빨강이 비슷해지면 아이콘이나 문구를 더해야 합니다." },
@@ -95,7 +95,7 @@ export const A11Y_FIGURES: GuideFigureMap = {
         { t: "swatches", colors: ["#16A34A", "#958951", "#DC2626", "#8F801B"], labels: ["Orig", "Deutan", "Orig", "Deutan"], m: 4 },
       ],
       notes: [
-        { title: "Add a design", body: "Add a mockup or screenshot. Images are processed in your browser and never uploaded." },
+        { title: "Add a design", body: "Choose or drop a mockup or screenshot. Your image is processed on this device only and is never uploaded." },
         { title: "View", body: "Choose the red range (Protan), green range (Deutan), blue-yellow range (Tritan) or a grayscale check. Start with Deutan if you separate states by red and green." },
         { title: "Simulation strength", body: "100% models the full condition, lower values a milder form." },
         { title: "Compare with the original", body: "Look at both views side by side for elements that only differed by color. If green and red converge as in the sample, add an icon or label." },

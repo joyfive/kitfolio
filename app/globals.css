@@ -1463,7 +1463,8 @@ textarea#text::placeholder { color: var(--color-blue-gray-300); }
 .cbs-drop svg { width: 34px; height: 34px; color: var(--color-blue-gray-400); margin-bottom: var(--space-1); }
 .cbs-drop-title { margin: 0; font-size: var(--text-lead); font-weight: var(--fw-ui); color: var(--color-blue-gray-800); text-align: center; }
 .cbs-drop-hint { font-size: var(--text-body-sm); color: var(--color-blue-gray-500); text-align: center; }
-.cbs-drop-privacy { font-size: var(--text-small); color: var(--color-blue-gray-400); text-align: center; }
+/* 안심 문구: 이미지 고르기 영역 바로 아래 (.cbs-intro gap 을 줄여 붙인다) */
+.privacy.cbs-privacy { margin: calc(-1 * var(--space-4)) 0 0; color: var(--color-blue-gray-700); }
 .cbs-sample { min-height: 44px; }
 
 /* 컨트롤 패널 */

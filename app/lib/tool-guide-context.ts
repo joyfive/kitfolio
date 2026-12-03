@@ -33,7 +33,7 @@ export const TOOL_GUIDE_CONTEXT = {
   "open-graph-preview": ["페이지 링크를 공유하기 전에 이미지가 잘리거나 제목이 너무 길어지는지 플랫폼별로 비교하세요.", "Before sharing a URL, compare how platforms crop the image and where a long title may be truncated."],
   "html-accessibility-checker": ["PR에 올릴 마크업에서 빠진 레이블이나 잘못된 제목 구조를 먼저 찾아보고, 발견한 위치를 팀과 공유하세요.", "Before opening a PR, check markup for missing labels or heading problems and share the findings with your team."],
   "color-contrast-checker": ["본문, 버튼 글자, 아이콘이 배경에서 잘 구별되는지 보려면 실제 사용할 전경색과 배경색의 조합을 검사하세요.", "Check the exact foreground and background pair your design uses for text, button labels, or icons."],
-  "color-blindness-simulator": ["상태나 범주를 색만으로 구분하는 화면이라면 시안을 올려 여러 색각 유형에서 구별되는지 비교하세요.", "If a design distinguishes states or categories by color alone, compare the same screenshot under several color-vision conditions."],
+  "color-blindness-simulator": ["상태나 범주를 색만으로 구분하는 화면이라면 시안을 골라 여러 색각 유형에서 구별되는지 비교하세요.", "If a design distinguishes states or categories by color alone, compare the same screenshot under several color-vision conditions."],
   "text-scaling-checker": ["본문이 커지거나 화면이 좁아졌을 때 카드·버튼의 글자가 잘리는지, 원본과 확대 결과를 나란히 보세요.", "Compare the original and scaled view to spot cards or buttons whose labels may be clipped at larger text sizes or narrower widths."],
   "accessibility-checklist": ["출시 전 점검 범위를 정하고 항목별 담당자, 결과, 근거를 프로젝트 기록으로 남길 때 사용하세요.", "Use this to scope a pre-release review and record owners, results, and evidence for each check."],
 } as const;

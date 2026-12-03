@@ -10525,8 +10525,8 @@ export const TOOLS: Tool[] = [
     category: "accessibility",
     actions: ["check"],
     searchTerms: {
-      ko: ["적록색약 시뮬레이션", "색맹이 보는 화면", "색약 테스트"],
-      en: ["red green color blindness view", "simulate color blindness"],
+      ko: ["색각이상 시뮬레이터", "색약 시뮬레이터", "색각이상 시뮬레이션", "적록색약 시뮬레이션", "색맹이 보는 화면", "시안 색약 검수", "색약 테스트"],
+      en: ["color blindness simulator", "colorblind simulator image", "color blindness simulator upload image", "red green color blindness view", "simulate color blindness"],
     },
     ico: "◉",
     ready: true,
@@ -10536,23 +10536,24 @@ export const TOOLS: Tool[] = [
     relatedTools: ["color-contrast-checker", "tailwind-palette-generator", "css-gradient"],
     seo: {
       ko: {
-        title: "색각이상 시뮬레이터 | 색약·적록색약 시안 미리보기",
+        title: "색각이상 시뮬레이터 | 적록색약으로 본 시안을 원본과 나란히",
         description:
-          "웹과 앱의 화면 시안·스크린샷을 Protan, Deutan, Tritan 색각 조건과 흑백 보기로 비교하세요. 강도를 조절하며 상태색, 차트, 링크, 선택 요소가 색상 없이도 구분되는지 확인할 수 있습니다. PNG·JPG·WebP 이미지는 서버에 업로드되지 않고 브라우저에서 처리됩니다.",
+          "화면 시안이나 스크린샷을 Protan·Deutan·Tritan 색각 조건과 흑백으로 바꿔 원본과 나란히 비교합니다. 빨강·초록 상태색, 차트, 링크처럼 색만으로 구분한 곳을 찾을 수 있습니다. 고른 이미지는 이 기기 안에서만 처리되고 어디에도 올라가지 않습니다.",
         keywords: [
           "색각이상 시뮬레이터",
           "색약 시뮬레이터",
           "적록색약 시뮬레이션",
           "색맹 시뮬레이터",
-          "웹접근성 색상 검사",
+          "색약 시뮬레이션",
+          "색각이상 시뮬레이션",
           "색각이상 시안 검수",
           "color blindness simulator",
         ],
       },
       en: {
-        title: "Color Blindness Simulator | Check UI Designs",
+        title: "Color Blindness Simulator | Check Any Image Side by Side",
         description:
-          "Preview a UI design or screenshot under protan, deutan and tritan color vision conditions, or remove color entirely with the grayscale check. Adjust the simulation strength and compare against the original to find status colors, charts, links and selected states that rely on color alone. PNG, JPG and WebP images are processed locally in your browser.",
+          "See a screenshot or mockup under protan, deutan, tritan and grayscale views, side by side with the original. Images stay on this device and are never uploaded.",
         keywords: [
           "color blindness simulator",
           "color vision deficiency simulator",
@@ -10561,21 +10562,24 @@ export const TOOLS: Tool[] = [
           "accessibility color checker",
           "ui color accessibility",
           "color blind screenshot preview",
+          "colorblind simulator image",
+          "color blindness simulator upload image",
         ],
       },
     },
     content: {
       ko: {
-        card: "시안·스크린샷을 색각 조건별로 변환해 색상에만 의존한 구분을 찾습니다.",
+        card: "시안·스크린샷을 색각 조건별로 바꿔 원본과 나란히 보고, 색만으로 구분한 곳을 찾습니다.",
         description:
-          "화면 시안이나 스크린샷을 여러 색각 조건으로 변환해 색상에만 의존한 정보 구분이 사라지는 지점을 확인하세요. 원본과 결과를 나란히 비교하고 상태색·차트·선택 요소의 보조 단서를 점검할 수 있습니다. Protan·Deutan·Tritan 세 유형과 흑백 점검을 제공하며, 이미지는 브라우저 안에서만 처리됩니다.",
+          "화면 시안이나 스크린샷을 Protan·Deutan·Tritan 색각 조건과 흑백으로 바꿔 원본과 나란히 비교합니다. 빨강·초록 상태색, 차트, 링크처럼 색만으로 구분한 곳을 찾을 수 있습니다. 고른 이미지는 이 기기 안에서만 처리되고 어디에도 올라가지 않습니다.",
         howItWorks: [
-          "검수할 화면 시안이나 스크린샷 올리기",
-          "색각 유형과 시뮬레이션 강도 선택",
-          "원본과 비교해 색상 없이 구분되지 않는 요소 찾기",
+          "시안 고르기: 화면 시안이나 스크린샷을 고르거나 끌어다 놓기 (없으면 예시 시안)",
+          "보기 유형: Protan·Deutan·Tritan·흑백 점검 중 고르기 (빨강·초록 상태가 있으면 Deutan부터)",
+          "시뮬레이션 강도: 100%는 완전한 경우, 낮은 값은 약한 경우로 맞추기",
+          "원본과 비교: 색만으로 구분하던 요소가 비슷해지는지 나란히 보고 아이콘·문구 더하기",
         ],
         aeo: {
-          what: "색각이상 시뮬레이터는 화면 시안이나 스크린샷의 색상을 여러 색각 조건으로 변환해 원본과 비교하는 브라우저 도구입니다.",
+          what: "색각이상 시뮬레이터는 화면 시안이나 스크린샷을 적록·청황 색각이상과 흑백 조건으로 바꿔 원본과 나란히 보여주는 도구입니다. 색만으로 구분한 상태·차트·링크를 찾는 데 쓰며, 고른 이미지는 이 기기 밖으로 나가지 않습니다.",
           who: "상태색, 차트, 지도, 링크, 선택 요소의 색상 접근성을 검수하는 디자이너, 개발자와 PM을 위한 도구입니다.",
           how: "이미지를 브라우저에서 픽셀 단위로 변환하고 Protan·Deutan·Tritan 유형과 강도 또는 흑백 보기를 원본 옆에 표시합니다.",
           why: "색상 차이가 줄어들었을 때 의미와 상태도 함께 사라지는 디자인 문제를 개발 전달이나 배포 전에 찾기 위해 사용합니다.",
@@ -10665,7 +10669,7 @@ export const TOOLS: Tool[] = [
           },
         ],
         limitations: [
-          "스크린샷에는 호버, 키보드 포커스, 로딩, 오류, 비활성, 드래그 같은 모든 상태가 담기지 않습니다. 중요한 상태마다 별도 이미지를 올리거나 실제 구현 화면에서 다시 확인해야 합니다.",
+          "스크린샷에는 호버, 키보드 포커스, 로딩, 오류, 비활성, 드래그 같은 모든 상태가 담기지 않습니다. 중요한 상태마다 별도 이미지를 고르거나 실제 구현 화면에서 다시 확인해야 합니다.",
           "이미지 안의 요소가 색상 외 단서로 충분히 구분되는지는 사람이 판단해야 하므로 이 도구는 자동 합격 점수나 접근성 준수 판정을 제공하지 않습니다.",
           "시뮬레이션은 연구 모델을 사용한 근사 결과입니다. 개인별 색 지각과 실제 디스플레이 환경을 그대로 재현할 수는 없으므로, 픽셀 단위 절대값이 아니라 구분이 사라지는 위치를 찾는 검수 자료로 쓰세요.",
           "넓은 색역으로 저장된 이미지는 브라우저 캔버스의 처리 색 공간으로 변환되면서 원본과 색이 조금 달라질 수 있습니다.",
@@ -10696,16 +10700,17 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        card: "Simulate color vision conditions on a design to find distinctions that rely on color alone.",
+        card: "See a design under color vision conditions next to the original and find what relies on color alone.",
         description:
-          "Preview a UI design or screenshot under different color vision conditions to find where information depends on color alone. Compare the original and the simulated result side by side and review status colors, chart series and selected states for non-color cues. Protan, deutan and tritan views plus a grayscale check are available, and images are processed entirely in your browser.",
+          "See a screenshot or mockup under protan, deutan, tritan and grayscale views, side by side with the original. Images stay on this device and are never uploaded.",
         howItWorks: [
-          "Add a UI design or screenshot",
-          "Choose a color vision type and simulation strength",
-          "Compare both views and find elements that rely on color alone",
+          "Add a design: choose or drop a mockup or screenshot (or try the sample design)",
+          "View: choose Protan, Deutan, Tritan or Grayscale (start with Deutan for red and green states)",
+          "Simulation strength: 100% for the full condition, lower values for a milder form",
+          "Compare with the original: find elements that only differed by color and add an icon or label",
         ],
         aeo: {
-          what: "A color blindness simulator transforms the colors in a UI design or screenshot and compares the simulated result with the original image.",
+          what: "The Color Blindness Simulator shows a mockup or screenshot under red-green, blue-yellow and grayscale conditions next to the original. Use it to find states, charts and links that rely on color alone; images stay on this device.",
           who: "It is for designers, developers and product managers reviewing color accessibility in status indicators, charts, maps, links and selected controls.",
           how: "It processes image pixels locally and displays protan, deutan, tritan or grayscale views next to the original at the selected simulation strength.",
           why: "It helps teams find places where reduced color differences also remove meaning, state or visual separation before implementation or release.",
@@ -10854,9 +10859,9 @@ export const TOOLS: Tool[] = [
             "아닙니다. 시뮬레이션은 색상에만 의존한 디자인 문제를 찾는 검수 단계입니다. 글자와 배경, UI 요소의 실제 대비 비율은 명도대비 검사기로 확인하고 키보드·구조·대체 텍스트 같은 다른 접근성 항목도 별도로 검수해야 합니다.",
         },
         {
-          question: "업로드한 시안 이미지가 서버로 전송되나요?",
+          question: "고른 시안 이미지가 어딘가에 저장되나요?",
           answer:
-            "아니요. 이미지 디코딩과 색상 변환은 브라우저에서 처리되며, 업로드한 이미지와 파일명은 Kitfolio 서버로 전송하거나 저장하지 않습니다.",
+            "아니요. 이미지를 읽고 색을 바꾸는 일은 이 기기 안에서 끝나고, 이미지와 파일명은 Kitfolio 서버로 보내지 않으며 브라우저에도 저장하지 않습니다. 방문 통계(Google Analytics)에는 페이지 방문 같은 사용 정보만 집계되고 이미지나 파일명은 담기지 않습니다.",
         },
       ],
       en: [
@@ -10886,9 +10891,9 @@ export const TOOLS: Tool[] = [
             "No. The simulation helps find design problems that rely on color alone. Measure actual foreground and background pairs with a contrast checker, and review other requirements such as keyboard support, structure and text alternatives separately.",
         },
         {
-          question: "Is my uploaded design sent to a server?",
+          question: "Is my design image saved anywhere?",
           answer:
-            "No. Image decoding and color transformation run in your browser. The image and filename you provide are not uploaded to or stored on the Kitfolio server.",
+            "No. The image is read and recolored on this device. The image and its filename are not sent to Kitfolio servers or saved in the browser, and site analytics (Google Analytics) count usage such as page visits without your image or filename.",
         },
       ],
     },

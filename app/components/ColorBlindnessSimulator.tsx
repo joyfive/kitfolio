@@ -32,9 +32,9 @@ import {
 // 컨트롤 마이크로카피만 로컬 dict. 페이지 콘텐츠는 content.ts 레지스트리.
 const DICT: Dict = {
   ko: {
-    "cb.drop.title": "검수할 시안 이미지를 올려 주세요.",
+    "cb.drop.title": "검수할 시안 이미지를 골라 주세요.",
     "cb.drop.hint": "PNG·JPG·WebP · 최대 10MB · 파일 선택, 드래그 또는 붙여넣기",
-    "cb.drop.privacy": "이미지는 서버로 전송되지 않고 브라우저에서 처리됩니다.",
+    "cb.drop.privacy": "고른 이미지는 이 기기 안에서만 처리되고 어디에도 올라가지 않습니다.",
     "cb.sample": "예시 시안으로 체험",
     "cb.replace": "다른 이미지",
     "cb.reset": "초기화",
@@ -77,7 +77,7 @@ const DICT: Dict = {
   en: {
     "cb.drop.title": "Add the design you want to review.",
     "cb.drop.hint": "PNG, JPG or WebP · up to 10MB · choose a file, drag it here or paste",
-    "cb.drop.privacy": "Images are processed in your browser and never uploaded to a server.",
+    "cb.drop.privacy": "Your image is processed on this device only and is never uploaded.",
     "cb.sample": "Try the sample design",
     "cb.replace": "Replace image",
     "cb.reset": "Reset",
@@ -369,8 +369,14 @@ export default function ColorBlindnessSimulator() {
               </svg>
               <p className="cbs-drop-title">{t("cb.drop.title")}</p>
               <span className="cbs-drop-hint">{t("cb.drop.hint")}</span>
-              <span className="cbs-drop-privacy">{t("cb.drop.privacy")}</span>
             </div>
+            <p className="privacy cbs-privacy">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M8 1.5l5 2v3.5c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5V3.5z" />
+                <path d="M6 8l1.5 1.5L10.5 6.5" />
+              </svg>
+              <span>{t("cb.drop.privacy")}</span>
+            </p>
             <button type="button" className="btn btn-outline cbs-sample" onClick={loadSample}>
               {t("cb.sample")}
             </button>
