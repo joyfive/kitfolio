@@ -3541,7 +3541,7 @@ export const TOOLS: Tool[] = [
             heading: "입력 형식은 자동으로 구분합니다",
             body: [
               "숫자만 넣으면 자릿수로 단위를 구분합니다. 12자리 이하는 초, 13자리 이상은 밀리초로 읽고, `1718071200.123456`처럼 소수점이 있으면 초로 읽습니다. ISO 8601 같은 날짜·시간 문자열이나 이미 만든 `<!date^...>` 구문을 붙여 넣어도 알아봅니다.",
-              "그래서 Slack 메시지에 들어 있는 구문을 그대로 붙여 넣어 원래 시각을 확인할 수 있습니다. 16자리 마이크로초 정수는 밀리초로 잘못 읽으므로 앞 10자리만 넣으세요.",
+              "그래서 Slack 메시지에 들어 있는 구문을 그대로 붙여 넣어 원래 시각을 확인할 수 있습니다. 로그나 DB에서 가져온 16자리 마이크로초, 19자리 나노초 정수도 그대로 붙여 넣으면 됩니다.",
             ],
           },
         ],
@@ -3567,7 +3567,7 @@ export const TOOLS: Tool[] = [
         ],
         limitations: [
           "Slack 구문 미리보기는 근사치입니다. 실제 표시(요일 표기, 12·24시간제 등)는 읽는 사람의 Slack 언어·지역 설정에 따라 달라지므로 최종 모습은 Slack에서 확인하세요.",
-          "단위는 자릿수로 판별합니다. 13자리 이상은 밀리초로 읽기 때문에 16자리 마이크로초 정수(예: 1718071200123456)는 잘못 변환됩니다. 앞 10자리만 넣거나 1718071200.123456처럼 소수점 형식으로 넣으세요.",
+          "단위는 자릿수로 판별합니다. 9~11자리는 초, 12~14자리는 밀리초, 15~17자리는 마이크로초, 18~20자리는 나노초로 읽습니다. 1973년 이전이나 5138년 이후처럼 자릿수가 이 범위를 벗어나는 시각은 단위를 잘못 판별할 수 있고, 초 아래 자리는 버립니다.",
           "시간대 표기가 없는 날짜·시간(예: 2026-06-11T15:00:00)은 이 브라우저의 시간대로 읽습니다. 다른 시간대의 시각이라면 +09:00 같은 오프셋을 붙여 넣으세요.",
           "상대 시간(예: 3 hours ago)은 이 기기의 시스템 시계를 기준으로 계산합니다. 기기 시간이 틀려 있으면 상대 시간도 함께 틀립니다.",
           "내 시간대는 브라우저에 설정된 시간대만 보여 줍니다. UTC 외에 다른 시간대를 골라 미리 보는 기능은 없습니다.",
@@ -3603,7 +3603,7 @@ export const TOOLS: Tool[] = [
             heading: "The input format is detected automatically",
             body: [
               "For plain numbers the tool uses the digit count: 12 digits or fewer are read as seconds, 13 or more as milliseconds, and a value with a decimal point like `1718071200.123456` as seconds. It also recognizes date-time strings such as ISO 8601 and an existing `<!date^...>` token.",
-              "That means you can paste a token from a Slack message to check the moment it refers to. A 16-digit microsecond integer is misread as milliseconds, so enter only the first 10 digits.",
+              "That means you can paste a token from a Slack message to check the moment it refers to. 16-digit microsecond and 19-digit nanosecond integers from logs or databases can be pasted as they are.",
             ],
           },
         ],
@@ -3629,7 +3629,7 @@ export const TOOLS: Tool[] = [
         ],
         limitations: [
           "The Slack syntax preview is an approximation. The actual display (weekday format, 12- or 24-hour clock and so on) depends on each reader's Slack language and region settings, so check the final look in Slack.",
-          "Units are detected by digit count. Values of 13 digits or more are read as milliseconds, so a 16-digit microsecond integer (such as 1718071200123456) converts incorrectly. Enter only the first 10 digits or use the decimal form 1718071200.123456.",
+          "Units are detected by digit count: 9 to 11 digits are seconds, 12 to 14 milliseconds, 15 to 17 microseconds and 18 to 20 nanoseconds. Moments far outside the present era, before 1973 or after the year 5138, can be detected with the wrong unit, and anything below a second is dropped.",
           "A date and time without a time zone marker (such as 2026-06-11T15:00:00) is read in your browser's time zone. For a time in another zone, include an offset such as +09:00.",
           "Relative time (such as \"3 hours ago\") is calculated from this device's system clock. If that clock is wrong, the relative time is wrong too.",
           "Local time shows only the time zone set in your browser. You cannot pick another time zone to preview besides UTC.",
@@ -3641,7 +3641,7 @@ export const TOOLS: Tool[] = [
         {
           question: "어떤 입력 형식을 인식하나요?",
           answer:
-            "Unix 초·밀리초 타임스탬프, 1718071200.123456 같은 Slack ts 값, ISO 8601 같은 날짜·시간 문자열, <!date^...> Slack 구문을 자동으로 알아봅니다. 16자리 마이크로초 정수는 앞 10자리만 넣으세요.",
+            "Unix 초·밀리초·마이크로초·나노초 타임스탬프, 1718071200.123456 같은 Slack ts 값, ISO 8601 같은 날짜·시간 문자열, <!date^...> Slack 구문을 자동으로 알아봅니다. 단위는 자릿수로 판별합니다.",
         },
         {
           question: "Slack 날짜 구문은 어디에 쓰나요?",
@@ -3668,7 +3668,7 @@ export const TOOLS: Tool[] = [
         {
           question: "Which input formats are recognized?",
           answer:
-            "Unix timestamps in seconds or milliseconds, Slack ts values such as 1718071200.123456, date-time strings such as ISO 8601, and Slack's <!date^...> syntax are detected automatically. For a 16-digit microsecond integer, enter only the first 10 digits.",
+            "Unix timestamps in seconds, milliseconds, microseconds or nanoseconds, Slack ts values such as 1718071200.123456, date-time strings such as ISO 8601, and Slack's <!date^...> syntax are detected automatically. The unit is read from the number of digits.",
         },
         {
           question: "What is the Slack date syntax for?",

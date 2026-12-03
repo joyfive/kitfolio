@@ -35,10 +35,13 @@ const DICT: Dict = {
     "in.privacy": "입력한 타임스탬프와 날짜는 이 기기 밖으로 나가지 않고 저장되지도 않습니다.",
     "kind.unix-s": "Unix 초",
     "kind.unix-ms": "Unix 밀리초",
-    "kind.unix-us": "Unix 초 (소수점)",
+    "kind.unix-us": "Unix 마이크로초",
+    "kind.unix-ns": "Unix 나노초",
+    "kind.unix-frac": "Unix 초 (소수점)",
     "kind.datetime": "날짜·시간",
     "kind.slack": "Slack 구문",
     "kind.invalid": "인식 못 함",
+    "ts.parseError": "알아볼 수 없는 형식입니다. Unix 타임스탬프, 날짜·시간, Slack 날짜 구문 중 하나를 넣으세요.",
   },
   en: {
     "in.panel": "Input",
@@ -57,10 +60,13 @@ const DICT: Dict = {
     "in.privacy": "The timestamps and dates you enter stay on this device and are not saved.",
     "kind.unix-s": "Unix seconds",
     "kind.unix-ms": "Unix ms",
-    "kind.unix-us": "Unix seconds (decimal)",
+    "kind.unix-us": "Unix microseconds",
+    "kind.unix-ns": "Unix nanoseconds",
+    "kind.unix-frac": "Unix seconds (decimal)",
     "kind.datetime": "DateTime",
     "kind.slack": "Slack syntax",
     "kind.invalid": "Invalid",
+    "ts.parseError": "This format is not recognised. Enter a Unix timestamp, a date and time, or Slack date syntax.",
   },
 };
 
@@ -201,7 +207,7 @@ export default function SlackTimestampConverter() {
                 ) : result.kind === "invalid" ? (
                   <div className="ts-error">
                     <ErrorIcon />
-                    <span>{result.error}</span>
+                    <span>{t("ts.parseError")}</span>
                   </div>
                 ) : (
                   <div className="ts-rows">
@@ -240,7 +246,7 @@ export default function SlackTimestampConverter() {
             {result?.kind === "invalid" ? (
               <>
                 <span className="status-pill err">error</span>
-                <span className="err-detail">{result.error}</span>
+                <span className="err-detail">{t("ts.parseError")}</span>
                 <span className="spacer" />
               </>
             ) : valid ? (
