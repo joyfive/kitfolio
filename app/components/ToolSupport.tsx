@@ -79,7 +79,16 @@ export default function ToolSupport({ lang, guide, faq, reading, articleHref }: 
           {!!reading.sources?.length && (
             <div className="kf-support-topic">
               <h3>{l.sources}</h3>
-              <ul>{reading.sources.map(({ label, url }) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul>
+              <ul className="kf-support-sources">
+                {reading.sources.map(({ label, url }) => (
+                  <li key={url}>
+                    <a href={url} target="_blank" rel="noopener noreferrer">
+                      {label}
+                      <svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
               {reading.verifiedAt && <p>{l.verified} <time dateTime={reading.verifiedAt}>{reading.verifiedAt}</time></p>}
             </div>
           )}
