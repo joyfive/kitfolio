@@ -5579,6 +5579,25 @@ textarea.ts-code::placeholder { color: var(--color-blue-gray-700); }
 .kf-support-topic { margin: var(--space-xl) 0; }
 .kf-support-topic p + p { margin-top: var(--space-lg); }
 .kf-support-topic a { color: var(--color-blue-primary-800); text-decoration: underline; }
+/* 참고한 공식 자료: 목록·밑줄 대신 작은 칩. 흰 면 위 primary-700 = 5.9:1, 호버 primary-100 면 = 4.9:1 (AA) */
+.kf-support-content .kf-support-sources { display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-lg); padding: 0; list-style: none; }
+.kf-support-content .kf-support-sources li { font-size: var(--text-t7); line-height: var(--lh-t7); }
+.kf-support-sources a {
+  position: relative; display: inline-flex; align-items: center; gap: var(--space-xs);
+  min-height: var(--h-sm); padding: var(--space-xs) var(--space-lg); border-radius: var(--radius-sm);
+  background: var(--white); color: var(--color-blue-primary-700);
+  font-size: var(--text-t7); font-weight: var(--fw-ui); text-decoration: none;
+  transition: background var(--dur-fast) var(--ease);
+}
+.kf-support-sources a:hover { background: var(--color-blue-primary-100); text-decoration: none; }
+.kf-support-sources a:focus-visible { outline: none; box-shadow: var(--ring); }
+.kf-support-sources svg { flex: none; }
+.kf-support-content .kf-support-sources + p { margin-top: var(--space-lg); font-size: var(--text-t7); color: var(--fg-muted); }
+@media (max-width: 640px) {
+  /* 보이는 칩은 32px 그대로, 위아래 6px 터치 영역을 더해 44px. 줄 간격 16px 이라 겹치지 않는다 */
+  .kf-support-content .kf-support-sources { row-gap: var(--space-lg); }
+  .kf-support-sources a::before { content: ""; position: absolute; inset: -6px 0; }
+}
 .kf-support-content .kf-guide-examples { list-style: none; padding-inline-start: 0; }
 .kf-support-content .kf-guide-examples p { margin: var(--space-md) 0 0; }
 
