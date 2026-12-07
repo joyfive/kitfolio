@@ -5021,7 +5021,7 @@ export const TOOLS: Tool[] = [
         "korean payroll deductions",
       ],
     },
-    scope: { ko: "대한민국 · 2026년 요율", en: "South Korea · 2026 rates" },
+    scope: { ko: "대한민국 · 기준일별 요율 적용", en: "South Korea · Rates by effective date" },
     ico: "₩",
     ready: true,
     indexable: true,
@@ -5030,9 +5030,9 @@ export const TOOLS: Tool[] = [
     relatedTools: ["freelancer-tax-calculator", "income-tax-calculator", "severance-pay-calculator"],
     seo: {
       ko: {
-        title: "연봉 실수령액 계산기 2026 | 월급 세후 금액·공제 내역까지",
+        title: "연봉 실수령액 계산기 | 월급 세후 금액·공제 내역까지",
         description:
-          "세전 연봉이나 월급을 넣으면 4대보험과 근로소득세·지방소득세를 뺀 월 실수령액을 계산합니다. 2026년 요율과 국민연금 상·하한을 계산하는 날짜에 맞춰 적용하고, 비과세 식대·부양가족·원천징수 비율에 따라 항목별 공제액을 보여 줍니다. 입력한 금액은 저장하지 않습니다.",
+          "세전 연봉이나 월급을 넣으면 4대보험과 근로소득세·지방소득세를 뺀 월 실수령액을 계산합니다. 계산일에 적용되는 보험료율과 국민연금 상·하한을 반영하고, 비과세 식대·부양가족·원천징수 비율에 따라 항목별 공제액을 보여 줍니다. 입력한 금액은 저장하지 않습니다.",
         keywords: [
           "연봉 실수령액 계산기",
           "2026 연봉 실수령액",
@@ -5047,7 +5047,7 @@ export const TOOLS: Tool[] = [
         ],
       },
       en: {
-        title: "Korea Salary Calculator 2026 | Monthly Take-Home Pay After Tax",
+        title: "Korea Salary Calculator | Monthly Take-Home Pay After Tax",
         description:
           "Estimate monthly take-home pay in Korea from a gross salary after pension, health and employment insurance and income tax, with each deduction listed.",
         keywords: [
@@ -5066,7 +5066,7 @@ export const TOOLS: Tool[] = [
       ko: {
         card: "세전 연봉이나 월급에서 4대보험과 세금을 뺀 월 실수령액과 공제 내역을 계산합니다.",
         description:
-          "세전 연봉이나 월급을 넣으면 4대보험과 근로소득세·지방소득세를 뺀 월 실수령액을 계산합니다. 2026년 요율과 국민연금 상·하한을 계산하는 날짜에 맞춰 적용하고, 비과세 식대·부양가족·원천징수 비율에 따라 항목별 공제액을 보여 줍니다. 입력한 금액은 저장하지 않습니다.",
+          "세전 연봉이나 월급을 넣으면 4대보험과 근로소득세·지방소득세를 뺀 월 실수령액을 계산합니다. 계산일에 적용되는 보험료율과 국민연금 상·하한을 반영하고, 비과세 식대·부양가족·원천징수 비율에 따라 항목별 공제액을 보여 줍니다. 입력한 금액은 저장하지 않습니다.",
         howItWorks: [
           "급여 형태(연봉·월급) 고르기",
           "세전 금액 입력",
@@ -5074,7 +5074,7 @@ export const TOOLS: Tool[] = [
           "실수령액과 공제 상세 확인",
         ],
         aeo: {
-          what: "연봉 실수령액 계산기는 세전 연봉이나 월급에서 4대보험과 근로소득세·지방소득세를 빼고 매달 받을 금액을 계산하는 도구입니다. 연 실수령액과 항목별 공제액을 함께 보여 주며, 2026년 보험 요율과 국민연금 기준소득월액 상·하한을 계산하는 날짜 기준으로 적용합니다.",
+          what: "연봉 실수령액 계산기는 세전 연봉이나 월급에서 4대보험과 근로소득세·지방소득세를 빼고 매달 받을 금액을 계산하는 도구입니다. 연 실수령액과 항목별 공제액을 함께 보여 주며, 계산일에 적용되는 보험료율과 국민연금 기준소득월액 상·하한을 반영합니다.",
           who: "이직 제안이나 연봉협상 금액을 매달 받는 돈으로 바꿔 보려는 직장인, 첫 급여명세서를 받기 전에 실수령액을 가늠하려는 사회초년생이 씁니다.",
           how: "연봉이면 12로 나눠 월 급여를 구하고, 비과세 금액을 뺀 과세소득에 국민연금·건강보험·장기요양·고용보험 근로자 부담분을 계산합니다. 근로소득세는 국세청 근로소득 간이세액표의 산출 방식을 근사해 부양가족 수, 20세 이하 자녀 수, 원천징수 비율(80·100·120%)을 반영하고, 지방소득세는 그 10%입니다.",
           why: "세전 연봉이 같아도 비과세 구성과 부양가족 수에 따라 매달 받는 돈이 달라집니다. 조건을 바꿔 넣으면 실수령액과 항목별 공제액이 바로 다시 계산되어, 여러 제안을 같은 기준으로 비교할 수 있습니다.",
@@ -5143,7 +5143,7 @@ export const TOOLS: Tool[] = [
           "Check take-home pay and the breakdown",
         ],
         aeo: {
-          what: "A Korea Salary Calculator estimates the monthly take-home pay left from a gross annual or monthly salary in Korea after the four major insurances and income tax. It also shows yearly take-home pay and each deduction, using the 2026 insurance rates and the National Pension income limits in force on the day you calculate.",
+          what: "A Korea Salary Calculator estimates the monthly take-home pay left from a gross annual or monthly salary in Korea after the four major insurances and income tax. It also shows yearly take-home pay and each deduction, using the insurance rates and the National Pension income limits in force on the day you calculate.",
           who: "Employees turning a job offer or a negotiation figure into monthly pay, and people starting their first job who want to know what will arrive before the first payslip.",
           how: "An annual salary is divided by 12. The non-taxable amount is subtracted, and the employee shares of National Pension, Health Insurance, Long-Term Care and Employment Insurance are calculated on what remains. Income tax approximates the method behind the National Tax Service's simplified withholding table, using dependents, children under 20 and the withholding rate (80, 100 or 120%); local income tax is 10% of it.",
           why: "Two offers with the same gross salary can pay different amounts each month once non-taxable pay and dependents differ. Change any setting and the take-home pay and each deduction are recalculated at once, so offers can be compared on the same basis.",
@@ -5217,7 +5217,7 @@ export const TOOLS: Tool[] = [
         {
           question: "실수령액 계산 결과가 실제 급여명세서와 다를 수 있나요?",
           answer:
-            "네. 4대보험은 2026년 요율로 계산하지만, 근로소득세는 국세청 근로소득 간이세액표의 산출 방식을 근사한 예상값입니다. 회사별 비과세 항목, 상여·성과급, 중도 입퇴사, 연말정산, 추가 소득공제는 반영하지 않으므로 실제 급여명세서와 차이가 날 수 있습니다.",
+            "네. 4대보험은 계산일에 적용되는 요율로 계산하지만, 근로소득세는 국세청 근로소득 간이세액표의 산출 방식을 근사한 예상값입니다. 회사별 비과세 항목, 상여·성과급, 중도 입퇴사, 연말정산, 추가 소득공제는 반영하지 않으므로 실제 급여명세서와 차이가 날 수 있습니다.",
         },
         {
           question: "비과세 금액은 무엇이고 기본값은 왜 20만 원인가요?",
@@ -5237,7 +5237,7 @@ export const TOOLS: Tool[] = [
         {
           question: "4대보험 요율은 어느 시점 기준인가요?",
           answer:
-            "계산하는 날짜에 적용되는 기준을 씁니다. 2026년 근로자 부담 요율은 국민연금 4.75%, 건강보험 3.595%, 장기요양보험 건강보험료의 13.14%, 고용보험 0.9%입니다. 국민연금 기준소득월액은 2026년 7월부터 하한 41만 원·상한 659만 원입니다. 결과 아래 계산 기준에서 적용일과 요율 연도를 확인할 수 있습니다.",
+            "계산하는 날짜에 적용되는 기준을 씁니다. 2027년 1월 1일부터 근로자 부담 국민연금은 4.75%에서 5%로, 장기요양보험은 건강보험료의 13.14%에서 13.90%로 바뀝니다. 건강보험 3.595%와 고용보험 0.9%는 계산기에서 그대로 적용합니다. 국민연금 기준소득월액은 2027년 6월까지 하한 41만 원·상한 659만 원입니다. 결과 아래 계산 기준에서 적용일과 요율 연도를 확인할 수 있습니다.",
         },
         {
           question: "입력한 금액이 어딘가에 저장되나요?",
@@ -5259,7 +5259,7 @@ export const TOOLS: Tool[] = [
         {
           question: "Can the result differ from my actual payslip?",
           answer:
-            "Yes. Insurance uses the 2026 rates, but income tax approximates the method behind the National Tax Service's simplified withholding table. Company-specific non-taxable items, bonuses, joining or leaving mid-year, year-end settlement and extra deductions are not included, so the result can differ from your payslip.",
+            "Yes. Insurance uses the rates in force on the calculation date, but income tax approximates the method behind the National Tax Service's simplified withholding table. Company-specific non-taxable items, bonuses, joining or leaving mid-year, year-end settlement and extra deductions are not included, so the result can differ from your payslip.",
         },
         {
           question: "What is the non-taxable amount and why is 200,000 the default?",
@@ -5279,7 +5279,7 @@ export const TOOLS: Tool[] = [
         {
           question: "Which date's insurance rates does it use?",
           answer:
-            "It uses the rules in force on the day you calculate. The 2026 employee rates are National Pension 4.75%, Health Insurance 3.595%, Long-Term Care 13.14% of the health insurance contribution and Employment Insurance 0.9%. The National Pension income base runs from KRW 410,000 to 6,590,000 from July 2026. The calculation basis under the result shows the date and rate year applied.",
+            "It uses the rules in force on the day you calculate. From January 1, 2027, the employee National Pension rate rises from 4.75% to 5% and Long-Term Care rises from 13.14% to 13.90% of the health insurance contribution. The calculator keeps Health Insurance at 3.595% and Employment Insurance at 0.9%. The National Pension income base stays between KRW 410,000 and KRW 6,590,000 through June 2027. The calculation basis under the result shows the date and rate year applied.",
         },
         {
           question: "Are the amounts I enter saved anywhere?",
