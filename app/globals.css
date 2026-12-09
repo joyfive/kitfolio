@@ -5853,6 +5853,7 @@ textarea.ts-code::placeholder { color: var(--color-blue-gray-700); }
 .kf-support-content details { padding: 0; border-radius: var(--radius-lg); background: var(--white); }
 /* 흰 면 박스끼리 붙지 않게: 예시 카드 다음의 "다른 실전 예시" 아코디언도 아코디언 사이와 같은 16 간격 */
 .kf-support-content :is(details, .kf-support-example) + details { margin-top: var(--space-lg); }
+.kf-support-content :is(details, .kf-support-example) + .kf-support-link { margin-top: var(--space-lg); }
 .kf-support-content details > summary:hover { background: var(--color-blue-gray-50); }
 .kf-support-content details[open] > summary:hover { background: transparent; }
 .kf-support-content details > :not(summary) { margin: 0; padding: 0 var(--space-xl) var(--space-xl); color: var(--color-blue-gray-700); }
