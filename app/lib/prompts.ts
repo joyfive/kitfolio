@@ -26,7 +26,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
 import type { Metadata } from "next";
-import { AUTHOR, PUBLISHER_JSONLD, SITE, type Lang } from "./content";
+import { AUTHOR, PUBLISHER_JSONLD, SITE, brandedTitle, type Lang } from "./content";
 import { fixCjkEmphasis, parseFrontmatter, toList } from "./blog";
 import { resolveUiPaths, type UiPathUse } from "./ui-paths";
 
@@ -206,7 +206,7 @@ export function buildPromptMetadata(slug: string, lang: Lang): Metadata {
   }
   if (languages.ko || languages.en) languages["x-default"] = languages.ko ?? languages.en;
   return {
-    title: { absolute: `${meta.title} | ${SITE.name}` },
+    title: { absolute: brandedTitle(meta.title, lang) },
     description: meta.description,
     alternates: { canonical: url, languages },
     openGraph: {

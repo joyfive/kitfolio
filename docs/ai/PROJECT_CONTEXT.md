@@ -61,6 +61,7 @@ Each tool's usage guide is a redrawn slice of its work area with numbered marker
 ## Copy rules (2026-12-03)
 - The h1 uses the words people search for ("사진 용량 줄이기" rather than "이미지 최적화"); slugs never change. Korea-specific tools start the EN name with `Korea ... Calculator`.
 - Title: `[primary query] | [why this page]` (unique feature first, then on-device privacy where true, then a real basis year).
+- Korean metadata follows Naver Search Advisor limits (2026-12-10): `<title>` 40 characters including the site name (`brandedTitle()` drops " | Kitfolio" when it would exceed 40), description 80 characters in 1~2 sentences, no word repeated within one field. Applies to tools, hub, legal pages, blog and prompts; checked by `seo-length.test.ts`. Do not re-title a page again before its search reports (1~3 weeks) come in.
 - `aeo.what` is a one-sentence definition starting with the tool name; its first sentence is shown under the h1.
 - Reassurance copy sits next to the sensitive input and speaks in user terms: "what you enter stays on this device". The shared `common.privacy` says exactly that; tool-specific lines add "and is not saved" only after the code is checked. Browser-saving tools (accessibility checklist, resume and portfolio builders) say "saved in this browser only". The `.privacy` text color meets AA.
 - Korean text wraps at word boundaries site-wide (`word-break: keep-all` on `body`).
