@@ -5558,7 +5558,7 @@ textarea.ts-code::placeholder { color: var(--color-blue-gray-700); }
 .kf-support-steps { display: grid; gap: var(--space-lg); margin: var(--space-xl) 0; padding-inline-start: var(--space-2xl); list-style: decimal; }
 .kf-support-steps li::marker { font-weight: var(--fw-ui); color: var(--color-blue-primary-700); }
 .kf-support-steps li p { margin-top: 2px; }
-.kf-support-example { padding: var(--space-lg); border: 1px solid transparent; border-radius: var(--radius-lg); background: var(--white); }
+.kf-support-example { padding: var(--space-xl); border: 1px solid transparent; border-radius: var(--radius-lg); background: var(--white); }
 .kf-support-example dl { display: grid; gap: var(--space-md); margin-top: var(--space-md); }
 .kf-support-example dt { font-weight: var(--fw-ui); color: var(--color-blue-primary-800); }
 .kf-support-example dd { color: var(--color-blue-gray-800); overflow-wrap: anywhere; }
@@ -5853,7 +5853,8 @@ textarea.ts-code::placeholder { color: var(--color-blue-gray-700); }
 .kf-support-content details { padding: 0; border-radius: var(--radius-lg); background: var(--white); }
 /* 흰 면 박스끼리 붙지 않게: 예시 카드 다음의 "다른 실전 예시" 아코디언도 아코디언 사이와 같은 16 간격 */
 .kf-support-content :is(details, .kf-support-example) + details { margin-top: var(--space-lg); }
-.kf-support-content :is(details, .kf-support-example) + .kf-support-link { margin-top: var(--space-lg); }
+/* 박스 다음의 고스트 버튼: 박스와 16 띄우고, 면 왼쪽 끝 = 박스 왼쪽 끝, 글자 = 박스 안 글자(24) 에 맞춘다 */
+.kf-support-content :is(details, .kf-support-example) + .kf-support-link { margin: var(--space-lg) 0 0; padding-inline: var(--space-xl); }
 .kf-support-content details > summary:hover { background: var(--color-blue-gray-50); }
 .kf-support-content details[open] > summary:hover { background: transparent; }
 .kf-support-content details > :not(summary) { margin: 0; padding: 0 var(--space-xl) var(--space-xl); color: var(--color-blue-gray-700); }
