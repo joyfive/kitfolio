@@ -1,6 +1,6 @@
 ---
 title: px, rem, em, %, vw | CSS 단위 언제 무엇을 써야 할까
-description: CSS의 절대 단위와 상대 단위가 각각 무엇을 기준으로 하는지, 접근성과 반응형에 어떤 영향을 주는지, 그리고 상황별로 어떤 단위를 선택해야 하는지 정리했습니다.
+description: px·rem·em·%·vw가 각각 무엇을 기준으로 하는지, 접근성과 반응형에 주는 영향과 상황별 선택법을 정리했습니다.
 date: 2026-08-04
 cover: /blog/css-units-explained.png
 coverAlt: CSS 길이 단위 비교를 나타낸 대표 이미지
