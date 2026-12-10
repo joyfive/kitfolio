@@ -12,7 +12,7 @@ import { HUB, OG_BADGE, SITE, getTool, type Lang } from "./content";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-/* 브랜드 심볼 (app/icon.svg 와 동일): Satori 는 SVG 데이터 URI 이미지를 렌더 */
+/* 브랜드 심볼 (public/favicon-96.png 와 같은 모양): Satori 는 SVG 데이터 URI 이미지를 렌더 */
 const LOGO_SVG =
   '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">' +
   '<path d="M1 7V1H2.76471V3.15858H3.58824L5.02353 1H6.92941L5.14118 3.78698L7 7H5.07059L3.6 4.55385H2.76471V7H1Z" fill="#50535E"/>' +

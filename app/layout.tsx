@@ -18,6 +18,12 @@ export const metadata: Metadata = {
     template: "%s | Kitfolio",
   },
   description: HUB.seo.ko.description,
+  // 파비콘: 네이버는 href 절대 경로·같은 rel 하나, 구글은 PNG·ICO(SVG 미지원)·48px 초과를 요구한다.
+  // app/icon.svg 파일 규칙은 상대 경로 SVG 를 내보내므로 쓰지 않고 public PNG 를 절대 주소로 건다.
+  icons: {
+    icon: [{ url: `${SITE.url}/favicon-96.png`, type: "image/png", sizes: "96x96" }],
+    apple: [{ url: `${SITE.url}/apple-touch-icon.png`, sizes: "180x180" }],
+  },
   // 사이트 확인용 메타태그 (AdSense · 네이버 서치어드바이저)
   other: {
     "google-adsense-account": ADSENSE_CLIENT,
