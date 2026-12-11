@@ -265,6 +265,9 @@ AI 검색 엔진은 페이지 구조와 명시적 설명을 소비한다. 각 �
 ### OG 전략
 - 모든 도구는 **자기만의 OG 메타데이터**를 가진다. 전 도구 공용 OG 타이틀 금지.
 - OG는 레지스트리에서 생성. 향후 동적 OG 이미지 생성도 이 값을 소비.
+- **OG 디자인 (2026-12-10, 토스 스타일 캐러셀 카드)**: 페이지 배경(blue-gray-50) 위 가운데 파란(primary-700) 카드 한 장에 카테고리 칩(흰 면) · 대표 작업 칩(primary-800 면) · 제목 700 · 맨 아래 로고 + `OG_BADGE` 칩만 둔다.
+  설명 문장(`og.subtitle`)은 이미지에 넣지 않는다(og:description 으로 따로 나간다). 양옆은 글자 없는 흰 스켈레톤 카드, 카드 아래 캐러셀 점 4개 중 2번째 활성, 카드부터 점까지 한 묶음으로 세로 가운데. 허브는 히어로 h1 을 강조색(primary-200)까지 그대로 쓴다.
+  링크 카드에서 약 0.4배로 줄어 보이므로 사이트 값의 2.5배 안팎(카드 라운드 40)을 쓰고, 네이버·카카오 정사각형 크롭에 대비해 가운데 카드는 560px 로 630px 안에 둔다. 렌더러 `app/lib/og.tsx`.
 
 ### 디자인 시스템: 레이아웃 3종 (추가 금지)
 | 타입 | 이름 | 패턴 | 예 |
@@ -750,7 +753,7 @@ Tailwind CSS v4 `@theme` 블록에 아래 토큰을 등록해서 사용한다.
   hreflang 은 언어 기준이라 페이지 메타데이터와 sitemap 이 같은 코드 `ko`·`en`·`x-default`(=KO)를 쓴다 (2026-12-02 통일, `routes.test.ts` 검사).
   관련 도구(`relatedTools`)는 우선순위 도구가 관련 페이지 3곳 이상에서 링크를 받도록 배치한다 (`docs/plans/seo-keyword-review.md`).
 - **동적 OG 이미지**: 도구·허브 라우트별 `opengraph-image.tsx`(1200×630 PNG, 빌드 시 정적 생성).
-  공통 렌더러 `app/lib/og.tsx`가 레지스트리 `og.title/subtitle` 소비.
+  공통 렌더러 `app/lib/og.tsx`가 레지스트리 `og.title` 소비 (`og.subtitle` 은 og:description).
   한글 폰트는 `app/lib/fonts/NotoSansKR-{Bold,Medium}.ttf` (리포 포함, 빌드 시 로컬 로드)
 - JSON-LD: 도구 `WebApplication` + `BreadcrumbList`(홈 > 카테고리 `/?cat=` > 도구) + `FAQPage`(FAQ 보유 시), 허브 `WebSite`+`ItemList`.
   WebApplication `name`·ItemList `name` 은 도구명, `description` 은 정의 문장, `image` 는 라우트 OG 이미지, 통화는 KO KRW·EN USD,
