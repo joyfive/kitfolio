@@ -2,23 +2,47 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-import { HUB, OG_BADGE, SITE, categoryOf, getTool, type Lang } from "./content";
+import { HUB, OG_BADGE, SITE, actionOf, categoryOf, getTool, type Lang } from "./content";
 
 /* ============================================================
-   동적 OG 이미지 (1200×630): 레지스트리의 og.title / og.subtitle 소비.
+   동적 OG 이미지 (1200×630): 레지스트리의 og.title 소비.
    각 라우트의 opengraph-image.tsx 가 toolOgImage()/hubOgImage() 호출.
    폰트는 빌드 시 로컬 파일에서 로드 (한글 글리프 필요 → Noto Sans KR).
+
+   디자인 (2026-12-10, 토스 스타일 캐러셀 카드):
+   - 가운데 파란(primary-700) 카드 한 장 = 이 도구. 안에는 카테고리·작업 칩, 제목, 맨 아래 로고 + OG_BADGE 칩만 둔다.
+     설명 문장(og.subtitle)은 이미지에 넣지 않는다. 그 문장은 og:description 으로 링크 카드에 따로 나온다.
+   - 양옆은 글자 없는 흰 스켈레톤 카드, 카드 아래 캐러셀 점 4개 중 2번째 활성.
+     카드 윗면부터 점까지 한 묶음으로 세로 가운데 정렬.
+   - 링크 카드에서 약 0.4배로 줄어 보이므로 사이트 값의 2.5배 안팎을 쓴다 (카드 라운드 16 → 40).
+   - 네이버·카카오는 가운데를 정사각형으로 자르므로 가운데 카드는 630px 보다 좁은 560px 이다.
+     양옆 카드와 점은 잘려도 되는 장식이다.
    ============================================================ */
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-/* 브랜드 심볼 (public/favicon-96.png 와 같은 모양): Satori 는 SVG 데이터 URI 이미지를 렌더 */
+/* 사이트 토큰 값 (globals.css): Satori 는 CSS 변수를 못 읽으므로 같은 값을 적는다 */
+const C = {
+  page: "#F2F5FF", // blue-gray-50: 페이지 배경
+  surface: "#E5EAF6", // blue-gray-100: 스켈레톤 막대
+  dotOff: "#BCC0CC", // blue-gray-300: 꺼진 캐러셀 점 (장식)
+  white: "#FFFFFF",
+  primary: "#2d5dc8", // blue-primary-700: 가운데 카드 면 · 켜진 점
+  primaryDeep: "#22499f", // blue-primary-800: 카드 위 칩 면
+  primary200: "#c4cdf9", // 허브 제목 강조어
+};
+
+const CARD_W = 560;
+const CARD_H = 470;
+const SIDE_GAP = 32;
+
+/* 브랜드 심볼 (public/favicon-96.png 와 같은 모양), 파란 면 위에 올리는 밝은 버전 */
 const LOGO_SVG =
   '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-  '<path d="M1 7V1H2.76471V3.15858H3.58824L5.02353 1H6.92941L5.14118 3.78698L7 7H5.07059L3.6 4.55385H2.76471V7H1Z" fill="#50535E"/>' +
-  '<rect x="1" y="9" width="6" height="6" rx="1" fill="#D4D9E5"/>' +
-  '<rect x="9" y="9" width="6" height="6" rx="1" fill="#9B9FAB"/>' +
-  '<rect x="9" y="1" width="6" height="6" rx="1" fill="#737782"/></svg>';
+  '<path d="M1 7V1H2.76471V3.15858H3.58824L5.02353 1H6.92941L5.14118 3.78698L7 7H5.07059L3.6 4.55385H2.76471V7H1Z" fill="#FFFFFF"/>' +
+  '<rect x="1" y="9" width="6" height="6" rx="1" fill="#a7b6f6"/>' +
+  '<rect x="9" y="9" width="6" height="6" rx="1" fill="#e3e7fc"/>' +
+  '<rect x="9" y="1" width="6" height="6" rx="1" fill="#c4cdf9"/></svg>';
 const LOGO_DATA_URI =
   "data:image/svg+xml;base64," + Buffer.from(LOGO_SVG).toString("base64");
 
@@ -32,57 +56,86 @@ function loadFonts() {
   return fontsPromise;
 }
 
-/* 사이트 토큰 값 (globals.css): Satori 는 CSS 변수를 못 읽으므로 같은 값을 적는다 */
-const C = {
-  page: "#F2F5FF", // blue-gray-50: 페이지 배경
-  surface: "#E5EAF6", // blue-gray-100 (--surface): 칩 면
-  white: "#FFFFFF", // 카드 면
-  fg: "#21242D", // blue-gray-950 (--fg)
-  fgBody: "#50535E", // blue-gray-800 (--fg-body)
-  fgMuted: "#61646F", // blue-gray-700 (--fg-muted)
-  primary: "#2d5dc8", // blue-primary-700
-  primaryWeak: "#e3e7fc", // blue-primary-100
-};
-
-type OgInput = {
-  /** 카드 맨 위 분류 pill (도구 = 주제 카테고리) */
-  eyebrow?: string;
-  /** 제목. accent 가 있으면 그 부분만 primary 색 (허브 히어로와 같은 규칙) */
-  title: { pre: string; accent?: string; post?: string };
-  subtitle?: string;
-  /** 하단 브랜드 옆 회색 칩 */
-  chips?: string[];
-};
+type Seg = { text: string; accent: boolean };
 
 /**
  * 제목을 낱말 단위로 나눈다. Satori 는 span 이 섞인 줄을 span 단위로만 감싸므로,
  * 낱말(띄어쓰기 단위)마다 묶어야 "합치기부터"처럼 색이 바뀌는 낱말이 중간에서 끊기지 않는다.
  */
-function titleWords(t: OgInput["title"]) {
-  const words: { text: string; accent: boolean }[][] = [[]];
-  for (const [text, accent] of [[t.pre, false], [t.accent ?? "", true], [t.post ?? "", false]] as const) {
+function titleWords(pre: string, accent = "", post = "") {
+  const words: Seg[][] = [[]];
+  for (const [text, isAccent] of [[pre, false], [accent, true], [post, false]] as const) {
     text.split(/( )/).forEach((part) => {
       if (part === " ") words.push([]);
-      else if (part) words[words.length - 1].push({ text: part, accent });
+      else if (part) words[words.length - 1].push({ text: part, accent: isAccent });
     });
   }
   return words.filter((w) => w.length);
 }
 
-/** 긴 제목(영문 도구명 등)은 세 줄이 되지 않게 한 단계 줄인다 */
-function titleSize(t: OgInput["title"]) {
-  const len = [t.pre, t.accent, t.post].join("").length;
-  return len > 30 ? 56 : 66;
+function Chip({ text, bg, color, size = 22 }: { text: string; bg: string; color: string; size?: number }) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        padding: "6px 18px",
+        borderRadius: 14,
+        background: bg,
+        color,
+        fontSize: size,
+        fontWeight: 700,
+      }}
+    >
+      {text}
+    </div>
+  );
 }
 
-/*
-  토스(TDS) 방식: 페이지 배경 위 테두리·그림자 없는 흰 카드 한 장, 굵은 제목과 여백으로 위계.
-  OG 는 링크 카드에서 약 0.4배로 줄어 보이므로 사이트 값의 2.5배 안팎을 쓴다
-  (카드 라운드 16 → 40, 칩 라운드 8 → 20).
-  네이버·카카오는 1200×630 을 가운데 정사각형으로 자르므로 모든 요소를 가로 630px 안에 가운데 정렬한다.
-*/
-async function renderOg({ eyebrow, title, subtitle, chips = [] }: OgInput) {
+/** 양옆 카드: 글자 없는 스켈레톤. 보이는 쪽 288px 안에 가운데 카드와 같은 구조(칩 · 제목 두 줄 · 아래 줄) */
+function SideCard({ side }: { side: "left" | "right" }) {
+  const bar = (w: number, h: number, mt = 0) => (
+    <div style={{ width: w, height: h, borderRadius: h / 2, background: C.surface, marginTop: mt }} />
+  );
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: 0,
+        [side]: -(CARD_W + SIDE_GAP),
+        width: CARD_W,
+        height: CARD_H,
+        display: "flex",
+        justifyContent: side === "left" ? "flex-end" : "flex-start",
+        background: C.white,
+        borderRadius: 40,
+      }}
+    >
+      <div style={{ width: 288, display: "flex", flexDirection: "column", padding: "48px 48px 40px" }}>
+        <div style={{ display: "flex", gap: 10 }}>
+          {bar(96, 34)}
+          {bar(60, 34)}
+        </div>
+        {bar(180, 44, 34)}
+        {bar(120, 44, 16)}
+        <div style={{ marginTop: "auto", display: "flex", gap: 10 }}>
+          {bar(120, 30)}
+          {bar(56, 30)}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type OgInput = {
+  category?: string;
+  action?: string;
+  title: Seg[][];
+  chips: string[];
+};
+
+async function renderOg({ category, action, title, chips }: OgInput) {
   const { bold, medium } = await loadFonts();
+  const len = title.flat().map((s) => s.text).join(" ").length;
   return new ImageResponse(
     (
       <div
@@ -90,115 +143,80 @@ async function renderOg({ eyebrow, title, subtitle, chips = [] }: OgInput) {
           width: "100%",
           height: "100%",
           display: "flex",
-          padding: 40,
+          alignItems: "center",
+          justifyContent: "center",
           background: C.page,
           fontFamily: "NotoSansKR",
         }}
       >
-        <div
-          style={{
-            flex: 1,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            background: C.white,
-            borderRadius: 40,
-            padding: "0 40px 48px",
-          }}
-        >
-          {/* 분류 · 제목 · 설명: 남는 높이의 가운데 */}
-          <div
-            style={{
-              flex: 1,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              width: 620,
-              textAlign: "center",
-            }}
-          >
-            {eyebrow && (
-              <div
-                style={{
-                  display: "flex",
-                  padding: "10px 24px",
-                  borderRadius: 999,
-                  background: C.primaryWeak,
-                  color: C.primary,
-                  fontSize: 24,
-                  fontWeight: 700,
-                  marginBottom: 28,
-                }}
-              >
-                {eyebrow}
-              </div>
-            )}
+        {/* 카드 윗면부터 캐러셀 점까지 한 묶음, 세로 가운데 */}
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 28 }}>
+          <div style={{ display: "flex", position: "relative", width: CARD_W, height: CARD_H }}>
+            <SideCard side="left" />
+            <SideCard side="right" />
             <div
               style={{
+                width: CARD_W,
+                height: CARD_H,
                 display: "flex",
-                flexWrap: "wrap",
-                justifyContent: "center",
-                columnGap: 17,
-                fontSize: titleSize(title),
-                fontWeight: 700,
-                color: C.fg,
-                letterSpacing: "-2px",
-                lineHeight: 1.22,
-                textAlign: "center",
-                wordBreak: "keep-all",
+                flexDirection: "column",
+                padding: "48px 48px 40px",
+                background: C.primary,
+                borderRadius: 40,
               }}
             >
-              {titleWords(title).map((word, i) => (
-                <div key={i} style={{ display: "flex" }}>
-                  {word.map((seg, j) => (
-                    <span key={j} style={seg.accent ? { color: C.primary } : undefined}>
-                      {seg.text}
-                    </span>
-                  ))}
-                </div>
-              ))}
-            </div>
-            {subtitle && (
-              <div
-                style={{
-                  marginTop: 20,
-                  fontSize: 30,
-                  fontWeight: 500,
-                  color: C.fgMuted,
-                  letterSpacing: "-0.5px",
-                  lineHeight: 1.45,
-                  textAlign: "center",
-                  wordBreak: "keep-all",
-                }}
-              >
-                {subtitle}
+              <div style={{ display: "flex", gap: 10 }}>
+                {category && <Chip text={category} bg={C.white} color={C.primary} />}
+                {action && <Chip text={action} bg={C.primaryDeep} color={C.white} />}
               </div>
-            )}
-          </div>
-
-          {/* 브랜드 + 칩 */}
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 12, marginRight: chips.length ? 8 : 0 }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={LOGO_DATA_URI} width={36} height={36} alt="" />
-              <div style={{ fontSize: 28, fontWeight: 700, color: C.fgBody }}>{SITE.name}</div>
-            </div>
-            {chips.map((c) => (
               <div
-                key={c}
                 style={{
                   display: "flex",
-                  padding: "8px 18px",
-                  borderRadius: 20,
-                  background: C.surface,
-                  color: C.fgBody,
-                  fontSize: 22,
-                  fontWeight: 500,
+                  flexWrap: "wrap",
+                  columnGap: 15,
+                  marginTop: 26,
+                  fontSize: len > 22 ? 52 : 64, // 긴 영문 도구명은 세 줄이 되지 않게 한 단계 작게
+                  fontWeight: 700,
+                  color: C.white,
+                  letterSpacing: "-1.5px",
+                  lineHeight: 1.22,
                 }}
               >
-                {c}
+                {title.map((word, i) => (
+                  <div key={i} style={{ display: "flex" }}>
+                    {word.map((seg, j) => (
+                      <span key={j} style={seg.accent ? { color: C.primary200 } : undefined}>
+                        {seg.text}
+                      </span>
+                    ))}
+                  </div>
+                ))}
               </div>
+              {/* 브랜드 + 칩: 카드 안 맨 아래 */}
+              <div style={{ marginTop: "auto", display: "flex", alignItems: "center", gap: 10 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 10, marginRight: 6 }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={LOGO_DATA_URI} width={30} height={30} alt="" />
+                  <div style={{ fontSize: 24, fontWeight: 700, color: C.white }}>{SITE.name}</div>
+                </div>
+                {chips.map((c) => (
+                  <Chip key={c} text={c} bg={C.primaryDeep} color={C.white} size={18} />
+                ))}
+              </div>
+            </div>
+          </div>
+          {/* 캐러셀 점: 4개 중 2번째 활성 */}
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            {[0, 1, 2, 3].map((k) => (
+              <div
+                key={k}
+                style={{
+                  width: k === 1 ? 36 : 12,
+                  height: 12,
+                  borderRadius: 6,
+                  background: k === 1 ? C.primary : C.dotOff,
+                }}
+              />
             ))}
           </div>
         </div>
@@ -219,28 +237,28 @@ const badgeChips = (lang: Lang) => OG_BADGE[lang].split(" · ");
 /** 도구 페이지 OG 이미지 */
 export function toolOgImage(slug: string, lang: Lang) {
   const t = getTool(slug);
-  const og = t.og?.[lang];
   return renderOg({
-    eyebrow: categoryOf(t.category).label[lang],
-    title: { pre: og?.title ?? t.seo[lang].title ?? t.name.en },
-    subtitle: og?.subtitle,
+    category: categoryOf(t.category).label[lang],
+    action: actionOf(t.actions[0]).label[lang],
+    title: titleWords(t.og?.[lang]?.title ?? t.name[lang]),
     chips: badgeChips(lang),
   });
 }
 
 /** 허브 OG 이미지: 허브 히어로 제목(강조 포함)과 같은 문장 */
 export function hubOgImage(lang: Lang) {
-  const { h1, subtitle } = HUB.hero[lang];
+  const { h1 } = HUB.hero[lang];
   return renderOg({
-    title: h1,
-    subtitle: subtitle.split(/(?<=\.)\s/)[0],
+    category: HUB_OG_CHIP[lang],
+    title: titleWords(h1.pre, h1.accent, h1.post),
     chips: badgeChips(lang),
   });
 }
 
 /** 업무 프롬프트 OG 이미지: 대표 이미지 없이 글 제목으로 만든다 (목록 썸네일과 같은 규칙) */
 export function promptOgImage(title: string, lang: Lang) {
-  return renderOg({ eyebrow: PROMPT_OG_BADGE[lang], title: { pre: title } });
+  return renderOg({ category: PROMPT_OG_BADGE[lang], title: titleWords(title), chips: [] });
 }
 
+const HUB_OG_CHIP = { ko: "웹 도구 모음", en: "Web tools" } as const;
 const PROMPT_OG_BADGE = { ko: "업무 프롬프트", en: "Work prompt" } as const;
