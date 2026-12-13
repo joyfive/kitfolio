@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { getTool, localizedHref, toolNames, type Lang } from "../lib/content";
 import { formatDate } from "../lib/blog";
-import { getPrompt, oldestUiVerifiedAt, promptLabel } from "../lib/prompts";
+import { getAllPromptsMeta, getPrompt, oldestUiVerifiedAt, promptLabel } from "../lib/prompts";
 import PrimaryPrompt from "./PrimaryPrompt";
+import { PromptCard } from "./PromptList";
 import PromptCopyButtons from "./PromptCopyButtons";
 
 /** 업무 프롬프트 상세. 블로그 아티클과 같은 읽기 레이아웃 + 게재일 + 코드 블록 복사 버튼. */
@@ -24,12 +25,14 @@ export default function PromptArticle({ slug, lang }: { slug: string; lang: Lang
     })
     .filter((t): t is NonNullable<typeof t> => t !== null);
 
+  const more = getAllPromptsMeta(lang).filter((item) => item.slug !== slug && !item.draft).slice(0, 3);
+  const listHref = localizedHref(lang, "/prompts");
   const bodyId = `prompt-body-${slug}`;
 
   return (
-    <article className="kf-article">
+    <article className="kf-article kf-prompt-article">
       <nav className="kf-article-back">
-        <Link href={localizedHref(lang, "/prompts")}>← {l.back}</Link>
+        <Link href={listHref}>← {l.back}</Link>
       </nav>
 
       <header className="kf-article-head">
@@ -52,7 +55,7 @@ export default function PromptArticle({ slug, lang }: { slug: string; lang: Lang
       {primaryPrompt !== null && <PrimaryPrompt text={primaryPrompt} lang={lang} />}
 
       <div id={bodyId} className="kf-article-body" dangerouslySetInnerHTML={{ __html: html }} />
-      <PromptCopyButtons targetId={bodyId} copyLabel={l.copy} copiedLabel={l.copied} />
+      <PromptCopyButtons targetId={bodyId} copyLabel={l.copy} />
 
       {verified && (
         <p className="kf-prompt-uinote">{l.uiVerified(formatDate(verified, lang), services)}</p>
@@ -65,12 +68,23 @@ export default function PromptArticle({ slug, lang }: { slug: string; lang: Lang
             {related.map((t) => (
               <Link key={t.slug} className="kf-article-tool" href={localizedHref(lang, "/" + t.slug)}>
                 <span className={"tool-ico " + (t.icoClass || "")}>{t.ico}</span>
-                <span className="kf-article-tool-name">
+                <div className="kf-article-tool-name">
                   <b>{toolNames(t, lang).main}</b>
                   <span lang={toolNames(t, lang).subLang}>{toolNames(t, lang).sub}</span>
-                </span>
+                  <p>{t.content[lang].card}</p>
+                </div>
               </Link>
             ))}
+          </div>
+        </section>
+      )}
+      <Link href={listHref} className="btn btn-ghost kf-prompt-list-link">{l.all}</Link>
+
+      {more.length > 0 && (
+        <section className="kf-article-related">
+          <h2>{l.more}</h2>
+          <div className="kf-blog-grid kf-prompt-grid">
+            {more.map((item) => <PromptCard key={item.slug} post={item} lang={lang} heading="h3" />)}
           </div>
         </section>
       )}

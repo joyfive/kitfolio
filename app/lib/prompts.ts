@@ -122,7 +122,15 @@ export function getPrompt(slug: string, lang: Lang): PromptPost | null {
       previous?.type === "heading" && /^(프롬프트|prompt)$/i.test(previous.text);
     tokens.splice(isPromptHeading ? primaryIndex - 1 : primaryIndex, isPromptHeading ? 2 : 1);
   }
-  const html = marked.parser(tokens).replace(/<a /g, '<a target="_blank" rel="noopener noreferrer" ');
+  const html = marked.parser(tokens).replace(/<a href="([^"]+)"/g, (link, href: string) => {
+    if (!/^(https?:)?\/\//i.test(href)) return link;
+    try {
+      if (new URL(href, SITE.url).origin === new URL(SITE.url).origin) return link;
+    } catch {
+      return link;
+    }
+    return `<a class="kf-prompt-external" target="_blank" rel="noopener noreferrer" href="${href}"`;
+  });
   return { meta: r.meta, html, primaryPrompt, uiPaths: used };
 }
 
@@ -141,10 +149,11 @@ const LABEL = {
     back: "업무 프롬프트",
     empty: "아직 게시된 프롬프트가 없습니다.",
     copy: "복사",
-    copied: "복사됨",
     uiVerified: (date: string, services: string) =>
       `이 글의 메뉴 경로(${services})는 ${date}에 확인한 화면 기준입니다. 서비스 화면이 바뀌면 이름이나 위치가 다를 수 있습니다.`,
-    related: "관련 도구",
+    related: "다음 작업",
+    all: "프롬프트 목록 보기",
+    more: "다른 프롬프트",
     badge: "업무 프롬프트",
   },
   en: {
@@ -155,10 +164,11 @@ const LABEL = {
     back: "Work Prompts",
     empty: "No prompts published yet.",
     copy: "Copy",
-    copied: "Copied",
     uiVerified: (date: string, services: string) =>
       `Menu paths in this post (${services}) were checked against the screens on ${date}. If the service changes its screens, names or locations may differ.`,
-    related: "Related tools",
+    related: "Next steps",
+    all: "View all prompts",
+    more: "More prompts",
     badge: "Work prompt",
   },
 } as const;

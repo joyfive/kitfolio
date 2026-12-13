@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { copyText } from "../lib/clipboard";
 
 /**
@@ -11,31 +11,35 @@ import { copyText } from "../lib/clipboard";
 export default function PromptCopyButtons({
   targetId,
   copyLabel,
-  copiedLabel,
 }: {
   targetId: string;
   copyLabel: string;
-  copiedLabel: string;
 }) {
-  const done = useRef(false);
   useEffect(() => {
-    if (done.current) return;
-    done.current = true;
     const root = document.getElementById(targetId);
     if (!root) return;
-    for (const pre of Array.from(root.querySelectorAll("pre"))) {
+    const wrappers = Array.from(root.querySelectorAll("pre"), (pre) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "kf-prompt-copy";
       btn.textContent = copyLabel;
       btn.addEventListener("click", async () => {
+        if (btn.getAttribute("aria-busy") === "true") return;
+        btn.setAttribute("aria-busy", "true");
+        btn.setAttribute("aria-disabled", "true");
+        const spinner = document.createElement("span");
+        spinner.className = "pdf-spinner";
+        spinner.setAttribute("aria-hidden", "true");
+        btn.prepend(spinner);
         const text = pre.querySelector("code")?.textContent ?? pre.textContent ?? "";
         try {
           await copyText(text.replace(/\n$/, ""));
-          btn.textContent = copiedLabel;
-          window.setTimeout(() => (btn.textContent = copyLabel), 1500);
         } catch {
           /* 클립보드 권한이 없으면 사용자가 직접 선택해 복사한다 */
+        } finally {
+          spinner.remove();
+          btn.removeAttribute("aria-busy");
+          btn.removeAttribute("aria-disabled");
         }
       });
       const wrap = document.createElement("div");
@@ -43,7 +47,11 @@ export default function PromptCopyButtons({
       pre.parentNode?.insertBefore(wrap, pre);
       wrap.appendChild(pre);
       wrap.appendChild(btn);
-    }
-  }, [targetId, copyLabel, copiedLabel]);
+      return { pre, wrap };
+    });
+    return () => {
+      for (const { pre, wrap } of wrappers) wrap.replaceWith(pre);
+    };
+  }, [targetId, copyLabel]);
   return null;
 }
