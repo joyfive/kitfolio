@@ -18,6 +18,7 @@
    updated:      YYYY-MM-DD            (선택 · 내용 수정일)
    tags:         태그1, 태그2           (선택)
    relatedTools: slug-a, slug-b        (선택 · 레지스트리 도구 slug)
+   sources:      라벨|URL, 라벨|URL    (선택 · 본문 아래 공식 자료 칩)
    draft:        true                  (선택 · 프로덕션 빌드에서 제외, 개발 서버에서만 보임)
 
    본문의 메뉴 경로는 {{ui:<id>}} 토큰으로 쓴다 (app/lib/ui-paths.ts).
@@ -27,7 +28,7 @@ import path from "node:path";
 import { marked } from "marked";
 import type { Metadata } from "next";
 import { AUTHOR, PUBLISHER_JSONLD, SITE, brandedTitle, type Lang } from "./content";
-import { fixCjkEmphasis, parseFrontmatter, toList } from "./blog";
+import { fixCjkEmphasis, parseFrontmatter, toList, toSources } from "./blog";
 import { resolveUiPaths, type UiPathUse } from "./ui-paths";
 
 const PROMPTS_DIR = path.join(process.cwd(), "content", "prompts");
@@ -47,6 +48,7 @@ export type PromptMeta = {
   updated?: string;
   tags: string[];
   relatedTools: string[];
+  sources: ReturnType<typeof toSources>;
   draft: boolean;
   author: string;
 };
@@ -76,6 +78,7 @@ function readMeta(slug: string, lang: Lang): { meta: PromptMeta; body: string } 
     updated: data.updated || undefined,
     tags: toList(data.tags),
     relatedTools: toList(data.relatedTools),
+    sources: toSources(data.sources),
     draft: data.draft === "true",
     author: AUTHOR.name[lang],
   };

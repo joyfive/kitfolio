@@ -4,6 +4,7 @@ description: 배포는 끝났는데, SEO는 어디부터 확인해야 할까요?
 date: 2026-12-13
 tags: SEO, 웹사이트 검수, 웹 제작
 relatedTools: open-graph-preview
+sources: Google 검색 제목 안내|https://developers.google.com/search/docs/appearance/title-link, Search Console URL 검사|https://support.google.com/webmasters/answer/9012289
 draft: false
 ---
 
@@ -66,4 +67,4 @@ Google 색인 상태와 Google이 선택한 canonical은 Search Console 자료�
 
 ## 검색 결과도 확인하고 싶다면
 
-배포 페이지의 HTML에 들어 있는 제목과 Google 검색에 표시되는 제목을 각각 확인하세요. Google에 페이지가 등록됐는지, 어느 주소가 대표 페이지로 선택됐는지는 Search Console의 URL 검사에서 확인할 수 있어요. [Google 검색 제목 안내](https://developers.google.com/search/docs/appearance/title-link) · [Search Console URL 검사](https://support.google.com/webmasters/answer/9012289)
+배포 페이지의 HTML에 들어 있는 제목과 Google 검색에 표시되는 제목을 각각 확인하세요. Google에 페이지가 등록됐는지, 어느 주소가 대표 페이지로 선택됐는지는 Search Console의 URL 검사에서 확인할 수 있어요.

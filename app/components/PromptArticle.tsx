@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTool, localizedHref, toolNames, type Lang } from "../lib/content";
 import { formatDate } from "../lib/blog";
 import { getAllPromptsMeta, getPrompt, oldestUiVerifiedAt, promptLabel } from "../lib/prompts";
+import SourceChips from "./SourceChips";
 import PrimaryPrompt from "./PrimaryPrompt";
 import { PromptCard } from "./PromptList";
 import PromptCopyButtons from "./PromptCopyButtons";
@@ -55,6 +56,7 @@ export default function PromptArticle({ slug, lang }: { slug: string; lang: Lang
       {primaryPrompt !== null && <PrimaryPrompt text={primaryPrompt} lang={lang} />}
 
       <div id={bodyId} className="kf-article-body" dangerouslySetInnerHTML={{ __html: html }} />
+      {meta.sources.length > 0 && <SourceChips sources={meta.sources} />}
       <PromptCopyButtons targetId={bodyId} copyLabel={l.copy} />
 
       {verified && (
