@@ -13,9 +13,9 @@
    effectiveFrom / effectiveTo 기간 테이블 두 벌로 나눠 관리합니다.
 
    ── 근로자 부담분 기준 (사업주 부담분 제외) ──
-   · 국민연금  : 기준소득월액 × 4.75%  (2026년 기준, 총 9.5%의 절반)
-   · 건강보험  : 보수월액 × 3.595%     (2026년 기준, 총 7.19%의 절반)
-   · 장기요양  : 건강보험료 × 13.14%   (2026년 기준, 소득 대비 0.9448%)
+   · 국민연금  : 기준소득월액 × 5%     (2027년 기준, 총 10%의 절반)
+   · 건강보험  : 보수월액 × 3.595%     (2027년 기준, 총 7.19%의 절반)
+   · 장기요양  : 건강보험료 × 13.90%   (2027년 기준, 소득 대비 0.9994%)
    · 고용보험  : 보수월액 × 0.9%       (실업급여분, 2022년 7월 이후 동결)
 
    출처는 아래 OFFICIAL_SOURCES 참고: 공식 기관 자료만 사용합니다.
@@ -58,22 +58,30 @@ export type PensionBasePeriod = {
   upperLimit: number;
 };
 
-/** 이 정책 데이터를 사람이 마지막으로 공식 자료와 대조한 날짜 */
-export const POLICY_VERIFIED_AT = "2026-08-18";
+/** 이번 요율과 국민연금 기준소득월액을 공식 자료와 대조한 날짜 */
+export const POLICY_VERIFIED_AT = "2026-12-05";
 
 /** 공식 출처: 기관 1차 자료만. 블로그·타사 계산기는 사용하지 않는다. */
 export const OFFICIAL_SOURCES: { label: { ko: string; en: string }; url: string }[] = [
   {
-    label: { ko: "국민연금공단 · 연금보험료 및 기준소득월액", en: "National Pension Service · contribution rate and standard monthly income" },
-    url: "https://www.nps.or.kr/jsppage/info/easy/easy_04_01.jsp",
+    label: { ko: "국민연금공단 · 연도별 연금보험료율", en: "National Pension Service · annual contribution rates" },
+    url: "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0016M0.do?menuId=MN24001108",
+  },
+  {
+    label: { ko: "국민연금공단 · 기준소득월액 상·하한", en: "National Pension Service · standard monthly income limits" },
+    url: "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do",
   },
   {
     label: { ko: "국민건강보험공단 · 보험료율 안내", en: "National Health Insurance Service · contribution rates" },
     url: "https://www.nhis.or.kr/nhis/policy/wbhadc00701m01.do",
   },
   {
-    label: { ko: "보건복지부 · 2026년 건강보험료율 및 장기요양보험료율 보도자료", en: "Ministry of Health and Welfare · 2026 health and long-term care insurance rates" },
-    url: "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027",
+    label: { ko: "보건복지부 · 2027년 건강보험료율", en: "Ministry of Health and Welfare · 2027 health insurance rate" },
+    url: "https://www.mohw.go.kr/gallery.es?act=view&bid=0003&list_no=380402&mid=a10607030000",
+  },
+  {
+    label: { ko: "보건복지부 · 2027년 장기요양보험료율", en: "Ministry of Health and Welfare · 2027 long-term care insurance rate" },
+    url: "https://www.mohw.go.kr/gallery.es?act=view&bid=0003&list_no=380579&mid=a10606030000",
   },
   {
     label: { ko: "고용노동부 · 고용보험료율", en: "Ministry of Employment and Labor · employment insurance rates" },
@@ -93,6 +101,10 @@ export const OFFICIAL_SOURCES: { label: { ko: string; en: string }; url: string 
  * · 건강보험 7.09% → 7.19% (근로자 3.595%)
  * · 장기요양 건강보험료 대비 12.95% → 13.14% (소득 대비 0.9182% → 0.9448%)
  * · 고용보험(실업급여) 근로자 0.9% 동결
+ *
+ * 2027년 개정 내용:
+ * · 국민연금 근로자 4.75% → 5%, 장기요양 건강보험료 대비 13.14% → 13.90%
+ * · 건강보험과 고용보험은 기존 계산 기준 유지
  */
 export const RATE_PERIODS: InsuranceRatePeriod[] = [
   {
@@ -108,11 +120,22 @@ export const RATE_PERIODS: InsuranceRatePeriod[] = [
   },
   {
     effectiveFrom: "2026-01-01",
+    effectiveTo: "2026-12-31",
     label: "2026",
     rates: {
       nationalPension: 0.0475,
       healthInsurance: 0.03595,
       longTermCare: 0.1314,
+      employmentInsurance: 0.009,
+    },
+  },
+  {
+    effectiveFrom: "2027-01-01",
+    label: "2027",
+    rates: {
+      nationalPension: 0.05,
+      healthInsurance: 0.03595,
+      longTermCare: 0.139,
       employmentInsurance: 0.009,
     },
   },

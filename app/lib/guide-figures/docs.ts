@@ -229,6 +229,41 @@ export const DOCS_FIGURES: GuideFigureMap = {
     },
   },
 
+  "korean-romanizer": {
+    ko: {
+      caption: "표기 대상을 고르고 한글을 넣으면 발음 변화를 반영한 로마자가 바로 나옵니다.",
+      parts: [
+        { t: "tabs", label: "표기 대상", items: ["일반", "인명", "주소"], active: 0, m: 1 },
+        { t: "text", label: "한글 입력", value: "종로 신문로 왕십리", m: 2 },
+        { t: "check", label: "단어 첫 글자 대문자", on: true, m: 3 },
+        { t: "result", label: "로마자 표기", value: "Jongno Sinmunno Wangsimni", m: 4 },
+        { t: "rows", title: "낱말별 표기", items: [{ label: "종로", value: "Jongno" }, { label: "신문로", value: "Sinmunno" }, { label: "왕십리", value: "Wangsimni" }] },
+      ],
+      notes: [
+        { title: "표기 대상", body: "지명·낱말은 일반, 사람 이름은 인명, 주소는 주소를 고르세요. 인명은 성과 이름을 띄어 쓰고 이름 안의 발음 변화를 적지 않으며, 주소는 도·시·군·구·동 같은 행정 구역 앞에 붙임표를 넣습니다." },
+        { title: "한글 입력", body: "바꿀 낱말·이름·주소를 쓰거나 붙여 넣으세요. 인명은 줄마다 이름 하나씩 넣으면 한 번에 바뀝니다. 입력한 이름과 주소는 이 기기 밖으로 나가지 않고 저장되지도 않습니다." },
+        { title: "표기 옵션", body: "고유 명사는 첫 글자를 대문자로 씁니다. 중앙 Jung-ang처럼 음절 경계를 잘못 읽을 수 있는 자리에 붙임표를 넣으려면 혼동 시 붙임표를, 주소에서 시·군·읍을 빼려면 시·군·읍 생략을 켜세요." },
+        { title: "로마자 표기", body: "종로[종노]·신문로[신문노]·왕십리[왕심니]처럼 바뀐 소리대로 적은 결과를 복사하세요. 낱말별 표기에서 낱말마다 따로 복사할 수도 있습니다. 인명은 붙임표 표기와 흔히 쓰는 성 표기(Kim 등)도 함께 나옵니다." },
+      ],
+    },
+    en: {
+      caption: "Choose what to convert, enter Korean text and the romanization with sound changes appears at once.",
+      parts: [
+        { t: "tabs", label: "What to convert", items: ["General", "Name", "Address"], active: 0, m: 1 },
+        { t: "text", label: "Korean text", value: "종로 신문로 왕십리", m: 2 },
+        { t: "check", label: "Capitalize first letter", on: true, m: 3 },
+        { t: "result", label: "Romanization", value: "Jongno Sinmunno Wangsimni", m: 4 },
+        { t: "rows", title: "Word by word", items: [{ label: "종로", value: "Jongno" }, { label: "신문로", value: "Sinmunno" }, { label: "왕십리", value: "Wangsimni" }] },
+      ],
+      notes: [
+        { title: "What to convert", body: "Choose General for place names and words, Name for people and Address for addresses. Names put a space after the surname and do not write sound changes inside the given name; addresses get a hyphen before units such as do, si, gun, gu and dong." },
+        { title: "Korean text", body: "Type or paste the word, name or address. In Name mode, put one name per line to convert several at once. The names and addresses you enter stay on this device and are not saved." },
+        { title: "Options", body: "Proper nouns start with a capital letter. Turn on the hyphen option to add one where a boundary could be misread, as in Jung-ang, and in Address mode turn on Drop si, gun and eup to leave those units out." },
+        { title: "Romanization", body: "Copy the result, spelled by sound: [종노], [신문노] and [왕심니] become Jongno, Sinmunno and Wangsimni. Word by word lets you copy each word separately. Name mode also shows the hyphenated form and common surname spellings such as Kim." },
+      ],
+    },
+  },
+
   "qr-code-generator": {
     ko: {
       caption: "링크를 넣고 인식 품질과 모양을 정한 뒤, 인식 확인 알림을 보고 내려받습니다.",

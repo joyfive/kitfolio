@@ -104,6 +104,17 @@ describe("2. 2026년 8월 기준 계산", () => {
   });
 });
 
+test("연말과 새해 사이에는 국민연금과 장기요양보험료만 달라진다", () => {
+  const input = { mode: "monthly", amount: 4_000_000, nonTaxable: 0 } as const;
+  const premiums = (asOf: string) => {
+    const { nationalPension, healthInsurance, longTermCare, employmentInsurance } =
+      calc({ ...input, asOf }).deductions;
+    return [nationalPension, healthInsurance, longTermCare, employmentInsurance];
+  };
+  assert.deepEqual(premiums("2026-12-31"), [190_000, 143_800, 18_895, 36_000]);
+  assert.deepEqual(premiums("2027-01-01"), [200_000, 143_800, 19_988, 36_000]);
+});
+
 describe("3. 국민연금 상한 초과 급여", () => {
   // 월 과세소득 7,800,000 → 상한(6,590,000) 초과
   const high = calc({ mode: "monthly", amount: 8_000_000 });

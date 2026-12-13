@@ -1564,20 +1564,20 @@
       값은 전부 globals.css 의 공통 토큰: --space-* · --text-* · --radius-* · --h-* · --fw-*) */
 .fb-work {
   background: var(--white);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   overflow: hidden;
 }
 .fb-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: var(--space-3) var(--space-4);
-  padding: var(--space-5) var(--space-6);
+  gap: var(--space-lg) var(--space-lg);
+  padding: var(--space-xl) var(--space-xl);
 }
 .fb-docpick {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--space-xs);
   flex: 2 1 0;
   min-width: 0;
 }
@@ -1588,7 +1588,7 @@
 .fb-field > label,
 .fb-label,
 .fb-list-head {
-  font-size: var(--text-small);
+  font-size: var(--text-t7);
   font-weight: var(--fw-ui);
   color: var(--color-blue-gray-700);
 }
@@ -1598,13 +1598,13 @@
 .fb-field textarea {
   width: 100%;
   min-height: var(--h-lg);
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-md) var(--space-lg);
   border: 1px solid transparent;
   border-radius: var(--radius-btn-lg);
   background: var(--color-blue-gray-100);
   color: var(--color-blue-gray-900);
   font: inherit;
-  font-size: var(--text-body);
+  font-size: var(--text-t6);
 }
 .fb-field textarea {
   resize: vertical;
@@ -1613,7 +1613,7 @@
 .fb-field textarea.is-mono,
 .fb-yaml-in {
   font-family: var(--font-mono);
-  font-size: var(--text-small);
+  font-size: var(--text-t7);
 }
 .fb-docpick select:focus-visible,
 .fb-field input:focus-visible,
@@ -1627,7 +1627,7 @@
 .fb-toolbar-btns {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--space-md);
 }
 .fb-print-btn {
   margin-left: auto;
@@ -1641,23 +1641,23 @@
 .fb-editor {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-lg);
   min-width: 0;
-  padding: var(--space-1) var(--space-6) var(--space-6);
+  padding: var(--space-xs) var(--space-xl) var(--space-xl);
 }
 .fb-tabs {
   display: flex;
   gap: 2px;
-  padding: var(--space-1);
+  padding: var(--space-xs);
   background: var(--color-blue-gray-100);
   border-radius: var(--radius-md);
 }
 .fb-tabs button {
   flex: 1;
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-md) var(--space-lg);
   font-size: var(--text-body-sm);
   font-weight: var(--fw-ui);
-  color: var(--color-blue-gray-500);
+  color: var(--fg-muted);
   border-radius: 10px;
 }
 .fb-tabs button:hover {
@@ -1676,7 +1676,7 @@
 .fb-form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-lg);
 }
 .fb-sec {
   background: var(--color-blue-gray-50);
@@ -1686,11 +1686,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--space-1) var(--space-2);
-  padding: var(--space-4) var(--space-5);
+  gap: var(--space-xs) var(--space-md);
+  padding: var(--space-lg) var(--space-xl);
   min-height: var(--h-lg);
   cursor: pointer;
-  font-size: var(--text-body);
+  font-size: var(--text-t6);
   font-weight: var(--fw-ui);
   color: var(--color-blue-gray-900);
   border-radius: var(--radius-lg);
@@ -1700,32 +1700,32 @@
 }
 .fb-sec > summary em {
   font-style: normal;
-  font-size: var(--text-caption);
+  font-size: var(--text-t7);
   font-weight: var(--fw-medium);
   color: var(--color-blue-primary-700);
 }
 .fb-sec-body {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-1) var(--space-5) var(--space-5);
+  gap: var(--space-lg);
+  padding: var(--space-xs) var(--space-xl) var(--space-xl);
 }
 .fb-field {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-md);
   min-width: 0;
 }
 .fb-hint {
   margin: 0;
-  font-size: var(--text-small);
+  font-size: var(--text-t7);
   line-height: 1.6;
-  color: var(--color-blue-gray-500);
+  color: var(--fg-muted);
 }
 .fb-check {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-md);
   min-height: var(--h-sm);
   font-size: var(--text-body-sm);
   color: var(--color-blue-gray-800);
@@ -1736,10 +1736,10 @@
 }
 .fb-color {
   display: flex;
-  gap: var(--space-2);
+  gap: var(--space-md);
 }
 .fb-color input[type="color"] {
-  padding: var(--space-1);
+  padding: var(--space-xs);
   border: 0;
   border-radius: var(--radius-btn-md);
   background: var(--color-blue-gray-100);
@@ -1747,7 +1747,7 @@
 .fb-list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-lg);
 }
 .fb-item {
   background: var(--white);
@@ -1756,12 +1756,12 @@
 .fb-item-head {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-md) var(--space-md) var(--space-lg);
 }
 .fb-item-no {
   font-family: var(--font-inter);
-  font-size: var(--text-caption);
+  font-size: var(--text-t7);
   font-weight: var(--fw-ui);
   color: var(--color-blue-primary-700);
 }
@@ -1783,7 +1783,7 @@
   min-width: var(--h-sm);
   height: var(--h-sm);
   border-radius: var(--radius-btn-sm);
-  color: var(--color-blue-gray-600);
+  color: var(--fg-muted);
   font-size: var(--text-body-sm);
 }
 .fb-item-tools button:hover:not(:disabled) {
@@ -1796,8 +1796,8 @@
 .fb-item-body {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-1) var(--space-4) var(--space-4);
+  gap: var(--space-lg);
+  padding: var(--space-xs) var(--space-lg) var(--space-lg);
 }
 .fb-add {
   align-self: flex-start;
@@ -1806,13 +1806,13 @@
 .fb-checks,
 .fb-col {
   margin: 0;
-  padding: var(--space-4);
+  padding: var(--space-lg);
   border: 0;
   border-radius: var(--radius-md);
   background: var(--color-blue-gray-50);
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-lg);
   min-width: 0;
 }
 .fb-page > legend,
@@ -1820,8 +1820,8 @@
 .fb-col > legend {
   float: left;
   width: 100%;
-  padding: 0 0 var(--space-3);
-  font-size: var(--text-small);
+  padding: 0 0 var(--space-lg);
+  font-size: var(--text-t7);
   font-weight: var(--fw-ui);
   color: var(--color-blue-gray-700);
 }
@@ -1830,18 +1830,18 @@
 }
 .fb-cols {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-lg);
 }
 .fb-element {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-lg);
 }
 .fb-image {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-md);
 }
 .fb-image img {
   width: var(--h-xl);
@@ -1850,15 +1850,15 @@
   border-radius: var(--radius-sm);
 }
 .fb-yamlseg {
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-md);
 }
 .fb-yaml {
-  margin-top: var(--space-2);
+  margin-top: var(--space-md);
 }
 .fb-yaml-in {
   width: 100%;
   min-height: 480px;
-  padding: var(--space-4);
+  padding: var(--space-lg);
   border: 1px solid transparent;
   border-radius: var(--radius-md);
   background: var(--color-blue-gray-100);
@@ -1874,7 +1874,7 @@
 .fb-files {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--space-md);
 }
 /* 저장 안내: 편집 영역 맨 위. 이 도구는 이 브라우저에 저장한다 */
 .privacy.fb-privacy {
@@ -1884,19 +1884,19 @@
   color: var(--color-blue-gray-700);
 }
 .privacy.fb-privacy svg {
-  margin-top: var(--space-1);
+  margin-top: var(--space-xs);
 }
 .fb-preview {
   position: sticky;
   top: var(--header-h);
   min-width: 0;
-  padding: var(--space-6);
+  padding: var(--space-xl);
   background: var(--color-blue-gray-100);
   max-height: calc(100vh - var(--header-h));
   overflow: auto;
 }
 .fb-work--portfolio .fb-preview {
-  padding: var(--space-5);
+  padding: var(--space-xl);
 }
 .fb-preview-inner .rf-doc {
   margin: 0 auto;
@@ -1908,14 +1908,14 @@
 }
 .fb-preview .pf-deck {
   padding: 0;
-  gap: var(--space-4);
+  gap: var(--space-lg);
 }
 .fb-print-hint {
-  margin-top: var(--space-3);
+  margin-top: var(--space-lg);
 }
 .fb-render-error {
   margin: 0;
-  padding: var(--space-4);
+  padding: var(--space-lg);
   border-radius: var(--radius-md);
   background: var(--white);
   color: var(--danger-strong);
@@ -1933,7 +1933,7 @@
     order: 2;
     position: static;
     max-height: none;
-    padding: var(--space-4);
+    padding: var(--space-lg);
   }
   .fb-editor-body {
     max-height: none;
@@ -1996,8 +1996,8 @@
   gap: 2px;
   width: max-content;
   max-width: 100%;
-  margin-top: var(--space-5);
-  padding: var(--space-1);
+  margin-top: var(--space-xl);
+  padding: var(--space-xs);
   background: var(--color-blue-gray-100);
   border-radius: var(--radius-md);
 }
@@ -2005,11 +2005,11 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--h-md);
-  padding: 0 var(--space-5);
+  padding: 0 var(--space-xl);
   border-radius: 10px;
-  font-size: var(--text-body);
+  font-size: var(--text-t6);
   font-weight: var(--fw-ui);
-  color: var(--color-blue-gray-500);
+  color: var(--fg-muted);
 }
 .fb-doctabs a:hover {
   color: var(--color-blue-gray-900);
@@ -2031,13 +2031,13 @@
 
 /* 폼 미니 에디터 (슬랙 메시지 빌더의 .sm-md-bar 를 재사용) */
 .fb-md-bar {
-  margin-bottom: calc(var(--space-1) * -1);
+  margin-bottom: calc(var(--space-xs) * -1);
 }
 .fb-md-bar .sm-md-btn {
   min-width: var(--h-sm);
   height: var(--h-sm);
   font-family: var(--font-inter);
-  font-size: var(--text-small);
+  font-size: var(--text-t7);
 }
 .fb-md-bold {
   font-weight: var(--fw-title);
@@ -2057,12 +2057,12 @@
 .fb-range {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-lg);
   min-height: var(--h-md);
 }
 .fb-range-val {
   font-family: var(--font-inter);
-  font-size: var(--text-small);
+  font-size: var(--text-t7);
   font-weight: var(--fw-medium);
   color: var(--color-blue-gray-900);
 }

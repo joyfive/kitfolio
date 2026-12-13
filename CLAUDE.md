@@ -119,7 +119,7 @@ SEO 최적화된 단일 도메인 + 서브패스 구조로 운영.
   robots noindex 는 2026-09 에 이미 전면 폐기했다. 기능 삭제·redirect·robots.txt 차단도 하지 않는다.
 - **동일 컴포넌트·동일 구조·수식만 다른 파생 페이지는 계열별 대표 1개만 색인한다.**
   (2026-09 URL 통합으로 계열마다 한 페이지 `?mode=` 가 됐다: CSS 단위 → `css-unit-converter` / 광고 지표 → `ad-metrics-calculator` / PDF → `pdf-tools`)
-- 현재 ready 37종 중 28종이 **indexable** (URL 통합으로 파생 페이지가 사라졌고, 남은 도구는
+- 현재 ready 38종 중 28종이 **indexable** (URL 통합으로 파생 페이지가 사라졌고, 남은 도구는
   모두 품질 게이트를 통과한 고유 콘텐츠를 갖췄다). 새 도구는 게이트를 통과할 때까지
   `indexable: false` 로 추가한다. 2026-10-01 추가한 프리랜서 3.3% 계산기는 게이트 구조를
   갖췄지만 배포 후 노출을 보고 승격하기 위해 `indexable: false` 로 두었다.
@@ -130,6 +130,7 @@ SEO 최적화된 단일 도메인 + 서브패스 구조로 운영.
   같은 날 추가한 부가세 계산기는 법령 원문 대조와 게이트 구조를 통과했지만 배포 후 노출을 보고 승격하기 위해 `indexable: false` 다.
   같은 날 추가한 종합소득세 계산기도 게이트 구조는 통과했지만 경비율 고시·시행령 원문 대조(기획서 3.6) 전이라 `indexable: false` 다.
   2026-11-24 추가한 경력기술서 빌더·포트폴리오 빌더도 게이트 구조는 통과했지만 배포 후 노출을 보고 승격하기 위해 `indexable: false` 다.
+  2026-12-13 추가한 한글 로마자 변환기도 게이트 구조는 통과했지만 배포 후 노출을 보고 승격하기 위해 `indexable: false` 다.
 
 #### 콘텐츠 품질 게이트 (하드 게이트)
 
@@ -248,8 +249,11 @@ AI 검색 엔진은 페이지 구조와 명시적 설명을 소비한다. 각 �
 
 - **h1(`name`)은 사람들이 검색하는 말**로 쓴다(회사 언어 "최적화·리사이즈·포매터"보다 고객 언어 "사진 용량 줄이기·사진 크기 조절"). URL 슬러그는 바꾸지 않는다.
   한국 특화 도구의 EN 이름·title 은 `Korea ○○ Calculator` 로 시작한다. 이름을 바꾸면 정의 문장·OG 제목·OG alt·도해·이 표·README 를 같은 변경에서 고친다.
-- **title**: `[주 검색어] | [이 도구만의 이유]` (브랜드는 템플릿이 붙인다). 이유의 우선순위: 도구 고유 기능 → 파일·금액이 기기 밖으로 나가지 않음 → 실제 기준 연도 → "가입 없이·무료"(칸이 남을 때만). KO 30자 안팎, EN 60자 안팎.
-- **description** 첫 문장에 주 검색어와 결과, 둘째 문장에 차별점. `content.description` 은 `seo.description` 과 같은 문장.
+- **title**: `[주 검색어] | [이 도구만의 이유]` (브랜드는 `brandedTitle()` 이 붙인다). 이유의 우선순위: 도구 고유 기능 → 파일·금액이 기기 밖으로 나가지 않음 → 실제 기준 연도 → "가입 없이·무료"(칸이 남을 때만). EN 60자 안팎.
+  KO 는 네이버 서치어드바이저 기준(2026-12-10): `<title>` 이 사이트 이름 포함 40자 이내. "제목 | Kitfolio" 가 40자를 넘으면 `brandedTitle()` 이 사이트 이름을 빼므로 레지스트리 제목 자체는 40자 이내. 블로그·프롬프트 글 제목도 같다.
+  한 필드 안에서 같은 낱말(2자 이상)을 두 번 쓰지 않는다(반복 키워드는 네이버 불이익 사유). 바꾼 제목은 Search Console·서치어드바이저 리포트(1~3주)를 본 뒤에 다시 바꾼다.
+- **description** 첫 문장에 주 검색어와 결과, 둘째 문장에 차별점. KO 80자 이내·1~2문장·낱말 반복 없음(네이버 기준, 허브·약관·블로그·프롬프트 포함). `content.description` 은 `seo.description` 과 같은 문장.
+  검사: `seo-length.test.ts` (`npm test`). 글자 수는 눈으로 세지 않고 테스트로 센다.
 - **정의 문장(`aeo.what`)**: 한 문장, 도구명으로 시작, "~하는 도구입니다". 첫 문장이 h1 아래에 그대로 보인다(KO 80자·EN 25단어 안팎). 둘째 문장은 JSON-LD 에만 쓰인다.
 - **안심 문구**: 기술 용어("서버·브라우저에서 처리")가 아니라 사용자가 얻는 안심으로 쓰고, 불안해지는 순간인 파일 선택·민감한 첫 입력·카메라 버튼 바로 옆에 둔다.
   약속할 수 있는 것은 "입력한 내용·고른 파일이 이 기기 밖으로 나가지 않는다"까지다("아무 통신도 없다"로 읽히면 안 된다).
@@ -262,6 +266,9 @@ AI 검색 엔진은 페이지 구조와 명시적 설명을 소비한다. 각 �
 ### OG 전략
 - 모든 도구는 **자기만의 OG 메타데이터**를 가진다. 전 도구 공용 OG 타이틀 금지.
 - OG는 레지스트리에서 생성. 향후 동적 OG 이미지 생성도 이 값을 소비.
+- **OG 디자인 (2026-12-10, 토스 스타일 캐러셀 카드)**: 페이지 배경(blue-gray-50) 위 가운데 파란(primary-700) 카드 한 장에 카테고리 칩(흰 면) · 대표 작업 칩(primary-800 면) · 제목 700 · 맨 아래 로고 + `OG_BADGE` 칩만 둔다.
+  설명 문장(`og.subtitle`)은 이미지에 넣지 않는다(og:description 으로 따로 나간다). 양옆은 글자 없는 흰 스켈레톤 카드, 카드 아래 캐러셀 점 4개 중 2번째 활성, 카드부터 점까지 한 묶음으로 세로 가운데. 허브는 히어로 h1 을 강조색(primary-200)까지 그대로 쓴다.
+  링크 카드에서 약 0.4배로 줄어 보이므로 사이트 값의 2.5배 안팎(카드 라운드 40)을 쓰고, 네이버·카카오 정사각형 크롭에 대비해 가운데 카드는 560px 로 630px 안에 둔다. 렌더러 `app/lib/og.tsx`.
 
 ### 디자인 시스템: 레이아웃 3종 (추가 금지)
 | 타입 | 이름 | 패턴 | 예 |
@@ -341,15 +348,17 @@ Kitfolio = **a searchable library of small browser-based tools to calculate, con
 
 ---
 
-### 비주얼 언어: Toss 스타일 (2026-11-27)
+### 비주얼 언어: Toss 스타일 (2026-11-27 · 2026-12-03 토큰 개정)
 
-> 컬러 팔레트(Blue Gray · Blue Primary)는 그대로 두고, 형태·타이포·모션만 토스 디자인(TDS) 방식으로 바꾼다.
+> 컬러 팔레트(Blue Gray · Blue Primary)는 그대로 두고, 형태·타이포·간격·모션만 토스 디자인(TDS) 방식으로 바꾼다.
+> 기준 문서는 운영자가 준 Toss DESIGN.md(TDS t1~t7 타이포, 간격 4·6·8·16·24·32, 버튼 라운드 8·10·14·16, 1px+3px 포커스 링).
 > Toss 색상값(`#3182f6` 등)은 들여오지 않는다. 역할만 Kitfolio 토큰에 대응한다
-> (본문 = blue-gray-700 · 보조 = 500 · 면 = 100 · 주요 CTA = blue-primary-700).
+> (TDS foreground = `--fg` gray-950 · body = `--fg-body` gray-800 · muted = `--fg-muted` gray-700 · surface = `--surface` gray-100 · 주요 CTA = blue-primary-700).
+> TDS 가 정하지 않은 값(카드 라운드·48 이상 간격·허브 히어로 48px·모션)은 Kitfolio 확장이고 토큰 주석에 "확장"으로 적는다.
 
 - **면과 여백으로 층을 나눈다.** 카드는 테두리 없는 흰 면(`border: transparent`)이고, 그림자는 쓰지 않는다
   (`--shadow-card` · `--shadow-card-hover` 는 `none`). 그림자는 떠 있는 요소(`--shadow-pop`)만.
-- **라운드**: 카드 20px(`--radius-xl`) · 패널 16px · 필드·버튼 12~14px · 칩·배지 8px · 카테고리 칩만 pill.
+- **라운드**: 카드·패널 16px(`--radius-lg`) · 필드·버튼 14px(`--radius-md`) · 칩 8px · 배지·작은 면 6px · 카테고리 칩만 pill.
   버튼 단계 토큰 `--radius-btn-sm/md/lg/xl` = 8/10/14/16.
 - **컨트롤 높이**: `--h-sm/md/lg/xl` = 32/38/48/56. 기본 버튼 48, 텍스트 필드 52, 허브 검색 56.
   모바일 터치 영역 44px 이상(접근성)은 유지한다.
@@ -357,14 +366,19 @@ Kitfolio = **a searchable library of small browser-based tools to calculate, con
   `prefers-reduced-motion` 이면 끈다. 호버는 색만 한 단계.
 - **필드**: 회색(blue-gray-100) 채움 + 투명 테두리, 포커스 시 흰 면 + primary 테두리. 핵심 입력의 진한 테두리(접근성 보강 규칙)는 유지한다.
 - **세그먼트·탭**: 회색 트랙 + 흰 썸(활성 글자 blue-gray-950). 칩은 회색 면, 활성만 진하게.
-- **타이포**: 제목 700(페이지 타이틀·히어로·섹션 제목) · UI 컴포넌트 600 · 본문 400~500. 650 같은 중간 굵기 금지.
-  페이지 h1 34px · 허브 히어로 48px · 본문 16~17px · 줄간격 1.5~1.6.
+- **타이포 (TDS)**: 700 은 페이지 h1·허브 히어로·결과 주 숫자만. 섹션·하위 제목과 UI 컴포넌트는 600(`--fw-heading`·`--fw-ui`), 본문 400. 650 같은 중간 굵기 금지.
+  페이지 h1 30px(t1) · 섹션 h2 26px(t2) · 허브 카테고리 22px(t3) · 하위 제목·패널 제목 20px/17px · 카드 제목 17px(t5) · 본문 16px · 보조 14px · 캡션 13px(t7, 최소).
+  결과는 주 숫자 t1/700, 보조 숫자 t3/600 으로 크기 차이를 둔다. 필드 라벨은 14px/600 `--fg-body`.
+- **글자색 역할**: 글자는 `--fg`·`--fg-body`·`--fg-muted` 세 단계만. 보조 글자의 최저선은 `--fg-muted`(gray-700, 흰 면 5.9:1 · gray-100 면 4.9:1).
+  gray-400~600 은 글자에 쓰지 않는다(`--fg-subtle` = 아이콘·placeholder·비활성 전용). 파란 결과 카드 위 보조 글자는 primary-100.
 - **한국어 줄바꿈은 낱말 단위 (2026-12-03)**: `body` 에 `word-break: keep-all` · `overflow-wrap: break-word`. 어절 중간("도구입 / 니다")에서 끊기지 않고, 긴 영어·URL 만 넘칠 때 끊긴다. 컴포넌트마다 keep-all 을 다시 주지 않는다(상속).
-- **포커스 링**: `--ring` (primary-300 1px + primary-100 4px). 입력은 2px primary 아웃라인.
+- **포커스 링**: `--ring` (primary-300 1px + primary-100 3px, TDS 링 방식). 입력은 2px primary 아웃라인.
 - **디자인 토큰 단일 출처는 `app/globals.css` 의 `@theme`·`:root`**. 새 스타일에 `px` 를 직접 쓰지 않고 토큰을 쓴다.
-  - 간격 `--space-1~14` = 4·8·12·16·20·24·28·32·40·48·56·64·80·96 (여백은 시원하게: 카드 안쪽 24~28, 섹션 사이 48~64)
-  - 글자 `--text-caption~display` = 12·13·14·15·16·17·18·20·24·28·34·40·48, 굵기 `--fw-title/ui/medium/body`
-  - 라운드 `--radius-xs~2xl · pill`, 높이 `--h-sm~xl`, 모션 `--dur-fast/base/slow` + `--ease`, 표면·상태색 `--white` `--danger*` `--warning`
+  - 간격 8단계 `--space-xs/sm/md/lg/xl/2xl/3xl/4xl` = 4·6·8·16·24·32·48·64 (TDS 4~32 + 레이아웃 확장 48·64). 12·20·28 같은 사이값은 쓰지 않는다.
+    쓰임: 라벨과 필드 8 · 묶음 안 요소 16 · 카드 안쪽·필드 사이·제목과 내용 24 · 카드 사이·두 열 사이 32 · 섹션 안 큰 블록 48 · 섹션 사이 64.
+  - 글자 10단계 `--text-display · t1~t7 · body · body-sm` = 48 · 30·26·22·20·17·15·13 · 16 · 14 (TDS t1~t7 + st10·st11 + 확장 display), 행간 `--lh-*`
+  - 굵기 `--fw-title`(700) · `--fw-heading`·`--fw-ui`(600) · `--fw-medium`(500, 숫자 보조) · `--fw-body`(400)
+  - 라운드 `--radius-xs/sm/md/lg · pill` = 6·8·14·16 + 버튼 `--radius-btn-sm~xl` 8·10·14·16, 높이 `--h-sm~xl`, 모션 `--dur-fast/base/slow` + `--ease`, 글자색 `--fg*`, 표면·상태색 `--surface` `--line` `--white` `--danger*` `--warning`
   - 예외: 1~2px 헤어라인, 음수 마진 보정, 가이드 도해 목업(`.kf-gfig-*`), 고정 크기 컨트롤(아이콘·핸들).
 - **상태·에러·완료 알림은 화면에 직접 그리지 않고 토스트로 일괄 처리한다** (`app/lib/toast.ts` · `ToastHost`, 루트 레이아웃에 한 번 마운트).
   `toast.success/error/warning/info(message)`, 상태로 존재하는 메시지는 `useToastOnChange(message, kind)` · `useToastNotice({kind, message})`,
@@ -518,7 +532,7 @@ Tailwind CSS v4 `@theme` 블록에 아래 토큰을 등록해서 사용한다.
 | IDE 테마 전체, 코드 블록 | JetBrains Mono | 400 / 500 |
 | 기본 폰트 스택 | Pretendard → Inter fallback |: |
 
-- **700은 페이지·섹션 제목, 히어로 헤드라인에만** 사용. UI 컴포넌트(버튼·탭·칩·카드 제목)는 600, 본문은 400~500 (2026-11-27 개정).
+- **700은 페이지 h1, 허브 히어로, 결과 주 숫자에만** 사용. 섹션 제목과 UI 컴포넌트(버튼·탭·칩·카드 제목)는 600, 본문은 400~500 (2026-12-03 TDS 기준 개정).
 - 숫자 메트릭 (글자 수, 타임스탬프 등) 표시 시 Inter 500 사용 → 숫자 가독성 최적화.
 - IDE 테마에서는 JetBrains Mono만 사용. sans-serif 혼용 금지.
 
@@ -541,7 +555,7 @@ Tailwind CSS v4 `@theme` 블록에 아래 토큰을 등록해서 사용한다.
 
 ---
 
-## 구현된 기능 목록 (2026-12-03 기준, 도구 37종)
+## 구현된 기능 목록 (2026-12-13 기준, 도구 38종)
 
 > 2026-07-24: 동일 수식 계산기 통합 · ① 퍼센트 변화율/증가율/감소율 · MoM/YoY/QoQ/WoW 성장률(7종)을
 > **성장률 계산기(`/growth-rate-calculator`)**로, ② 성장 예측(성장 예측 ≡ 복리 성장 동일 수식)을
@@ -626,6 +640,13 @@ Tailwind CSS v4 `@theme` 블록에 아래 토큰을 등록해서 사용한다.
 > 렌더 `app/components/folio/{ResumeDoc,PortfolioDoc}.tsx`, 작업 영역 `FolioBuilder.tsx`, 스타일 `app/folio.css`(두 페이지에서만 import),
 > 검사 `app/lib/folio/__tests__/folio.test.ts`. 첫 출시에서 템플릿 선택·섹션 순서 변경·클라우드 동기화·AI 첨삭은 제외.
 
+> 2026-12-13 한글 로마자 변환기(`/korean-romanizer`)를 더해 38종이 되었다. 국어의 로마자 표기법(문화체육관광부 고시 제2014-42호)을 따른다.
+> 표기 대상 세 가지(일반 · 인명 · 주소)를 작업 영역 안의 세그먼트로 고른다(`?mode=` 아님). 일반은 연음 · 비음화 · 유음화 · 구개음화 · ㅎ 축약을 반영하고
+> 된소리는 적지 않으며, 입력을 체언으로 보고 ㄱ·ㄷ·ㅂ 뒤 ㅎ 을 밝혀 적는다(묵호 Mukho). ㄴ+ㄹ 은 ll 이 기본이고, 세 음절 이상 낱말 끝의 로·량·란·론·료만 nn(신문로 Sinmunno).
+> 인명은 성과 이름을 띄우고 이름 안 음운 변화를 적지 않으며(한복남 Han Boknam), 표기 일람대로 적은 성(Gim)과 흔히 쓰는 성 표기(Kim)를 함께 보여 준다.
+> 주소는 도·시·군·구·읍·면·리·동·가 앞 붙임표, 시·군·읍 생략 옵션, 특별시·광역시는 이름 + si. ㄴ 첨가 · 사전 예외 발음 · 용언 ㅎ 축약 · 도로명 영문 표기는 범위 밖(limitations).
+> 엔진 `app/lib/romanize/romanize.ts`(표기법 본문 예시를 테스트로 대조), 출처·확인일 `sources.ts`.
+
 > 2026-09-13: 텍스트 확대·간격 검사기에 **JSX·TSX 소스 형식**과 **Tailwind CSS 모드** 추가.
 > 기존 페이지 확장이라 도구 수는 늘지 않는다. JSX 는 `@babel/parser` 로 **구문만 읽어**
 > 마크업으로 바꾸고(`app/lib/textscale/jsx.ts`, 실행하지 않는다), Tailwind 는
@@ -661,37 +682,38 @@ Tailwind CSS v4 `@theme` 블록에 아래 토큰을 등록해서 사용한다.
 | 4 | 문서·이미지 | 사진 크기 조절·자르기 / Resize and Crop Image | `/image-resizer-cropper` | `/en/image-resizer-cropper` | 사진을 원하는 픽셀 크기로 조절하거나 1:1·16:9 같은 비율로 잘라 저장합니다. |
 | 5 | 문서·이미지 | 경력기술서 빌더 / Resume Builder | `/resume-builder` | `/en/resume-builder` | 공통 프로필 하나로 회사별 경력기술서를 작성하고 A4 PDF로 저장합니다. |
 | 6 | 문서·이미지 | 포트폴리오 빌더 / Portfolio Builder | `/portfolio-builder` | `/en/portfolio-builder` | 프로젝트 케이스를 정해진 흐름의 16:9 슬라이드로 만들고 PDF로 저장합니다. |
-| 7 | QR 코드 | QR 코드 생성기 / QR Code Generator | `/qr-code-generator` | `/en/qr-code-generator` | 링크를 QR 코드로 만들고 모양과 색을 골라 PNG·SVG로 내려받습니다. |
-| 8 | QR 코드 | QR 코드 읽기 / QR Code Reader | `/qr-code-reader` | `/en/qr-code-reader` | 사진·캡처 속 QR 코드를 붙여 넣거나 파일로 고르거나 카메라로 읽어 링크와 내용을 확인합니다. |
-| 9 | 날짜·시간 | KST UTC 변환기 / KST ↔ UTC Converter | `/kst-utc-converter` | `/en/kst-utc-converter` | UTC와 한국 시간을 서로 바꾸고, 날짜가 넘어가는지와 언어별 변환 코드를 함께 보여 줍니다. |
-| 10 | 날짜·시간 | 슬랙 타임스탬프 변환기 / Slack Timestamp Converter | `/slack-timestamp-converter` | `/en/slack-timestamp-converter` | Unix 타임스탬프를 날짜로, 날짜를 타임스탬프와 Slack 날짜 구문으로 바꿉니다. |
-| 11 | 날짜·시간 | 시간 더하기 빼기 계산기 / Time Calculator | `/time-calculator` | `/en/time-calculator` | 시·분·초를 여러 줄 더하고 빼서 합계를 구하고, 소수점 시간·총 분으로도 복사합니다. |
-| 12 | 날짜·시간 | 시간 단위 변환기 / Time Converter | `/time-converter` | `/en/time-converter` | 분·시간·일·주·개월·년을 서로 환산하고, 하루 8시간 근무 기준으로도 계산합니다. |
-| 13 | 날짜·시간 | 음력 양력 변환기 / Lunar Calendar Converter | `/lunar-solar-converter` | `/en/lunar-solar-converter` | 음력 생일·제사 날짜를 양력으로, 양력을 음력으로 바꾸고 윤달과 띠까지 확인합니다. |
-| 14 | 근무·휴가 | 유연근무 잔여시간 계산기 / Flex Work Calculator | `/flex-work-calculator` | `/en/flex-work-calculator` | 휴가와 공휴일을 빼고 이번 달 남은 근무시간과 하루 평균 필요시간을 계산합니다. |
-| 15 | 근무·휴가 | 연차 계산기 / Korea Annual Leave Calculator | `/annual-leave-calculator` | `/en/annual-leave-calculator` | 입사일로 지금까지 생긴 연차와 다음 발생일·소멸일을 계산하고, 회계연도 기준과 비교해 퇴사 때 정산할 일수를 보여줍니다. |
-| 16 | 급여·세금 | 연봉 실수령액 계산기 / Korea Salary Calculator | `/salary-calculator` | `/en/salary-calculator` | 세전 연봉이나 월급에서 4대보험과 세금을 뺀 월 실수령액과 공제 내역을 계산합니다. |
-| 17 | 급여·세금 | 퇴직금 계산기 / Korea Severance Pay Calculator | `/severance-pay-calculator` | `/en/severance-pay-calculator` | 입사일과 퇴직 전 3개월 임금으로 예상 퇴직금(세전)과 1일 평균임금을 계산합니다. |
-| 18 | 급여·세금 | 프리랜서 3.3% 계산기 / Korea Freelancer Tax Calculator (3.3%) | `/freelancer-tax-calculator` | `/en/freelancer-tax-calculator` | 외주비·강연료에서 3.3%·8.8%를 떼고 받을 금액과, 받고 싶은 금액에 맞춰 청구할 금액을 계산합니다. |
-| 19 | 급여·세금 | 종합소득세 계산기 / Korea Income Tax Calculator for Freelancers | `/income-tax-calculator` | `/en/income-tax-calculator` | 3.3%를 떼인 프리랜서의 1년 수입으로 5월 환급액이나 추가 납부액을 계산하고, 경비율 신고와 장부 신고를 비교합니다. |
-| 20 | 급여·세금 | 부가세 계산기 / Korea VAT Calculator | `/vat-calculator` | `/en/vat-calculator` | 공급가액에 부가세를 더하거나 합계에서 공급가액을 역산하고, 간이과세자가 낼 부가세와 납부 면제 여부를 계산합니다. |
-| 21 | 급여·세금 | 실업급여 계산기 / Korea Unemployment Benefit Calculator | `/unemployment-benefit-calculator` | `/en/unemployment-benefit-calculator` | 퇴직 전 임금·나이·가입기간으로 실업급여 하루 금액과 총액을 계산하고, 다 받기 위한 마지막 신청일을 알려줍니다. |
-| 22 | 광고·성과 | ROAS·광고 지표 계산기 / ROAS and Ad Metrics Calculator | `/ad-metrics-calculator` | `/en/ad-metrics-calculator` | 광고비와 매출로 ROAS를 구하고, 목표 ROAS에서 쓸 수 있는 광고비를 거꾸로 계산합니다. CPA·CPC·CPM·CTR도 탭으로 계산합니다. |
-| 23 | 광고·성과 | 광고 예산 페이싱 계산기 / Ad Budget Pacing Calculator | `/ad-budget-pacing-calculator` | `/en/ad-budget-pacing-calculator` | 기간 진행률과 예산 소진율을 비교해 과다·부족 집행을 알려 주고, 남은 기간의 하루 예산을 계산합니다. |
-| 24 | 광고·성과 | 퍼널 전환율 계산기 / Funnel Conversion Calculator | `/funnel-conversion-calculator` | `/en/funnel-conversion-calculator` | 단계별 인원수로 전환율·이탈률과 가장 약한 구간을 찾고, 목표 전환 수에서 필요한 방문 수를 거꾸로 계산합니다. |
-| 25 | 광고·성과 | 성장률 계산기 / Growth Rate Calculator | `/growth-rate-calculator` | `/en/growth-rate-calculator` | 이전 값과 현재 값으로 증감률·MoM·YoY를 계산하고, 목표까지 필요한 성장률과 원래 값도 거꾸로 구합니다. |
-| 26 | 광고·성과 | CAGR 계산기 / CAGR Calculator | `/cagr-calculator` | `/en/cagr-calculator` | 시작 값·종료 값·기간으로 연평균 성장률(CAGR)을 구하고, 복리 성장 탭에서 몇 년 뒤 예상 값도 계산합니다. |
-| 27 | 코드·웹 제작 | JSON 포매터 / JSON Formatter | `/json-formatter` | `/en/json-formatter` | 붙여 넣은 JSON을 들여쓰기와 색으로 정렬하고, 문법 오류를 찾거나 한 줄로 압축합니다. |
-| 28 | 코드·웹 제작 | 슬랙 메시지 빌더 / Slack Message Builder | `/slack-message-builder` | `/en/slack-message-builder` | 슬랙 웹훅·봇 메시지를 블록으로 쓰고, Block Kit JSON과 curl·Node.js·Python 호출 코드로 복사합니다. |
-| 29 | 코드·웹 제작 | CSS 단위 변환기 / CSS Unit Converter | `/css-unit-converter` | `/en/css-unit-converter` | px와 rem을 서로 바꾸고, 탭을 바꿔 em·vw·%·ms도 변환합니다. |
-| 30 | 코드·웹 제작 | CSS 그라데이션 생성기 / CSS Gradient Generator | `/css-gradient` | `/en/css-gradient` | linear·radial·conic 그라데이션을 미리보기로 만들고 CSS 코드를 복사합니다. |
-| 31 | 코드·웹 제작 | Tailwind 팔레트 생성기 / Tailwind Palette | `/tailwind-palette-generator` | `/en/tailwind-palette-generator` | 베이스 HEX 하나로 Tailwind용 50~950 11단계 팔레트를 만들고 코드로 복사합니다. |
-| 32 | 코드·웹 제작 | OG 미리보기 테스트 / Open Graph Preview Tester | `/open-graph-preview` | `/en/open-graph-preview` | OG 이미지와 제목·설명이 카카오톡·X 등 7개 플랫폼 링크 카드에서 어떻게 보이는지 비교합니다. |
-| 33 | 웹 접근성 | HTML 접근성 검사기 / HTML Accessibility Checker | `/html-accessibility-checker` | `/en/html-accessibility-checker` | HTML을 붙여 넣으면 alt·label·헤딩·탭 순서 문제를 줄 위치와 함께 찾습니다. |
-| 34 | 웹 접근성 | 명도대비 검사기 / Color Contrast Checker | `/color-contrast-checker` | `/en/color-contrast-checker` | 글자색과 배경색의 WCAG 명도대비를 검사하고, 미달하면 가장 가까운 통과 색을 제안합니다. |
-| 35 | 웹 접근성 | 색각이상 시뮬레이터 / Color Blindness Simulator | `/color-blindness-simulator` | `/en/color-blindness-simulator` | 시안·스크린샷을 색각 조건별로 바꿔 원본과 나란히 보고, 색만으로 구분한 곳을 찾습니다. |
-| 36 | 웹 접근성 | 텍스트 확대·간격 검사기 / Text Scaling & Spacing Checker | `/text-scaling-checker` | `/en/text-scaling-checker` | 코드를 붙여 넣으면 200% 확대, 320px 리플로, WCAG 간격을 적용한 화면을 원본과 나란히 보여줍니다. |
-| 37 | 웹 접근성 | 웹접근성 체크리스트 빌더 / Web Accessibility Checklist Builder | `/accessibility-checklist` | `/en/accessibility-checklist` | KWCAG·WCAG 2.2 항목으로 프로젝트 체크리스트를 만들고 담당·상태·근거를 기록합니다. |
+| 7 | 문서·이미지 | 한글 로마자 변환기 / Korean Romanizer | `/korean-romanizer` | `/en/korean-romanizer` | 한글 이름·지명·주소를 국어의 로마자 표기법에 맞춰 발음 변화까지 반영한 로마자로 바꿉니다. |
+| 8 | QR 코드 | QR 코드 생성기 / QR Code Generator | `/qr-code-generator` | `/en/qr-code-generator` | 링크를 QR 코드로 만들고 모양과 색을 골라 PNG·SVG로 내려받습니다. |
+| 9 | QR 코드 | QR 코드 읽기 / QR Code Reader | `/qr-code-reader` | `/en/qr-code-reader` | 사진·캡처 속 QR 코드를 붙여 넣거나 파일로 고르거나 카메라로 읽어 링크와 내용을 확인합니다. |
+| 10 | 날짜·시간 | KST UTC 변환기 / KST ↔ UTC Converter | `/kst-utc-converter` | `/en/kst-utc-converter` | UTC와 한국 시간을 서로 바꾸고, 날짜가 넘어가는지와 언어별 변환 코드를 함께 보여 줍니다. |
+| 11 | 날짜·시간 | 슬랙 타임스탬프 변환기 / Slack Timestamp Converter | `/slack-timestamp-converter` | `/en/slack-timestamp-converter` | Unix 타임스탬프를 날짜로, 날짜를 타임스탬프와 Slack 날짜 구문으로 바꿉니다. |
+| 12 | 날짜·시간 | 시간 더하기 빼기 계산기 / Time Calculator | `/time-calculator` | `/en/time-calculator` | 시·분·초를 여러 줄 더하고 빼서 합계를 구하고, 소수점 시간·총 분으로도 복사합니다. |
+| 13 | 날짜·시간 | 시간 단위 변환기 / Time Converter | `/time-converter` | `/en/time-converter` | 분·시간·일·주·개월·년을 서로 환산하고, 하루 8시간 근무 기준으로도 계산합니다. |
+| 14 | 날짜·시간 | 음력 양력 변환기 / Lunar Calendar Converter | `/lunar-solar-converter` | `/en/lunar-solar-converter` | 음력 생일·제사 날짜를 양력으로, 양력을 음력으로 바꾸고 윤달과 띠까지 확인합니다. |
+| 15 | 근무·휴가 | 유연근무 잔여시간 계산기 / Flex Work Calculator | `/flex-work-calculator` | `/en/flex-work-calculator` | 휴가와 공휴일을 빼고 이번 달 남은 근무시간과 하루 평균 필요시간을 계산합니다. |
+| 16 | 근무·휴가 | 연차 계산기 / Korea Annual Leave Calculator | `/annual-leave-calculator` | `/en/annual-leave-calculator` | 입사일로 지금까지 생긴 연차와 다음 발생일·소멸일을 계산하고, 회계연도 기준과 비교해 퇴사 때 정산할 일수를 보여줍니다. |
+| 17 | 급여·세금 | 연봉 실수령액 계산기 / Korea Salary Calculator | `/salary-calculator` | `/en/salary-calculator` | 세전 연봉이나 월급에서 4대보험과 세금을 뺀 월 실수령액과 공제 내역을 계산합니다. |
+| 18 | 급여·세금 | 퇴직금 계산기 / Korea Severance Pay Calculator | `/severance-pay-calculator` | `/en/severance-pay-calculator` | 입사일과 퇴직 전 3개월 임금으로 예상 퇴직금(세전)과 1일 평균임금을 계산합니다. |
+| 19 | 급여·세금 | 프리랜서 3.3% 계산기 / Korea Freelancer Tax Calculator (3.3%) | `/freelancer-tax-calculator` | `/en/freelancer-tax-calculator` | 외주비·강연료에서 3.3%·8.8%를 떼고 받을 금액과, 받고 싶은 금액에 맞춰 청구할 금액을 계산합니다. |
+| 20 | 급여·세금 | 종합소득세 계산기 / Korea Income Tax Calculator for Freelancers | `/income-tax-calculator` | `/en/income-tax-calculator` | 3.3%를 떼인 프리랜서의 1년 수입으로 5월 환급액이나 추가 납부액을 계산하고, 경비율 신고와 장부 신고를 비교합니다. |
+| 21 | 급여·세금 | 부가세 계산기 / Korea VAT Calculator | `/vat-calculator` | `/en/vat-calculator` | 공급가액에 부가세를 더하거나 합계에서 공급가액을 역산하고, 간이과세자가 낼 부가세와 납부 면제 여부를 계산합니다. |
+| 22 | 급여·세금 | 실업급여 계산기 / Korea Unemployment Benefit Calculator | `/unemployment-benefit-calculator` | `/en/unemployment-benefit-calculator` | 퇴직 전 임금·나이·가입기간으로 실업급여 하루 금액과 총액을 계산하고, 다 받기 위한 마지막 신청일을 알려줍니다. |
+| 23 | 광고·성과 | ROAS·광고 지표 계산기 / ROAS and Ad Metrics Calculator | `/ad-metrics-calculator` | `/en/ad-metrics-calculator` | 광고비와 매출로 ROAS를 구하고, 목표 ROAS에서 쓸 수 있는 광고비를 거꾸로 계산합니다. CPA·CPC·CPM·CTR도 탭으로 계산합니다. |
+| 24 | 광고·성과 | 광고 예산 페이싱 계산기 / Ad Budget Pacing Calculator | `/ad-budget-pacing-calculator` | `/en/ad-budget-pacing-calculator` | 기간 진행률과 예산 소진율을 비교해 과다·부족 집행을 알려 주고, 남은 기간의 하루 예산을 계산합니다. |
+| 25 | 광고·성과 | 퍼널 전환율 계산기 / Funnel Conversion Calculator | `/funnel-conversion-calculator` | `/en/funnel-conversion-calculator` | 단계별 인원수로 전환율·이탈률과 가장 약한 구간을 찾고, 목표 전환 수에서 필요한 방문 수를 거꾸로 계산합니다. |
+| 26 | 광고·성과 | 성장률 계산기 / Growth Rate Calculator | `/growth-rate-calculator` | `/en/growth-rate-calculator` | 이전 값과 현재 값으로 증감률·MoM·YoY를 계산하고, 목표까지 필요한 성장률과 원래 값도 거꾸로 구합니다. |
+| 27 | 광고·성과 | CAGR 계산기 / CAGR Calculator | `/cagr-calculator` | `/en/cagr-calculator` | 시작 값·종료 값·기간으로 연평균 성장률(CAGR)을 구하고, 복리 성장 탭에서 몇 년 뒤 예상 값도 계산합니다. |
+| 28 | 코드·웹 제작 | JSON 포매터 / JSON Formatter | `/json-formatter` | `/en/json-formatter` | 붙여 넣은 JSON을 들여쓰기와 색으로 정렬하고, 문법 오류를 찾거나 한 줄로 압축합니다. |
+| 29 | 코드·웹 제작 | 슬랙 메시지 빌더 / Slack Message Builder | `/slack-message-builder` | `/en/slack-message-builder` | 슬랙 웹훅·봇 메시지를 블록으로 쓰고, Block Kit JSON과 curl·Node.js·Python 호출 코드로 복사합니다. |
+| 30 | 코드·웹 제작 | CSS 단위 변환기 / CSS Unit Converter | `/css-unit-converter` | `/en/css-unit-converter` | px와 rem을 서로 바꾸고, 탭을 바꿔 em·vw·%·ms도 변환합니다. |
+| 31 | 코드·웹 제작 | CSS 그라데이션 생성기 / CSS Gradient Generator | `/css-gradient` | `/en/css-gradient` | linear·radial·conic 그라데이션을 미리보기로 만들고 CSS 코드를 복사합니다. |
+| 32 | 코드·웹 제작 | Tailwind 팔레트 생성기 / Tailwind Palette | `/tailwind-palette-generator` | `/en/tailwind-palette-generator` | 베이스 HEX 하나로 Tailwind용 50~950 11단계 팔레트를 만들고 코드로 복사합니다. |
+| 33 | 코드·웹 제작 | OG 미리보기 테스트 / Open Graph Preview Tester | `/open-graph-preview` | `/en/open-graph-preview` | OG 이미지와 제목·설명이 카카오톡·X 등 7개 플랫폼 링크 카드에서 어떻게 보이는지 비교합니다. |
+| 34 | 웹 접근성 | HTML 접근성 검사기 / HTML Accessibility Checker | `/html-accessibility-checker` | `/en/html-accessibility-checker` | HTML을 붙여 넣으면 alt·label·헤딩·탭 순서 문제를 줄 위치와 함께 찾습니다. |
+| 35 | 웹 접근성 | 명도대비 검사기 / Color Contrast Checker | `/color-contrast-checker` | `/en/color-contrast-checker` | 글자색과 배경색의 WCAG 명도대비를 검사하고, 미달하면 가장 가까운 통과 색을 제안합니다. |
+| 36 | 웹 접근성 | 색각이상 시뮬레이터 / Color Blindness Simulator | `/color-blindness-simulator` | `/en/color-blindness-simulator` | 시안·스크린샷을 색각 조건별로 바꿔 원본과 나란히 보고, 색만으로 구분한 곳을 찾습니다. |
+| 37 | 웹 접근성 | 텍스트 확대·간격 검사기 / Text Scaling & Spacing Checker | `/text-scaling-checker` | `/en/text-scaling-checker` | 코드를 붙여 넣으면 200% 확대, 320px 리플로, WCAG 간격을 적용한 화면을 원본과 나란히 보여줍니다. |
+| 38 | 웹 접근성 | 웹접근성 체크리스트 빌더 / Web Accessibility Checklist Builder | `/accessibility-checklist` | `/en/accessibility-checklist` | KWCAG·WCAG 2.2 항목으로 프로젝트 체크리스트를 만들고 담당·상태·근거를 기록합니다. |
 
 ---
 
@@ -740,7 +762,7 @@ Tailwind CSS v4 `@theme` 블록에 아래 토큰을 등록해서 사용한다.
   hreflang 은 언어 기준이라 페이지 메타데이터와 sitemap 이 같은 코드 `ko`·`en`·`x-default`(=KO)를 쓴다 (2026-12-02 통일, `routes.test.ts` 검사).
   관련 도구(`relatedTools`)는 우선순위 도구가 관련 페이지 3곳 이상에서 링크를 받도록 배치한다 (`docs/plans/seo-keyword-review.md`).
 - **동적 OG 이미지**: 도구·허브 라우트별 `opengraph-image.tsx`(1200×630 PNG, 빌드 시 정적 생성).
-  공통 렌더러 `app/lib/og.tsx`가 레지스트리 `og.title/subtitle` 소비.
+  공통 렌더러 `app/lib/og.tsx`가 레지스트리 `og.title` 소비 (`og.subtitle` 은 og:description).
   한글 폰트는 `app/lib/fonts/NotoSansKR-{Bold,Medium}.ttf` (리포 포함, 빌드 시 로컬 로드)
 - JSON-LD: 도구 `WebApplication` + `BreadcrumbList`(홈 > 카테고리 `/?cat=` > 도구) + `FAQPage`(FAQ 보유 시), 허브 `WebSite`+`ItemList`.
   WebApplication `name`·ItemList `name` 은 도구명, `description` 은 정의 문장, `image` 는 라우트 OG 이미지, 통화는 KO KRW·EN USD,

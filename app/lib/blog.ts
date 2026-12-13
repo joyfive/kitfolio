@@ -34,7 +34,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
 import type { Metadata } from "next";
-import { AUTHOR, PUBLISHER_JSONLD, SITE, type Lang } from "./content";
+import { AUTHOR, PUBLISHER_JSONLD, SITE, brandedTitle, type Lang } from "./content";
 
 marked.use({ gfm: true, breaks: false });
 
@@ -280,7 +280,7 @@ export function buildPostMetadata(slug: string, lang: Lang): Metadata {
   const enUrl = `/en/blog/${slug}`;
   const url = lang === "ko" ? koUrl : enUrl;
   return {
-    title: { absolute: `${meta.title} | ${SITE.name}` },
+    title: { absolute: brandedTitle(meta.title, lang) },
     description: meta.description,
     authors: [{ name: meta.author, url: abs(AUTHOR.path) }],
     alternates: {

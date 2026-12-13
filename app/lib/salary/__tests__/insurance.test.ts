@@ -56,6 +56,26 @@ describe("요율 기간 경계 (1월 1일 개정)", () => {
     assert.equal(ratesOn("2025-12-31").nationalPension, 0.045);
     assert.equal(ratesOn("2026-01-01").nationalPension, 0.0475);
   });
+
+  test("2026-12-31과 2027-01-01은 요율만 바뀌고 연금 기준소득월액 기간은 같다", () => {
+    const before = policyOn("2026-12-31");
+    const after = policyOn("2027-01-01");
+    assert.equal(before.rateLabel, "2026");
+    assert.equal(before.nationalPension, 0.0475);
+    assert.equal(before.longTermCare, 0.1314);
+    assert.equal(after.rateLabel, "2027");
+    assert.deepEqual(ratesOn("2027-01-01"), {
+      nationalPension: 0.05,
+      healthInsurance: 0.03595,
+      longTermCare: 0.139,
+      employmentInsurance: 0.009,
+    });
+    for (const p of [before, after]) {
+      assert.equal(p.pensionBaseLabel, "2026.07-2027.06");
+      assert.equal(p.pensionLowerLimit, 410_000);
+      assert.equal(p.pensionUpperLimit, 6_590_000);
+    }
+  });
 });
 
 describe("국민연금 기준소득월액 기간 경계 (7월 1일 개정)", () => {
@@ -106,7 +126,7 @@ describe("기간 테이블 무결성", () => {
 
   test("표 범위 밖 날짜는 가장 가까운 기간으로 폴백한다", () => {
     assert.equal(ratesOn("2019-01-01").nationalPension, 0.045); // 최초 기간
-    assert.equal(ratesOn("2099-01-01").nationalPension, 0.0475); // 최신 기간
+    assert.equal(ratesOn("2099-01-01").nationalPension, 0.05); // 최신 기간
   });
 });
 

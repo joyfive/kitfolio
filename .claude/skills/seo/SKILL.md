@@ -9,8 +9,9 @@ Each tool page should target **one** primary search intent.
 
 ## Checklist
 - h1 (`name`) uses the words people search for; title = `[primary query] | [why this page]` (see CLAUDE.md "카피 기준")
-- Unique title
-- Unique description (min ~150 chars)
+- Unique title. KO: 40 chars or fewer including " | Kitfolio" (otherwise `brandedTitle()` drops the site name, so the registry title itself must be 40 or fewer), no word repeated
+- Unique description. KO: 80 chars or fewer, 1~2 sentences, no word repeated (Naver Search Advisor). Count with `npm test` (`seo-length.test.ts`), not by eye
+- Don't re-title a page again until its Search Console / Search Advisor reports (1~3 weeks) are in
 - FAQ
 - Related tools (internal links)
 - Structured metadata (JSON-LD)

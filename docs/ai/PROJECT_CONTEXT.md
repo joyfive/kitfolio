@@ -43,7 +43,7 @@ Only three layouts exist:
 
 Avoid introducing additional layouts unless absolutely necessary. Layout is chosen by the work and is independent of category.
 
-Visual language (2026-11-27): Toss (TDS) style on the unchanged Kitfolio palette. Flat white cards with no border or shadow (20px radius), filled gray fields (52px), 48px buttons with a `scale(.96)` press, gray-track segmented controls, weight 700 for titles only and 600 for UI. Never import Toss hex values. Source of truth: CLAUDE.md, tokens in `app/globals.css`.
+Visual language (2026-11-27, tokens revised 2026-12-03 from the Toss DESIGN.md): Toss (TDS) style on the unchanged Kitfolio palette. Flat white cards with no border or shadow (16px radius), filled gray fields (52px, 14px radius), 48px buttons with a `scale(.96)` press, gray-track segmented controls. Type follows TDS t1 to t7 (30/26/22/20/17/15/13px) plus body 16 and body-small 14, 13px minimum; weight 700 only for the page h1, hub hero and main result number, 600 for headings and UI. Spacing has eight steps: 4/6/8/16/24/32 from TDS plus 48/64 for layout. Text colors are `--fg`, `--fg-body`, `--fg-muted` (gray-700, AA on white and gray-100); gray-400 to 600 are for icons, placeholders and disabled states only. Never import Toss hex values. Source of truth: CLAUDE.md, tokens in `app/globals.css`.
 
 Work-area layout (2026-11-28): on desktop the preview/result sits on the left and the input on the right; on mobile the input is on top and the result below. DOM order is input-first; two-column containers are flipped on desktop only via the `direction: rtl` list at the end of `globals.css` (register new work containers there).
 
@@ -61,6 +61,7 @@ Each tool's usage guide is a redrawn slice of its work area with numbered marker
 ## Copy rules (2026-12-03)
 - The h1 uses the words people search for ("사진 용량 줄이기" rather than "이미지 최적화"); slugs never change. Korea-specific tools start the EN name with `Korea ... Calculator`.
 - Title: `[primary query] | [why this page]` (unique feature first, then on-device privacy where true, then a real basis year).
+- Korean metadata follows Naver Search Advisor limits (2026-12-10): `<title>` 40 characters including the site name (`brandedTitle()` drops " | Kitfolio" when it would exceed 40), description 80 characters in 1~2 sentences, no word repeated within one field. Applies to tools, hub, legal pages, blog and prompts; checked by `seo-length.test.ts`. Do not re-title a page again before its search reports (1~3 weeks) come in.
 - `aeo.what` is a one-sentence definition starting with the tool name; its first sentence is shown under the h1.
 - Reassurance copy sits next to the sensitive input and speaks in user terms: "what you enter stays on this device". The shared `common.privacy` says exactly that; tool-specific lines add "and is not saved" only after the code is checked. Browser-saving tools (accessibility checklist, resume and portfolio builders) say "saved in this browser only". The `.privacy` text color meets AA.
 - Korean text wraps at word boundaries site-wide (`word-break: keep-all` on `body`).
