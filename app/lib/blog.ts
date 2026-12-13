@@ -88,7 +88,7 @@ export function parseFrontmatter(raw: string): { data: Record<string, string>; b
 }
 
 /** "라벨|URL, 라벨|URL" → [{label, url}]. URL 이 없는 항목은 버린다. */
-function toSources(v?: string): { label: string; url: string }[] {
+export function toSources(v?: string): { label: string; url: string }[] {
   return toList(v)
     .map((item) => {
       const i = item.indexOf("|");
