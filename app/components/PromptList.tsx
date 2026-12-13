@@ -30,11 +30,13 @@ export default function PromptList({ lang }: { lang: Lang }) {
 
 export function PromptCard({ post: p, lang, heading: Heading = "h2" }: { post: PromptMeta; lang: Lang; heading?: "h2" | "h3" }) {
   const l = promptLabel(lang);
+  const href = localizedHref(lang, `/prompts/${p.slug}`);
   return (
-    <Link
-      className="kf-blog-card"
-      href={localizedHref(lang, `/prompts/${p.slug}`)}
-    >
+    <Link className="kf-blog-card" href={href}>
+      <div className="kf-blog-cover">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`${href}/opengraph-image`} alt="" width={1200} height={630} loading="lazy" />
+      </div>
       <div className="kf-blog-cardbody">
         <Heading>{p.title}</Heading>
         <p>{p.description}</p>

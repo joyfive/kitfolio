@@ -4,7 +4,7 @@ description: 배포는 끝났는데, SEO는 어디부터 확인해야 할까요?
 date: 2026-12-13
 tags: SEO, 웹사이트 검수, 웹 제작
 relatedTools: open-graph-preview
-draft: true
+draft: false
 ---
 
 ## 프롬프트
