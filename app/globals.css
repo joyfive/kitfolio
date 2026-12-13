@@ -5818,13 +5818,53 @@ textarea.ts-code::placeholder { color: var(--color-blue-gray-700); }
   .hub-group h2 { font-size: var(--text-t4); line-height: var(--lh-t4); }
 }
 
+/* ---------- 한글 로마자 변환기 (rz-) ----------
+   입력: 회색 채움 텍스트 필드 · 결과: 파란 주 결과 카드 + 낱말별·인명별 행 */
+.rz-work { display: grid; gap: var(--space-xl); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 960px) { .rz-work { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.rz-input {
+  width: 100%; min-height: 120px; max-height: 600px; field-sizing: content; resize: vertical; display: block;
+  padding: var(--space-lg) var(--space-xl); border: 1px solid transparent; border-radius: var(--radius-btn-lg);
+  background: var(--color-blue-gray-100); color: var(--fg); outline: none;
+  font-family: var(--font-sans); font-size: var(--text-t5); line-height: var(--lh-t5, 1.6);
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.rz-input:focus { border-color: var(--color-blue-primary-600); background: var(--white); box-shadow: 0 0 0 3px var(--color-blue-primary-100); }
+.rz-input::placeholder { color: var(--fg-subtle); }
+.privacy.rz-privacy { margin-top: calc(-1 * var(--space-lg)); }
+.rz-main-head { display: flex; align-items: center; gap: var(--space-md); }
+.rz-main-head .ec-label { flex: 1; }
+.rz-out {
+  margin-top: var(--space-md); white-space: pre-wrap; overflow-wrap: anywhere;
+  font-family: var(--font-inter); font-size: var(--text-t2); line-height: var(--lh-t2, 1.35);
+  font-weight: var(--fw-title); color: var(--white); letter-spacing: -0.01em;
+}
+.rz-out.is-long { font-size: var(--text-t4); line-height: var(--lh-t4, 1.5); font-weight: var(--fw-ui); }
+.rz-copy {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); flex-shrink: 0;
+  min-width: 44px; min-height: 44px; padding: 0 var(--space-md); border-radius: var(--radius-sm);
+  font-size: var(--text-body-sm); font-weight: var(--fw-ui); color: var(--fg-muted); background: transparent;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.rz-copy svg { width: 16px; height: 16px; }
+.rz-copy:hover { background: var(--color-blue-gray-100); color: var(--fg); }
+.rz-copy:focus-visible { outline: none; box-shadow: var(--ring); }
+.rz-copy-light { color: var(--color-blue-primary-100); padding: 0 var(--space-lg); }
+.rz-copy-light:hover { background: var(--color-blue-primary-800); color: var(--white); }
+.bd-row.rz-row { align-items: center; padding: var(--space-xs) 0; }
+.bd-row.rz-row .k { flex: 1 1 0; min-width: 0; }
+.bd-row.rz-row .v { flex: 0 1 auto; min-width: 0; text-align: right; overflow-wrap: break-word; font-size: var(--text-body); }
+.rz-name + .rz-name { margin-top: var(--space-xl); }
+.rz-name h3 { margin: 0 0 var(--space-md); }
+.rz-note { margin: var(--space-xl) 0 0; font-size: var(--text-t7); line-height: 1.5; color: var(--fg-muted); text-wrap: pretty; }
+
 /* ---------- 작업 영역 좌우 규칙: PC 는 좌 = 프리뷰·결과, 우 = 입력 / 모바일은 위 = 입력, 아래 = 결과 ----------
    DOM 은 입력이 먼저(모바일 순서)다. 두 칸 그리드는 direction 을 뒤집어 열 순서만 좌우로 바꾸고,
    한 칸으로 쌓이는 모바일에서는 방향과 무관하게 DOM 순서가 유지된다. 자식은 ltr 로 되돌려 글자 방향을 지킨다. */
 :is(.cv-work, .cc-work, .ccc-work, .fw-work, .sc-work, .sv-work, .tc-work, .tv-work, .lc-body, .uc-work, .gc-work,
-    .adm-grid, .bp-work, .fn-work, .og-preview-work, .qr-gen-work, .qr-read-work, .pdf-work, .io-work, .panes) { direction: rtl; }
+    .adm-grid, .bp-work, .fn-work, .og-preview-work, .qr-gen-work, .qr-read-work, .pdf-work, .io-work, .panes, .rz-work) { direction: rtl; }
 :is(.cv-work, .cc-work, .ccc-work, .fw-work, .sc-work, .sv-work, .tc-work, .tv-work, .lc-body, .uc-work, .gc-work,
-    .adm-grid, .bp-work, .fn-work, .og-preview-work, .qr-gen-work, .qr-read-work, .pdf-work, .io-work, .panes) > * { direction: ltr; }
+    .adm-grid, .bp-work, .fn-work, .og-preview-work, .qr-gen-work, .qr-read-work, .pdf-work, .io-work, .panes, .rz-work) > * { direction: ltr; }
 
 /* ---------- 접기·펼치기(details/summary): 토스 스타일 ----------
    삼각형 마커 대신 오른쪽 셰브런, 테두리 없는 흰 면, 열림은 셰브런 회전 + 높이 전환.

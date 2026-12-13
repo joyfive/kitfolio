@@ -46,6 +46,7 @@ import { ANNUAL_LEAVE_SOURCES, ANNUAL_LEAVE_VERIFIED_AT } from "./annualleave/so
 import { UNEMPLOYMENT_SOURCES, UNEMPLOYMENT_VERIFIED_AT } from "./unemployment/sources";
 import { KST_UTC_SOURCES, KST_UTC_VERIFIED_AT } from "./kstutc/sources";
 import { LUNAR_SOURCES, LUNAR_VERIFIED_AT } from "./lunar/sources";
+import { ROMANIZE_SOURCES, ROMANIZE_VERIFIED_AT } from "./romanize/sources";
 import { FLEXWORK_SOURCES, FLEXWORK_VERIFIED_AT } from "./flexwork/sources";
 import { PACING_SOURCES, PACING_VERIFIED_AT } from "./marketing/pacing-sources";
 import { SLACKMSG_SOURCES, SLACKMSG_VERIFIED_AT } from "./slackmsg/sources";
@@ -2779,6 +2780,232 @@ export const TOOLS: Tool[] = [
     og: {
       ko: { title: "포트폴리오 빌더", subtitle: "포트폴리오 만들기, 프로젝트 케이스를 16:9 PDF로" },
       en: { title: "Portfolio Builder", subtitle: "Project case studies as a 16:9 slide PDF" },
+    },
+  },
+
+  {
+    slug: "korean-romanizer",
+    layout: "card",
+    category: "docs-images",
+    actions: ["convert"],
+    searchTerms: {
+      ko: ["이름 영문 표기", "한글 이름 영어로", "주소 영문 변환", "지명 로마자 표기", "여권 영문 이름", "한글 영어 발음 표기"],
+      en: ["korean name in english", "korean to english letters", "romanize korean address", "korean place name spelling"],
+    },
+    scope: { ko: "국어의 로마자 표기법 (2014)", en: "Revised Romanization of Korean (2014)" },
+    ico: "가a",
+    ready: true,
+    indexable: false,
+    verifiedAt: ROMANIZE_VERIFIED_AT,
+    name: { ko: "한글 로마자 변환기", en: "Korean Romanizer" },
+    relatedTools: ["resume-builder", "character-counter", "portfolio-builder"],
+    seo: {
+      ko: {
+        title: "한글 로마자 변환기 | 이름·주소를 표기법대로",
+        description:
+          "한글 이름·지명·주소를 국어의 로마자 표기법대로 바꿉니다. 종로 Jongno처럼 발음 변화를 반영하고 인명·행정 구역 규칙도 따릅니다.",
+        keywords: ["로마자 변환기", "한글 로마자 변환", "로마자 표기법", "한글 영문 변환", "이름 로마자 표기", "주소 영문 표기", "romanization"],
+      },
+      en: {
+        title: "Korean Romanizer | Names and Addresses in Revised Romanization",
+        description:
+          "Convert Korean names, place names and addresses to Latin letters under the Revised Romanization of Korean. Sound changes like Jongno and the name and address rules are applied.",
+        keywords: ["korean romanizer", "korean romanization", "revised romanization of korean", "hangul to english", "korean name romanization", "romanize korean"],
+      },
+    },
+    content: {
+      ko: {
+        card: "한글 이름·지명·주소를 국어의 로마자 표기법에 맞춰 발음 변화까지 반영한 로마자로 바꿉니다.",
+        description:
+          "한글 이름·지명·주소를 국어의 로마자 표기법대로 바꿉니다. 종로 Jongno처럼 발음 변화를 반영하고 인명·행정 구역 규칙도 따릅니다.",
+        howItWorks: [
+          "표기 대상: 일반·인명·주소 중 고르기",
+          "한글 입력: 바꿀 낱말·이름·주소를 쓰거나 붙여 넣기",
+          "표기 옵션: 첫 글자 대문자와 붙임표 정하기",
+          "로마자 표기: 결과를 확인하고 복사하기",
+        ],
+        aeo: {
+          what: "한글 로마자 변환기는 한글로 쓴 이름·지명·주소를 국어의 로마자 표기법에 따라 발음 변화를 반영한 로마자로 바꾸는 도구입니다. 인명은 성과 이름을 띄어 쓰고, 주소는 도·시·군·구·동 같은 행정 구역 앞에 붙임표를 넣습니다.",
+          who: "영문 명함·이력서에 이름을 적는 사람, 해외 배송지나 영문 서류에 주소를 옮겨 적는 사람, 안내문에 지명을 영문으로 병기하는 담당자를 위한 도구입니다.",
+          how: "한글을 음절 단위로 나눈 뒤 받침과 다음 음절 첫소리가 만나는 자리에서 연음·비음화·유음화·구개음화·ㅎ 축약을 적용하고, 표기 일람에 따라 로마자로 옮깁니다. 된소리되기는 표기법대로 반영하지 않습니다.",
+          why: "로마자 표기법은 글자가 아니라 소리를 적는 규칙이라 신라가 Sinra가 아니라 Silla가 되는 식의 변화를 매번 따져야 하기 때문입니다.",
+        },
+        guide: [
+          {
+            heading: "글자가 아니라 소리를 적습니다",
+            body: [
+              "국어의 로마자 표기법은 표준 발음법에 따른 소리를 적는 규칙입니다. 그래서 백마는 [뱅마]로 소리 나 Baengma, 신라는 [실라]로 소리 나 Silla, 같이는 [가치]로 소리 나 gachi가 됩니다. 이 도구는 받침과 다음 음절이 만나는 자리마다 이런 변화를 계산합니다.",
+              "반대로 된소리는 적지 않습니다. 압구정은 [압꾸정]으로 소리 나도 Apgujeong, 낙동강은 Nakdonggang입니다. 또 체언(명사)에서 ㄱ·ㄷ·ㅂ 뒤에 ㅎ이 오면 ㅎ을 밝혀 적어 묵호는 Mukho, 집현전은 Jiphyeonjeon입니다. 이 도구는 입력을 이름·지명 같은 명사로 보고 이 규칙을 따릅니다.",
+            ],
+          },
+          {
+            heading: "인명과 주소는 따로 정한 규칙이 있습니다",
+            body: [
+              "인명은 성을 먼저 쓰고 이름과 띄어 쓰며, 이름은 붙여 쓰는 것이 원칙이고 음절 사이에 붙임표를 쓸 수도 있습니다(Hong Gildong, Hong Gil-dong). 이름 안에서 일어나는 발음 변화는 적지 않아 한복남은 Han Boknam입니다. 성의 표기는 따로 정한다고만 되어 있어, 표기 일람대로 적은 Gim과 여권에서 흔히 쓰는 Kim을 함께 보여 줍니다.",
+              "주소는 도·시·군·구·읍·면·리·동·가 앞에 붙임표를 넣고, 붙임표 앞뒤의 발음 변화는 적지 않습니다(도봉구 Dobong-gu, 봉천1동 Bongcheon 1-dong). 시·군·읍은 생략할 수 있어 청주시를 Cheongju로만 적어도 됩니다.",
+            ],
+          },
+          {
+            heading: "이미 쓰고 있는 표기가 있다면 그것을 따릅니다",
+            body: [
+              "표기법은 인명·회사명·단체명처럼 그동안 써 온 표기는 그대로 쓸 수 있게 했습니다. 여권 영문 이름은 한 번 정하면 바꾸기 어렵고, 가족이 같은 성 표기를 쓰는 경우가 많으니 기존 표기를 먼저 확인하세요. 이 도구의 결과는 새로 표기를 정할 때 기준으로 삼는 값입니다.",
+            ],
+          },
+        ],
+        examples: [
+          {
+            title: "지명을 안내문에 영문으로 병기",
+            input: "일반 · 종로 신문로 왕십리 (첫 글자 대문자)",
+            result: "Jongno Sinmunno Wangsimni",
+            note: "종로[종노]·신문로[신문노]·왕십리[왕심니]처럼 받침과 ㄹ이 만나 바뀐 소리를 적습니다.",
+          },
+          {
+            title: "영문 명함에 넣을 이름",
+            input: "인명 · 김민지",
+            result: "Gim Minji (붙임표 Gim Min-ji · 흔히 쓰는 성 표기 Kim Minji)",
+            note: "표기 일람대로면 김은 Gim이지만 여권에서는 Kim을 많이 씁니다. 이미 여권이 있다면 여권 표기를 따르세요.",
+          },
+          {
+            title: "영문 서류에 적을 주소",
+            input: "주소 · 서울특별시 종로구 청운동",
+            result: "Seoul-si Jongno-gu Cheongun-dong (시·군·읍 생략 시 Seoul Jongno-gu Cheongun-dong)",
+            note: "특별시·광역시는 도시 이름 + si로 적습니다. 도로명(대로·로·길)은 일반 낱말처럼 바뀌므로 도로명 영문 주소는 주소 검색 서비스에서 확인하세요.",
+          },
+        ],
+        limitations: [
+          "ㄴ 첨가처럼 낱말의 짜임을 알아야 하는 발음은 반영하지 않습니다. 학여울은 [항녀울]로 소리 나 Hangnyeoul이 맞지만 이 도구는 Hagyeoul로 바꿉니다. 결과가 실제 발음과 다르면 직접 고쳐 쓰세요.",
+          "ㄴ과 ㄹ이 만나면 신라 Silla처럼 ll로 적습니다. 세 음절 이상 낱말 끝의 로·량·란·론·료는 신문로 Sinmunno처럼 nn으로 적지만, 그 밖에 사전에서 정한 예외 발음은 다를 수 있습니다.",
+          "입력을 명사로 보고 ㄱ·ㄷ·ㅂ 뒤 ㅎ을 밝혀 적습니다. 잡혀 japyeo처럼 동사·형용사 활용형의 거센소리는 반영하지 않습니다.",
+          "도로명의 대로·로·길과 특별시·광역시의 영문 이름은 표기법이 아니라 별도 기준과 관례를 따르는 경우가 많습니다. 공문서에 쓸 주소는 공식 영문 주소를 확인하세요.",
+        ],
+        sources: ROMANIZE_SOURCES.map((x) => ({ label: x.label.ko, url: x.url })),
+      },
+      en: {
+        card: "Convert Korean names, place names and addresses to Latin letters under the Revised Romanization, with sound changes applied.",
+        description:
+          "Convert Korean names, place names and addresses to Latin letters under the Revised Romanization of Korean. Sound changes like Jongno and the name and address rules are applied.",
+        howItWorks: [
+          "What to convert: choose general, name or address",
+          "Korean text: type or paste the word, name or address",
+          "Options: set capitals and hyphens",
+          "Romanization: check the result and copy it",
+        ],
+        aeo: {
+          what: "A Korean Romanizer converts names, place names and addresses written in Hangul into Latin letters under the Revised Romanization of Korean, applying the sound changes the standard requires. Names get a space between surname and given name, and addresses get a hyphen before administrative units such as do, si, gu and dong.",
+          who: "It is for people writing their name on an English business card or resume, copying a Korean address onto an overseas shipping form, or adding English place names to a sign or notice.",
+          how: "It splits the text into syllables, applies liaison, nasalization, lateralization, palatalization and h-aspiration where a final consonant meets the next syllable, then maps each sound to the romanization table. Tensing is not written, as the standard says.",
+          why: "Revised Romanization writes sounds rather than letters, so Silla is spelled Silla rather than Sinra and every boundary has to be worked out.",
+        },
+        guide: [
+          {
+            heading: "It writes sounds, not letters",
+            body: [
+              "The Revised Romanization of Korean spells the standard pronunciation. 백마 is pronounced [뱅마] and written Baengma, 신라 sounds like [실라] and becomes Silla, and 같이 sounds like [가치] and becomes gachi. This tool works out those changes at every syllable boundary.",
+              "Tensed consonants are not written: 압구정 is pronounced with a tense g but spelled Apgujeong, and 낙동강 is Nakdonggang. In nouns, an h after ㄱ, ㄷ or ㅂ is kept, so 묵호 is Mukho and 집현전 is Jiphyeonjeon. The tool treats input as nouns such as names and places and follows this rule.",
+            ],
+          },
+          {
+            heading: "Names and addresses have their own rules",
+            body: [
+              "A personal name puts the surname first, followed by a space and the given name written as one word; a hyphen between syllables is allowed (Hong Gildong, Hong Gil-dong). Sound changes inside a given name are not written, so 한복남 is Han Boknam. The standard leaves surname spelling to be set separately, so the tool shows both the table spelling Gim and the passport favourite Kim.",
+              "Addresses take a hyphen before do, si, gun, gu, eup, myeon, ri, dong and ga, and sound changes across the hyphen are not written (Dobong-gu, Bongcheon 1-dong). Si, gun and eup may be dropped, so 청주시 can be written just Cheongju.",
+            ],
+          },
+          {
+            heading: "If a spelling is already in use, keep it",
+            body: [
+              "The standard lets personal, company and organization names keep the spellings they already use. A passport name is hard to change once set, and families often share a surname spelling, so check the existing spelling first. Use this tool's result as the reference when choosing a new one.",
+            ],
+          },
+        ],
+        examples: [
+          {
+            title: "English place names for a sign",
+            input: "General · 종로 신문로 왕십리 (capitalize first letter)",
+            result: "Jongno Sinmunno Wangsimni",
+            note: "Each spelling reflects the sound change where a final consonant meets ㄹ: [종노], [신문노], [왕심니].",
+          },
+          {
+            title: "A name for an English business card",
+            input: "Name · 김민지",
+            result: "Gim Minji (hyphenated Gim Min-ji · common surname spelling Kim Minji)",
+            note: "The table spells 김 as Gim, but passports mostly use Kim. If you already have a passport, use its spelling.",
+          },
+          {
+            title: "An address for an English form",
+            input: "Address · 서울특별시 종로구 청운동",
+            result: "Seoul-si Jongno-gu Cheongun-dong (Seoul Jongno-gu Cheongun-dong with si, gun and eup dropped)",
+            note: "Special and metropolitan cities are written as the city name plus si. Road names (daero, ro, gil) are converted like ordinary words, so look up the official English road address separately.",
+          },
+        ],
+        limitations: [
+          "Sound changes that depend on word structure, such as n-insertion, are not applied. 학여울 is pronounced [항녀울] and should be Hangnyeoul, but this tool gives Hagyeoul. Correct the result by hand when it differs from the real pronunciation.",
+          "When ㄴ meets ㄹ the tool writes ll, as in Silla. A final 로, 량, 란, 론 or 료 in a word of three or more syllables is written nn, as in Sinmunno, but other dictionary exceptions may differ.",
+          "Input is treated as nouns, so an h after ㄱ, ㄷ or ㅂ is kept. Aspiration in verb and adjective forms, such as 잡혀 japyeo, is not applied.",
+          "Road names (daero, ro, gil) and the English names of special and metropolitan cities often follow separate standards and custom rather than the romanization rules. Check the official English address for official documents.",
+        ],
+        sources: ROMANIZE_SOURCES.map((x) => ({ label: x.label.en, url: x.url })),
+      },
+    },
+    faq: {
+      ko: [
+        {
+          question: "김은 Gim인가요, Kim인가요?",
+          answer:
+            "표기 일람대로 적으면 Gim이지만, 표기법은 성의 표기를 따로 정한다고만 해 두었고 여권에서는 Kim을 훨씬 많이 씁니다. 그래서 인명 결과에 두 가지를 함께 보여 줍니다. 이미 여권이나 가족이 쓰는 표기가 있다면 그 표기를 따르세요.",
+        },
+        {
+          question: "여권 영문 이름도 이 결과대로 정해야 하나요?",
+          answer:
+            "여권 영문 이름은 신청할 때 정해지고, 한 번 정하면 바꾸기 어렵습니다. 이 도구의 결과를 참고해 고르되, 신청 전에 외교부 여권 안내에서 현재 기준을 확인하세요.",
+        },
+        {
+          question: "결과가 실제 발음과 다르게 나와요.",
+          answer:
+            "학여울[항녀울]처럼 낱말 짜임에 따라 ㄴ이 덧나는 발음이나, 사전이 정한 예외 발음은 글자만으로 알 수 없어 반영하지 못합니다. 실제 발음대로 고쳐 쓰면 됩니다. 이름은 원래 발음 변화를 적지 않으니 인명 모드를 쓰세요.",
+        },
+        {
+          question: "붙임표는 언제 쓰나요?",
+          answer:
+            "중앙(Jung-ang)·반구대(Ban-gudae)·해운대(Hae-undae)처럼 음절 경계를 잘못 읽을 수 있을 때 쓸 수 있습니다. 쓰지 않아도 틀린 것은 아닙니다. 혼동 시 붙임표 옵션을 켜면 이런 자리에만 넣습니다. 주소의 행정 구역 앞 붙임표는 옵션과 상관없이 넣습니다.",
+        },
+        {
+          question: "입력한 이름이나 주소가 어딘가에 저장되나요?",
+          answer:
+            "아니요. 변환은 이 기기의 브라우저 안에서 끝나고, 입력한 내용은 어디로도 보내지 않고 저장하지도 않습니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 입력한 내용은 담기지 않습니다.",
+        },
+      ],
+      en: [
+        {
+          question: "Is 김 spelled Gim or Kim?",
+          answer:
+            "The romanization table gives Gim, but the standard leaves surnames to be set separately, and passports use Kim far more often. Name results therefore show both. If you or your family already use a spelling on a passport, keep it.",
+        },
+        {
+          question: "Should my passport name follow this result?",
+          answer:
+            "A Korean passport name is fixed when you apply and is hard to change later. Use this result as a reference and check the current rules in the Ministry of Foreign Affairs passport guide before applying.",
+        },
+        {
+          question: "The result does not match how the word sounds.",
+          answer:
+            "Sound changes that depend on word structure, such as the n added in 학여울 [항녀울], and dictionary exceptions cannot be told from the letters alone, so they are not applied. Correct the spelling to the real pronunciation. Given names do not record sound changes anyway, so use Name mode for people.",
+        },
+        {
+          question: "When should I use a hyphen?",
+          answer:
+            "A hyphen may be used where the syllable boundary could be misread, as in Jung-ang, Ban-gudae or Hae-undae. Leaving it out is not wrong. The hyphen option adds one only at those boundaries. The hyphen before an administrative unit in an address is always added.",
+        },
+        {
+          question: "Is the name or address I enter saved anywhere?",
+          answer:
+            "No. Conversion happens in your browser on this device, and what you enter is not sent or saved. The site uses visit statistics (Google Analytics), but your input is not included.",
+        },
+      ],
+    },
+    og: {
+      ko: { title: "한글 로마자 변환기", subtitle: "이름·지명·주소를 국어의 로마자 표기법대로" },
+      en: { title: "Korean Romanizer", subtitle: "Names, places and addresses in Revised Romanization" },
     },
   },
 
