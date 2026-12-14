@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { UI_PATHS, resolveUiPaths } from "../ui-paths.ts";
-import { getPrompt, getPromptSlugs, oldestUiVerifiedAt } from "../prompts.ts";
+import { buildPromptMetadata, getPrompt, getPromptSlugs, oldestUiVerifiedAt, promptJsonLd } from "../prompts.ts";
 import { getTool } from "../content.ts";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -81,4 +81,19 @@ describe("content/prompts 글", () => {
       assert.match(f, /^[a-z0-9][a-z0-9-]*\.(ko|en)\.md$/, `${f}: 파일 이름 규칙 위반`);
     }
   });
+});
+
+test("SEO 전수 검사와 재검수 프롬프트는 별도로 복사하며 대표 주소를 공유한다", () => {
+  const slug = "website-seo-audit";
+  const post = getPrompt(slug, "ko");
+  assert.ok(post?.primaryPrompt);
+  assert.match(post.primaryPrompt, /먼저 고칠 3개, 쉬운 말로/);
+  assert.match(post.primaryPrompt, /Search Console/);
+  assert.doesNotMatch(post.primaryPrompt, /\/seo audit|수정한 URL/);
+  assert.match(post.html, /수정한 URL/);
+  const metadata = buildPromptMetadata(slug, "ko");
+  const canonical = "/prompts/" + slug;
+  assert.equal(metadata.alternates?.canonical, canonical);
+  assert.equal(metadata.openGraph?.url, canonical);
+  assert.equal(promptJsonLd(post.meta).url, "https://kitfolio.app" + canonical);
 });

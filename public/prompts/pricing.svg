@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="332" height="126" viewBox="0 0 332 126">
+  <rect width="332" height="126" rx="14" fill="#eff5ff"/>
+  <g font-family="sans-serif" fill="#182c51">
+    <path d="M22 32 29 19l7 13Z" stroke="#285abb" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+    <path d="M29 24v4m0 1v1" stroke="#285abb" stroke-width="1.5"/>
+    <text x="44" y="31" font-size="14" font-weight="bold" fill="#285abb">수정 필요</text>
+    <text x="310" y="31" font-size="13" text-anchor="end" fill="#48628d">가상 예시 · /pricing</text>
+    <text x="20" y="59" font-size="17" font-weight="bold">가격 페이지 제목이 ‘홈’이에요.</text>
+    <text x="20" y="82" font-size="15">제목에 ‘요금제’를 넣어 주세요.</text>
+    <text x="20" y="107" font-size="14" fill="#40577d">근거  <tspan font-family="monospace">&lt;title&gt;홈&lt;/title&gt;</tspan></text>
+  </g>
+</svg>
