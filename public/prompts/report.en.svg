@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="332" height="116" viewBox="0 0 332 116">
+  <rect width="332" height="116" rx="14" fill="#182c51"/>
+  <path d="M20 21h12l4 4h12v16H20Z" fill="#98baff"/>
+  <path d="M34 46v46h16M34 62h16" stroke="#98baff" fill="none" stroke-width="2"/>
+  <text x="60" y="37" font-family="sans-serif" font-size="16" fill="#fff">Example report files</text>
+  <g font-family="monospace" font-size="16" fill="#d8e8ff">
+    <text x="60" y="68">FULL-AUDIT-REPORT.md</text>
+    <text x="60" y="98">ACTION-PLAN.md</text>
+  </g>
+</svg>

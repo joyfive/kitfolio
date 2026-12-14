@@ -144,3 +144,26 @@ describe("프롬프트 탭", () => {
     assert.match(post.html, /어떤 방식이 맞을까요/);
   });
 });
+
+test("SEO 영어판은 한국어판과 상호 연결되고 독립된 영문 프롬프트와 명령어를 제공한다", () => {
+  const slug = "website-seo-audit";
+  const ko = getPrompt(slug, "ko")!;
+  const en = getPrompt(slug, "en")!;
+  assert.ok(en.primaryPrompt && en.tabs && ko.tabs);
+  assert.match(en.primaryPrompt, /Top 3 fixes in plain English/);
+  assert.doesNotMatch(en.primaryPrompt, /\/seo audit|updated URL/);
+  assert.match(en.html, /updated URL/);
+  assert.match(en.tabs.previewHtml, /pricing\.en\.svg/);
+  const commands = (tabs: NonNullable<typeof en.tabs>) =>
+    tabs.skillBlocks.flatMap(b => "command" in b ? [b.command] : []);
+  assert.deepEqual(commands(en.tabs), [...commands(ko.tabs).slice(0, 3), "/seo audit {site}"]);
+  assert.deepEqual(en.meta.relatedTools, ko.meta.relatedTools);
+  const pathKo = "/prompts/" + slug;
+  const pathEn = "/en" + pathKo;
+  for (const lang of ["ko", "en"] as const) {
+    const meta = buildPromptMetadata(slug, lang);
+    assert.equal(meta.alternates?.canonical, lang === "ko" ? pathKo : pathEn);
+    assert.deepEqual(meta.alternates?.languages, { ko: pathKo, en: pathEn, "x-default": pathKo });
+  }
+  assert.equal(promptJsonLd(en.meta).inLanguage, "en-US");
+});
