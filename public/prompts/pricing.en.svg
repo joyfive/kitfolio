@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="332" height="126" viewBox="0 0 332 126">
+  <rect width="332" height="126" rx="14" fill="#eff5ff"/>
+  <g font-family="sans-serif" fill="#182c51">
+    <path d="M22 32 29 19l7 13Z" stroke="#285abb" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+    <path d="M29 24v4m0 1v1" stroke="#285abb" stroke-width="1.5"/>
+    <text x="44" y="31" font-size="14" font-weight="bold" fill="#285abb">Needs a fix</text>
+    <text x="310" y="31" font-size="13" text-anchor="end" fill="#48628d">Example · /pricing</text>
+    <text x="20" y="59" font-size="17" font-weight="bold">The pricing page says “Home”.</text>
+    <text x="20" y="82" font-size="15">Include “Pricing” in the title.</text>
+    <text x="20" y="107" font-size="14" fill="#40577d">HTML  <tspan font-family="monospace">&lt;title&gt;Home&lt;/title&gt;</tspan></text>
+  </g>
+</svg>
