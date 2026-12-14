@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { UI_PATHS, resolveUiPaths } from "../ui-paths.ts";
-import { buildPromptMetadata, getPrompt, getPromptSlugs, oldestUiVerifiedAt, promptJsonLd } from "../prompts.ts";
+import { buildPromptMetadata, getPrompt, getPromptSlugs, oldestUiVerifiedAt, parsePromptBody, promptJsonLd } from "../prompts.ts";
 import { getTool } from "../content.ts";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -96,4 +96,51 @@ test("SEO 전수 검사와 재검수 프롬프트는 별도로 복사하며 대�
   assert.equal(metadata.alternates?.canonical, canonical);
   assert.equal(metadata.openGraph?.url, canonical);
   assert.equal(promptJsonLd(post.meta).url, "https://kitfolio.app" + canonical);
+});
+
+describe("프롬프트 탭", () => {
+  test("스킬 섹션이 없는 기존 글은 대표 프롬프트와 본문만 렌더한다", () => {
+    const post = parsePromptBody("## 프롬프트\n\n~~~text\n## 스킬\n~~~\n\n## 적용 방법\n\n~~~\n추가 예시\n~~~");
+    assert.equal(post.primaryPrompt, "## 스킬");
+    assert.equal(post.tabs, null);
+    assert.match(post.html, /적용 방법/);
+    assert.match(post.html, /추가 예시/);
+    assert.doesNotMatch(post.html, /프롬프트/);
+  });
+
+  test("영문 글도 탭 제목, 설명, 코드, 공통 본문을 분리한다", () => {
+    const post = parsePromptBody([
+      "## Prompt | Paste", "~~~", "## Body", "~~~", "1. First",
+      "## Skill | Run", "### Setup", "~~~bash", "/setup", "~~~",
+      "## Body", "More info",
+    ].join("\n"));
+    assert.equal(post.primaryPrompt, "## Body");
+    assert.deepEqual(post.tabs?.labels, { prompt: "Paste", skill: "Run" });
+    assert.equal(post.tabs.previewHtml, "");
+    assert.match(post.tabs.instructionsHtml, /<li>First/);
+    assert.deepEqual(post.tabs.skillBlocks.at(-1), { command: "/setup", number: 1 });
+    assert.equal(post.html.trim(), "<p>More info</p>");
+  });
+
+  test("본문과 탭 이름은 선택이며 스킬 명령을 대표 프롬프트로 쓰지 않는다", () => {
+    const post = parsePromptBody("## 프롬프트\n~~~\n본문 내용\n~~~\n## 스킬\n설치 안내");
+    assert.deepEqual(post.tabs?.labels, { prompt: "프롬프트", skill: "스킬" });
+    assert.equal(post.html, "");
+    assert.throws(() => parsePromptBody("## 프롬프트\n## 스킬\n~~~\n/setup\n~~~"), /대표 코드/);
+  });
+
+  test("SEO 글의 사용법, 미리보기와 네 명령어는 해당 탭에만 표시된다", () => {
+    const post = getPrompt("website-seo-audit", "ko")!;
+    assert.ok(post.tabs);
+    assert.match(post.tabs.previewHtml, /pricing.svg/);
+    assert.match(post.tabs.instructionsHtml, /사이트 주소와 종류/);
+    assert.deepEqual(post.tabs.skillBlocks.flatMap(b => "command" in b ? [b.command] : []), [
+      "/plugin marketplace add AgriciDaniel/claude-seo",
+      "/plugin install claude-seo@agricidaniel-claude-seo",
+      "/seo setup",
+      "/seo audit {사이트}",
+    ]);
+    assert.doesNotMatch(post.html, /pricing.svg|report.svg|\/seo setup/);
+    assert.match(post.html, /어떤 방식이 맞을까요/);
+  });
 });

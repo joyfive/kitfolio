@@ -25,7 +25,7 @@
    ============================================================ */
 import fs from "node:fs";
 import path from "node:path";
-import { marked } from "marked";
+import { marked, type Token } from "marked";
 import type { Metadata } from "next";
 import { AUTHOR, PUBLISHER_JSONLD, SITE, brandedTitle, type Lang } from "./content";
 import { fixCjkEmphasis, parseFrontmatter, toList, toSources } from "./blog";
@@ -53,7 +53,15 @@ export type PromptMeta = {
   author: string;
 };
 
+export type PromptTabContent = {
+  labels: { prompt: string; skill: string };
+  previewHtml: string;
+  instructionsHtml: string;
+  skillBlocks: Array<{ html: string } | { command: string; number: number }>;
+};
+
 export type PromptPost = {
+  tabs: PromptTabContent | null;
   meta: PromptMeta;
   html: string;
   primaryPrompt: string | null;
@@ -115,17 +123,11 @@ export function getPrompt(slug: string, lang: Lang): PromptPost | null {
   const r = readMeta(slug, lang);
   if (!r) return null;
   const { text, used } = resolveUiPaths(r.body, lang, `content/prompts/${slug}.${lang}.md`);
-  const tokens = marked.lexer(fixCjkEmphasis(text));
-  const primaryIndex = tokens.findIndex((token) => token.type === "code" && /^ {0,3}(?:`{3,}|~{3,})/.test(token.raw));
-  let primaryPrompt: string | null = null;
-  if (primaryIndex !== -1) {
-    primaryPrompt = (tokens[primaryIndex] as { text: string }).text;
-    const previous = tokens[primaryIndex - 1];
-    const isPromptHeading =
-      previous?.type === "heading" && /^(프롬프트|prompt)$/i.test(previous.text);
-    tokens.splice(isPromptHeading ? primaryIndex - 1 : primaryIndex, isPromptHeading ? 2 : 1);
-  }
-  const html = marked.parser(tokens).replace(/<a href="([^"]+)"/g, (link, href: string) => {
+  return { meta: r.meta, ...parsePromptBody(text), uiPaths: used };
+}
+
+function render(tokens: Token[]) {
+  return marked.parser(tokens).replace(/<a href="([^"]+)"/g, (link, href: string) => {
     if (!/^(https?:)?\/\//i.test(href)) return link;
     try {
       if (new URL(href, SITE.url).origin === new URL(SITE.url).origin) return link;
@@ -134,7 +136,71 @@ export function getPrompt(slug: string, lang: Lang): PromptPost | null {
     }
     return `<a class="kf-prompt-external" target="_blank" rel="noopener noreferrer" href="${href}"`;
   });
-  return { meta: r.meta, html, primaryPrompt, uiPaths: used };
+}
+
+function section(token: Token) {
+  if (token.type !== "heading" || token.depth !== 2) return;
+  const match = /^(프롬프트|prompt|스킬|skill|본문|body)(?:\s*\|\s*(.+))?$/i.exec(token.text);
+  if (!match) return;
+  const name = match[1];
+  const kind = /^(프롬프트|prompt)$/i.test(name) ? "prompt" : /^(스킬|skill)$/i.test(name) ? "skill" : "body";
+  return { kind, label: match[2]?.trim() || name };
+}
+
+function isFence(token: Token) {
+  return token.type === "code" && /^ {0,3}(?:`{3,}|~{3,})/.test(token.raw);
+}
+
+// 최상위 제목만 구분자로 사용한다. 프롬프트 안의 예시 제목은 코드 그대로 유지한다.
+export function parsePromptBody(text: string): Pick<PromptPost, "primaryPrompt" | "tabs" | "html"> {
+  const tokens = marked.lexer(fixCjkEmphasis(text));
+  const skill = tokens.findIndex(t => section(t)?.kind === "skill");
+  const primaryIndex = tokens.findIndex(isFence);
+  const primary = tokens[primaryIndex];
+  const primaryPrompt = primary?.type === "code" ? primary.text : null;
+  if (skill === -1) {
+    if (primaryIndex !== -1) {
+      const previous = tokens[primaryIndex - 1];
+      const heading = previous?.type === "heading" && /^(프롬프트|prompt)$/i.test(previous.text);
+      tokens.splice(heading ? primaryIndex - 1 : primaryIndex, heading ? 2 : 1);
+    }
+    return { primaryPrompt, tabs: null, html: render(tokens) };
+  }
+
+  const prompt = tokens.findIndex(t => section(t)?.kind === "prompt");
+  const body = tokens.findIndex(t => section(t)?.kind === "body");
+  if (prompt < 0 || !primaryPrompt || primaryIndex <= prompt || primaryIndex >= skill ||
+      (body !== -1 && body <= skill)) {
+    throw new Error("탭 글은 ## 프롬프트, 대표 코드 블록, ## 스킬, ## 본문 순서로 작성하세요.");
+  }
+  const instructions = tokens.slice(prompt + 1, skill);
+  instructions.splice(primaryIndex - prompt - 1, 1);
+  const image = instructions.findIndex(t => t.type === "paragraph" &&
+    t.tokens?.length === 1 && t.tokens[0].type === "image");
+  const previewHtml = image < 0 ? "" : render(instructions.splice(image, 1));
+
+  const skillBlocks: PromptTabContent["skillBlocks"] = [];
+  const end = body === -1 ? tokens.length : body;
+  let start = skill + 1;
+  let commandNumber = 0;
+  for (let i = start; i < end; i++) {
+    const token = tokens[i];
+    if (token.type !== "code" || !isFence(token)) continue;
+    if (i > start) skillBlocks.push({ html: render(tokens.slice(start, i)) });
+    skillBlocks.push({ command: token.text, number: ++commandNumber });
+    start = i + 1;
+  }
+  if (start < end) skillBlocks.push({ html: render(tokens.slice(start, end)) });
+  return {
+    primaryPrompt,
+    tabs: {
+      labels: { prompt: section(tokens[prompt])!.label, skill: section(tokens[skill])!.label },
+      previewHtml,
+      instructionsHtml: render(instructions),
+      skillBlocks,
+    },
+    html: render([...tokens.slice(0, prompt), ...tokens.slice(end + 1)]),
+  };
 }
 
 /** 글이 쓴 메뉴 경로 중 가장 오래된 확인일 (없으면 null) */

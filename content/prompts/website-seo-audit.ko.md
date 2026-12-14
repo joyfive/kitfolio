@@ -9,7 +9,7 @@ sources: Google 검색 제목 안내|https://developers.google.com/search/docs/a
 draft: false
 ---
 
-## 프롬프트
+## 프롬프트 | 프롬프트로 바로 검수
 
 ```text
 [사이트 URL]의 공개 페이지 전체를 같은 기준으로 SEO 전수 검사해 주세요.
@@ -45,6 +45,46 @@ Google 색인 상태와 Google이 선택한 canonical은 Search Console 자료�
 URL별 결과에는 항목과 판정, 실제 관찰값, 근거 위치(태그·헤더·링크 등), 우선순위와 이유, 수정 제안, 배포 후 재확인 방법을 포함하세요.
 마지막에 미검수 목록을 URL별 사유와 검수를 이어가는 방법까지 정리하세요.
 ```
+
+![가상 결과 예시. 가격 페이지 /pricing의 제목이 홈이에요. 제목에 요금제를 넣으세요. 근거는 HTML의 title 태그예요.](/prompts/pricing.svg)
+
+1. 복사한 프롬프트에 사이트 주소와 종류를 넣으세요.
+2. 웹을 읽는 AI에 붙여 넣으세요. 접근이 어렵다면 사이트맵과 HTML을 주세요.
+3. 먼저 고칠 항목과 근거를 보고, 미검수 목록에서 빠진 페이지를 확인하세요.
+
+## 스킬 | 스킬로 보고서까지
+
+더 깊이 보고 싶다면 Claude Code에서 [Claude SEO](https://github.com/AgriciDaniel/claude-seo#install)를 설치하세요. 아래 명령어를 한 줄씩 실행하면 검수 보고서와 수정 계획을 파일로 받을 수 있어요.
+
+### 마켓플레이스 추가
+
+```bash
+/plugin marketplace add AgriciDaniel/claude-seo
+```
+
+### 스킬 설치
+
+```bash
+/plugin install claude-seo@agricidaniel-claude-seo
+```
+
+### 검수용 브라우저와 Python 환경 준비
+
+```bash
+/seo setup
+```
+
+### {사이트}를 내 사이트 주소로 바꿔 실행
+
+```bash
+/seo audit {사이트}
+```
+
+![보고서 파일 구성 예시. 종합 검수 결과는 FULL-AUDIT-REPORT.md, 수정 계획은 ACTION-PLAN.md에서 확인해요.](/prompts/report.svg)
+
+[공식 실행 예시](https://github.com/AgriciDaniel/claude-seo/blob/main/screenshots/seo-audit-demo.webp)에 나온 파일 구성이에요. 먼저 수정 계획을 열고, 근거가 궁금한 항목은 종합 보고서에서 찾아보세요.
+
+## 본문
 
 ## 어떤 방식이 맞을까요?
 

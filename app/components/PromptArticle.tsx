@@ -4,8 +4,8 @@ import { formatDate } from "../lib/blog";
 import { getAllPromptsMeta, getPrompt, oldestUiVerifiedAt, promptLabel } from "../lib/prompts";
 import SourceChips from "./SourceChips";
 import PrimaryPrompt from "./PrimaryPrompt";
-import styles from "./SeoAuditTabs.module.css";
-import SeoAuditTabs from "./SeoAuditTabs";
+import styles from "./PromptTabs.module.css";
+import PromptTabs from "./PromptTabs";
 import { PromptCard } from "./PromptList";
 import PromptCopyButtons from "./PromptCopyButtons";
 
@@ -32,7 +32,7 @@ export default function PromptArticle({ slug, lang }: { slug: string; lang: Lang
   const listHref = localizedHref(lang, "/prompts");
   const bodyId = `prompt-body-${slug}`;
 
-  const seoAudit = slug === "website-seo-audit" && lang === "ko";
+  const { tabs } = post;
   const byline = (
     <div className="kf-article-meta">
       <span>
@@ -49,23 +49,23 @@ export default function PromptArticle({ slug, lang }: { slug: string; lang: Lang
   );
 
   return (
-    <article className={`kf-article kf-prompt-article${seoAudit ? " " + styles.article : ""}`}>
+    <article className={`kf-article kf-prompt-article${tabs ? " " + styles.article : ""}`}>
       <nav className="kf-article-back">
         <Link href={listHref}>← {l.back}</Link>
       </nav>
 
       <header className="kf-article-head">
-        {!seoAudit && byline}
+        {!tabs && byline}
         <h1>{meta.title}</h1>
         {meta.description && <p className="kf-article-lead">{meta.description}</p>}
       </header>
 
-      {primaryPrompt !== null && (seoAudit
-        ? <SeoAuditTabs text={primaryPrompt} />
+      {primaryPrompt !== null && (tabs
+        ? <PromptTabs text={primaryPrompt} content={tabs} slug={slug} lang={lang} />
         : <PrimaryPrompt text={primaryPrompt} lang={lang} />)}
 
       <div id={bodyId} className="kf-article-body" dangerouslySetInnerHTML={{ __html: html }} />
-      {seoAudit && byline}
+      {tabs && byline}
       {meta.sources.length > 0 && <SourceChips sources={meta.sources} />}
       <PromptCopyButtons targetId={bodyId} copyLabel={l.copy} />
 
