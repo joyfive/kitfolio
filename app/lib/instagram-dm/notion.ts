@@ -65,15 +65,13 @@ function readRule(page: Page): Rule {
   const success = field(page, "성공 DM");
   const title = field(page, "링크 버튼");
   const url = URL.parse(page.properties["성공 링크"]?.url ?? "");
-  const users = field(page, "테스트 댓글 계정").split(/[\s,]+/).filter(Boolean)
-    .map((value) => value.replace(/^@/, "").toLowerCase());
   if (!within(initial, 1000) || !within(success, 640) || !within(title, 20) ||
-    !url || url.protocol !== "https:" || url.username || url.password || users.some((name) => !/^[a-z0-9._]{1,30}$/.test(name))) {
+    !url || url.protocol !== "https:" || url.username || url.password) {
     throw new Error("활성 자동 DM 규칙 설정을 확인해 주세요");
   }
   return {
     id: page.id, title: field(page, "이름"), initial_text: initial, success_text: success,
-    link_title: title, link_url: url.toString(), test_usernames: users,
+    link_title: title, link_url: url.toString(),
   };
 }
 

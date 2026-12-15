@@ -1,7 +1,7 @@
 import { isInstagramId } from "./config";
 
 export type Event =
-  | { type: "comment"; sender: string; username?: string; media: string; comment: string }
+  | { type: "comment"; sender: string; media: string; comment: string }
   | { type: "check"; sender: string; media: string; token: string; timestamp: number };
 
 function object(value: unknown): Record<string, unknown> {
@@ -33,7 +33,6 @@ export function instagramEvents(payload: unknown, account: string): Event[] {
       events.push({
         type: "comment",
         sender: sender.id,
-        username: typeof sender.username === "string" ? sender.username : undefined,
         media: media.id,
         comment: value.id,
       });

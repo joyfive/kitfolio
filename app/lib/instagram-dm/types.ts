@@ -5,7 +5,6 @@ export type Rule = {
   success_text: string;
   link_url: string;
   link_title: string;
-  test_usernames: string[];
 };
 
 export type Settings = {

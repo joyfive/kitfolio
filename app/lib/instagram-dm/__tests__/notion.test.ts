@@ -27,7 +27,6 @@ test("reads a Notion rule by account and canonical post URL, and links the histo
     "성공 DM": rich("링크를 보내요"),
     "링크 버튼": rich("자료 열기"),
     "성공 링크": { url: "https://kitfolio.app/prompts" },
-    "테스트 댓글 계정": rich("@Herlines.en, @marginnotes.en"),
   };
 
   const request = t.mock.method(globalThis, "fetch", async (url: string, init: RequestInit) => {
@@ -54,7 +53,6 @@ test("reads a Notion rule by account and canonical post URL, and links the histo
   const rule = await notion.getRule(async () => "https://instagram.com/p/sample");
   assert.ok(rule);
   assert.equal(rule.id, "rule");
-  assert.deepEqual(rule.test_usernames, ["herlines.en", "marginnotes.en"]);
   const now = new Date().toISOString();
   assert.equal(await notion.createHistory({
     id: "session", account_id: "1", media_id: "2", sender_id: "3", rule_id: rule.id, button_token: "button",

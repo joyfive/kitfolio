@@ -8,9 +8,9 @@ import type { store } from "../store";
 import type { Rule, Session } from "../types";
 
 const account = "100";
-const comment = { type: "comment", sender: "200", username: "Tester", media: "300", comment: "400" } as const;
+const comment = { type: "comment", sender: "200", media: "300", comment: "400" } as const;
 const rule: Rule = {
-  id: "notion-rule", title: "테스트 게시물", test_usernames: ["tester", "other.tester"], initial_text: "첫 메시지",
+  id: "notion-rule", title: "테스트 게시물", initial_text: "첫 메시지",
   success_text: "자료가 준비됐어요.", link_title: "자료 열기", link_url: "https://kitfolio.app/prompts",
 };
 
@@ -61,10 +61,9 @@ function fixture(result: boolean | undefined) {
   };
 }
 
-test("only the selected post and test user get one initial DM with the follow button", async () => {
+test("any commenter on the selected post gets at most one initial DM with the follow button", async () => {
   const f = fixture(false);
   await handleEvent(account, { ...comment, media: "301" }, f.db, f.instagram, f.records);
-  await handleEvent(account, { ...comment, username: "other" }, f.db, f.instagram, f.records);
   await Promise.all([comment, { ...comment, comment: "401" }].map((event) =>
     handleEvent(account, event, f.db, f.instagram, f.records)));
   assert.deepEqual(f.deliveries, [{

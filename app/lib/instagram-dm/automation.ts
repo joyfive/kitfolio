@@ -47,7 +47,7 @@ export async function handleEvent(
   const getRule = () => records.getRule(() => instagram.permalink(event.media));
   if (event.type === "comment") {
     const rule = await getRule();
-    if (!rule || (rule.test_usernames.length && !rule.test_usernames.includes(event.username?.toLowerCase() ?? ""))) return;
+    if (!rule) return;
     const settings = await records.getSettings();
     const session = await db.beginComment({
       account_id: account, media_id: event.media, sender_id: event.sender, rule_id: rule.id,
