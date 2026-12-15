@@ -24,11 +24,16 @@
 | `INSTAGRAM_DM_VERIFY_TOKEN` | 직접 만든 검증 토큰. Meta의 콜백 설정과 동일한 값 |
 | `INSTAGRAM_DM_ACCOUNT_ID` | 테스트 Instagram 프로페셔널 계정 Graph ID |
 | `INSTAGRAM_DM_ACCOUNT_HANDLE` | `hobeomnim` |
-| `INSTAGRAM_DM_ACCESS_TOKEN` | 위 계정과 권한이 연결된 토큰 |
+| `INSTAGRAM_DM_ACCESS_TOKEN` | 토큰 하나로 운영하는 경우의 Meta 토큰 |
+| `INSTAGRAM_DM_ACCESS_TOKEN_ENVS` | 계정별로 토큰을 발급한 경우 운영 환경 변수 **이름**의 쉼표 구분 목록 |
 | `INSTAGRAM_DM_GRAPH_VERSION` | 앱에서 확인한 버전. 예를 들어 `v27.0` |
 | `INSTAGRAM_DM_LOGIN` | 생략 시 `unified`. 별도 Instagram Login 연결 시 `instagram` |
 
 Unified Login에서 Kitfolio는 등록된 토큰별로 `GET /me/assigned_instagram_accounts`를 조회한다. 웹훅의 계정 ID를 조회 결과와 맞추고 그 계정 핸들에 해당하는 노션 규칙을 찾는다. 하나의 공통 콜백을 쓰고 발신 계정마다 Meta의 `/{account_id}/subscribed_apps` 구독을 설정한다. 여러 토큰이 같은 계정을 반환하면 환경 변수 목록에서 먼저 적은 토큰을 사용한다. [Meta 계정 조회](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started#instagram-account-ids)
+
+Meta의 자동 DM 전용 로그인 구성 `Kitfolio Instagram DM`은 Instagram 계정 자산에 `instagram_basic`, `instagram_manage_comments`, `instagram_manage_messages`를 요청한다. 발행 워크플로에는 별도의 게시 권한 토큰을 사용한다. 전용 구성의 시스템 사용자 토큰은 60일 만료 옵션으로 발급한다. 토큰을 갱신할 때는 해당 Vercel Production 변수의 값을 교체하고 운영 배포를 다시 실행한다.
+
+Meta 앱 수준의 콜백과 이벤트 필드 구독을 설정한 뒤 계정 행의 `Webhook 구독` 상태를 확인한다. 앱이 미게시 상태이거나 댓글 필드에 Advanced Access가 없으면 실제 댓글 수신 완료로 간주하지 않는다. [Meta Webhook 제공 조건](https://developers.facebook.com/documentation/instagram-platform/webhooks/setup#requirements)
 
 Meta에서 계정을 연결하거나 해제한 뒤, 동일한 Meta·Notion 환경 변수를 불러온 작업 환경에서 `npm run instagram-dm:sync-accounts`를 실행한다. 이 명령은 Meta 할당 계정에서 노션의 선택 옵션을 갱신한다. 연결이 해제된 계정을 노션 규칙이 사용 중이면 기존 값을 보존하고 명령이 중단된다. 기존 토큰에 새 계정이 할당되면 Kitfolio는 계정 목록을 최대 1분 동안 캐시한 뒤 다시 읽는다. 새 토큰을 환경 변수에 추가한 경우 Vercel 재배포가 필요하다.
 
