@@ -1,4 +1,4 @@
-import { env } from "./config";
+import { env, instagramHandle } from "./config";
 import type { Rule, Session, Settings } from "./types";
 
 type Property = {
@@ -18,7 +18,7 @@ export class NotionError extends Error {
   }
 }
 
-async function request<T>(path: string, method: "POST" | "PATCH", body: unknown): Promise<T> {
+async function request<T>(path: string, method: "GET" | "POST" | "PATCH", body?: unknown): Promise<T> {
   const response = await fetch(`https://api.notion.com/v1/${path}`, {
     method,
     headers: {
@@ -34,7 +34,7 @@ async function request<T>(path: string, method: "POST" | "PATCH", body: unknown)
   return response.json() as Promise<T>;
 }
 
-async function query(source: string, filter: Filter) {
+async function query(source: string, filter?: Filter) {
   const rows: Page[] = [];
   let cursor: string | undefined;
   do {
@@ -50,6 +50,7 @@ async function query(source: string, filter: Filter) {
 
 function field(page: Page, key: string) {
   const value = page.properties[key];
+  if (value?.select) return value.select.name.trim();
   return (value?.title ?? value?.rich_text ?? []).map(({ plain_text }) => plain_text).join("").trim();
 }
 
@@ -104,14 +105,13 @@ function historyProperties(session: Session) {
 function text(content: string) { return { type: "text", text: { content } }; }
 
 export const notion = {
-  async getRule(permalink: () => Promise<string>): Promise<Rule | undefined> {
+  async getRule(handle: string, permalink: () => Promise<string>): Promise<Rule | undefined> {
     const source = env("INSTAGRAM_DM_NOTION_RULES_ID");
-    const handle = env("INSTAGRAM_DM_ACCOUNT_HANDLE").replace(/^@/, "").toLowerCase();
     const rows = await query(source, { and: [
       { property: "유형", select: { equals: "게시물" } },
       { property: "활성", checkbox: { equals: true } },
     ] });
-    const candidates = rows.filter((page) => field(page, "게시 계정").replace(/^@/, "").toLowerCase() === handle);
+    const candidates = rows.filter((page) => instagramHandle(field(page, "게시 계정")) === instagramHandle(handle));
     if (!candidates.length) return;
     const key = instagramPostKey(await permalink());
     if (!key) return;
@@ -144,3 +144,32 @@ export const notion = {
     }
   },
 };
+
+
+type AccountOption = { id: string; name: string; color: string };
+
+export async function syncNotionAccountOptions(handles: string[]) {
+  const source = env("INSTAGRAM_DM_NOTION_RULES_ID");
+  const desired = [...new Set(handles.map((handle) => `@${instagramHandle(handle)}`))];
+  if (!desired.length) throw new Error("Meta에서 연결 계정을 확인하지 못했습니다");
+  const path = `data_sources/${encodeURIComponent(source)}`;
+  const schema = await request<{ properties: Record<string, { select?: { options: AccountOption[] } }> }>(path, "GET");
+  const options = schema.properties["게시 계정"]?.select?.options;
+  if (!options) throw new Error("노션 게시 계정 속성이 선택형이어야 합니다");
+
+  const current = new Map(options.map((option) => [option.name, option]));
+  const removed = options.filter(({ name }) => !desired.includes(name));
+  if (removed.length) {
+    const entries = await query(source, { property: "게시 계정", select: { is_not_empty: true } });
+    const selected = new Set(entries.map((entry) => field(entry, "게시 계정")));
+    const used = removed.filter(({ name }) => selected.has(name)).map(({ name }) => name);
+    if (used.length) throw new Error(`연결이 해제된 계정을 선택한 노션 규칙을 먼저 확인해 주세요: ${used.join(", ")}`);
+  }
+  if (options.length === desired.length && desired.every((name) => current.has(name))) return { changed: false, desired };
+  const next = [
+    ...options.filter(({ name }) => desired.includes(name)),
+    ...desired.filter((name) => !current.has(name)).map((name) => ({ name, color: "default" })),
+  ];
+  await request(path, "PATCH", { properties: { "게시 계정": { select: { options: next } } } });
+  return { changed: true, desired };
+}

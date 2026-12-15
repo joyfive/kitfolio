@@ -9,7 +9,6 @@ test("reads a Notion rule by account and canonical post URL, and links the histo
     INSTAGRAM_DM_NOTION_TOKEN: "test-token",
     INSTAGRAM_DM_NOTION_RULES_ID: "rules",
     INSTAGRAM_DM_NOTION_HISTORY_ID: "history",
-    INSTAGRAM_DM_ACCOUNT_HANDLE: "hobeomnim",
   };
   for (const [name, value] of Object.entries(env)) {
     const old = process.env[name];
@@ -21,7 +20,7 @@ test("reads a Notion rule by account and canonical post URL, and links the histo
   }
   const properties = {
     "이름": { title: [{ plain_text: "테스트 릴스" }] },
-    "게시 계정": rich("@HOBEOMNIM"),
+    "게시 계정": { select: { name: "@HOBEOMNIM" } },
     "게시물 링크": { url: "https://www.instagram.com/reel/sample/?igsh=123" },
     "첫 DM": rich("첫 답장"),
     "성공 DM": rich("링크를 보내요"),
@@ -50,7 +49,7 @@ test("reads a Notion rule by account and canonical post URL, and links the histo
     return Response.json({ id: "log" });
   });
 
-  const rule = await notion.getRule(async () => "https://instagram.com/p/sample");
+  const rule = await notion.getRule("hobeomnim", async () => "https://instagram.com/p/sample");
   assert.ok(rule);
   assert.equal(rule.id, "rule");
   const now = new Date().toISOString();

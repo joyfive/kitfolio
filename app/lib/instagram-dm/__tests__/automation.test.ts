@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { handleEvent } from "../automation";
 import { instagramEvents } from "../events";
-import type { meta } from "../meta";
+import type { MetaClient } from "../meta";
 import { instagramPostKey, type notion } from "../notion";
 import type { store } from "../store";
 import type { Rule, Session } from "../types";
@@ -20,7 +20,7 @@ function fixture(result: boolean | undefined) {
   const deliveries: unknown[] = [];
   const history: Session["state"][] = [];
   const records: typeof notion = {
-    getRule: async (permalink) => instagramPostKey(await permalink()) === "selected" ? rule : undefined,
+    getRule: async (_handle, permalink) => instagramPostKey(await permalink()) === "selected" ? rule : undefined,
     getSettings: async () => ({ check_title: "팔로우 확인", failure_text: "팔로우 확인이 되지 않았어요." }),
     createHistory: async () => "notion-history",
     updateHistory: async (entry) => { history.push(entry.state); },
@@ -43,7 +43,7 @@ function fixture(result: boolean | undefined) {
       return session;
     },
   };
-  const instagram: typeof meta = {
+  const instagram: MetaClient = {
     permalink: async (media) => `https://www.instagram.com/p/${media === comment.media ? "selected" : "other"}/`,
     follows: async () => {
       if (following === undefined) throw new Error("API temporarily unavailable");
@@ -63,9 +63,9 @@ function fixture(result: boolean | undefined) {
 
 test("any commenter on the selected post gets at most one initial DM with the follow button", async () => {
   const f = fixture(false);
-  await handleEvent(account, { ...comment, media: "301" }, f.db, f.instagram, f.records);
+  await handleEvent(account, "hobeomnim", { ...comment, media: "301" }, f.instagram, f.db, f.records);
   await Promise.all([comment, { ...comment, comment: "401" }].map((event) =>
-    handleEvent(account, event, f.db, f.instagram, f.records)));
+    handleEvent(account, "hobeomnim", event, f.instagram, f.db, f.records)));
   assert.deepEqual(f.deliveries, [{
     recipient: { comment_id: "400" },
     message: {
@@ -77,16 +77,16 @@ test("any commenter on the selected post gets at most one initial DM with the fo
 
 test("only a fresh tap from the commenter may check again and receive one URL button", async () => {
   const f = fixture(false);
-  await handleEvent(account, comment, f.db, f.instagram, f.records);
+  await handleEvent(account, "hobeomnim", comment, f.instagram, f.db, f.records);
   const firstTap = f.check();
-  await handleEvent(account, { ...firstTap, sender: "999" }, f.db, f.instagram, f.records);
-  await handleEvent(account, { ...firstTap, timestamp: Date.now() - 25 * 3600_000 }, f.db, f.instagram, f.records);
-  await handleEvent(account, firstTap, f.db, f.instagram, f.records);
+  await handleEvent(account, "hobeomnim", { ...firstTap, sender: "999" }, f.instagram, f.db, f.records);
+  await handleEvent(account, "hobeomnim", { ...firstTap, timestamp: Date.now() - 25 * 3600_000 }, f.instagram, f.db, f.records);
+  await handleEvent(account, "hobeomnim", firstTap, f.instagram, f.db, f.records);
   const retryTap = f.check();
   assert.notEqual(retryTap.token, firstTap.token);
   assert.match(JSON.stringify(f.deliveries[1]), /팔로우 확인이 되지 않았어요/);
   f.setFollowing(true);
-  await Promise.all([firstTap, retryTap, retryTap].map((event) => handleEvent(account, event, f.db, f.instagram, f.records)));
+  await Promise.all([firstTap, retryTap, retryTap].map((event) => handleEvent(account, "hobeomnim", event, f.instagram, f.db, f.records)));
   assert.equal(f.deliveries.length, 3);
   assert.deepEqual(f.deliveries[2], {
     recipient: { id: "200" },
@@ -102,8 +102,8 @@ test("only a fresh tap from the commenter may check again and receive one URL bu
 
 test("profile API errors get a retry button and a diagnosis separate from a false result", async () => {
   const f = fixture(undefined);
-  await handleEvent(account, comment, f.db, f.instagram, f.records);
-  await handleEvent(account, f.check(), f.db, f.instagram, f.records);
+  await handleEvent(account, "hobeomnim", comment, f.instagram, f.db, f.records);
+  await handleEvent(account, "hobeomnim", f.check(), f.instagram, f.db, f.records);
   assert.match(JSON.stringify(f.deliveries[1]), /지금은 팔로우 여부를 확인할 수 없어요/);
   assert.match(f.session().last_error ?? "", /팔로우 조회 오류/);
 });
@@ -115,8 +115,8 @@ test("an uncertain first send remains visible and isn't sent again on webhook re
     attempts++;
     throw new Error("Connection timed out");
   } };
-  await handleEvent(account, comment, f.db, instagram, f.records);
-  await handleEvent(account, comment, f.db, instagram, f.records);
+  await handleEvent(account, "hobeomnim", comment, instagram, f.db, f.records);
+  await handleEvent(account, "hobeomnim", comment, instagram, f.db, f.records);
   assert.equal(attempts, 1);
   assert.equal(f.session().state, "initial_error");
 });

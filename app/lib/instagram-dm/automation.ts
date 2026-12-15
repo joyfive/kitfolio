@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { Event } from "./events";
-import { checkMessage, linkMessage, meta, MetaError } from "./meta";
+import { checkMessage, linkMessage, MetaError, type MetaClient } from "./meta";
 import { notion, NotionError } from "./notion";
 import { store } from "./store";
 import type { Session } from "./types";
@@ -22,7 +22,7 @@ async function report(records: typeof notion, updated?: Session) {
 async function deliver(
   db: typeof store,
   records: typeof notion,
-  instagram: typeof meta,
+  instagram: MetaClient,
   session: Session,
   recipient: { id: string } | { comment_id: string },
   message: unknown,
@@ -39,12 +39,13 @@ async function deliver(
 
 export async function handleEvent(
   account: string,
+  handle: string,
   event: Event,
+  instagram: MetaClient,
   db = store,
-  instagram = meta,
   records = notion,
 ) {
-  const getRule = () => records.getRule(() => instagram.permalink(event.media));
+  const getRule = () => records.getRule(handle, () => instagram.permalink(event.media));
   if (event.type === "comment") {
     const rule = await getRule();
     if (!rule) return;

@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { accountId, env } from "../../../lib/instagram-dm/config";
+import { env } from "../../../lib/instagram-dm/config";
 import { handleEvent } from "../../../lib/instagram-dm/automation";
+import { managedAccounts, metaClient } from "../../../lib/instagram-dm/meta";
 import { instagramEvents } from "../../../lib/instagram-dm/events";
 
 export const runtime = "nodejs";
@@ -23,13 +24,11 @@ export async function POST(request: Request) {
   }
 
   const raw = Buffer.from(await request.arrayBuffer());
-  let account: string;
   try {
     const digest = createHmac("sha256", env("INSTAGRAM_DM_APP_SECRET")).update(raw).digest();
     if (!timingSafeEqual(digest, Buffer.from(signature.slice(7), "hex"))) {
       return new Response("Forbidden", { status: 403 });
     }
-    account = accountId();
   } catch {
     return new Response("Instagram DM is not configured", { status: 503 });
   }
@@ -41,8 +40,18 @@ export async function POST(request: Request) {
     return new Response("Invalid JSON", { status: 400 });
   }
 
-  const events = instagramEvents(body, account);
-  const results = await Promise.allSettled(events.map((event) => handleEvent(account, event)));
+  let entries;
+  try {
+    entries = await managedAccounts();
+  } catch {
+    console.error("Instagram DM webhook: account lookup failed");
+    return new Response("Try again later", { status: 503 });
+  }
+  const tasks = entries.flatMap(({ id, handle, token }) => {
+    const instagram = metaClient(token);
+    return instagramEvents(body, id).map((event) => handleEvent(id, handle, event, instagram));
+  });
+  const results = await Promise.allSettled(tasks);
   if (results.some((result) => result.status === "rejected")) {
     console.error("Instagram DM webhook: an event could not be processed");
     return new Response("Try again later", { status: 503 });
