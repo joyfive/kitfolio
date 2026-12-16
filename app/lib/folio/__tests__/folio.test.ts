@@ -35,7 +35,7 @@ describe("toResume", () => {
     assert.equal(r.projects[0].role, undefined);
   });
   test("강조색이 hex 가 아니면 기본값", () => {
-    assert.equal(toResume({ primary: "red" }).brand.primary, "#2D5DC8");
+    assert.equal(toResume({ primary: "red" }).brand.primary, "#275583");
     assert.equal(toResume({ primary: "#abc" }).brand.primary, "#AABBCC");
   });
   test("예시 문서가 렌더 데이터로 변환된다", () => {

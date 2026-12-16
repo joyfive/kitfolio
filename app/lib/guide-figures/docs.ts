@@ -335,7 +335,7 @@ export const DOCS_FIGURES: GuideFigureMap = {
       parts: [
         { t: "fields", items: [{ label: "지원 문서", value: "새솔랩", select: true }, { label: "문서 언어", value: "한국어", select: true }], m: 1 },
         { t: "tabs", items: ["폼", "yml"], active: 0, m: 2 },
-        { t: "rows", title: "지원처", items: [{ label: "지원 회사명", value: "새솔랩" }, { label: "강조색", value: "#2D5DC8" }, { label: "글꼴", value: "Pretendard" }], m: 3 },
+        { t: "rows", title: "지원처", items: [{ label: "지원 회사명", value: "새솔랩" }, { label: "강조색", value: "#275583" }, { label: "글꼴", value: "Pretendard" }], m: 3 },
         { t: "buttons", items: ["yml 내려받기", "PDF로 저장"], primary: 1, m: 4 },
       ],
       notes: [
@@ -350,7 +350,7 @@ export const DOCS_FIGURES: GuideFigureMap = {
       parts: [
         { t: "fields", items: [{ label: "Document", value: "Brightleaf Labs", select: true }, { label: "Document language", value: "English", select: true }], m: 1 },
         { t: "tabs", items: ["Form", "YAML"], active: 0, m: 2 },
-        { t: "rows", title: "Target company", items: [{ label: "Company applying to", value: "Brightleaf Labs" }, { label: "Accent color", value: "#2D5DC8" }, { label: "Font", value: "Pretendard" }], m: 3 },
+        { t: "rows", title: "Target company", items: [{ label: "Company applying to", value: "Brightleaf Labs" }, { label: "Accent color", value: "#275583" }, { label: "Font", value: "Pretendard" }], m: 3 },
         { t: "buttons", items: ["Download YAML", "Save as PDF"], primary: 1, m: 4 },
       ],
       notes: [
@@ -368,7 +368,7 @@ export const DOCS_FIGURES: GuideFigureMap = {
       parts: [
         { t: "fields", items: [{ label: "지원 문서", value: "새솔랩", select: true }, { label: "문서 언어", value: "한국어", select: true }], m: 1 },
         { t: "tabs", items: ["폼", "yml"], active: 0, m: 2 },
-        { t: "rows", title: "표지", items: [{ label: "지원 회사명", value: "새솔랩" }, { label: "강조색", value: "#2D5DC8" }, { label: "글꼴", value: "Pretendard" }], m: 3 },
+        { t: "rows", title: "표지", items: [{ label: "지원 회사명", value: "새솔랩" }, { label: "강조색", value: "#275583" }, { label: "글꼴", value: "Pretendard" }], m: 3 },
         { t: "buttons", items: ["yml 내려받기", "PDF로 저장"], primary: 1, m: 4 },
       ],
       notes: [
@@ -383,7 +383,7 @@ export const DOCS_FIGURES: GuideFigureMap = {
       parts: [
         { t: "fields", items: [{ label: "Document", value: "Brightleaf Labs", select: true }, { label: "Document language", value: "English", select: true }], m: 1 },
         { t: "tabs", items: ["Form", "YAML"], active: 0, m: 2 },
-        { t: "rows", title: "Cover", items: [{ label: "Company applying to", value: "Brightleaf Labs" }, { label: "Accent color", value: "#2D5DC8" }, { label: "Font", value: "Pretendard" }], m: 3 },
+        { t: "rows", title: "Cover", items: [{ label: "Company applying to", value: "Brightleaf Labs" }, { label: "Accent color", value: "#275583" }, { label: "Font", value: "Pretendard" }], m: 3 },
         { t: "buttons", items: ["Download YAML", "Save as PDF"], primary: 1, m: 4 },
       ],
       notes: [

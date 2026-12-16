@@ -31,7 +31,7 @@ import type {
 } from "./types";
 import { resolveFont } from "./fonts";
 
-export const DEFAULT_PRIMARY = "#2D5DC8";
+export const DEFAULT_PRIMARY = "#275583";
 
 const isObj = (v: unknown): v is Record<string, unknown> =>
   !!v && typeof v === "object" && !Array.isArray(v);

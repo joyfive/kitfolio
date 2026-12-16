@@ -16,6 +16,7 @@
   "dependencies": {
     "@babel/parser": "^8.0.5",
     "@next/third-parties": "^15.5.19",
+    "@phosphor-icons/react": "^2.1.10",
     "@types/culori": "^4.0.1",
     "@vercel/blob": "^2.9.0",
     "@zxing/browser": "^0.2.1",

@@ -488,7 +488,7 @@ export default function HtmlAccessibilityChecker() {
           <div className="pane pane-out a11y-out">
             <div className="pane-head">
               <span className="pane-tab">
-                <span className="tab-dot" style={{ background: "var(--color-blue-primary-500)" }} />
+                <span className="tab-dot" style={{ background: "var(--color-glacier-500)" }} />
                 results
               </span>
               <span className="spacer" />

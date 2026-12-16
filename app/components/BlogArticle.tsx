@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ToolIcon from "./ToolIcon";
 import { getTool, localizedHref, toolNames, type Lang } from "../lib/content";
 import { getPost, formatDate, blogLabel } from "../lib/blog";
 
@@ -100,7 +101,7 @@ export default function BlogArticle({
                 className="kf-article-tool"
                 href={localizedHref(lang, "/" + t.slug)}
               >
-                <span className={"tool-ico " + (t.icoClass || "")}>{t.ico}</span>
+                <ToolIcon slug={t.slug} />
                 <span className="kf-article-tool-name">
                   <b>{toolNames(t, lang).main}</b>
                   <span lang={toolNames(t, lang).subLang}>{toolNames(t, lang).sub}</span>

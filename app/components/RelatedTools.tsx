@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ToolIcon from "./ToolIcon";
 import { ToolName, ToolTags } from "./ToolCardParts";
 import {
   RELATED_SECTION,
@@ -36,11 +37,9 @@ export default function RelatedTools({ slug }: { slug: string }) {
           const inner = (
             <>
               <div className="tool-top">
-                <span className={"tool-ico " + (tool.icoClass || "")}>
-                  {tool.ico}
-                </span>
+                <ToolIcon slug={tool.slug} />
+                <ToolName tool={tool} lang={lang} />
               </div>
-              <ToolName tool={tool} lang={lang} />
               <p className="tool-desc">{tool.content[lang].card}</p>
               <div className="tool-foot">
                 <ToolTags tool={tool} lang={lang} />

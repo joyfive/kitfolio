@@ -20,7 +20,7 @@
   border-bottom: 3px solid transparent;
 }
 .tabs [aria-selected="true"], .tabs a {
-  color: var(--color-blue-primary-700);
+  color: var(--color-glacier-700);
   border-color: currentColor;
 }
 .tabs [role="tabpanel"] { padding: 24px; }
@@ -32,8 +32,9 @@
 }
 .tabs img { width: 100%; height: auto; max-width: 360px; display: block; margin-inline: auto; }
 .actions { display: grid; }
-.expand { color: var(--color-blue-primary-700); min-height: 44px; font-size: 14px; }
-.expand:hover { text-decoration: underline; }
+.expand { color: var(--color-glacier-700); min-height: 44px; font-size: 14px; }
+.expand, .tabs a { padding: var(--space-xs) var(--space-md); border-radius: var(--radius-sm); }
+.expand:hover, .tabs a:hover { background: var(--color-glacier-100); }
 .tabs ol {
   list-style: decimal;
   padding-left: 22px;
@@ -41,7 +42,7 @@
   margin: 20px 0 0;
 }
 .tabs li + li { margin-top: 6px; }
-.tabs li::marker { color: var(--color-blue-primary-700); font-weight: bold; }
+.tabs li::marker { color: var(--color-glacier-700); font-weight: bold; }
 .tabs pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;

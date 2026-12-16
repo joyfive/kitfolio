@@ -12,7 +12,7 @@
 
 /* ① 문서 토큰 (auto-folio 쿨그레이 팔레트) */
 .folio-doc {
-  --primary: #2d5dc8;
+  --primary: #275583;
   --primary-soft: color-mix(in srgb, var(--primary) 10%, white);
   --ink-strong: #16191d;
   --ink-muted: #3c434d;
@@ -1620,7 +1620,7 @@
 .fb-field select:focus-visible,
 .fb-field textarea:focus-visible,
 .fb-yaml-in:focus-visible {
-  outline: 2px solid var(--color-blue-primary-600);
+  outline: 2px solid var(--color-glacier-600);
   outline-offset: 0;
   background: var(--white);
 }
@@ -1679,7 +1679,7 @@
   gap: var(--space-lg);
 }
 .fb-sec {
-  background: var(--color-blue-gray-50);
+  background: var(--surface);
   border-radius: var(--radius-lg);
 }
 .fb-sec > summary {
@@ -1702,7 +1702,7 @@
   font-style: normal;
   font-size: var(--text-t7);
   font-weight: var(--fw-medium);
-  color: var(--color-blue-primary-700);
+  color: var(--color-glacier-700);
 }
 .fb-sec-body {
   display: flex;
@@ -1732,7 +1732,7 @@
   cursor: pointer;
 }
 .fb-check input {
-  accent-color: var(--color-blue-primary-700);
+  accent-color: var(--color-glacier-700);
 }
 .fb-color {
   display: flex;
@@ -1763,7 +1763,7 @@
   font-family: var(--font-inter);
   font-size: var(--text-t7);
   font-weight: var(--fw-ui);
-  color: var(--color-blue-primary-700);
+  color: var(--color-glacier-700);
 }
 .fb-item-title {
   flex: 1;
@@ -1809,7 +1809,7 @@
   padding: var(--space-lg);
   border: 0;
   border-radius: var(--radius-md);
-  background: var(--color-blue-gray-50);
+  background: var(--surface);
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
@@ -2044,9 +2044,6 @@
 }
 .fb-md-italic {
   font-style: italic;
-}
-.fb-md-underline {
-  text-decoration: underline;
 }
 .fb-field textarea.fb-md-input {
   border-top-left-radius: 0;

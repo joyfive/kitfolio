@@ -144,7 +144,7 @@ export default function ReleaseSummaryCard({ project, tags }: Props) {
 /** 프로젝트가 정의한 @theme 토큰이 그대로 동작한다는 것을 보여주는 최소 예시.
  *  이 블록이 없으면 예시의 text-brand 는 CSS 가 만들어지지 않아 미인식으로 표시된다. */
 const TAILWIND_CSS = `@theme {
-  --color-brand: #2d5dc8;
+  --color-brand: #275583;
 }`;
 
 export function sampleJsx(lang: Lang): string {

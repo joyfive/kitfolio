@@ -134,8 +134,8 @@ const FORMATS: { id: FormatId; label: string }[] = [
 export default function TailwindPalette() {
   const t = useT(DICT);
 
-  const [baseHex, setBaseHex] = useState("#3a70eb");
-  const [hexInput, setHexInput] = useState("#3A70EB");
+  const [baseHex, setBaseHex] = useState("#69a5e3");
+  const [hexInput, setHexInput] = useState("#69A5E3");
   const [name, setName] = useState("brand");
   const [format, setFormat] = useState<FormatId>("v4");
   const [copiedStop, setCopiedStop] = useState<number | null>(null);
@@ -267,7 +267,7 @@ export default function TailwindPalette() {
               className="btn btn-sm btn-ghost copy-css"
               onClick={copyCode}
               style={
-                copiedCode ? { color: "var(--color-blue-primary-700)" } : undefined
+                copiedCode ? { color: "var(--color-glacier-700)" } : undefined
               }
             >
               {copiedCode ? t("common.copied") : t("common.copy")}

@@ -192,7 +192,7 @@ export default function SlackTimestampConverter() {
                 <span className="pane-tab">
                   <span
                     className="tab-dot"
-                    style={valid ? { background: "var(--color-blue-primary-400)" } : undefined}
+                    style={valid ? { background: "var(--color-glacier-400)" } : undefined}
                   />
                   {t("out.panel")}
                 </span>

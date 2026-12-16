@@ -273,7 +273,7 @@ export default function JsonFormatter() {
                 <span className="pane-tab">
                   <span
                     className="tab-dot"
-                    style={{ background: "var(--color-blue-primary-500)" }}
+                    style={{ background: "var(--color-glacier-500)" }}
                   />
                   output.json
                 </span>
