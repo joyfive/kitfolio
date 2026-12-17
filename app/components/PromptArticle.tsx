@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ToolIcon from "./ToolIcon";
 import { getTool, localizedHref, toolNames, type Lang } from "../lib/content";
 import { formatDate } from "../lib/blog";
 import { getAllPromptsMeta, getPrompt, oldestUiVerifiedAt, promptLabel } from "../lib/prompts";
@@ -79,7 +80,7 @@ export default function PromptArticle({ slug, lang }: { slug: string; lang: Lang
           <div className="kf-article-related-grid">
             {related.map((t) => (
               <Link key={t.slug} className="kf-article-tool" href={localizedHref(lang, "/" + t.slug)}>
-                <span className={"tool-ico " + (t.icoClass || "")}>{t.ico}</span>
+                <ToolIcon slug={t.slug} />
                 <div className="kf-article-tool-name">
                   <b>{toolNames(t, lang).main}</b>
                   <span lang={toolNames(t, lang).subLang}>{toolNames(t, lang).sub}</span>

@@ -18,7 +18,7 @@ export default function Diagram({ code, caption }: { code: string; caption?: str
     (async () => {
       const el = ref.current;
       const cs = el ? getComputedStyle(el) : null;
-      const primary = cs?.getPropertyValue("--primary").trim() || "#2D5DC8";
+      const primary = cs?.getPropertyValue("--primary").trim() || "#275583";
       const ink = cs?.getPropertyValue("--ink-strong").trim() || "#16191d";
       const line = cs?.getPropertyValue("--line").trim() || "#e6e9ed";
       const font = cs?.getPropertyValue("--font-base").trim() || "Pretendard, sans-serif";

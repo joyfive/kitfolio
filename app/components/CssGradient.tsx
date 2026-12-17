@@ -36,7 +36,7 @@ const DICT: Dict = {
 type GType = "linear" | "radial" | "conic";
 type Stop = { color: string; pos: number };
 
-const MID_COLORS = ["#6486ef", "#3a70eb", "#a7b6f6", "#18377c", "#c4cdf9"];
+const MID_COLORS = ["#0f1b45", "#69a5e3", "#a5c9ee", "#17315a", "#c3dbf4"];
 
 /** 전체 색상에서 랜덤하되 보기 좋은 그라디언트 stop 생성.
  *  - 랜덤 베이스 hue에서 조화로운 방향으로 hue를 이동(analogous~triadic 범위)
@@ -69,8 +69,8 @@ export default function CssGradient() {
   const [posX, setPosX] = useState(50);
   const [posY, setPosY] = useState(50);
   const [stops, setStops] = useState<Stop[]>([
-    { color: "#899ff3", pos: 0 },
-    { color: "#22499f", pos: 100 },
+    { color: "#69a5e3", pos: 0 },
+    { color: "#0f1b45", pos: 100 },
   ]);
   const [selected, setSelected] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -415,7 +415,7 @@ export default function CssGradient() {
                     onClick={copyCss}
                     style={
                       copied
-                        ? { color: "var(--color-blue-primary-700)" }
+                        ? { color: "var(--color-glacier-700)" }
                         : undefined
                     }
                   >

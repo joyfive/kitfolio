@@ -51,7 +51,7 @@ const CONTROLS: Record<"ko" | "en", Record<string, string>> = {
     "ts.input.css.label": "적용할 CSS · 선택",
     "ts.input.css.placeholder": ".card { max-width: 40rem; }",
     "ts.input.tailwind.label": "적용할 CSS · @theme 정의 · 선택",
-    "ts.input.tailwind.placeholder": "@theme { --color-brand: #2d5dc8; }",
+    "ts.input.tailwind.placeholder": "@theme { --color-brand: #275583; }",
 
     "ts.format.legend": "소스 형식",
     "ts.format.html": "HTML",
@@ -172,7 +172,7 @@ const CONTROLS: Record<"ko" | "en", Record<string, string>> = {
     "ts.input.css.label": "CSS to apply · optional",
     "ts.input.css.placeholder": ".card { max-width: 40rem; }",
     "ts.input.tailwind.label": "CSS and @theme definitions · optional",
-    "ts.input.tailwind.placeholder": "@theme { --color-brand: #2d5dc8; }",
+    "ts.input.tailwind.placeholder": "@theme { --color-brand: #275583; }",
 
     "ts.format.legend": "Source format",
     "ts.format.html": "HTML",
@@ -651,7 +651,7 @@ export default function TextScalingChecker() {
     if (nodeId === DOCUMENT_NODE) return;
     const el = doc.querySelector<HTMLElement>(`[${NODE_ID_ATTR}="${CSS.escape(nodeId)}"]`);
     if (!el) return;
-    el.style.setProperty("outline", "3px solid #2d5dc8", "important");
+    el.style.setProperty("outline", "3px solid #275583", "important");
     el.style.setProperty("outline-offset", "2px", "important");
     el.setAttribute(HIGHLIGHT_ATTR, "");
     el.scrollIntoView({ block: "center", inline: "nearest" });

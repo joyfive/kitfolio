@@ -7,7 +7,7 @@ description: End-to-end runbook for building a new KitFolio tool/page from a pla
 
 Goal: the user describes a feature in one or two sentences, and you ship a **complete bilingual tool** without further hand-holding. This skill is the execution runbook. For the go/no-go gate use `/new-tool`; for deep copy review use `/seo`, `/aeo`, `/branding`.
 
-> **Key architectural fact: one tool = one page.** A tool is one standalone URL page (`/<slug>` + `/en/<slug>`) backed by one registry entry in `app/lib/content.ts`. Once the entry is `ready: true` and the 4 route files exist, the hub card, hub search/filter chips, sitemap (KO+EN), hub ItemList JSON-LD, page metadata, WebApplication + FAQPage (displayed FAQ only) JSON-LD, OG image and Related Tools are all **automatic** (`publishedTools()` → `Hub.tsx` · `sitemap.ts` · `hubJsonLd()`; `buildToolMetadata()` · `toolJsonLd()` in the page wrapper). You never hand-add a hub button or a sitemap line.
+> **Key architectural fact: one tool = one page.** A tool is one standalone URL page (`/<slug>` + `/en/<slug>`) backed by one registry entry in `app/lib/content.ts`. Once the entry is `ready: true` and the 4 route files exist, the hub card, hub search, topic chips and action tabs, sitemap (KO+EN), hub ItemList JSON-LD, page metadata, WebApplication + FAQPage (displayed FAQ only) JSON-LD, OG image and Related Tools are all **automatic** (`publishedTools()` → `Hub.tsx` · `sitemap.ts` · `hubJsonLd()`; `buildToolMetadata()` · `toolJsonLd()` in the page wrapper). You never hand-add a hub button or a sitemap line.
 >
 > **A `?mode=` tab is not a tool.** If the feature is a variant of an existing tool (same component, same structure, different formula/unit), add a mode tab to that page instead of a new page: it gets no card and no sitemap entry. Only make a new page when it has its own search intent and its own content (guide/examples/FAQ). Ask the user if unsure.
 
@@ -43,7 +43,7 @@ From the feature description, fix these before writing code:
   | `ide` | text/code in → transformed text/code out | white input → dark output |
   | `canvas` | controls → live visual preview | white controls → grey checkerboard |
   | `card` | form inputs → numeric/summary results | white input + result cards |
-- **ico**: a short glyph/character for the card (e.g. `"{ }"`, `"¶"`, `"◧"`), or set `icoClass` for a CSS-drawn icon.
+- **Tool icon**: choose a Phosphor symbol that describes the task. Check the installed package for the exact name. Import it individually in `app/components/ToolIcon.tsx`, e.g. `import { FilePdfIcon } from "@phosphor-icons/react/dist/ssr/FilePdf";`, then add `"pdf-tools": FilePdfIcon` using the new slug and symbol. The component sets 26px duotone and the shared CSS sets both colors. Do not add glyph fields, generated artwork, or per-card styles.
 - **relatedTools**: pick 3 existing slugs: the tool a user needs *next* for the same job first (it may sit in another category, e.g. OG preview ↔ ad metrics), then same-category tools.
 
 If any of the 5 `/new-tool` gate questions fail, stop and flag it instead of building.
@@ -52,7 +52,7 @@ If any of the 5 `/new-tool` gate questions fail, stop and flag it instead of bui
 
 ## Step 0.5: Classify the tool (automatic, do not ask unless a rule below says so)
 
-Source of truth for ids and labels: `CATEGORIES` and `ACTIONS` in `app/lib/content.ts`. Full rationale and the 35-tool mapping: `docs/plans/taxonomy-recategorization.md`. The hub shows these as two chip depths: **1단 = topic category**, **2단 = action tag** (only the actions that tools in the selected category actually have). Show the user the result as one line in your summary (e.g. `급여·세금 › 계산 · scope: 대한민국 소득세법`), don't ask for approval.
+Source of truth for ids and labels: `CATEGORIES` and `ACTIONS` in `app/lib/content.ts`. Full rationale and the 35-tool mapping: `docs/plans/taxonomy-recategorization.md`. The hub shows these as two levels: **1단 = topic chip**, **2단 = action tab** (only the actions that tools in the selected category actually have). Show the user the result as one line in your summary (e.g. `급여·세금 › 계산 · scope: 대한민국 소득세법`), don't ask for approval.
 
 ### 1) Category: exactly one
 
@@ -77,7 +77,7 @@ Tie-breakers already decided (reuse them):
 
 **No match?** Do not invent a category. Stop and propose one to the user with: KO/EN label, one-line definition, the tasks it would hold, and which existing tools (if any) would move. A new category is justified only if a user would look for it by name. Never add a category for a job title, a layout, or a jurisdiction ("한국", "2026").
 
-### 2) Actions: primary 1 + up to 2 secondary (hub 2단 chip · card shows the primary)
+### 2) Actions: primary 1 + up to 2 secondary (hub 2단 tab · card shows the primary)
 
 | id | 라벨 | Use when the tool… |
 |---|---|---|
@@ -122,7 +122,6 @@ Fill **every** field for both `ko` and `en`. Copywriting rules are baked in belo
   actions: ["<primary>", "<secondary?>"],      // Step 0.5 (2), 1-3, from ACTIONS
   searchTerms: { ko: ["..."], en: ["..."] },   // Step 0.5 (3), hub search only
   scope: { ko: "...", en: "..." },             // Step 0.5 (4), optional
-  ico: "<glyph>",          // or icoClass: "ico-..."
   ready: true,
   indexable: false,          // promote separately under the indexing policy in CLAUDE.md
   name: { ko: "<국문명>", en: "<English Name>" },   // PageHead shows the current locale
@@ -232,12 +231,12 @@ If you later change the component (labels, inputs, modes, defaults, results), up
 
 ## Step 3: Work-area styles
 
-The common shell (`.kf-pagehead`, `.kf-support`, `.kf-related`, hub `.hub-tool` cards) is already styled in `app/globals.css`. The **input/output work area is tool-specific**: add its styles to `app/globals.css` using the design tokens (`--color-blue-gray-*`, `--color-blue-primary-*`). Follow the per-theme color guidance in the root `CLAUDE.md`:
+The common shell and `.tool-icon` are styled in `app/globals.css`. Home card layout lives in `app/components/Hub.css`. The **input/output work area is tool-specific**: add its styles to `app/globals.css` using the design tokens (`--color-blue-gray-*`, `--color-glacier-*`, `--color-navy`, `--surface`). Follow the per-theme color guidance in the root `CLAUDE.md`:
 - ide: white input panel + `blue-gray-950` dark output panel
 - canvas: white controls + grey checkerboard preview
 - card: white input card + result card(s), one primary metric highlighted
 
-Keep the real tool first. On desktop use shared sticky help navigation beside the reading column. On mobile keep the navigation inline below the tool, stack the work area, and preserve readable results and 44px primary touch targets. The 240-600px input-height range applies to editors, not ordinary form fields. See [the renewed page layout](../../../docs/plans/tool-page-content-design.md).
+Use ghost actions with hover feedback and visible keyboard focus. Reserve lemon for badges and highlights. Keep the real tool first. On desktop use shared sticky help navigation beside the reading column. On mobile keep the navigation inline below the tool, stack the work area, and preserve readable results and 44px primary touch targets. The 240-600px input-height range applies to editors, not ordinary form fields. See [the renewed page layout](../../../docs/plans/tool-page-content-design.md).
 
 ---
 
@@ -286,7 +285,7 @@ export default function Image() {
 
 ## Step 5: Hub card, sitemap, SEO/AEO = automatic, then verify
 
-Because `Hub.tsx`, `sitemap.ts` and `hubJsonLd()` all read `publishedTools()`, and the page wrappers call `buildToolMetadata()`/`toolJsonLd()`, the new page's **hub card, sitemap entries (KO+EN, every ready page regardless of `indexable`), ItemList, metadata, and WebApplication/visible-FAQ JSON-LD appear automatically**. Nothing to wire by hand.
+Because `Hub.tsx`, `sitemap.ts` and `hubJsonLd()` all read `publishedTools()`, and the page wrappers call `buildToolMetadata()`/`toolJsonLd()`, the new page's **hub card, sitemap entries (KO+EN, every ready page regardless of `indexable`), ItemList, metadata, and WebApplication/visible-FAQ JSON-LD appear automatically**. Register the icon separately in `ToolIcon.tsx`.
 
 `npm test` (`app/lib/__tests__/routes.test.ts`) fails if the link is broken anywhere: a tool page with no registry entry, a ready entry with no page, a missing KO/EN page or OG image, a wrapper pointing at the wrong slug or language, a component without `PageHead`, the shared guide structure, or `RelatedTools`, a page missing from the sitemap or ItemList, or an entry placed outside its category block. Fix the cause; never weaken the test.
 
@@ -344,6 +343,9 @@ Replace the whole table body in both files with the output and update the `N종`
 ---
 
 ## Final checklist
+
+- [ ] Register the slug in ToolIcon.tsx before publishing. Run `npm test` (tool-icons.test.ts). Confirm the same icon appears on home and any related blog, prompt and tool cards.
+- [ ] Inspect Korean and English layouts on desktop and mobile. Check long titles, 8px title-to-description spacing, description line height ≥1.5, and keyboard focus on ghost actions.
 
 - [ ] Registry entry appended, `ready: true`, all ko+en fields filled
 - [ ] h1 uses search words; `seo.title` = `[query] | [reason]`; `description` ≥150 chars; `keywords` are real search terms

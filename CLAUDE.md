@@ -60,8 +60,8 @@ SEO 최적화된 단일 도메인 + 서브패스 구조로 운영.
 - **주제 카테고리 8개 (도구당 정확히 1개)**: 문서·이미지 · QR 코드 · 날짜·시간 · 근무·휴가 · 급여·세금 ·
   광고·성과 · 코드·웹 제작 · 웹 접근성
 - **작업 태그 7종 (대표 1 + 보조 최대 2)**: 계산 · 변환 · 생성 · 편집 · 검사 · 분석 · 읽기.
-  허브에서는 선택한 카테고리 도구가 가진 작업만 2단 칩으로 **항상 두 줄로 노출**한다(펼침 버튼 없음). 카드에는 대표 작업 1개.
-- 1단·2단은 **칩 스타일로 depth 구분** (카테고리 = 둥근 pill 채움 · 작업 = 작은 사각 점선/테두리).
+  허브에서는 주제와 작업을 두 줄로 보여 주며, 선택한 주제에서 가능한 작업만 탭으로 노출한다.
+- 1단은 주제별 둥근 칩, 2단은 작업별 밑줄 탭. 좌우 방향키, Home, End로 탭을 이동한다.
 - **검색어(`searchTerms`)**: "계약서 합치기"처럼 작업으로 찾는 말. 허브 검색 전용, 화면 미노출. 검색은 단어 단위 일치.
 - **적용 범위(`scope`)**: 한국 기준·2026년 적용·WCAG 2.2 같은 정보는 탐색 태그가 아니라 도구 상세 eyebrow 에 표시.
 - 허브 필터 상태는 쿼리스트링 `/?cat=&action=` (경로 카테고리 URL 금지 원칙 유지). 도구 상세 eyebrow 의 카테고리는 이 링크로 허브에 돌아간다.
@@ -266,8 +266,8 @@ AI 검색 엔진은 페이지 구조와 명시적 설명을 소비한다. 각 �
 ### OG 전략
 - 모든 도구는 **자기만의 OG 메타데이터**를 가진다. 전 도구 공용 OG 타이틀 금지.
 - OG는 레지스트리에서 생성. 향후 동적 OG 이미지 생성도 이 값을 소비.
-- **OG 디자인 (2026-12-10, 토스 스타일 캐러셀 카드)**: 페이지 배경(blue-gray-50) 위 가운데 파란(primary-700) 카드 한 장에 카테고리 칩(흰 면) · 대표 작업 칩(primary-800 면) · 제목 700 · 맨 아래 로고 + `OG_BADGE` 칩만 둔다.
-  설명 문장(`og.subtitle`)은 이미지에 넣지 않는다(og:description 으로 따로 나간다). 양옆은 글자 없는 흰 스켈레톤 카드, 카드 아래 캐러셀 점 4개 중 2번째 활성, 카드부터 점까지 한 묶음으로 세로 가운데. 허브는 히어로 h1 을 강조색(primary-200)까지 그대로 쓴다.
+- **OG 디자인 (2026-12-10, 토스 스타일 캐러셀 카드)**: 흰 배경 위 가운데 네이비 카드 한 장에 카테고리 칩(lemon 면) · 대표 작업 칩(glacier 면) · 제목 700 · 맨 아래 로고 + `OG_BADGE` 칩만 둔다.
+  설명 문장(`og.subtitle`)은 이미지에 넣지 않는다(og:description 으로 따로 나간다). 양옆은 글자 없는 glacier-50 스켈레톤 카드, 카드 아래 캐러셀 점 4개 중 2번째 활성, 카드부터 점까지 한 묶음으로 세로 가운데. 허브는 히어로 h1 을 강조색(lemon)까지 그대로 쓴다.
   링크 카드에서 약 0.4배로 줄어 보이므로 사이트 값의 2.5배 안팎(카드 라운드 40)을 쓰고, 네이버·카카오 정사각형 크롭에 대비해 가운데 카드는 560px 로 630px 안에 둔다. 렌더러 `app/lib/og.tsx`.
 
 ### 디자인 시스템: 레이아웃 3종 (추가 금지)
@@ -350,29 +350,29 @@ Kitfolio = **a searchable library of small browser-based tools to calculate, con
 
 ### 비주얼 언어: Toss 스타일 (2026-11-27 · 2026-12-03 토큰 개정)
 
-> 컬러 팔레트(Blue Gray · Blue Primary)는 그대로 두고, 형태·타이포·간격·모션만 토스 디자인(TDS) 방식으로 바꾼다.
+> Kitfolio 브랜드 팔레트를 쓰고, 형태·타이포·간격·모션만 토스 디자인(TDS) 방식으로 바꾼다.
 > 기준 문서는 운영자가 준 Toss DESIGN.md(TDS t1~t7 타이포, 간격 4·6·8·16·24·32, 버튼 라운드 8·10·14·16, 1px+3px 포커스 링).
 > Toss 색상값(`#3182f6` 등)은 들여오지 않는다. 역할만 Kitfolio 토큰에 대응한다
-> (TDS foreground = `--fg` gray-950 · body = `--fg-body` gray-800 · muted = `--fg-muted` gray-700 · surface = `--surface` gray-100 · 주요 CTA = blue-primary-700).
+> (TDS foreground = `--fg` gray-950 · body = `--fg-body` navy · muted = `--fg-muted` gray-700 · surface = `--surface` glacier-50 · 주요 CTA = glacier 면 + navy 글자).
 > TDS 가 정하지 않은 값(카드 라운드·48 이상 간격·허브 히어로 48px·모션)은 Kitfolio 확장이고 토큰 주석에 "확장"으로 적는다.
 
-- **면과 여백으로 층을 나눈다.** 카드는 테두리 없는 흰 면(`border: transparent`)이고, 그림자는 쓰지 않는다
+- **면과 여백으로 층을 나눈다.** 기본 카드는 테두리 없는 glacier-50 면(`border: transparent`)이고, 그림자는 쓰지 않는다
   (`--shadow-card` · `--shadow-card-hover` 는 `none`). 그림자는 떠 있는 요소(`--shadow-pop`)만.
 - **라운드**: 카드·패널 16px(`--radius-lg`) · 필드·버튼 14px(`--radius-md`) · 칩 8px · 배지·작은 면 6px · 카테고리 칩만 pill.
   버튼 단계 토큰 `--radius-btn-sm/md/lg/xl` = 8/10/14/16.
 - **컨트롤 높이**: `--h-sm/md/lg/xl` = 32/38/48/56. 기본 버튼 48, 텍스트 필드 52, 허브 검색 56.
   모바일 터치 영역 44px 이상(접근성)은 유지한다.
-- **버튼**: 채움(primary) · weak(옅은 primary 면, `btn-ghost`) · 회색 면(`btn-outline`). 눌림은 `scale(.96)` 이고
+- **버튼**: 채움(primary) · 고스트(`btn-ghost`, 기존 `btn-outline`도 동일한 동작). 눌림은 `scale(.96)` 이고
   `prefers-reduced-motion` 이면 끈다. 호버는 색만 한 단계.
-- **필드**: 회색(blue-gray-100) 채움 + 투명 테두리, 포커스 시 흰 면 + primary 테두리. 핵심 입력의 진한 테두리(접근성 보강 규칙)는 유지한다.
-- **세그먼트·탭**: 회색 트랙 + 흰 썸(활성 글자 blue-gray-950). 칩은 회색 면, 활성만 진하게.
+- **필드**: glacier-50 또는 흰색 채움 + 투명 테두리, 포커스 시 흰 면 + primary 테두리. 핵심 입력의 진한 테두리(접근성 보강 규칙)는 유지한다.
+- **세그먼트·탭**: 회색 트랙 + glacier 면(활성 글자 navy). 칩은 회색 면, 활성만 진하게.
 - **타이포 (TDS)**: 700 은 페이지 h1·허브 히어로·결과 주 숫자만. 섹션·하위 제목과 UI 컴포넌트는 600(`--fw-heading`·`--fw-ui`), 본문 400. 650 같은 중간 굵기 금지.
   페이지 h1 30px(t1) · 섹션 h2 26px(t2) · 허브 카테고리 22px(t3) · 하위 제목·패널 제목 20px/17px · 카드 제목 17px(t5) · 본문 16px · 보조 14px · 캡션 13px(t7, 최소).
   결과는 주 숫자 t1/700, 보조 숫자 t3/600 으로 크기 차이를 둔다. 필드 라벨은 14px/600 `--fg-body`.
-- **글자색 역할**: 글자는 `--fg`·`--fg-body`·`--fg-muted` 세 단계만. 보조 글자의 최저선은 `--fg-muted`(gray-700, 흰 면 5.9:1 · gray-100 면 4.9:1).
-  gray-400~600 은 글자에 쓰지 않는다(`--fg-subtle` = 아이콘·placeholder·비활성 전용). 파란 결과 카드 위 보조 글자는 primary-100.
+- **글자색 역할**: 글자는 `--fg`·`--fg-body`·`--fg-muted` 세 단계만. 보조 글자의 최저선은 `--fg-muted`(gray-700, 흰 면과 gray-100 면에서 AA 충족).
+  gray-400~600 은 글자에 쓰지 않는다(`--fg-subtle` = 아이콘·placeholder·비활성 전용). 네이비 결과 카드 위 보조 글자는 primary-100.
 - **한국어 줄바꿈은 낱말 단위 (2026-12-03)**: `body` 에 `word-break: keep-all` · `overflow-wrap: break-word`. 어절 중간("도구입 / 니다")에서 끊기지 않고, 긴 영어·URL 만 넘칠 때 끊긴다. 컴포넌트마다 keep-all 을 다시 주지 않는다(상속).
-- **포커스 링**: `--ring` (primary-300 1px + primary-100 3px, TDS 링 방식). 입력은 2px primary 아웃라인.
+- **포커스 링**: `--ring` (흰색과 primary-700 이중 링, 헤더는 navy와 glacier). 입력은 2px primary 아웃라인.
 - **디자인 토큰 단일 출처는 `app/globals.css` 의 `@theme`·`:root`**. 새 스타일에 `px` 를 직접 쓰지 않고 토큰을 쓴다.
   - 간격 8단계 `--space-xs/sm/md/lg/xl/2xl/3xl/4xl` = 4·6·8·16·24·32·48·64 (TDS 4~32 + 레이아웃 확장 48·64). 12·20·28 같은 사이값은 쓰지 않는다.
     쓰임: 라벨과 필드 8 · 묶음 안 요소 16 · 카드 안쪽·필드 사이·제목과 내용 24 · 카드 사이·두 열 사이 32 · 섹션 안 큰 블록 48 · 섹션 사이 64.
@@ -392,8 +392,9 @@ Kitfolio = **a searchable library of small browser-based tools to calculate, con
 - **줄바꿈은 자동이 기본**이고, 끊는 위치를 정하고 싶은 카피는 문구 안에 `\n` 을 넣는다
   (제목·리드·카드 설명·FAQ·지원 문단은 `white-space: pre-line`). 제목은 `text-wrap: balance`, 본문은 `pretty`.
 - **구분선 금지.** 영역은 `1px` 선이 아니라 여백(`--space-*`)과 면 색 차이로 나눈다. 허용되는 선은 강조용 두꺼운 막대(인용·콜아웃 3~4px), 탭 활성 표시(2px), 번호 마커 연결선뿐이다.
-- **밑줄 버튼 금지.** 버튼형 링크·텍스트 버튼은 평소 투명, 호버 시 배경색이 들어오는 고스트 형태로 만든다
-  (`:is(...)` 고스트 규칙 목록에 추가). 밑줄은 본문 문장 안의 링크에만 쓴다.
+- **버튼과 링크는 기본·호버·포커스·방문 상태 모두 밑줄을 쓰지 않는다.** 본문·법적 고지·출처 링크도 포함한다.
+  보조 동작과 링크는 테두리 없는 고스트 버튼으로 만든다. 평소에는 투명하게 두고 호버 시 glacier-100 배경을 쓴다. 문장 속 링크는 굵기와 화살표로 구별한다.
+  키보드 포커스 링과 링크·버튼의 HTML 의미를 유지한다. 탭의 활성 표시선과 사용자가 문서에 지정한 밑줄 서식은 별개다.
 - **경력기술서·포트폴리오 빌더(`app/folio.css`)와 프롬프트(`/prompts`)도 같은 규칙**: 빌더 UI(`.fb-*`)와 프롬프트 목록·상세(블로그 클래스 재사용)는
   전부 공통 토큰만 쓰고 구분선·그림자·고정 폭 없이 면과 여백으로 나눈다. 알림은 토스트(저장 실패·불러오기·YAML 오류), PC 는 좌 미리보기 · 우 편집, 모바일은 위 편집 · 아래 미리보기.
   단, **문서 자체**(A4 경력기술서 `.rf-doc` · 1920×1080 슬라이드 `.pf-*`)는 인쇄·PDF 산출물이라 문서 전용 토큰(`.folio-doc`)과 고정 px 를 유지한다.
@@ -404,7 +405,7 @@ Kitfolio = **a searchable library of small browser-based tools to calculate, con
 
 > 아래 규칙은 기존 테마별 가이드보다 우선한다.
 
-1. **배경**: 개발 / 디자인 / 텍스트 · 모든 테마의 페이지 배경은 `blue-gray-50`.
+1. **배경**: 개발 / 디자인 / 텍스트 · 모든 테마의 페이지 배경은 `--white`.
    글로벌 CSS(`body`)에 공통 적용. (IDE 다크는 페이지 전체가 아니라 **출력 박스 내부에만** 적용)
 2. **콘텐츠 영역**: 모든 테마 공통 `max-width: 1216px` · 공통 레이아웃 컴포넌트(`.kf-main`)로 반영.
 3. **공통 컴포넌트 구조**: 루트 `app/layout.tsx`가 헤더 / 본문 / 푸터를 공통 컴포넌트로 렌더.
@@ -431,79 +432,22 @@ Kitfolio = **a searchable library of small browser-based tools to calculate, con
 
 ---
 
+### 도구 카드 아이콘과 간격
+
+- 도구마다 `app/components/ToolIcon.tsx`에 slug와 Phosphor 아이콘을 등록한다. `@phosphor-icons/react/dist/ssr/<Name>`에서 개별 import한다.
+- 홈, 블로그, 프롬프트, 관련 도구는 모두 `<ToolIcon slug={tool.slug} />`를 쓴다. 26px duotone, glacier-800 선과 glacier 채움은 공통 컴포넌트와 `.tool-icon`에서만 정한다. 카드마다 문자나 별도 이미지를 넣지 않는다.
+- 설명 행간은 1.5 이상, 제목과 설명 사이는 8px, 카드 안쪽 여백은 기본 16px이다. 새 도구는 `npm test`의 아이콘 등록 검사와 한·영 모바일/데스크톱 줄바꿈 검수를 거친다.
+
 ### 컬러 토큰
 
 Tailwind CSS v4 `@theme` 블록에 아래 토큰을 등록해서 사용한다.
 
-#### Base: Blue Gray
-```css
-@theme {
-  --color-blue-gray-50:  #F2F5FF;
-  --color-blue-gray-100: #E5EAF6;
-  --color-blue-gray-200: #D4D9E5;
-  --color-blue-gray-300: #BCC0CC;
-  --color-blue-gray-400: #9B9FAB;
-  --color-blue-gray-500: #878B96;
-  --color-blue-gray-600: #737782;
-  --color-blue-gray-700: #61646F;
-  --color-blue-gray-800: #50535E;
-  --color-blue-gray-900: #434650;
-  --color-blue-gray-950: #21242D;
-}
-```
-
-#### Point: Blue Primary
-```css
-@theme {
-  --color-blue-primary-50:  #f1f3fd;
-  --color-blue-primary-100: #e3e7fc;
-  --color-blue-primary-200: #c4cdf9;
-  --color-blue-primary-300: #a7b6f6;
-  --color-blue-primary-400: #899ff3;
-  --color-blue-primary-500: #6486ef;
-  --color-blue-primary-600: #3a70eb;
-  --color-blue-primary-700: #2d5dc8;
-  --color-blue-primary-800: #22499f;
-  --color-blue-primary-900: #18377c;
-  --color-blue-primary-950: #0a1d48;
-}
-```
-
-#### 테마별 컬러 사용 가이드
-
-> 페이지 배경은 모든 테마 공통 `blue-gray-50`. 아래는 인풋/출력 박스 내부 기준.
-
-**IDE / Editor** (출력 박스만 다크)
-- 작업 박스 / 인풋 패널: white (텍스트 `blue-gray-900`, 테두리 `blue-gray-200`)
-- 출력 패널 배경: `blue-gray-900` (#434650) (2026-11-28: 950 에서 한 단계 밝힘)
-- 출력 패널 헤더: `blue-gray-800` (#50535E)
-- 라인 넘버 / 주석: `blue-gray-300` (#BCC0CC)
-- 출력 일반 텍스트: `blue-gray-200` (#D4D9E5)
-- 신택스: 키워드·함수·불리언: `blue-primary-300` (#a7b6f6)
-- 신택스: 문자열: `blue-primary-200` (#c4cdf9)
-- 어두운 면 위 모든 글자는 AA 4.5:1 이상. 900 배경에서 본문 gray-100~200, 보조 gray-300 이상, 800 헤더 위 보조는 gray-200 이상. 800 을 본문 배경으로 쓰면 신택스 색이 AA 미달이라 쓰지 않는다.
-- 액티브 탭 / 포인트: `blue-primary-700` (#2d5dc8)
-- 상태 배지(라이트 영역): `blue-primary-100` bg + `blue-primary-700` text
-
-**Canvas** (라이트)
-- 작업 박스 / 인풋(컨트롤) 패널: white
-- 출력(프리뷰) 영역: `blue-gray-50` + `blue-gray-100` 체커보드 (그레이 활용)
-- 테두리: `blue-gray-200` (#D4D9E5)
-- 포인트 / 액티브: `blue-primary-700` (#2d5dc8)
-- 액티브 툴 배경: `blue-primary-100` (#e3e7fc)
-
-**Clean SaaS** (라이트)
-- 인풋 카드: white
-- 출력 카드: `blue-gray-100` bg + `blue-gray-200` border (그레이 활용)
-- CTA 버튼: `blue-primary-700` (#2d5dc8)
-- 배지: `blue-primary-100` bg + `blue-primary-700` text
-
-**공통 헤더**
-- 배경: white
-- 하단 보더: `blue-gray-100` (#E5EAF6)
-- 로고마크 배경: `blue-primary-700` (#2d5dc8)
-- 네비 액티브: `blue-primary-100` bg + `blue-primary-700` text
-- CTA: `blue-primary-700` (#2d5dc8)
+브랜드 색은 navy (#0F1B45), glacier (#69A5E3), lemon (#F4E846). 정의와 단계별 파생색은 `app/globals.css`의 @theme에서 관리한다.
+- 네이비와 중립색 약 70%, 블루 약 20%, 레몬 10% 이하. 오류·성공 등 의미색은 유지한다.
+- 헤더와 어두운 결과 면은 navy, 본문은 흰 면에 navy. IDE 출력은 gray-900, 헤더는 gray-800, 글자는 gray-200 또는 더 밝게 쓴다.
+- 주요 버튼·선택 탭은 glacier 면에 navy 글자. 밝은 면의 작은 링크는 대비를 위해 glacier-700을 쓴다.
+- 레몬은 화면당 한두 곳의 배지나 형광펜 강조에 네이비 글자와 함께 쓴다. 버튼 면과 흰 배경의 글자에는 쓰지 않는다.
+- 페이지는 흰색, 도구 카드와 안내 박스는 `--surface`(glacier-50, #F0F6FC, 흰색에 glacier 10%)를 쓴다. 중첩된 입력 면은 흰색, 호버는 glacier-100으로 구분한다.
 
 ---
 
@@ -548,10 +492,9 @@ Tailwind CSS v4 `@theme` 블록에 아래 토큰을 등록해서 사용한다.
 - NEW 뱃지는 `NAV` 항목의 `isNew`. 자동 종료 없음: 떼려면 `isNew` 를 지운다.
 - [프롬프트] 는 현재 언어로 공개된 업무 프롬프트가 있을 때만 보인다 (`layout.tsx` 가 `promptLangs` 를 계산해 넘긴다).
 - 높이: 48px (640px 이하는 2행 88px: 1행 로고·언어, 2행 메뉴 가로 스크롤. `--header-h` 도 88px 로 바뀐다)
-- 하단 보더: 0.5px `blue-gray-100`
-- 네비 아이템: 라운드 6px, 액티브 시 `blue-primary-100` 배경
-- 검색·즐겨찾기는 허브 히어로 영역에 배치 (헤더 아님)
-- 분류 탐색(카테고리·작업 칩)은 헤더가 아니라 허브 히어로에 둔다. 모바일은 1단 카테고리를 스티키 칩 바로 노출
+- 네이비 헤더에 흰 로고, 활성 메뉴는 glacier 배경에 navy 글자
+- 홈 상단에 검색과 바로가기를 두고 작업 탭 오른쪽에 즐겨찾기를 둔다.
+- 모바일은 주제 칩과 작업 탭을 각 줄에서 가로로 스크롤한다.
 
 ---
 

@@ -1,8 +1,8 @@
 /* 코드·웹 제작 */
 import type { GuideFigureMap } from "./types";
 
-// Tailwind 팔레트 생성기에 #3A70EB 를 넣었을 때의 실제 출력 (TailwindPalette.generatePalette, 입력색은 500 에 고정)
-const PALETTE_3A70EB = ["#F4F8FF", "#E5EDFD", "#C2D5FC", "#9ABAF9", "#6F9CF7", "#3A70EB", "#1A55EA", "#1140B4", "#092B81", "#031851", "#020F38"];
+// Tailwind 팔레트 생성기에 #69A5E3 를 넣었을 때의 실제 출력 (TailwindPalette.generatePalette, 입력색은 400 에 고정)
+const PALETTE_GLACIER = ["#F4F8FD", "#E4EEF9", "#C0D8F2", "#96BEE9", "#69A5E3", "#2581D4", "#006AB9", "#00508E", "#003765", "#00203E", "#00142B"];
 const STOPS = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
 
 export const WEB_FIGURES: GuideFigureMap = {
@@ -109,9 +109,9 @@ export const WEB_FIGURES: GuideFigureMap = {
       parts: [
         { t: "tabs", label: "타입", items: ["linear", "radial", "conic"], m: 1 },
         { t: "slider", label: "각도", value: "135°", pct: 37, m: 2 },
-        { t: "swatches", colors: ["#3A70EB", "#6486EF"], labels: ["0%", "100%"], m: 3 },
-        { t: "preview", background: "linear-gradient(135deg, #3A70EB 0%, #6486EF 100%)", ratio: "16 / 5" },
-        { t: "code", title: "CSS", lines: ["background: linear-gradient(135deg, #3A70EB 0%, #6486EF 100%);"], m: 4 },
+        { t: "swatches", colors: ["#69A5E3", "#0F1B45"], labels: ["0%", "100%"], m: 3 },
+        { t: "preview", background: "linear-gradient(135deg, #69A5E3 0%, #0F1B45 100%)", ratio: "16 / 5" },
+        { t: "code", title: "CSS", lines: ["background: linear-gradient(135deg, #69A5E3 0%, #0F1B45 100%);"], m: 4 },
       ],
       notes: [
         { title: "타입", body: "한 방향으로 번지는 linear, 중심에서 퍼지는 radial, 중심을 따라 도는 conic 중 고르세요." },
@@ -125,9 +125,9 @@ export const WEB_FIGURES: GuideFigureMap = {
       parts: [
         { t: "tabs", label: "Type", items: ["linear", "radial", "conic"], m: 1 },
         { t: "slider", label: "Angle", value: "135°", pct: 37, m: 2 },
-        { t: "swatches", colors: ["#3A70EB", "#6486EF"], labels: ["0%", "100%"], m: 3 },
-        { t: "preview", background: "linear-gradient(135deg, #3A70EB 0%, #6486EF 100%)", ratio: "16 / 5" },
-        { t: "code", title: "CSS", lines: ["background: linear-gradient(135deg, #3A70EB 0%, #6486EF 100%);"], m: 4 },
+        { t: "swatches", colors: ["#69A5E3", "#0F1B45"], labels: ["0%", "100%"], m: 3 },
+        { t: "preview", background: "linear-gradient(135deg, #69A5E3 0%, #0F1B45 100%)", ratio: "16 / 5" },
+        { t: "code", title: "CSS", lines: ["background: linear-gradient(135deg, #69A5E3 0%, #0F1B45 100%);"], m: 4 },
       ],
       notes: [
         { title: "Type", body: "Choose linear to blend in one direction, radial to spread from a center, or conic to sweep around a center." },
@@ -142,10 +142,10 @@ export const WEB_FIGURES: GuideFigureMap = {
     ko: {
       caption: "베이스 HEX 하나로 11단계 팔레트를 만들고, 쓰는 형식의 코드로 복사합니다.",
       parts: [
-        { t: "fields", items: [{ label: "베이스 색상", value: "#3A70EB" }, { label: "색상 이름", value: "brand" }], m: 1 },
-        { t: "swatches", colors: PALETTE_3A70EB, labels: STOPS, m: 2 },
+        { t: "fields", items: [{ label: "베이스 색상", value: "#69A5E3" }, { label: "색상 이름", value: "brand" }], m: 1 },
+        { t: "swatches", colors: PALETTE_GLACIER, labels: STOPS, m: 2 },
         { t: "tabs", items: ["Tailwind v4", "Tailwind v3", "CSS"], m: 3 },
-        { t: "code", lines: ["@theme {", "  --color-brand-50: #F4F8FF;", "  …", "  --color-brand-500: #3A70EB;", "}"], m: 4 },
+        { t: "code", lines: ["@theme {", "  --color-brand-50: #F4F8FD;", "  …", "  --color-brand-400: #69A5E3;", "}"], m: 4 },
       ],
       notes: [
         { title: "베이스 색상 · 이름", body: "브랜드 색의 HEX를 넣고, 코드에 쓸 색상 이름을 정하세요." },
@@ -157,10 +157,10 @@ export const WEB_FIGURES: GuideFigureMap = {
     en: {
       caption: "Turn one base HEX into an 11-shade palette and copy it in the format you use.",
       parts: [
-        { t: "fields", items: [{ label: "Base color", value: "#3A70EB" }, { label: "Color name", value: "brand" }], m: 1 },
-        { t: "swatches", colors: PALETTE_3A70EB, labels: STOPS, m: 2 },
+        { t: "fields", items: [{ label: "Base color", value: "#69A5E3" }, { label: "Color name", value: "brand" }], m: 1 },
+        { t: "swatches", colors: PALETTE_GLACIER, labels: STOPS, m: 2 },
         { t: "tabs", items: ["Tailwind v4", "Tailwind v3", "CSS"], m: 3 },
-        { t: "code", lines: ["@theme {", "  --color-brand-50: #F4F8FF;", "  …", "  --color-brand-500: #3A70EB;", "}"], m: 4 },
+        { t: "code", lines: ["@theme {", "  --color-brand-50: #F4F8FD;", "  …", "  --color-brand-400: #69A5E3;", "}"], m: 4 },
       ],
       notes: [
         { title: "Base color and name", body: "Enter your brand HEX and the color name to use in code." },
@@ -178,7 +178,7 @@ export const WEB_FIGURES: GuideFigureMap = {
         { t: "tabs", label: "이미지 소스", items: ["이미지 첨부", "이미지 URL", "생성 코드"], m: 1 },
         { t: "fields", items: [{ label: "제목", value: "Kitfolio | 일하는 사람을 위한 작은 웹 도구 모음" }, { label: "표시 도메인", value: "kitfolio.app" }], m: 2 },
         { t: "chips", items: ["카카오톡", "Facebook", "X", "LinkedIn", "네이버 블로그"], active: [0], m: 3 },
-        { t: "preview", background: "linear-gradient(135deg, #2d5dc8, #899ff3)", caption: "Kitfolio | 일하는 사람을 위한 작은 웹 도구…", ratio: "1.91 / 1", m: 4 },
+        { t: "preview", background: "linear-gradient(135deg, #275583, #87b7e9)", caption: "Kitfolio | 일하는 사람을 위한 작은 웹 도구…", ratio: "1.91 / 1", m: 4 },
       ],
       notes: [
         { title: "이미지 소스", body: "OG 이미지 파일을 올리거나, 이미지 파일 URL을 넣거나, 지원하는 이미지 생성 코드를 붙여 넣으세요. 웹페이지 주소를 분석하는 기능은 아닙니다." },
@@ -193,7 +193,7 @@ export const WEB_FIGURES: GuideFigureMap = {
         { t: "tabs", label: "Image source", items: ["Upload image", "Image URL", "Source code"], m: 1 },
         { t: "fields", items: [{ label: "Title", value: "Kitfolio | Small web tools to calculate, convert, create and check" }, { label: "Display domain", value: "kitfolio.app" }], m: 2 },
         { t: "chips", items: ["KakaoTalk", "Facebook", "X", "LinkedIn", "Naver Blog"], active: [1], m: 3 },
-        { t: "preview", background: "linear-gradient(135deg, #2d5dc8, #899ff3)", caption: "Kitfolio | Small web tools to calculate, convert…", ratio: "1.91 / 1", m: 4 },
+        { t: "preview", background: "linear-gradient(135deg, #275583, #87b7e9)", caption: "Kitfolio | Small web tools to calculate, convert…", ratio: "1.91 / 1", m: 4 },
       ],
       notes: [
         { title: "Image source", body: "Upload the OG image, enter a direct image file URL, or paste supported image source code. It does not analyze web page addresses." },

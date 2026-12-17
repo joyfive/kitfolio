@@ -4,6 +4,7 @@
    텍스트 영역은 마운트 시점 값으로 로컬 상태를 만든다: 입력 중인 "- " 같은 미완성 줄이
    변환 왕복에서 사라지지 않게 하기 위해서다. 문서를 바꾸거나 yml 탭에서 돌아오면
    폼 전체가 다시 마운트되어 새 값으로 초기화된다. */
+import { TextUnderlineIcon } from "@phosphor-icons/react/dist/csr/TextUnderline";
 import { useId, useRef, useState, type ReactNode } from "react";
 import type { ListItem, Rich } from "../../lib/folio/types";
 import { FOLIO_FONTS, resolveFont } from "../../lib/folio/fonts";
@@ -64,7 +65,7 @@ export function Field({
 const FORMATS = [
   { key: "bold", mark: "**", glyph: "B", label: { ko: "굵게", en: "Bold" }, hotkey: "b" },
   { key: "italic", mark: "*", glyph: "I", label: { ko: "기울임", en: "Italic" }, hotkey: "i" },
-  { key: "underline", mark: "++", glyph: "U", label: { ko: "밑줄", en: "Underline" }, hotkey: "u" },
+  { key: "underline", mark: "++", glyph: <TextUnderlineIcon size={16} aria-hidden="true" />, label: { ko: "밑줄", en: "Underline" }, hotkey: "u" },
 ] as const;
 
 function TextArea({
@@ -298,7 +299,7 @@ export function ColorField({ label, value, onChange }: { label: string; value: s
     <div className="fb-field">
       <label htmlFor={id}>{label}</label>
       <div className="fb-color">
-        <input type="color" aria-label={label} value={valid ? value : "#2d5dc8"} onChange={(e) => onChange(e.target.value.toUpperCase())} />
+        <input type="color" aria-label={label} value={valid ? value : "#275583"} onChange={(e) => onChange(e.target.value.toUpperCase())} />
         <input id={id} type="text" value={value} spellCheck={false} onChange={(e) => onChange(e.target.value)} />
       </div>
     </div>

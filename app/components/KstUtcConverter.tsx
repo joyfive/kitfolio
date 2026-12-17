@@ -235,7 +235,7 @@ export default function KstUtcConverter() {
               <span className="pane-tab">
                 <span
                   className="tab-dot"
-                  style={ok ? { background: "var(--color-blue-primary-400)" } : undefined}
+                  style={ok ? { background: "var(--color-glacier-400)" } : undefined}
                 />
                 {t("out.panel")}
               </span>

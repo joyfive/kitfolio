@@ -10,9 +10,9 @@ import { HUB, OG_BADGE, SITE, actionOf, categoryOf, getTool, type Lang } from ".
    폰트는 빌드 시 로컬 파일에서 로드 (한글 글리프 필요 → Noto Sans KR).
 
    디자인 (2026-12-10, 토스 스타일 캐러셀 카드):
-   - 가운데 파란(primary-700) 카드 한 장 = 이 도구. 안에는 카테고리·작업 칩, 제목, 맨 아래 로고 + OG_BADGE 칩만 둔다.
+   - 가운데 네이비 카드 한 장 = 이 도구. 안에는 카테고리·작업 칩, 제목, 맨 아래 로고 + OG_BADGE 칩만 둔다.
      설명 문장(og.subtitle)은 이미지에 넣지 않는다. 그 문장은 og:description 으로 링크 카드에 따로 나온다.
-   - 양옆은 글자 없는 흰 스켈레톤 카드, 카드 아래 캐러셀 점 4개 중 2번째 활성.
+   - 양옆은 글자 없는 glacier-50 스켈레톤 카드, 카드 아래 캐러셀 점 4개 중 2번째 활성.
      카드 윗면부터 점까지 한 묶음으로 세로 가운데 정렬.
    - 링크 카드에서 약 0.4배로 줄어 보이므로 사이트 값의 2.5배 안팎을 쓴다 (카드 라운드 16 → 40).
    - 네이버·카카오는 가운데를 정사각형으로 자르므로 가운데 카드는 630px 보다 좁은 560px 이다.
@@ -23,26 +23,26 @@ export const OG_SIZE = { width: 1200, height: 630 };
 
 /* 사이트 토큰 값 (globals.css): Satori 는 CSS 변수를 못 읽으므로 같은 값을 적는다 */
 const C = {
-  page: "#F2F5FF", // blue-gray-50: 페이지 배경
-  surface: "#E5EAF6", // blue-gray-100: 스켈레톤 막대
-  dotOff: "#BCC0CC", // blue-gray-300: 꺼진 캐러셀 점 (장식)
+  card: "#F0F6FC",
+  surface: "#E1EDF9",
+  dotOff: "#BCC6DB",
   white: "#FFFFFF",
-  primary: "#2d5dc8", // blue-primary-700: 가운데 카드 면 · 켜진 점
-  primaryDeep: "#22499f", // blue-primary-800: 카드 위 칩 면
-  primary200: "#c4cdf9", // 허브 제목 강조어
+  navy: "#0F1B45",
+  glacier: "#69A5E3",
+  lemon: "#F4E846",
 };
 
 const CARD_W = 560;
 const CARD_H = 470;
 const SIDE_GAP = 32;
 
-/* 브랜드 심볼 (public/favicon-96.png 와 같은 모양), 파란 면 위에 올리는 밝은 버전 */
+/* 브랜드 심볼 (public/favicon-96.png 와 같은 모양), 네이비 면 위에 올리는 밝은 버전 */
 const LOGO_SVG =
   '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">' +
   '<path d="M1 7V1H2.76471V3.15858H3.58824L5.02353 1H6.92941L5.14118 3.78698L7 7H5.07059L3.6 4.55385H2.76471V7H1Z" fill="#FFFFFF"/>' +
-  '<rect x="1" y="9" width="6" height="6" rx="1" fill="#a7b6f6"/>' +
-  '<rect x="9" y="9" width="6" height="6" rx="1" fill="#e3e7fc"/>' +
-  '<rect x="9" y="1" width="6" height="6" rx="1" fill="#c4cdf9"/></svg>';
+  '<rect x="1" y="9" width="6" height="6" rx="1" fill="#C3DBF4"/>' +
+  '<rect x="9" y="9" width="6" height="6" rx="1" fill="#69A5E3"/>' +
+  '<rect x="9" y="1" width="6" height="6" rx="1" fill="#87B7E9"/></svg>';
 const LOGO_DATA_URI =
   "data:image/svg+xml;base64," + Buffer.from(LOGO_SVG).toString("base64");
 
@@ -106,7 +106,7 @@ function SideCard({ side }: { side: "left" | "right" }) {
         height: CARD_H,
         display: "flex",
         justifyContent: side === "left" ? "flex-end" : "flex-start",
-        background: C.white,
+        background: C.card,
         borderRadius: 40,
       }}
     >
@@ -145,7 +145,7 @@ async function renderOg({ category, action, title, chips }: OgInput) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: C.page,
+          background: C.white,
           fontFamily: "NotoSansKR",
         }}
       >
@@ -161,13 +161,13 @@ async function renderOg({ category, action, title, chips }: OgInput) {
                 display: "flex",
                 flexDirection: "column",
                 padding: "48px 48px 40px",
-                background: C.primary,
+                background: C.navy,
                 borderRadius: 40,
               }}
             >
               <div style={{ display: "flex", gap: 10 }}>
-                {category && <Chip text={category} bg={C.white} color={C.primary} />}
-                {action && <Chip text={action} bg={C.primaryDeep} color={C.white} />}
+                {category && <Chip text={category} bg={C.lemon} color={C.navy} />}
+                {action && <Chip text={action} bg={C.glacier} color={C.navy} />}
               </div>
               <div
                 style={{
@@ -185,7 +185,7 @@ async function renderOg({ category, action, title, chips }: OgInput) {
                 {title.map((word, i) => (
                   <div key={i} style={{ display: "flex" }}>
                     {word.map((seg, j) => (
-                      <span key={j} style={seg.accent ? { color: C.primary200 } : undefined}>
+                      <span key={j} style={seg.accent ? { color: C.lemon } : undefined}>
                         {seg.text}
                       </span>
                     ))}
@@ -200,7 +200,7 @@ async function renderOg({ category, action, title, chips }: OgInput) {
                   <div style={{ fontSize: 24, fontWeight: 700, color: C.white }}>{SITE.name}</div>
                 </div>
                 {chips.map((c) => (
-                  <Chip key={c} text={c} bg={C.primaryDeep} color={C.white} size={18} />
+                  <Chip key={c} text={c} bg={C.glacier} color={C.navy} size={18} />
                 ))}
               </div>
             </div>
@@ -214,7 +214,7 @@ async function renderOg({ category, action, title, chips }: OgInput) {
                   width: k === 1 ? 36 : 12,
                   height: 12,
                   borderRadius: 6,
-                  background: k === 1 ? C.primary : C.dotOff,
+                  background: k === 1 ? C.glacier : C.dotOff,
                 }}
               />
             ))}

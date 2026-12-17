@@ -41,6 +41,8 @@ The homepage should communicate one thing above all:
 > "Find a useful tool quickly." Discovery is by topic (8 categories) then task (7 action tags), plus search by the job ("PDF 합치기").
 
 ## Consistency notes
+- For tool cards use the shared `ToolIcon` (Phosphor 26px duotone) and register the slug per `/build-tool`. Check 1.5 line height for descriptions, 8px title spacing, 16px card padding, and long Korean and English titles on mobile and desktop.
+- Use borderless ghost links and secondary actions. Preserve the tab selection bar and keyboard focus ring.
 - Visual identity follows the design tokens and three-layout system defined in the root `CLAUDE.md` (Card / IDE / Canvas). Do not invent new aesthetics that conflict with those tokens. Layout names (Clean, IDE, Canvas) are internal; never show them to users as tags.
 - Tool names: the page language's name is the main title, the other language is secondary (KO: 국문 메인 / EN: English main), on cards and in the h1 alike.
 - Tone: concise, factual, professional. No hype, no emoji-driven marketing copy.

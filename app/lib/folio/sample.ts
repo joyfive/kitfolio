@@ -82,7 +82,7 @@ const PROFILE: Record<DocLang, SourceDoc> = {
 const RESUME: Record<DocLang, SourceDoc> = {
   ko: {
     company_name: "새솔랩",
-    primary: "#2D5DC8",
+    primary: "#275583",
     headline: "Product Manager · 백오피스 / 운영 시스템",
     capabilities: [
       { title: "정산·주문 시스템 설계", desc: "사업자 유형별 정산 정책 분기, 상태값 모델링, 대사 플로우 설계" },
@@ -114,7 +114,7 @@ const RESUME: Record<DocLang, SourceDoc> = {
   },
   en: {
     company_name: "Brightleaf Labs",
-    primary: "#2D5DC8",
+    primary: "#275583",
     headline: "Product Manager · Back-office & Operations",
     capabilities: [
       { title: "Settlement & order systems", desc: "Policy branching by seller type, status modeling, reconciliation flows" },
@@ -160,7 +160,7 @@ const DIAGRAM: Record<DocLang, string> = {
 const PORTFOLIO: Record<DocLang, SourceDoc> = {
   ko: {
     company_name: "새솔랩",
-    primary: "#2D5DC8",
+    primary: "#275583",
     title: "흩어진 운영을 하나의 흐름으로",
     headline: "Product Manager",
     philosophy: [
@@ -224,7 +224,7 @@ const PORTFOLIO: Record<DocLang, SourceDoc> = {
   },
   en: {
     company_name: "Brightleaf Labs",
-    primary: "#2D5DC8",
+    primary: "#275583",
     title: "Turning scattered operations into one flow",
     headline: "Product Manager",
     philosophy: [
@@ -297,7 +297,7 @@ export const samplePortfolio = (lang: DocLang): SourceDoc => clone(PORTFOLIO[lan
 /** 빈 새 문서: 회사명과 강조색만 */
 export const blankDoc = (lang: DocLang): SourceDoc => ({
   company_name: lang === "ko" ? "새 지원처" : "New company",
-  primary: "#2D5DC8",
+  primary: "#275583",
 });
 
 /** 첫 방문 기본 작업공간: 예시 프로필 + 두 도구 예시 문서 하나씩 */

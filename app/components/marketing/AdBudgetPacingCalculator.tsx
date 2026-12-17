@@ -270,7 +270,7 @@ export default function AdBudgetPacingCalculator() {
               {/* Progress bars */}
               <div className="bp-bars">
                 <ProgressBar label={t("bp.timebar")} pct={result.timePct} value={fmtPct(result.timePct, 1)} color="var(--color-blue-gray-600)" />
-                <ProgressBar label={t("bp.burnbar")} pct={result.burnPct} value={fmtPct(result.burnPct, 1)} color={result.status === "over" ? "#c0504e" : result.status === "under" ? "#f59e0b" : "var(--color-blue-primary-600)"} />
+                <ProgressBar label={t("bp.burnbar")} pct={result.burnPct} value={fmtPct(result.burnPct, 1)} color={result.status === "over" ? "#c0504e" : result.status === "under" ? "#f59e0b" : "var(--color-glacier-600)"} />
               </div>
 
               {/* Metric grid */}
