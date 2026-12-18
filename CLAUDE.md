@@ -304,7 +304,6 @@ Kitfolio = **a searchable library of small browser-based tools to calculate, con
 ## 구조 원칙
 - 공개 웹 도구의 입력 데이터는 브라우저에서 처리한다.
 - 외부 API는 무료 API만 활용 (유료 API, LLM API 사용 금지)
-- 인스타그램 자동 DM은 노션에서 규칙과 발송내역을 관리하고, Kitfolio Webhook과 비공개 Blob에서 실행·중복 방지 상태를 처리한다. [운영 안내](docs/instagram-auto-dm.md)
 - 각 도구는 독립 페이지 (`/tool-name`)
 - 허브페이지 (`/`)는 전체 도구 목록 + 카테고리 + 설명
 

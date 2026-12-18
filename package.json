@@ -10,15 +10,13 @@
     "test": "node --import tsx --test \"app/lib/**/__tests__/*.test.ts\"",
     "validate:content": "node --import tsx scripts/validate-content.ts",
     "gen:tailwind-css": "node --import tsx scripts/gen-tailwind-css.ts",
-    "gen:lunar-table": "node --import tsx scripts/gen-lunar-table.ts",
-    "instagram-dm:sync-accounts": "node --import tsx scripts/sync-instagram-dm-accounts.ts"
+    "gen:lunar-table": "node --import tsx scripts/gen-lunar-table.ts"
   },
   "dependencies": {
     "@babel/parser": "^8.0.5",
     "@next/third-parties": "^15.5.19",
     "@phosphor-icons/react": "^2.1.10",
     "@types/culori": "^4.0.1",
-    "@vercel/blob": "^2.9.0",
     "@zxing/browser": "^0.2.1",
     "culori": "^4.0.2",
     "dompurify": "^3.4.11",

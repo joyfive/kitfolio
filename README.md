@@ -15,11 +15,6 @@ SEO에 최적화된 단일 도메인과 서브패스 구조입니다.
   언어로 렌더되어 양국어 모두 색인됨 + `hreflang` 연결
 - Vercel 배포 대상
 
-## 운영 도구
-
-Instagram 게시물별 댓글 자동 DM은 노션에서 설정하고 Kitfolio 서버에서 처리합니다. 계정 연결,
-Webhook, 게시물 규칙 및 실계정 시험 방법은 [인스타그램 자동 DM 운영 안내](docs/instagram-auto-dm.md)를 참고하세요.
-
 ## SEO 구조
 
 - **콘텐츠 단일 출처**: `app/lib/content.ts` 한 파일에 페이지별 **제목 / 설명 / 키워드**를
