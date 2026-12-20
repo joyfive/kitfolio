@@ -3014,6 +3014,229 @@ export const TOOLS: Tool[] = [
     },
   },
 
+  {
+    slug: "image-prompt-generator",
+    layout: "card",
+    category: "docs-images",
+    actions: ["generate"],
+    searchTerms: {
+      ko: ["챗GPT 이미지 프롬프트", "AI 그림 명령어", "제품 사진 AI로 만들기", "썸네일 AI 프롬프트", "이미지 생성 프롬프트 쓰는 법"],
+      en: ["chatgpt image prompt", "ai image prompt template", "product photo ai prompt", "thumbnail ai prompt"],
+    },
+    ready: true,
+    indexable: false,
+    name: { ko: "이미지 프롬프트 생성기", en: "Image Prompt Generator" },
+    relatedTools: ["image-resizer-cropper", "open-graph-preview", "image-optimizer"],
+    seo: {
+      ko: {
+        title: "이미지 프롬프트 생성기 | 용도별 프리셋·검수 목록",
+        description:
+          "ChatGPT 이미지 생성에 붙여 넣을 프롬프트를 용도·스타일·비율만 골라 만듭니다. 문구 철자 고정과 결과 검수 목록까지 함께 줍니다.",
+        keywords: ["이미지 프롬프트 생성기", "이미지 프롬프트", "GPT 이미지 프롬프트", "챗GPT 이미지 생성", "AI 이미지 프롬프트", "프롬프트 템플릿"],
+      },
+      en: {
+        title: "Image Prompt Generator | Presets by Use and a Review Checklist",
+        description:
+          "Build a prompt for ChatGPT and other image AIs by picking a use, style and aspect ratio. Exact on-image text, follow-up edits and a review checklist are included.",
+        keywords: ["image prompt generator", "ai image prompt", "chatgpt image prompt", "image prompt template", "gpt image prompt"],
+      },
+    },
+    content: {
+      ko: {
+        card: "용도·스타일·비율을 고르면 이미지 생성 AI에 붙여 넣을 프롬프트와 생성 후 확인할 목록을 만들어 줍니다.",
+        description:
+          "ChatGPT 이미지 생성에 붙여 넣을 프롬프트를 용도·스타일·비율만 골라 만듭니다. 문구 철자 고정과 결과 검수 목록까지 함께 줍니다.",
+        howItWorks: [
+          "용도: 제품 광고 사진·포스터·로고 시안 같은 용도 고르기",
+          "주제: 무엇을 그릴지 한 문장으로 쓰고 사용처 채우기",
+          "스타일·구도·비율: 기본값을 확인하고 필요하면 바꾸기",
+          "넣을 문구: 이미지에 들어갈 글자를 줄마다 쓰거나 비우기",
+          "완성 프롬프트: 복사해 붙여 넣고 수정 요청·확인 목록 보기",
+        ],
+        aeo: {
+          what: "이미지 프롬프트 생성기는 용도·주제·스타일·구도·비율을 고르면 ChatGPT 같은 이미지 생성 AI에 붙여 넣을 프롬프트를 정해진 순서로 조립해 주는 도구입니다. AI를 부르지 않고 이 화면에서 문장만 만들며, 생성 후 확인할 목록과 한두 가지만 고치는 수정 요청 문장도 함께 줍니다.",
+          who: "상세페이지 사진·행사 포스터·영상 썸네일·카드뉴스 표지를 직접 만들어야 하는 1인 사업자, 마케터, 디자이너가 아닌 실무자를 위한 도구입니다.",
+          how: "용도별로 정해 둔 요청 문장·스타일 설명·기본 구도·비율에 입력값을 더해 요청 → 주제 → 사용처 → 보는 사람 → 스타일 → 구도 → 색 → 비율 → 글자 → 참고 이미지 → 피할 것 순서의 라벨 줄로 만듭니다. 문구가 있으면 철자 그대로 넣으라는 지시를, 없으면 글자를 넣지 말라는 지시를 붙입니다.",
+          why: "이미지 AI는 막연한 요청보다 사용처·비율·글자·피할 것을 분명히 적은 요청에서 결과가 안정적이고, 매번 같은 항목을 빠뜨리지 않고 쓰기가 번거롭기 때문입니다.",
+        },
+        guide: [
+          {
+            heading: "좋은 이미지 요청에 들어가는 여섯 가지",
+            body: [
+              "결과가 들쭉날쭉한 요청은 대개 무엇을 그릴지만 적혀 있습니다. 어디에 쓸지(사용처), 누가 볼지, 어떤 느낌인지(스타일), 대상을 어디에 둘지(구도), 어떤 비율인지, 무엇을 빼야 하는지까지 적으면 AI가 추측할 부분이 줄어듭니다. 이 도구는 그 항목을 늘 같은 순서의 라벨 줄로 써서 빠뜨리지 않게 합니다.",
+              "스타일은 '예쁘게' 같은 말보다 조명·배경·질감처럼 눈에 보이는 조건으로 적어야 합니다. 그래서 스타일을 고르면 '부드러운 소프트박스 조명과 자연스러운 바닥 그림자'처럼 구체적인 설명이 들어갑니다.",
+            ],
+          },
+          {
+            heading: "글자는 정확한 문구로, 아니면 아예 빼기",
+            body: [
+              "이미지 AI는 철자·숫자·로고를 틀리게 그리는 일이 잦습니다. 이미지 안에 글자가 필요하면 넣을 문구를 줄마다 따로 쓰세요. 그 문구만 철자 그대로 넣고 다른 글자는 넣지 말라는 지시가 붙습니다. 글자가 필요 없으면 비워 두면 글자·숫자·로고를 넣지 말라는 지시가 들어가, 엉뚱한 글자가 섞이는 일을 줄입니다.",
+              "그래도 최종 문구는 생성된 이미지를 디자인 도구에 불러와 다시 얹는 편이 가장 정확합니다. 특히 날짜·가격·전화번호는 한 글자씩 대조하세요.",
+            ],
+          },
+          {
+            heading: "한 번에 다 바꾸지 말고 한두 가지씩",
+            body: [
+              "첫 결과가 마음에 들지 않을 때 구도·배경·조명·글자를 한꺼번에 바꿔 달라고 하면 좋았던 부분까지 바뀌기 쉽습니다. 결과 아래의 수정 요청 문장은 나머지는 그대로 두고 배경만, 조명만, 글자만, 비율만 바꾸도록 나눠 두었습니다.",
+              "제품·인물·로고처럼 모양이 정확해야 하는 대상은 원본 사진을 함께 첨부하세요. '참고 이미지를 함께 첨부할게요'를 켜면 첨부한 대상의 모양·색·라벨을 유지하라는 줄이 들어갑니다.",
+            ],
+          },
+        ],
+        examples: [
+          {
+            title: "쇼핑몰 상세페이지 제품 사진",
+            input: "제품 광고 사진 · 주제: 유리병에 담긴 콜드브루 커피 · 사용처: 쇼핑몰 상세페이지 첫 화면 · 스튜디오 촬영 · 3/4 각도 · 4:5 · 참고 이미지 켬",
+            result: "\"제품 광고 사진을 1장 만들어 주세요.\"로 시작해 스튜디오 조명 설명, 비율: 4:5 세로 (1080×1350px), 글자를 넣지 말라는 줄, 첨부한 제품의 모양·색·라벨을 유지하라는 줄, 피할 것: 실물과 다른 제품 모양이나 라벨, 워터마크로 끝나는 9줄 프롬프트",
+            note: "생성 후에는 제품 모양·라벨·색을 원본 사진과 나란히 비교하라는 확인 항목이 함께 나옵니다.",
+          },
+          {
+            title: "행사 포스터에 날짜 넣기",
+            input: "포스터·행사 키비주얼 · 주제: 겨울밤 야외 재즈 공연 · 미니멀 · 색 #0F1B45, #F4E846 · 넣을 문구 두 줄: 겨울밤 재즈 / 12월 27일 토요일 저녁 7시",
+            result: "색: #0F1B45, #F4E846 위주로 쓰고 다른 색은 줄여 주세요. 이어서 두 문구를 따옴표로 한 줄씩 넣고 다른 글자는 넣지 말라는 지시가 붙습니다.",
+            note: "문구와 색을 함께 넣으면 철자 대조와 명도대비 확인이 확인 목록에 추가됩니다.",
+          },
+        ],
+        limitations: [
+          "이 도구는 프롬프트 문장만 만듭니다. 이미지를 직접 만들지 않으며, 같은 프롬프트라도 AI 서비스와 시점에 따라 결과가 다릅니다.",
+          "AI가 비율·픽셀 크기를 정확히 지키지 않을 수 있습니다. 정확한 크기가 필요하면 생성 후 사진 크기 조절·자르기로 맞추세요.",
+          "문구를 철자 그대로 넣으라고 지시해도 한글·숫자가 틀리게 나올 수 있습니다. 최종 문구는 디자인 도구에서 다시 얹는 것이 안전합니다.",
+          "다른 사람의 얼굴·상표·작품을 닮게 만드는 용도로는 쓰지 마세요. 사용 전 권리와 사실 관계는 직접 확인해야 합니다.",
+        ],
+      },
+      en: {
+        card: "Pick a use, style and aspect ratio to get a prompt for any image AI, plus a checklist for reviewing the result.",
+        description:
+          "Build a prompt for ChatGPT and other image AIs by picking a use, style and aspect ratio. Exact on-image text, follow-up edits and a review checklist are included.",
+        howItWorks: [
+          "Use: choose a use such as product ad photo, poster or logo concepts",
+          "Subject: describe what to draw in one sentence and fill in where it is used",
+          "Style, composition and ratio: check the defaults and change them if needed",
+          "Text to include: write each phrase on its own line, or leave it empty",
+          "Your prompt: copy and paste it, then use the follow-up edits and checklist",
+        ],
+        aeo: {
+          what: "An Image Prompt Generator assembles a prompt for ChatGPT and other image AIs from the use, subject, style, composition and aspect ratio you pick, in a fixed order. It calls no AI and only writes the text on this page, along with a review checklist and follow-up edits that change one thing at a time.",
+          who: "It is for solo business owners, marketers and other non-designers who have to make product photos, event posters, video thumbnails or carousel covers themselves.",
+          how: "Each use has a preset request, style descriptions, a default composition and an aspect ratio. Your input is added to build labeled lines in this order: request, subject, used for, audience, style, composition, colors, aspect ratio, text, reference image, avoid. With text it adds an instruction to keep the exact spelling; without text it says to add no letters at all.",
+          why: "Image AIs give steadier results when the request spells out the use, ratio, text and things to avoid, and writing all of those every time without missing one is tedious.",
+        },
+        guide: [
+          {
+            heading: "Six things a good image request covers",
+            body: [
+              "Requests that give uneven results usually say only what to draw. Adding where it will be used, who will see it, the look (style), where the subject sits (composition), the aspect ratio and what to leave out cuts down how much the AI has to guess. This tool writes those items as labeled lines in the same order every time so none are missed.",
+              "Describe style in visible terms such as lighting, background and texture rather than words like \"nice\". Picking a style adds a concrete description such as \"soft box lighting and a natural contact shadow\".",
+            ],
+          },
+          {
+            heading: "Give exact text, or none at all",
+            body: [
+              "Image AIs often misspell words, numbers and logos. If the image needs text, write each phrase on its own line; the prompt then says to include only that text with the exact spelling. Leave it empty and the prompt says to add no letters, numbers or logos, which keeps stray text out.",
+              "Even so, the most accurate way to set final text is to bring the generated image into a design tool and add the text there. Check dates, prices and phone numbers character by character.",
+            ],
+          },
+          {
+            heading: "Change one or two things at a time",
+            body: [
+              "If you ask the AI to change composition, background, lighting and text all at once, the parts you liked tend to change too. The follow-up edits under the result each keep everything else and change only the background, the lighting, the text or the ratio.",
+              "For subjects whose shape must stay exact, such as products, people and logos, attach the original photo. Turning on \"I will attach a reference image\" adds a line telling the AI to keep the shape, colors and label of the attached subject.",
+            ],
+          },
+        ],
+        examples: [
+          {
+            title: "A product photo for an online store",
+            input: "Product ad photo · Subject: a cold brew coffee in a glass bottle · Used for: the top of an online store product page · Studio shot · Three-quarter angle · 4:5 · Reference image on",
+            result: "A 9-line prompt that opens with \"Create one product advertising photo.\", describes studio lighting, sets Aspect ratio: 4:5 portrait (1080×1350px), says to add no text, keeps the attached product's shape, colors and label, and ends with Avoid: changes to the product's real shape or label, watermarks",
+            note: "The checklist then asks you to compare the product's shape, label and color side by side with the original photo.",
+          },
+          {
+            title: "Putting a date on an event poster",
+            input: "Poster or event visual · Subject: an outdoor jazz concert on a winter night · Minimal · Colors #0F1B45, #F4E846 · Two lines of text: Winter Night Jazz / Saturday, December 27, 7 PM",
+            result: "Colors: build the palette around #0F1B45, #F4E846 and keep other colors to a minimum. The two phrases follow in quotes, one per line, with an instruction to add no other text.",
+            note: "With both text and colors, a spelling check and a contrast check are added to the checklist.",
+          },
+        ],
+        limitations: [
+          "This tool only writes the prompt. It does not make images, and the same prompt gives different results across AI services and over time.",
+          "Image AIs may not keep the exact aspect ratio or pixel size. If you need an exact size, fit the image afterwards with Resize and Crop Image.",
+          "Even with an instruction to keep the exact spelling, letters and numbers can come out wrong. Setting the final text in a design tool is safer.",
+          "Do not use it to imitate other people's faces, trademarks or artwork. Check rights and facts yourself before using the result.",
+        ],
+      },
+    },
+    faq: {
+      ko: [
+        {
+          question: "이 도구가 이미지를 직접 만들어 주나요?",
+          answer:
+            "아니요. 이미지 생성 AI에 붙여 넣을 프롬프트 문장만 만듭니다. 완성 프롬프트를 복사해 ChatGPT처럼 이미지를 만들 수 있는 AI 서비스에 붙여 넣으세요. 이 화면은 AI를 부르지 않으므로 가입이나 사용량 제한이 없습니다.",
+        },
+        {
+          question: "한국어와 영어 프롬프트 중 무엇을 써야 하나요?",
+          answer:
+            "최근 이미지 AI는 한국어 요청도 잘 이해합니다. 결과가 기대와 다르면 프롬프트 언어를 English로 바꿔 같은 내용을 영어로 요청해 보세요. 넣을 문구는 어느 언어를 골라도 입력한 그대로 들어갑니다.",
+        },
+        {
+          question: "이미지에 들어간 한글이 깨지거나 틀려요.",
+          answer:
+            "이미지 AI는 글자를 그림처럼 그리기 때문에 한글·숫자를 틀리게 그리는 일이 잦습니다. 결과 아래 '글자만 고쳐 달라'는 수정 요청을 붙여 넣어 보고, 그래도 틀리면 넣을 문구를 비워 글자 없는 이미지를 만든 뒤 디자인 도구에서 글자를 얹으세요.",
+        },
+        {
+          question: "비율을 골랐는데 다른 크기로 나와요.",
+          answer:
+            "AI 서비스마다 지원하는 비율이 정해져 있어 가장 가까운 비율로 만들기도 합니다. 결과를 사진 크기 조절·자르기에서 원하는 픽셀 크기로 맞추세요. 구도에서 '문구 자리 비우기'나 넓은 장면을 고르면 잘라 낼 여유가 생깁니다.",
+        },
+        {
+          question: "만든 이미지를 광고나 상품 페이지에 써도 되나요?",
+          answer:
+            "쓰는 AI 서비스의 이용 약관과 해당 광고 매체의 규정을 따라야 합니다. 다른 사람의 얼굴·상표·작품을 닮게 만들거나, 실제와 다른 제품 효과·후기·인증을 보여 주는 이미지는 쓰지 마세요.",
+        },
+        {
+          question: "입력한 내용이 어딘가에 저장되나요?",
+          answer:
+            "아니요. 프롬프트는 이 화면에서 바로 조립되고, 입력한 주제·문구는 이 기기 밖으로 나가지 않으며 페이지를 닫으면 사라집니다. 방문 통계에도 입력 내용은 담기지 않습니다.",
+        },
+      ],
+      en: [
+        {
+          question: "Does this tool make the image?",
+          answer:
+            "No. It writes the prompt you paste into an image AI. Copy your prompt into an AI service that can make images, such as ChatGPT. This page calls no AI, so there is no sign-up or usage limit.",
+        },
+        {
+          question: "Should I use a Korean or an English prompt?",
+          answer:
+            "Recent image AIs understand both. If the result is not what you expected, switch the prompt language and try the same request in the other language. Your text to include goes in exactly as typed either way.",
+        },
+        {
+          question: "The text in the image is wrong or garbled.",
+          answer:
+            "Image AIs draw letters as shapes, so they often get words and numbers wrong. Paste the follow-up edit that corrects only the text; if it is still wrong, leave the text field empty to get an image without text and add the text in a design tool.",
+        },
+        {
+          question: "I picked a ratio but got a different size.",
+          answer:
+            "Each AI service supports a fixed set of ratios and may use the closest one. Fit the result to the exact pixel size with Resize and Crop Image. Choosing Space for text or Wide scene as the composition leaves room to crop.",
+        },
+        {
+          question: "Can I use the image in ads or on a product page?",
+          answer:
+            "Follow the terms of the AI service you use and the rules of the ad platform. Do not make images that imitate other people's faces, trademarks or artwork, or that show product effects, reviews or certifications that are not real.",
+        },
+        {
+          question: "Is anything I enter saved anywhere?",
+          answer:
+            "No. The prompt is assembled on this page, the subject and text you enter stay on this device, and they are gone when you close the page. Visitor analytics carries none of what you enter.",
+        },
+      ],
+    },
+    og: {
+      ko: { title: "이미지 프롬프트 생성기", subtitle: "용도만 고르면 이미지 AI에 붙여 넣을 프롬프트 완성" },
+      en: { title: "Image Prompt Generator", subtitle: "Pick a use and get a prompt for any image AI" },
+    },
+  },
+
   // ── QR 코드 (qr) ────────────────────
   // QR 도구 2종 (생성기 ↔ 읽기 공통 탭)
   {
