@@ -725,13 +725,17 @@ Tailwind CSS v4 `@theme` 블록에 아래 토큰을 등록해서 사용한다.
   광고 단위 컴포넌트 `app/components/AdUnit.tsx` 준비됨 (슬롯 ID만 넣으면 동작, dev는 플레이스홀더).
   **단, AdSense 사이트 승인은 아직 안 받음 → 실제 광고 미노출 상태.**
   (2026-08 "가치가 별로 없는 콘텐츠" 사유로 반려 → 색인 정책·콘텐츠 품질 게이트로 대응)
-- **GA4**: `G-BW26VT6W47`. `@next/third-parties` `<GoogleAnalytics>` 로 연동 (GTM 미사용).
+- **GTM → GA4** (2026-12-20 이관): `layout.tsx` 는 `@next/third-parties` `<GoogleTagManager>` 만 로드하고(컨테이너 ID 는 환경변수 `NEXT_PUBLIC_GTM_ID`, 없으면 미로드),
+  GA4 `G-BW26VT6W47` 는 GTM 안의 Google 태그가 로드한다. `<GoogleAnalytics>` 를 다시 넣으면 중복 수집된다.
+  커스텀 이벤트는 `dataLayer` 로만 나가고 GTM 트리거·태그가 GA4 로 보낸다. GTM 변수·트리거·태그 목록은 `docs/plans/gtm-setup.md`.
+  새 이벤트·파라미터를 코드에 넣으면 그 문서와 GTM 컨테이너를 같이 고친다.
 - **커스텀 이벤트**: `app/lib/analytics.ts` 의 `trackEvent()` 가 단일 출처 (2026-09-15 도입).
   이름은 전 도구 공통 접두사 `tool_` + 동사이고, 도구 구분은 이벤트 이름이 아니라 `slug`
   파라미터로 한다: `tool_view` · `tool_input` · `tool_run` · `tool_result` · `tool_error` ·
   `tool_download`. 도구가 늘어도 이벤트 이름은 늘지 않는다.
   **파일명·입력 내용·Object URL 등 사용자 데이터를 식별할 수 있는 값은 어떤 파라미터로도
   보내지 않는다.** 용량 같은 수치는 버킷(구간)으로 변환해 보낸다.
+  프롬프트 상세는 `prompt_copy_click/success/error` · `prompt_expand` · `prompt_tab_select` · `skill_command_copy_click/success/error` (`slug` · `locale`, 필요 시 `tab` · `command` · `error_type`).
   현재 계측된 도구: 사진 용량 줄이기 · 사진 크기 조절·자르기 · 웹접근성 체크리스트 빌더 · 슬랙 메시지 빌더. 다른 도구는 아직 페이지뷰만 수집한다.
   용량은 `fileSizeBucket()` 구간으로만 보낸다(2026-12-03 사진 용량 줄이기의 바이트 합계를 구간으로 바꿈). 계측을 붙이면 그 도구 FAQ 의 "어딘가에 저장되나요?" 답에 집계 항목을 사실대로 적는다.
 - **쿠팡 파트너스**: 전역 배너 렌더 **제거됨** (2026-08-18). AdSense 재심사 중에는

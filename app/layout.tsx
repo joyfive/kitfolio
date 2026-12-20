@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import { LangProvider } from "./lib/i18n";
 import { HUB, SITE } from "./lib/content";
@@ -9,7 +9,9 @@ import ToastHost from "./components/ToastHost";
 import { getPromptSlugs } from "./lib/prompts";
 
 const ADSENSE_CLIENT = "ca-pub-7537584957079478";
-const GA_ID = "G-BW26VT6W47";
+// GA4(G-BW26VT6W47)는 GTM 컨테이너 안의 Google 태그가 로드한다. 여기서 GA4 를 직접
+// 로드하면 페이지뷰·이벤트가 두 번 수집되므로 GTM 하나만 둔다. 운영(Vercel)에는 반드시 값이 있어야 한다.
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -75,8 +77,8 @@ export default function RootLayout({
         <SiteFooter />
         <ToastHost />
       </body>
-      {/* GA4 (페이지뷰 자동 추적, SPA 라우팅 포함) */}
-      <GoogleAnalytics gaId={GA_ID} />
+      {/* GTM → GA4 (페이지뷰는 GTM 의 Google 태그, 커스텀 이벤트는 dataLayer) */}
+      {GTM_ID ? <GoogleTagManager gtmId={GTM_ID} /> : null}
     </html>
   );
 }
