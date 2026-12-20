@@ -264,6 +264,45 @@ export const DOCS_FIGURES: GuideFigureMap = {
     },
   },
 
+  "image-prompt-generator": {
+    ko: {
+      caption: "용도를 고르고 주제를 쓰면 정해진 순서의 프롬프트가 바로 만들어지고, 아래에 수정 요청과 확인 목록이 붙습니다.",
+      parts: [
+        { t: "chips", label: "용도", items: ["제품 광고 사진", "포스터·행사 키비주얼", "로고 시안", "프로필 사진"], active: [0], m: 1 },
+        { t: "text", label: "주제", value: "유리병에 담긴 콜드브루 커피", m: 2 },
+        { t: "fields", items: [{ label: "스타일", value: "스튜디오 촬영", select: true }, { label: "구도", value: "3/4 각도", select: true }], m: 3 },
+        { t: "field", label: "비율", value: "4:5 세로 (1080×1350px)", select: true },
+        { t: "text", label: "넣을 문구", value: "비우면 글자 없이 만듭니다. 줄마다 한 문구.", m: 4 },
+        { t: "result", label: "완성 프롬프트", value: "제품 광고 사진을 1장 만들어 주세요.", sub: "비율: 4:5 세로 (1080×1350px) · 피할 것: 실물과 다른 제품 모양이나 라벨, 워터마크", m: 5 },
+      ],
+      notes: [
+        { title: "용도", body: "제품 광고 사진·포스터·로고 시안·프로필 사진·영상 썸네일·카드뉴스 표지·링크 공유 이미지 중에서 고르세요. 용도를 바꾸면 그 용도에 맞는 스타일 목록과 기본 구도·비율로 바뀝니다." },
+        { title: "주제", body: "무엇을 그릴지 한 문장으로 쓰고, 사용처와 보는 사람을 채우면 AI가 추측할 부분이 줄어듭니다. 입력한 내용은 이 기기 밖으로 나가지 않고 저장되지도 않습니다." },
+        { title: "스타일·구도·비율", body: "제품 광고 사진의 기본값은 스튜디오 촬영, 3/4 각도, 4:5 세로입니다. 스타일을 고르면 조명·배경 같은 구체적인 설명이 들어가고, 색을 HEX로 최대 3개까지 지정할 수 있습니다." },
+        { title: "넣을 문구", body: "이미지에 글자가 필요하면 줄마다 한 문구씩 쓰세요. 그 문구만 철자 그대로 넣으라는 지시가 붙습니다. 비워 두면 글자·숫자·로고를 넣지 말라는 지시가 들어갑니다." },
+        { title: "완성 프롬프트", body: "복사해 이미지 생성 AI에 붙여 넣으세요. 아래의 수정 요청은 첫 결과에서 배경·조명·비율만 바꿀 때, 생성 후 확인할 것은 실물·철자를 대조할 때 씁니다. 프롬프트 언어를 English로 바꿀 수도 있습니다." },
+      ],
+    },
+    en: {
+      caption: "Pick a use and write a subject to get a prompt in a fixed order, followed by follow-up edits and a checklist.",
+      parts: [
+        { t: "chips", label: "Use", items: ["Product ad photo", "Poster or event visual", "Logo concepts", "Profile portrait"], active: [0], m: 1 },
+        { t: "text", label: "Subject", value: "a cold brew coffee in a glass bottle", m: 2 },
+        { t: "fields", items: [{ label: "Style", value: "Studio shot", select: true }, { label: "Composition", value: "Three-quarter angle", select: true }], m: 3 },
+        { t: "field", label: "Aspect ratio", value: "4:5 portrait (1080×1350px)", select: true },
+        { t: "text", label: "Text to include", value: "Leave empty for no text. One line per phrase.", m: 4 },
+        { t: "result", label: "Your prompt", value: "Create one product advertising photo.", sub: "Aspect ratio: 4:5 portrait (1080×1350px) · Avoid: changes to the product's real shape or label, watermarks", m: 5 },
+      ],
+      notes: [
+        { title: "Use", body: "Choose from product ad photo, poster, logo concepts, profile portrait, video thumbnail, social carousel cover and link preview image. Changing the use switches the style list and the default composition and ratio." },
+        { title: "Subject", body: "Describe what to draw in one sentence, then fill in where it is used and who will see it so the AI has less to guess. What you enter stays on this device and is not saved." },
+        { title: "Style, composition and ratio", body: "For a product ad photo the defaults are Studio shot, Three-quarter angle and 4:5 portrait. Picking a style adds a concrete description of lighting and background, and you can set up to three HEX colors." },
+        { title: "Text to include", body: "If the image needs text, write one phrase per line; the prompt says to include only that text with the exact spelling. Leave it empty and the prompt says to add no letters, numbers or logos." },
+        { title: "Your prompt", body: "Copy it into an image AI. Use the follow-up edits to change only the background, lighting or ratio after the first result, and the checklist to compare the result with the real product and your text. You can also switch the prompt language." },
+      ],
+    },
+  },
+
   "qr-code-generator": {
     ko: {
       caption: "링크를 넣고 인식 품질과 모양을 정한 뒤, 인식 확인 알림을 보고 내려받습니다.",

@@ -5,6 +5,7 @@ import { CropIcon } from "@phosphor-icons/react/dist/ssr/Crop";
 import { IdentificationCardIcon } from "@phosphor-icons/react/dist/ssr/IdentificationCard";
 import { PresentationChartIcon } from "@phosphor-icons/react/dist/ssr/PresentationChart";
 import { TranslateIcon } from "@phosphor-icons/react/dist/ssr/Translate";
+import { MagicWandIcon } from "@phosphor-icons/react/dist/ssr/MagicWand";
 import { QrCodeIcon } from "@phosphor-icons/react/dist/ssr/QrCode";
 import { ScanIcon } from "@phosphor-icons/react/dist/ssr/Scan";
 import { GlobeHemisphereEastIcon } from "@phosphor-icons/react/dist/ssr/GlobeHemisphereEast";
@@ -45,6 +46,7 @@ export const toolIcons = {
   "resume-builder": IdentificationCardIcon,
   "portfolio-builder": PresentationChartIcon,
   "korean-romanizer": TranslateIcon,
+  "image-prompt-generator": MagicWandIcon,
   "qr-code-generator": QrCodeIcon,
   "qr-code-reader": ScanIcon,
   "kst-utc-converter": GlobeHemisphereEastIcon,
