@@ -22,6 +22,8 @@ const pick = (map: Record<string, (p: DemoProps) => ReactNode>) =>
   };
 const DEMOS: Record<string, ComponentType<DemoProps & { id: string }>> = {
   button: dynamic(() => import("./ButtonDemos").then((m) => pick(m.BUTTON_DEMOS))),
+  number: dynamic(() => import("./NumberDemos").then((m) => pick(m.NUMBER_DEMOS))),
+  input: dynamic(() => import("./InputDemos").then((m) => pick(m.INPUT_DEMOS))),
   loading: dynamic(() => import("./LoadingDemos").then((m) => pick(m.LOADING_DEMOS))),
   menu: dynamic(() => import("./MenuDemos").then((m) => pick(m.MENU_DEMOS))),
   card: dynamic(() => import("./CardDemos").then((m) => pick(m.CARD_DEMOS))),

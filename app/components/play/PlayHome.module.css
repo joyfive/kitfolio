@@ -12,16 +12,28 @@
 .go svg { transition: transform var(--dur-base) var(--ease); }
 .latest:hover .go svg { transform: translateX(5px); }
 .art { display: grid; place-items: center; min-height: 200px; padding: var(--space-2xl); background: var(--color-blue-gray-900); }
-.art i { display: grid; place-items: center; width: 100%; max-width: 320px; height: 72px; border-radius: var(--radius-lg); background: var(--color-glacier); color: var(--color-navy); font-size: var(--text-t4); font-style: normal; font-weight: var(--fw-ui); }
+.art > i { display: grid; place-items: center; width: 100%; max-width: 320px; height: 72px; border-radius: var(--radius-lg); background: var(--color-glacier); color: var(--color-navy); font-size: var(--text-t4); font-style: normal; font-weight: var(--fw-ui); }
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); width: 100%; max-width: 320px; }
 .tiles svg { width: 100%; height: 88px; border-radius: var(--radius-md); }
 .pop { display: grid; width: 220px; padding: var(--space-md); border-radius: var(--radius-lg); background: var(--white); color: var(--color-navy); font-size: var(--text-t5); font-weight: var(--fw-ui); transform-origin: 0 0; }
 .pop span { padding: var(--space-md) var(--space-lg); border-radius: var(--radius-sm); line-height: 28px; }
 .pop span:first-child { background: var(--color-glacier-100); }
-.wait { display: grid; gap: var(--space-md); width: 240px; color: var(--color-navy); font-size: var(--text-t5); }
-.wait b { font-weight: var(--fw-ui); }
-.wait i { height: 16px; border-radius: var(--radius-sm); background: linear-gradient(var(--color-navy) 0 0) 0 0 / 60% 100% no-repeat var(--white); }
+.wait, .field, .sum { padding: var(--space-xl); border-radius: var(--radius-lg); background: var(--white); }
+.wait { display: grid; gap: var(--space-md); width: 280px; color: var(--color-navy); font-size: var(--text-t5); }
+.wait b { color: var(--color-navy); font-size: var(--text-t5); line-height: var(--lh-t5); font-weight: var(--fw-ui); }
+.wait i { height: 16px; border-radius: var(--radius-sm); background: linear-gradient(var(--color-navy) 0 0) 0 0 / 60% 100% no-repeat var(--color-glacier-100); }
+.field { display: grid; gap: var(--space-md); width: 300px; }
+.field span { padding: var(--space-lg); border: 2px solid var(--danger); border-radius: var(--radius-md); background: var(--white); color: var(--color-navy); font-size: var(--text-t4); font-weight: var(--fw-ui); font-variant-numeric: tabular-nums; }
+.field b { color: var(--danger-strong); font-size: var(--text-t6); font-weight: var(--fw-ui); }
+.sum { display: grid; gap: var(--space-xs); color: var(--color-navy); }
+.sum small { color: var(--fg-muted); font-size: var(--text-t6); }
+.sum b { display: flex; color: var(--color-navy); overflow: hidden; font-size: var(--text-display); line-height: 1.2; font-weight: var(--fw-title); font-variant-numeric: tabular-nums; }
+.sum i { font-style: normal; }
 @media (prefers-reduced-motion: no-preference) {
+  .sum i { animation: roll 4s cubic-bezier(.33, 1, .68, 1) calc(var(--i) * 45ms) infinite both; }
+  @keyframes roll { 0% { transform: translateY(100%); } 10%, 94% { transform: none; } 100% { transform: translateY(-100%); } }
+  .field b { animation: tell 4s cubic-bezier(.33, 1, .68, 1) infinite; }
+  @keyframes tell { 0%, 30% { opacity: 0; transform: translateY(-5px); } 36%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
   .wait i { animation: wait 4s cubic-bezier(.65, 0, .35, 1) infinite; }
   @keyframes wait { 0% { background-size: 0% 100%; } 80%, 100% { background-size: 100% 100%; } }
   .pop { animation: pop 3s cubic-bezier(.33, 1, .68, 1) infinite; }
@@ -31,7 +43,7 @@
   .tiles svg:nth-child(3) { animation-delay: 100ms; }
   .tiles svg:nth-child(4) { animation-delay: 150ms; }
   @keyframes rise { 0% { opacity: 0; transform: translateY(24px); } 10%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-  .art i { animation: press 2.6s cubic-bezier(.33, 1, .68, 1) infinite; }
+  .art > i { animation: press 2.6s cubic-bezier(.33, 1, .68, 1) infinite; }
   @keyframes press { 0%, 40%, 62%, 100% { transform: none; } 47%, 55% { transform: translateY(3px) scale(.97); } }
 }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }

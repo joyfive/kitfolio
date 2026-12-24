@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { EPISODES, LINEUP, PLAY_HOME, episodePath } from "../../lib/play/web";
 import { Land, PlayIcon } from "./icons";
 import s from "./PlayHome.module.css";
@@ -11,6 +11,8 @@ const ART: Record<string, ReactNode> = {
   card: <span className={s.tiles}>{(["jeju", "busan", "kyoto", "lisbon"] as const).map((k) => <Land key={k} k={k} />)}</span>,
   menu: <span className={s.pop}><span>보내기</span><span>앨범에 넣기</span><span>지우기</span></span>,
   loading: <span className={s.wait}><b>12초 남았습니다</b><i /></span>,
+  input: <span className={s.field}><span>010-1234-56</span><b>숫자 두 자리가 빠졌습니다</b></span>,
+  number: <span className={s.sum}><small>이번 달에 쓴 돈</small><b>{["3", "1", "5", ",", "1", "0", "0"].map((c, i) => <i key={i} style={{ "--i": i } as CSSProperties}>{c}</i>)}</b></span>,
 };
 
 export default function PlayHome() {
