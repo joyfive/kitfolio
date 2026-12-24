@@ -1,29 +1,39 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { trackEvent } from "../../lib/analytics";
 import { copyText } from "../../lib/clipboard";
 import { downloadBlob } from "../../lib/downloadBlob";
 import { toast } from "../../lib/toast";
 import { PLAY_WEB_PATH, buildSkill } from "../../lib/play/web/skill";
 import type { PlayEpisode, PlayItem, PlayRuler } from "../../lib/play/web/types";
-import { BUTTON_DEMOS, type DemoProps } from "./ButtonDemos";
+import type { DemoProps } from "./demo";
 import { PlayIcon } from "./icons";
 import s from "./Playground.module.css";
 
-const DEMOS: Record<string, Record<string, (p: DemoProps) => ReactNode>> = { button: BUTTON_DEMOS };
+/** 편마다 예시 묶음을 따로 받는다. 다른 편의 예시까지 내려받지 않게 한다. */
+const pick = (map: Record<string, (p: DemoProps) => ReactNode>) =>
+  function Demo({ id, value }: DemoProps & { id: string }) {
+    const One = map[id];
+    return <One value={value} />;
+  };
+const DEMOS: Record<string, ComponentType<DemoProps & { id: string }>> = {
+  button: dynamic(() => import("./ButtonDemos").then((m) => pick(m.BUTTON_DEMOS))),
+  card: dynamic(() => import("./CardDemos").then((m) => pick(m.CARD_DEMOS))),
+};
 
 /** 파일 내려받기를 막는 앱 안 브라우저. 이때는 스킬을 파일 대신 복사로 준다. */
 const IN_APP = /Instagram|FBAN|FBAV|KAKAOTALK|Threads|musical_ly|NAVER\(inapp/i;
 
 export default function Playground({ ep, siteUrl }: { ep: PlayEpisode; siteUrl: string }) {
   const [i, setI] = useState(0);
-  const [scale, setScale] = useState(ep.ruler?.answer ?? 1);
+  const [value, setValue] = useState(ep.ruler?.answer ?? 1);
   const stage = useRef<HTMLDivElement>(null);
   const item = ep.items[i];
-  const Demo = DEMOS[ep.slug][item.id];
+  const Demo = DEMOS[ep.slug];
   const slug = `play-web-${ep.slug}`;
 
   // 공유 링크(?item=)로 들어오면 그 요소부터 연다. 정적 페이지라 브라우저에서 한 번만 읽는다.
@@ -102,7 +112,7 @@ export default function Playground({ ep, siteUrl }: { ep: PlayEpisode; siteUrl: 
       <div className={s.work}>
         <section className={s.left} aria-label="체험">
           <div ref={stage} className={s.stage}>
-            <div className={s.canvas} key={item.id}><Demo scale={scale} /></div>
+            <div className={s.canvas} key={item.id}><Demo id={item.id} value={value} /></div>
           </div>
           <div className={s.nav}>
             <button type="button" onClick={() => select(i - 1)} aria-label="이전 요소"><PlayIcon n="left" /></button>
@@ -110,8 +120,8 @@ export default function Playground({ ep, siteUrl }: { ep: PlayEpisode; siteUrl: 
             <button type="button" onClick={() => select(i + 1)} aria-label="다음 요소"><PlayIcon n="right" /></button>
           </div>
           <p className={s.hint}>{item.hint}</p>
-          <p className={s.calm}>움직임 줄이기 설정이 켜져 있어 크기 변화와 흔들림을 뺐습니다.</p>
-          {i === 0 && ep.ruler && <Ruler r={ep.ruler} value={scale} onChange={setScale} />}
+          <p className={s.calm}>움직임 줄이기 설정이 켜져 있어 크기 변화와 이동을 뺐습니다.</p>
+          {i === 0 && ep.ruler && <Ruler r={ep.ruler} value={value} onChange={setValue} />}
         </section>
 
         <div className={s.right}>
@@ -133,7 +143,7 @@ export default function Playground({ ep, siteUrl }: { ep: PlayEpisode; siteUrl: 
         <div>
           <h2>{ep.topic} {ep.items.length}종을 스킬 하나로</h2>
           <p>
-            {ep.items.length}종의 값과 예외를 SKILL.md 한 파일에 담았습니다. Claude Code를 쓴다면 프로젝트의 <code>.claude/skills/{ep.skill.name}/</code> 폴더에 넣고 &lsquo;장바구니 버튼에 로딩에서 완료를 적용해 줘&rsquo;처럼 말하면 됩니다.
+            {ep.items.length}종의 값과 예외를 SKILL.md 한 파일에 담았습니다. Claude Code를 쓴다면 프로젝트의 <code>.claude/skills/{ep.skill.name}/</code> 폴더에 넣고 &lsquo;{ep.skill.example}&rsquo;처럼 말하면 됩니다.
           </p>
         </div>
         <div className={s.skillActions}>
@@ -200,8 +210,9 @@ function Ruler({ r, value, onChange }: { r: PlayRuler; value: number; onChange: 
   const pos = Math.round(Math.abs(value - r.from) / r.step);
   const answerPos = Math.round(Math.abs(r.answer - r.from) / r.step);
   const good = Math.abs(value - r.answer) <= r.tolerance;
-  const say = good ? r.say.answer : Math.abs(pos - answerPos) === 1 ? r.say.near : pos < answerPos ? r.say.weak : r.say.strong;
+  const say = good ? r.say.answer : Math.abs(pos - answerPos) <= (r.nearSteps ?? 1) ? r.say.near : pos < answerPos ? r.say.weak : r.say.strong;
   const toValue = (n: number) => Number((r.from + Math.sign(r.to - r.from) * n * r.step).toFixed(2));
+  const show = (v: number) => v.toFixed(2) + (r.unit ?? "");
   return (
     <div className={s.ruler}>
       <div className={s.say}>
@@ -210,17 +221,17 @@ function Ruler({ r, value, onChange }: { r: PlayRuler; value: number; onChange: 
       </div>
       <div className={s.gauge}>
         <label htmlFor="play-ruler">{r.label}</label>
-        <output className={good ? s.good : undefined} htmlFor="play-ruler">{value.toFixed(2)}</output>
+        <output className={good ? s.good : undefined} htmlFor="play-ruler">{show(value)}</output>
         <div className={s.scale} aria-hidden="true">
           {Array.from({ length: steps + 1 }, (_, n) => (
             <i key={n} className={n === pos ? s.here : n % 5 === 0 ? s.long : undefined} />
           ))}
         </div>
-        <input id="play-ruler" type="range" min={0} max={steps} step={1} value={pos} aria-valuetext={value.toFixed(2)} onChange={(e) => onChange(toValue(Number(e.target.value)))} />
+        <input id="play-ruler" type="range" min={0} max={steps} step={1} value={pos} aria-valuetext={show(value)} onChange={(e) => onChange(toValue(Number(e.target.value)))} />
       </div>
       <div className={s.presets}>
         {[r.from, r.to, r.answer].map((v) => (
-          <button key={v} type="button" aria-pressed={v === value} onClick={() => onChange(v)}>{v.toFixed(2)}</button>
+          <button key={v} type="button" aria-pressed={v === value} onClick={() => onChange(v)}>{show(v)}</button>
         ))}
       </div>
     </div>

@@ -195,11 +195,12 @@ AI 검색 엔진은 페이지 구조와 명시적 설명을 소비한다. 각 �
 - **규칙 예외 두 가지**: ① 플랫 URL 원칙의 예외로 `/play/<채널>/<편>` 을 쓴다 (도구가 아니므로 레지스트리·허브 카드에 넣지 않는다).
   ② 레이아웃 3종의 예외로 무대 + 요소 격자 + 정보 화면을 쓴다. PC 는 왼쪽 체험 · 오른쪽 선택과 정보, 모바일은 체험이 맨 위이고 하단 고정 바에 [프롬프트 복사][스킬 받기].
 - **색은 Kitfolio 토큰만** 쓴다 (버튼 예시 포함). 한끗 파랑은 채널 프로필 마크(`public/play/hankkeut-ui.png`)에만 남긴다. 예시의 크기·시간은 영상 값이라 px·ms 를 직접 쓴다.
+  사진을 대신하는 삽화(`icons.tsx` 의 `Land`)만 영상과 같은 팔레트 밖 색을 쓴다.
 - 국문 전용: EN 헤더에는 메뉴가 없고, 플레이그라운드에서 EN 토글은 `/en` 으로 간다. hreflang 은 `ko`·`x-default` 만.
 - 움직임 라이브러리를 설치하지 않고 CSS · React · Pointer Events 로 만든다. `prefers-reduced-motion`, 키보드, 끌기 없는 조작(WCAG 2.5.7)을 예시마다 지킨다.
 - 광고를 넣지 않는다. 계측은 `tool_run`(`action: copy_prompt | copy_skill`, `item`) · `tool_download`, `slug` 는 `play-web-<편>`.
 - 데이터 단일 출처 `app/lib/play/web/<slug>.ts` → `EPISODES` 에 넣으면 목록·sitemap·메타데이터·JSON-LD·스킬이 따라온다. 아직 열지 않은 편은 `LINEUP` 에만 있고 링크 없이 "준비 중" 으로 보인다.
-  화면 `app/components/play/`, 예시 `<Topic>Demos.tsx`, 검사 `play.test.ts`. 프롬프트의 숫자와 예시 CSS 의 값은 같은 변경에서 함께 고친다.
+  화면 `app/components/play/`, 예시 `<Topic>Demos.tsx`(`Playground.tsx` 의 `DEMOS` 에 dynamic import 로 등록, 공용 훅은 `demo.ts`), 첫 화면 그림 `PlayHome.tsx` 의 `ART`, 검사 `play.test.ts`. 프롬프트의 숫자와 예시 CSS 의 값은 같은 변경에서 함께 고친다.
 
 ### 도구 레지스트리 구조 (권장 스키마)
 각 도구는 레지스트리 항목 하나에 완결 정의:

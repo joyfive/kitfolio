@@ -9,17 +9,18 @@
 import type { Metadata } from "next";
 import { SITE, brandedTitle } from "../../content";
 import { BUTTON } from "./button";
+import { CARD } from "./card";
 import { PLAY_WEB_PATH, episodePath } from "./skill";
 import type { PlayEntry, PlayEpisode } from "./types";
 
 export { PLAY_WEB_PATH, buildSkill, episodePath } from "./skill";
 export type { PlayEntry, PlayEpisode, PlayItem, PlayRuler } from "./types";
 
-export const EPISODES: PlayEpisode[] = [BUTTON];
+export const EPISODES: PlayEpisode[] = [BUTTON, CARD];
 
 export const LINEUP: PlayEntry[] = [
   { no: "001", slug: "button", topic: "버튼", teaser: "3%만 줄이면 누르는 맛이 납니다." },
-  { no: "002", slug: "card", topic: "카드", teaser: "50ms씩 늦추면 순서가 보입니다." },
+  { no: "002", slug: "card", topic: "카드", teaser: "0.05초씩 늦추면 순서가 보입니다." },
   { no: "003", slug: "menu", topic: "메뉴", teaser: "누른 자리에서 열려야 합니다." },
   { no: "004", slug: "loading", topic: "로딩", teaser: "기다릴 시간을 알려 주세요." },
   { no: "005", slug: "input", topic: "입력란", teaser: "칸을 나갈 때 알려 주세요." },

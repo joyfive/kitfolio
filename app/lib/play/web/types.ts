@@ -36,6 +36,10 @@ export type PlayRuler = {
   answer: number;
   /** 정답으로 치는 오차 */
   tolerance: number;
+  /** 숫자 뒤에 붙는 단위 */
+  unit?: string;
+  /** 정답에서 몇 칸까지 near 로 볼지 (기본 1) */
+  nearSteps?: number;
   /** 값에 따라 말풍선에 나오는 말 */
   say: { answer: string; near: string; weak: string; strong: string };
 };
@@ -55,7 +59,8 @@ export type PlayEpisode = {
   notes: { heading: string; body: string[] }[];
   faq: { question: string; answer: string }[];
   sources: { label: string; url: string }[];
-  skill: { name: string; description: string };
+  /** example: 스킬을 넣은 뒤 AI에게 할 말의 예 */
+  skill: { name: string; description: string; example: string };
 };
 
 /** 아직 열지 않은 편까지 포함한 목록 항목 */

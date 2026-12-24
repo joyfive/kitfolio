@@ -299,6 +299,7 @@ export const BUTTON: PlayEpisode = {
   ],
   skill: {
     name: "hankkeut-button",
+    example: "장바구니 버튼에 로딩에서 완료를 적용해 줘",
     description: "웹 버튼에 눌림, 로딩, 완료, 오류 같은 마이크로인터랙션을 넣거나 다듬을 때 사용합니다. 한끗UI 버튼 12종의 값과 예외를 담고 있습니다.",
   },
 };

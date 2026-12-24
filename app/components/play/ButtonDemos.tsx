@@ -2,32 +2,12 @@
 
 /* 한끗UI 001 버튼 12종. 움직임 라이브러리 없이 CSS · React · Pointer Events 로만 만든다.
    시간과 크기는 영상과 같은 값이고, 프롬프트(app/lib/play/web/button.ts)에 적은 숫자와 맞춘다. */
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { cx, useTimer, vars, type DemoProps } from "./demo";
 import { Cup, PlayIcon } from "./icons";
 import s from "./ButtonDemos.module.css";
 
-export type DemoProps = { scale: number };
-const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ");
 const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
-const vars = (v: Record<string, string | number>) => v as CSSProperties;
-
-/** 언마운트와 다시 시작을 챙기는 타이머 */
-function useTimer() {
-  const id = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const clear = useCallback(() => {
-    if (id.current) clearTimeout(id.current);
-    id.current = null;
-  }, []);
-  const start = useCallback(
-    (fn: () => void, ms: number) => {
-      clear();
-      id.current = setTimeout(fn, ms);
-    },
-    [clear],
-  );
-  useEffect(() => clear, [clear]);
-  return { start, clear };
-}
 
 /** 누르는 동안 true. 아주 짧게 눌러도 반응이 보이도록 최소 시간을 둔다. */
 function usePress(min = 160) {
@@ -82,7 +62,7 @@ function Amount({ label }: { label: string }) {
   );
 }
 
-function Press({ scale }: DemoProps) {
+function Press({ value: scale }: DemoProps) {
   const { pressed, handlers } = usePress();
   const moves = scale < 1;
   return (

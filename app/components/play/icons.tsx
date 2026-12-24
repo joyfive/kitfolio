@@ -11,6 +11,10 @@ const PATHS = {
   right: "M9 5l7 7-7 7",
   copy: "M9 9h11v11H9zM5 15H4V4h11v1",
   share: "M12 4v11M7.500 8.500L12 4l4.500 4.500M5 14v6h14v-6",
+  grip: "M5 9h14M5 15h14",
+  close: "M6 6l12 12M18 6L6 18",
+  bag: "M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0",
+  replay: "M5 12a7 7 0 1 0 2.500-5.300M5 4v4h4",
   down: "M12 4v11M7 11l5 5 5-5M5 20h14",
 } as const;
 export type PlayIconName = keyof typeof PATHS;
@@ -32,6 +36,30 @@ export function Cup({ className }: { className?: string }) {
       <path d="M108 42l10-28" stroke="var(--color-navy)" strokeWidth="7" strokeLinecap="round" />
       <rect x="76" y="106" width="20" height="20" rx="5" fill="#fff" opacity=".45" transform="rotate(-12 86 116)" />
       <rect x="103" y="112" width="20" height="20" rx="5" fill="#fff" opacity=".45" transform="rotate(14 113 122)" />
+    </svg>
+  );
+}
+
+/* 여행지 그림은 사진을 대신하는 삽화라 팔레트 밖 색을 쓴다. 영상과 같은 그림이다. */
+const LAND = {
+  jeju: ["#BFE3F5", "#FFD27A", "#5FA36A", "#2F7D5B", "#2C7FB8"],
+  busan: ["#FFD9C2", "#FF8E5E", "#5B7FC7", "#33539E", "#1F3B7A"],
+  kyoto: ["#F9DDE4", "#F4A3B5", "#C9576C", "#8E3247", "#5A2234"],
+  lisbon: ["#FDEBC0", "#F6B73C", "#E07A4B", "#B4512F", "#7A3320"],
+} as const;
+export type Place = keyof typeof LAND;
+
+/** --dx 를 주면 산이 해보다 조금 더 움직여 깊이가 생긴다 */
+export function Land({ k, className }: { k: Place; className?: string }) {
+  const c = LAND[k];
+  const shift = (n: number) => ({ transform: `translateX(calc(var(--dx, 0px) * ${n}))` });
+  return (
+    <svg className={className} viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="400" height="300" fill={c[0]} />
+      <circle cx="300" cy="78" r="36" fill={c[1]} style={shift(-0.4)} />
+      <path d="M-60 220L90 110L170 180L240 96L460 230V300H-60z" fill={c[2]} style={shift(0.6)} />
+      <path d="M-60 230Q110 170 220 220T460 214V300H-60z" fill={c[3]} style={shift(1)} />
+      <path d="M0 268Q100 250 200 268T400 264V300H0z" fill={c[4]} />
     </svg>
   );
 }

@@ -1,8 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { EPISODES, LINEUP, PLAY_HOME, episodePath } from "../../lib/play/web";
-import { PlayIcon } from "./icons";
+import { Land, PlayIcon } from "./icons";
 import s from "./PlayHome.module.css";
+
+/** 최신 편 카드에 보이는 짧은 예시 */
+const ART: Record<string, ReactNode> = {
+  button: <i>담기</i>,
+  card: <span className={s.tiles}>{(["jeju", "busan", "kyoto", "lisbon"] as const).map((k) => <Land key={k} k={k} />)}</span>,
+};
 
 export default function PlayHome() {
   const latest = EPISODES[EPISODES.length - 1];
@@ -19,9 +26,9 @@ export default function PlayHome() {
           <span className={s.tag}>최신 {latest.no}</span>
           <b>{latest.heading}</b>
           <span>{latest.items.map((i) => i.name).slice(0, 4).join(", ")} 등 {latest.items.length}종</span>
-          <span className={s.go}>직접 눌러 보기<PlayIcon n="arrow" size={20} /></span>
+          <span className={s.go}>직접 만져 보기<PlayIcon n="arrow" size={20} /></span>
         </span>
-        <span className={s.art} aria-hidden="true"><i>담기</i></span>
+        <span className={s.art} aria-hidden="true">{ART[latest.slug] ?? ART.button}</span>
       </Link>
 
       <section>
