@@ -37,6 +37,7 @@ describe("UI 플레이그라운드", () => {
       const demos = read(file).split("_DEMOS")[1] ?? "";
       for (const it of ep.items) {
         assert.ok(it.terms.length && it.libs.length && it.tips.length, `${it.id}: 명칭 · 라이브러리 · 이유와 예외`);
+        assert.ok(it.tag.endsWith(`(${it.terms[0].en})`), `${it.id}: 요소명 ${it.tag} 과 첫 명칭이 다름`);
         assert.ok(len(it.prompt) >= 80, `${it.id}: 프롬프트가 너무 짧음`);
         for (const l of it.libs) {
           assert.match(l.url, /^https:\/\//);

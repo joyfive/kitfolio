@@ -6,7 +6,7 @@ export const PLAY_WEB_PATH = "/play/web";
 export const episodePath = (slug: string) => `${PLAY_WEB_PATH}/${slug}`;
 
 /** 복사하는 프롬프트. AI가 바로 알아듣도록 통용되는 요소명을 첫 줄에 적는다. */
-export const promptText = (it: PlayItem) => `요소: ${it.terms[0].en} (${it.name})\n${it.prompt}`;
+export const promptText = (it: PlayItem) => `요소: ${it.tag}, ${it.name}\n${it.prompt}`;
 
 /** 스킬 받기로 내려받는 SKILL.md. 화면의 프롬프트와 같은 데이터에서 만든다. */
 export function buildSkill(ep: PlayEpisode, siteUrl: string): string {
@@ -29,7 +29,7 @@ export function buildSkill(ep: PlayEpisode, siteUrl: string): string {
   ];
   ep.items.forEach((it, i) => {
     lines.push(
-      `## ${i + 1}. ${it.terms[0].en} (${it.name})`,
+      `## ${i + 1}. ${it.tag}, ${it.name}`,
       "",
       `다른 이름: ${it.terms.slice(1).map((t) => t.en).join(", ")}`,
       "",

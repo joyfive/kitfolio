@@ -11,8 +11,10 @@ export type PlayLib = {
 export type PlayItem = {
   /** 분석 이벤트와 스킬 문서에서 쓰는 식별자. 바꾸지 않는다. */
   id: string;
-  /** 영상 자막과 같은 이름 */
+  /** 풀어쓴 국문 이름 */
   name: string;
+  /** 실제 통용되는 컴포넌트 · 엘리먼트 · CSS 이름. 국문(영문) 표기, 괄호 안은 terms[0].en 과 같다. */
+  tag: string;
   /** 어디에 쓰면 좋은지 한두 문장 */
   summary: string;
   /** 무대 아래 체험 안내 */

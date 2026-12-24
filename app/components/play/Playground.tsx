@@ -97,7 +97,7 @@ export default function Playground({ ep, siteUrl }: { ep: PlayEpisode; siteUrl: 
     const url = window.location.href;
     if (navigator.share) {
       try {
-        await navigator.share({ title: `${ep.topic} 인터랙션: ${item.name} (${item.terms[0].en})`, url });
+        await navigator.share({ title: `${ep.topic} 인터랙션: ${item.name}, ${item.tag}`, url });
       } catch {
         /* 사용자가 공유 창을 닫은 경우 */
       }
@@ -126,7 +126,7 @@ export default function Playground({ ep, siteUrl }: { ep: PlayEpisode; siteUrl: 
           </div>
           <div className={s.nav}>
             <button type="button" onClick={() => select(i - 1)} aria-label="이전 요소"><PlayIcon n="left" /></button>
-            <p aria-live="polite"><b>{item.name}</b><span lang="en">{item.terms[0].en}</span><span className="num">{i + 1} / {ep.items.length}</span></p>
+            <p aria-live="polite"><b>{item.name}</b><span>{item.tag}</span><span className="num">{i + 1} / {ep.items.length}</span></p>
             <button type="button" onClick={() => select(i + 1)} aria-label="다음 요소"><PlayIcon n="right" /></button>
           </div>
           <p className={s.hint}>{item.hint}</p>
@@ -141,7 +141,7 @@ export default function Playground({ ep, siteUrl }: { ep: PlayEpisode; siteUrl: 
               <button key={it.id} type="button" className={n === i ? s.on : undefined} aria-current={n === i ? "true" : undefined} onClick={() => select(n, true)}>
                 <span className="num">{n + 1}</span>
                 {it.name}
-                <small lang="en">{it.terms[0].en}</small>
+                <small>{it.tag}</small>
               </button>
             ))}
           </nav>
@@ -175,7 +175,7 @@ export default function Playground({ ep, siteUrl }: { ep: PlayEpisode; siteUrl: 
 function Info({ it, hidden, onCopy, onBit }: { it: PlayItem; hidden: boolean; onCopy: () => void; onBit: (text: string, action: "copy_name" | "copy_install") => void }) {
   return (
     <article className={s.info} hidden={hidden}>
-      <h2>{it.name}<small lang="en">{it.terms[0].en}</small></h2>
+      <h2>{it.name}<small>{it.tag}</small></h2>
       <p className={s.summary}>{it.summary}</p>
 
       <div className={s.block}>

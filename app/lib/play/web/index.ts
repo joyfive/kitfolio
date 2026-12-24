@@ -109,7 +109,7 @@ export function episodeJsonLd(ep: PlayEpisode) {
         itemListElement: ep.items.map((it, i) => ({
           "@type": "ListItem",
           position: i + 1,
-          name: `${it.name} (${it.terms[0].en})`,
+          name: `${it.tag}, ${it.name}`,
           description: it.summary,
         })),
       },
