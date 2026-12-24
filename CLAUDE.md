@@ -188,6 +188,19 @@ AI 검색 엔진은 페이지 구조와 명시적 설명을 소비한다. 각 �
   `draft: true` 는 프로덕션 빌드에서 제외된다.
 - 코드: `app/lib/prompts.ts` · `app/lib/ui-paths.ts` · `app/components/Prompt*.tsx` · 검사 `prompts.test.ts`.
 
+#### 플레이그라운드 (`/play/web`): 2026-12-24 추가
+> 쇼츠 채널 **한끗UI** 영상에서 넘어온 사람이 화면 요소의 움직임을 직접 만져 보고 가져가는 내장 페이지.
+- **편 하나 = 페이지 하나** (`/play/web/<slug>`), 편마다 요소 12종. 별도 프롬프트 상세 페이지는 만들지 않는다.
+  요소마다 **명칭(영문·국문 설명) · 프롬프트 복사 · 라이브러리 · 이유와 예외**를 한자리에 담고, 12종을 묶은 `SKILL.md` 를 내려받는다.
+- **규칙 예외 두 가지**: ① 플랫 URL 원칙의 예외로 `/play/<채널>/<편>` 을 쓴다 (도구가 아니므로 레지스트리·허브 카드에 넣지 않는다).
+  ② 레이아웃 3종의 예외로 무대 + 요소 격자 + 정보 화면을 쓴다. PC 는 왼쪽 체험 · 오른쪽 선택과 정보, 모바일은 체험이 맨 위이고 하단 고정 바에 [프롬프트 복사][스킬 받기].
+- **색은 Kitfolio 토큰만** 쓴다 (버튼 예시 포함). 한끗 파랑은 채널 프로필 마크(`public/play/hankkeut-ui.png`)에만 남긴다. 예시의 크기·시간은 영상 값이라 px·ms 를 직접 쓴다.
+- 국문 전용: EN 헤더에는 메뉴가 없고, 플레이그라운드에서 EN 토글은 `/en` 으로 간다. hreflang 은 `ko`·`x-default` 만.
+- 움직임 라이브러리를 설치하지 않고 CSS · React · Pointer Events 로 만든다. `prefers-reduced-motion`, 키보드, 끌기 없는 조작(WCAG 2.5.7)을 예시마다 지킨다.
+- 광고를 넣지 않는다. 계측은 `tool_run`(`action: copy_prompt | copy_skill`, `item`) · `tool_download`, `slug` 는 `play-web-<편>`.
+- 데이터 단일 출처 `app/lib/play/web/<slug>.ts` → `EPISODES` 에 넣으면 목록·sitemap·메타데이터·JSON-LD·스킬이 따라온다. 아직 열지 않은 편은 `LINEUP` 에만 있고 링크 없이 "준비 중" 으로 보인다.
+  화면 `app/components/play/`, 예시 `<Topic>Demos.tsx`, 검사 `play.test.ts`. 프롬프트의 숫자와 예시 CSS 의 값은 같은 변경에서 함께 고친다.
+
 ### 도구 레지스트리 구조 (권장 스키마)
 각 도구는 레지스트리 항목 하나에 완결 정의:
 ```ts
@@ -484,9 +497,9 @@ Tailwind CSS v4 `@theme` 블록에 아래 토큰을 등록해서 사용한다.
 
 ### 공통 헤더 구조
 ```
-[로고마크 + Kitfolio] [웹 도구] [경력기술서 NEW] [블로그] [프롬프트] ··· [KO/EN 토글]
+[로고마크 + Kitfolio] [웹 도구] [경력기술서 NEW] [블로그] [프롬프트] [플레이그라운드] ··· [KO/EN 토글]
 ```
-- 메뉴 단일 출처: `SiteHeader.tsx` 의 `NAV` 배열. 순서 = 웹 도구 · 경력기술서 · 블로그 · 프롬프트 (2026-11-24).
+- 메뉴 단일 출처: `SiteHeader.tsx` 의 `NAV` 배열. 순서 = 웹 도구 · 경력기술서 · 블로그 · 프롬프트 · 플레이그라운드 (2026-12-24, 플레이그라운드는 KO 만).
 - 액티브: 허브와 도구 페이지 = 웹 도구, `/resume-builder`·`/portfolio-builder` = 경력기술서. 메뉴 경로와 같은 페이지만 `aria-current="page"`, 하위 페이지는 `"true"`.
 - 경력기술서 메뉴는 `/resume-builder` 로 가고, 두 빌더 페이지 상단의 `FolioTabs` 로 경력기술서 ↔ 포트폴리오를 전환한다 (포트폴리오는 헤더에 따로 두지 않는다).
 - NEW 뱃지는 `NAV` 항목의 `isNew`. 자동 종료 없음: 떼려면 `isNew` 를 지운다.
