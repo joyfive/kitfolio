@@ -19,7 +19,7 @@ import { toolGuideContext } from "../tool-guide-context.ts";
 import sitemap from "../../sitemap.ts";
 
 const APP = path.join(process.cwd(), "app");
-// 도구가 아닌 페이지: 소개·문의·약관 · 블로그 · 업무 프롬프트 · EN 루트(app/en/page.tsx = EN 허브)
+// 도구가 아닌 페이지: 소개·문의·약관 · 블로그 · 업무 프롬프트 · 플레이그라운드(/play/web) · EN 루트(app/en/page.tsx = EN 허브)
 const NON_TOOL_ROUTES = new Set<string>([...LEGAL_SLUGS, "blog", "prompts", "en"]);
 
 function pageDirs(base: string): string[] {

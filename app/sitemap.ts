@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { LEGAL_SLUGS, SITE, localizedHref, publishedTools } from "./lib/content";
 import { getAllSlugs } from "./lib/blog";
 import { getPromptSlugs } from "./lib/prompts";
+import { playPaths } from "./lib/play/web";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // 도구는 페이지 기준: 공개된(ready) 도구 페이지는 전부 넣는다 (2026-10-24).
@@ -49,6 +50,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const url of [languages.ko, languages.en].filter((u): u is string => !!u)) {
       entries.push({ url, changeFrequency: "weekly", priority: 0.7, alternates: { languages } });
     }
+  }
+
+  // UI 플레이그라운드: 국문 페이지만 있다.
+  for (const p of playPaths()) {
+    const url = SITE.url + p;
+    entries.push({ url, changeFrequency: "weekly", priority: 0.7, alternates: { languages: { ko: url, "x-default": url } } });
   }
   return entries;
 }

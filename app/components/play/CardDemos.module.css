@@ -1,0 +1,161 @@
+/* 플레이그라운드 카드 예시. 움직임의 크기와 시간은 영상 값이라 px·ms 를 직접 쓴다 (디자인 토큰 규칙의 예외).
+   .root 를 앞에 붙여 전역 button 규칙(전환 시간, :active 의 scale)보다 먼저 적용한다. */
+.root { --go: cubic-bezier(.33, 1, .68, 1); --glide: cubic-bezier(.65, 0, .35, 1); --spring: cubic-bezier(.34, 1.4, .64, 1); position: relative; flex: 1; min-height: 0; -webkit-user-select: none; user-select: none; }
+.root button { -webkit-tap-highlight-color: transparent; font-family: var(--font-sans); }
+.root button:not(:disabled):active { transform: var(--t, none); }
+.root ul { margin: 0; padding: 0; list-style: none; }
+.col { display: flex; flex-direction: column; gap: var(--space-lg); }
+.middle { display: grid; place-items: center; }
+.bleed { overflow: hidden; margin: calc(var(--space-xl) * -1); padding: var(--space-xl); border-radius: inherit; }
+.grid { flex: 1; min-height: 0; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); gap: 8px; }
+.bleed > .grid { height: 100%; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: var(--space-lg) 0; }
+
+.root .tile { position: relative; display: block; min-width: 0; padding: 0; border-radius: var(--radius-lg); text-align: left; }
+.photo { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, .62)); }
+.cap { position: absolute; z-index: 1; left: 12px; right: 8px; bottom: 8px; color: var(--white); font-size: var(--text-t7); white-space: nowrap; }
+.cap b { font-size: var(--text-t5); font-weight: var(--fw-heading); }
+.big .cap { left: 16px; bottom: 14px; font-size: var(--text-t6); }
+.big .cap b { font-size: var(--text-t3); }
+
+.root .small { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-sm); flex: none; align-self: center; min-height: 44px; padding: 0 var(--space-lg); border-radius: var(--radius-btn-md); background: var(--color-glacier-100); color: var(--color-navy); font-size: var(--text-t6); font-weight: var(--fw-ui); --t: scale(.97); }
+.root .small:hover { background: var(--color-glacier-200); }
+.root .main, .root .main:hover { background: var(--color-glacier); }
+.top { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-bottom: calc(var(--space-md) * -1); }
+.top b { font-size: var(--text-t5); font-weight: var(--fw-heading); }
+.root .round { position: absolute; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--white); color: var(--color-navy); }
+.sub { color: var(--fg-muted); font-size: var(--text-t6); }
+
+/* 1 하나씩 등장 */
+.appear { animation: rise 360ms var(--go) var(--delay) both, fade 220ms var(--go) var(--delay) both; }
+@keyframes rise { from { transform: translateY(24px); } }
+@keyframes fade { from { opacity: 0; } }
+
+/* 2 손끝에서 떠오르기 */
+.root .lift { --t: translateY(-8px) scale(1.03); transition: transform 220ms var(--go), box-shadow 220ms var(--go); }
+.root .lift:active, .root .lift:focus-visible { transform: var(--t); box-shadow: 0 19px 26px -8px rgba(15, 27, 69, .55); }
+@media (hover: hover) { .root .lift:hover { transform: var(--t); box-shadow: 0 19px 26px -8px rgba(15, 27, 69, .55); } }
+.root .lift:focus-visible { border-radius: var(--radius-lg); outline: 2px solid var(--color-glacier-700); outline-offset: 2px; }
+
+/* 3 기울어지는 카드 */
+.tiltBox { width: 180px; height: 100%; perspective: 412px; touch-action: none; }
+.root .tilt { --t: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); width: 100%; height: 100%; transform: var(--t); transition: transform 300ms var(--go); box-shadow: 0 19px 30px -12px rgba(15, 27, 69, .5); }
+.root .tilt.live { transition: none; }
+.shine { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, transparent calc(var(--sh, 50%) - 26%), rgba(255, 255, 255, .5) var(--sh, 50%), transparent calc(var(--sh, 50%) + 22%)); }
+
+/* 4 상세 화면으로 펼쳐지기 */
+.root .pick { --t: scale(.97); transition: transform 160ms var(--go), opacity 300ms linear; }
+.opened .pick { opacity: 0; pointer-events: none; }
+.root .gone { opacity: 0; transition: none; }
+.sheet { position: absolute; inset: 0; z-index: 3; }
+.hero { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); border-radius: var(--radius-lg); transition: all 450ms var(--glide); }
+.hero .cap, .hero .cap b { transition: all 450ms var(--glide); }
+.opened .hero { left: 0; top: 0; width: 100%; height: 54%; border-radius: 0; }
+.hero .round { top: 12px; right: 12px; opacity: 0; transition: opacity 200ms linear; }
+.opened .hero .round { opacity: 1; transition-delay: 300ms; }
+.root .plans { position: absolute; left: 16px; right: 16px; bottom: 12px; height: calc(46% - 24px); display: grid; gap: 8px; }
+.plans li { display: flex; align-items: center; gap: var(--space-lg); padding: 0 var(--space-lg); border-radius: var(--radius-md); background: var(--surface); font-size: var(--text-t6); opacity: 0; transform: translateY(15px); transition: opacity 120ms linear, transform 120ms linear; }
+.plans b { font-weight: var(--fw-ui); color: var(--color-glacier-700); }
+.opened .plans li { opacity: 1; transform: none; transition: opacity 300ms var(--go), transform 300ms var(--go); transition-delay: calc(370ms + var(--i) * 70ms); }
+
+/* 5 뒤집어 일정 보기 */
+.deep { perspective: 490px; }
+.root .flip { --t: scale(.97); position: relative; width: 217px; max-width: 100%; height: 100%; border-radius: 20px; transform-style: preserve-3d; transition: transform 550ms var(--glide); }
+.root .flipped { --t: rotateY(180deg) scale(.97); transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; border-radius: 20px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.backFace { transform: rotateY(180deg); display: grid; align-content: center; gap: var(--space-md); padding: var(--space-lg) var(--space-xl); background: var(--color-navy); color: var(--white); font-size: var(--text-t6); text-align: left; }
+.backFace b { font-size: var(--text-t4); font-weight: var(--fw-heading); }
+.backFace i { font-style: normal; font-weight: var(--fw-ui); color: var(--color-glacier-300); }
+
+/* 6 밀어서 찜하기 */
+.rows { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.swipe { position: relative; border-radius: var(--radius-lg); background: var(--danger-soft); color: var(--danger); transition: background-color 160ms linear, color 160ms linear; }
+.ready { background: var(--danger); color: var(--white); }
+.under { position: absolute; left: 0; top: 0; bottom: 0; width: 90px; display: grid; place-items: center; }
+.under svg { transform: scale(.75); transition: transform 300ms var(--spring); }
+.ready .under svg { fill: currentColor; transform: none; }
+.root .over { height: 100%; transform: translateX(var(--x)); transition: transform 400ms var(--spring); touch-action: pan-y; cursor: grab; }
+.root .over.live { transition: none; cursor: grabbing; }
+.root .save { top: 10px; right: 10px; --t: scale(.9); }
+.root .saved { color: var(--danger); }
+.saved svg { fill: currentColor; }
+.save span { display: grid; }
+.pop { animation: pop 460ms linear; }
+@keyframes pop { 0% { transform: scale(.4); } 30% { transform: scale(1.16); } 60% { transform: scale(.96); } 100% { transform: none; } }
+
+/* 7 쌓인 카드 넘기기 */
+.pile { position: relative; flex: 1; width: 200px; margin: 0 auto 20px; }
+.root .sheetCard { position: absolute; inset: 0; border-radius: 20px; transform: var(--m); transform-origin: 50% 100%; box-shadow: 0 9px 19px -9px rgba(15, 27, 69, .55); transition: transform 350ms var(--go), opacity 200ms linear; touch-action: pan-y; cursor: grab; }
+.root .sheetCard.live { transition: none; cursor: grabbing; }
+.root .flying { transition: transform 420ms var(--glide); }
+.root .last { opacity: 0; transition: none; }
+
+/* 8 끌어서 순서 바꾸기 · 11 접히고 펴지는 묶음 */
+.list { position: relative; }
+.row { position: absolute; left: 0; right: 0; top: 0; height: calc((100% - 16px) / 3); display: flex; align-items: center; gap: 12px; padding: 0 8px 0 12px; border-radius: var(--radius-lg); background: var(--surface); transform: translateY(var(--y)); transition: transform 200ms var(--go), box-shadow 160ms var(--go), background-color 160ms var(--go); }
+.row > i { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--radius-sm); background: var(--color-glacier-200); font-style: normal; font-weight: var(--fw-ui); }
+.row > b { font-size: var(--text-t5); font-weight: var(--fw-ui); }
+.root .grip { display: grid; place-items: center; width: 48px; height: 48px; margin-left: auto; border-radius: var(--radius-md); color: var(--fg-subtle); touch-action: none; cursor: grab; }
+.held { z-index: 2; background: var(--white); box-shadow: 0 0 0 2px var(--color-glacier), 0 15px 22px -8px rgba(15, 27, 69, .5); transform: translateY(var(--y)) scale(1.03) rotate(-1.2deg); transition: box-shadow 160ms var(--go), background-color 160ms var(--go), scale 160ms var(--go); }
+.held .grip { cursor: grabbing; }
+.picked { background: var(--white); box-shadow: 0 0 0 2px var(--color-glacier); }
+
+/* 9 보관함으로 날아가기 · 10 마감되면 흐려지기 */
+.from { position: relative; flex: 1; min-height: 0; }
+.from > .tile { height: 100%; }
+.bag { position: relative; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -6px; }
+.bag > span { display: grid; }
+.bag em { position: absolute; right: 0; top: 0; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--color-navy); color: var(--white); font-size: 13px; line-height: 20px; font-style: normal; font-weight: var(--fw-ui); text-align: center; }
+.bump { animation: bump 320ms var(--go); }
+@keyframes bump { 40% { transform: scale(1.18) translateY(2px); } }
+.flyX, .flyY { position: absolute; inset: 0; pointer-events: none; }
+.flyX { z-index: 4; animation: flyX 600ms cubic-bezier(.3, 0, .7, 1) forwards; }
+.flyY { animation: flyY 600ms cubic-bezier(.5, -.35, .75, 1) forwards; }
+.root .flyCard { height: 100%; animation: shrink 600ms var(--glide) forwards; }
+@keyframes flyX { to { transform: translateX(var(--x)); } }
+@keyframes flyY { to { transform: translateY(var(--y)); } }
+@keyframes shrink { 80% { opacity: 1; } to { transform: scale(.08); opacity: .4; } }
+.from .photo svg { transition: filter 300ms var(--go), opacity 300ms var(--go); }
+.closed .photo { background: var(--white); }
+.closed .photo svg { filter: grayscale(1); opacity: .6; }
+.badge { position: absolute; left: 12px; top: 12px; padding: 4px 10px; border-radius: var(--radius-sm); background: var(--white); color: var(--color-navy); font-size: var(--text-body-sm); font-weight: var(--fw-ui); font-variant-numeric: tabular-nums; transition: background-color 300ms var(--go), color 300ms var(--go); }
+.closed .badge { background: var(--color-navy); color: var(--white); }
+
+/* 11 접히고 펴지는 묶음 */
+.root .link { min-height: 44px; margin-right: -12px; padding: 0 12px; border-radius: var(--radius-btn-md); color: var(--color-glacier-700); font-size: var(--text-t6); font-weight: var(--fw-ui); }
+.root .link:hover { background: var(--color-glacier-100); }
+.group { flex: 1; min-height: 0; }
+.group .row { background: var(--white); box-shadow: 0 0 0 1px var(--color-glacier-200), 0 6px 14px -8px rgba(15, 27, 69, .4); cursor: pointer; transform: translateY(calc(var(--i) * 10px)) scale(calc(1 - var(--i) * .05)); transition: transform 350ms var(--go) calc(var(--i) * 40ms); }
+.unfolded .row { cursor: default; transform: translateY(calc(var(--i) * (100% + 8px))); }
+.group .row > * { transition: opacity 200ms linear; }
+/* 접혔을 때 뒤 카드의 내용이 아래로 비치지 않게 한다 */
+.group:not(.unfolded) .row:not(:first-child) > * { opacity: 0; }
+.root .mini { flex: none; width: 52px; height: calc(100% - 16px); border-radius: var(--radius-sm); }
+.mini .photo::after { content: none; }
+.group .sub { margin-left: auto; padding-right: 8px; }
+
+/* 12 사진이 살짝 늦게 따라오기 */
+.root .rail { flex: 1; min-height: 0; display: flex; gap: 12px; margin: 0 calc(var(--space-xl) * -1); padding: 0 var(--space-xl); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+.root .slide { flex: none; width: 78%; scroll-snap-align: center; }
+.slide .photo svg { left: -15%; width: 130%; transform: translateX(calc(var(--p, 0%) * .77)); }
+.rail::after { content: ""; flex: none; width: 1px; }
+.pair { display: flex; justify-content: center; gap: var(--space-md); }
+
+@media (prefers-reduced-motion: reduce) {
+  .appear { animation: fade 200ms linear both; }
+  .root button:not(:disabled) { --t: none; }
+  .root .lift, .root .tilt { transform: none; }
+  .hero, .hero .cap, .hero .cap b, .plans li, .opened .plans li, .root .over, .under svg, .root .sheetCard, .row, .group .row { transition: none; }
+  .plans li { transform: none; }
+  .root .flip, .root .flip.flipped { transform: none; }
+  .face { transition: opacity 200ms linear; }
+  .backFace { transform: none; opacity: 0; }
+  .flipped .backFace { opacity: 1; }
+  .flipped .face:not(.backFace) { opacity: 0; }
+  .held { transform: translateY(var(--y)); }
+  .pop, .bump { animation: none; }
+  .slide .photo svg { transform: none; }
+}

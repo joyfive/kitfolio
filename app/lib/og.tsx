@@ -260,5 +260,10 @@ export function promptOgImage(title: string, lang: Lang) {
   return renderOg({ category: PROMPT_OG_BADGE[lang], title: titleWords(title), chips: [] });
 }
 
+/** UI 플레이그라운드 OG 이미지. 편 페이지는 체험 칩을 붙인다. */
+export function playOgImage(title: string, count?: number) {
+  return renderOg({ category: "UI 플레이그라운드", title: titleWords(title), chips: count ? ["직접 체험"] : [] });
+}
+
 const HUB_OG_CHIP = { ko: "웹 도구 모음", en: "Web tools" } as const;
 const PROMPT_OG_BADGE = { ko: "업무 프롬프트", en: "Work prompt" } as const;
