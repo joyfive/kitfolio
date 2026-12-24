@@ -44,6 +44,16 @@ export type PlayRuler = {
   say: { answer: string; near: string; weak: string; strong: string };
 };
 
+/** 숫자 대신 방식 두세 가지를 견주는 조절. 값은 고른 순서(0부터)다. */
+export type PlayChoice = {
+  label: string;
+  /** 정답의 순서 */
+  answer: number;
+  /** 정답일 때 옆에 보이는 값 */
+  note: string;
+  options: { name: string; say: string }[];
+};
+
 export type PlayEpisode = {
   no: string;
   slug: string;
@@ -53,7 +63,9 @@ export type PlayEpisode = {
   lead: string;
   seo: { title: string; description: string };
   ogTitle: string;
+  /** 첫 요소에 붙는 조절. 편마다 하나만 쓴다. */
   ruler?: PlayRuler;
+  choice?: PlayChoice;
   items: PlayItem[];
   /** 화면 아래 설명 */
   notes: { heading: string; body: string[] }[];

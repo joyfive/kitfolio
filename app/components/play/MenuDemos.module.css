@@ -1,0 +1,172 @@
+/* 한끗UI 003 메뉴 예시. 움직임의 크기와 시간은 영상 값이라 px·ms 를 직접 쓴다 (디자인 토큰 규칙의 예외).
+   .root 를 앞에 붙여 전역 button 규칙(전환 시간, :active 의 scale)보다 먼저 적용한다. */
+.root { --go: cubic-bezier(.33, 1, .68, 1); --glide: cubic-bezier(.65, 0, .35, 1); --spring: cubic-bezier(.34, 1.4, .64, 1); position: relative; flex: 1; min-height: 0; -webkit-user-select: none; user-select: none; }
+.root button { -webkit-tap-highlight-color: transparent; font-family: var(--font-sans); }
+.root button:not(:disabled):active { transform: var(--t, none); }
+.root ul { margin: 0; padding: 0; list-style: none; }
+.bleed { overflow: hidden; margin: calc(var(--space-xl) * -1); padding: var(--space-lg); border-radius: inherit; }
+.middle { display: grid; place-items: center; }
+.col { display: flex; flex-direction: column; gap: var(--space-md); }
+
+.shots { display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: 8px; height: 100%; }
+.col > .shots { flex: 1; min-height: 0; height: auto; }
+.root .shot { position: relative; display: block; min-width: 0; padding: 0; overflow: hidden; border-radius: 12px; }
+.shot svg { display: block; width: 100%; height: 100%; }
+.root .shot > svg { position: absolute; inset: 0; }
+.root button.shot { touch-action: manipulation; -webkit-touch-callout: none; }
+.root .shot:focus-visible { border-radius: 12px; }
+
+.menu { border-radius: var(--radius-lg); background: var(--white); box-shadow: 0 15px 34px -9px rgba(15, 27, 69, .5), 0 0 0 1px var(--color-blue-gray-100); }
+.root .item { display: flex; align-items: center; gap: 10px; width: 100%; height: 44px; padding: 0 12px; border-radius: 11px; color: var(--color-navy); font-size: var(--text-t6); font-weight: var(--fw-ui); text-align: left; white-space: nowrap; }
+.root .item:active, .root .item:focus-visible { background: var(--color-glacier-100); }
+@media (hover: hover) { .root .item:hover { background: var(--color-glacier-100); } }
+.root .item:focus-visible { border-radius: 11px; box-shadow: inset 0 0 0 2px var(--color-glacier-600); }
+.root .red { color: var(--danger-strong); }
+.end { margin-left: auto; color: var(--fg-subtle); }
+.away { position: absolute; inset: 0; z-index: 2; }
+.root .pill { min-height: 44px; padding: 0 var(--space-lg); border-radius: var(--radius-btn-md); background: var(--color-navy); color: var(--white); font-size: var(--text-t6); font-weight: var(--fw-ui); --t: scale(.97); }
+
+/* 1 누른 자리에서 열리기 */
+.spot { position: absolute; z-index: 3; width: 148px; height: 104px; padding: 8px; transform-origin: var(--ox) var(--oy); }
+.fromPress { animation: grow 180ms var(--go), fade 120ms linear; }
+@keyframes grow { from { transform: scale(.95); } }
+@keyframes fade { from { opacity: 0; } }
+.fromDot { transform-origin: 50% 50%; animation: burst 900ms linear; }
+@keyframes burst { 0% { transform: scale(0); } 33% { transform: scale(1.32); } 60% { transform: scale(.9); } 82% { transform: scale(1.04); } 100% { transform: none; } }
+.fromMiddle { left: calc(50% - 74px); top: calc(50% - 52px); transform-origin: 50% 50%; animation: middle 300ms var(--go), fade 200ms linear; }
+@keyframes middle { from { transform: scale(.9); } }
+.dimmed { background: rgba(15, 27, 69, .45); animation: fade 200ms linear; }
+
+/* 2 아래에서 올라오는 선택창 · 7 끌어내려 닫기 */
+.behind { height: 100%; transform: scale(calc(1 - .05 * var(--p))); transition: transform 480ms var(--go); }
+.root .float { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+.scrim { position: absolute; inset: 0; z-index: 2; background: var(--color-navy); opacity: calc(.45 * var(--p)); transition: opacity 360ms var(--go); }
+.sheet { position: absolute; z-index: 3; left: 0; right: 0; bottom: -40px; padding: 0 12px 52px; border-radius: 21px 21px 0 0; background: var(--white); transform: translateY(100%); visibility: hidden; transition: transform 360ms var(--glide), visibility 0s 360ms; }
+.up { transform: translateY(var(--dy)); visibility: visible; transition: transform 480ms cubic-bezier(.3, 1.12, .4, 1); }
+.live .behind, .live .scrim, .live .up { transition: none; }
+.root .handle { display: grid; place-items: center; width: 100%; height: 36px; cursor: grab; touch-action: none; }
+.live .handle { cursor: grabbing; }
+.handle i { width: 45px; height: 5px; border-radius: 3px; background: var(--color-blue-gray-300); }
+
+/* 3 따라가는 배경 */
+.follow { position: relative; width: 262px; max-width: 100%; padding: 6px; }
+.thumb { position: absolute; left: 6px; right: 6px; top: 6px; height: 48px; border-radius: 12px; background: var(--color-glacier); transform: translateY(calc(var(--i) * 100%)); transition: transform 400ms cubic-bezier(.34, 1.22, .64, 1); }
+.root .place { position: relative; display: flex; align-items: center; justify-content: space-between; width: 100%; height: 48px; padding: 0 16px; border-radius: 12px; color: var(--color-navy); font-size: var(--text-t5); font-weight: var(--fw-ui); }
+.place span { font-size: var(--text-body-sm); font-weight: var(--fw-medium); color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+.on span { color: inherit; }
+
+/* 4 옆으로 넘어가는 메뉴 */
+.panes { position: relative; width: 248px; max-width: 100%; height: 148px; overflow: hidden; transition: height 340ms var(--glide); }
+.deep { height: 192px; }
+.pane { position: absolute; inset: 0 0 auto; padding: 8px; background: var(--white); transition: transform 340ms var(--glide), opacity 340ms var(--glide); }
+.deep .pane:not(.second) { transform: translateX(-75px); opacity: 0; }
+.second { transform: translateX(100%); }
+.deep .second { transform: none; }
+.root .back { color: var(--fg-muted); }
+.late { opacity: 0; transition: opacity 120ms linear, transform 120ms linear; }
+.deep .late { opacity: 1; transition: opacity 200ms var(--go) calc(120ms + var(--i) * 50ms); }
+
+/* 5 길게 눌러 미리 보기 */
+.root .press { transition: transform 200ms var(--go); }
+.root .holding, .root .holding:active { --t: scale(.95); transform: scale(.95); transition: transform 400ms linear; }
+.root .shots { transition: filter 260ms linear, opacity 260ms linear; }
+.root .blurred { filter: blur(5px); opacity: .6; }
+.peek { position: absolute; z-index: 3; inset: 14px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; pointer-events: none; }
+.peekShot { position: relative; flex: 0 1 136px; width: 210px; overflow: hidden; border-radius: var(--radius-lg); box-shadow: 0 15px 34px -9px rgba(15, 27, 69, .5); transform-origin: 0 0; animation: peek 460ms var(--spring); }
+.peekShot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+@keyframes peek { from { transform: var(--from); } }
+.peekMenu { width: 210px; padding: 6px; pointer-events: auto; transform-origin: 50% 0; animation: peekMenu 200ms var(--go) 120ms both; }
+@keyframes peekMenu { from { opacity: 0; transform: scale(.92); } }
+.note { position: absolute; z-index: 2; left: 50%; bottom: 24px; translate: -50% 0; margin: 0; padding: 8px 14px; border-radius: var(--radius-btn-md); background: var(--color-navy); color: var(--white); font-size: var(--text-body-sm); font-weight: var(--fw-ui); white-space: nowrap; animation: fade 160ms linear; }
+
+/* 6 둥글게 펼쳐지는 메뉴 */
+.radial { --hub: 72px; }
+.root .hub { position: absolute; left: calc(50% - var(--hub) / 2); bottom: 0; display: grid; place-items: center; width: var(--hub); height: var(--hub); border-radius: 50%; background: var(--color-navy); color: var(--white); --t: scale(.94); }
+.root .hub:focus-visible { border-radius: 50%; }
+.hub svg { transition: transform 420ms var(--spring); }
+.opened .hub svg { transform: rotate(45deg); }
+.root .petal { position: absolute; left: calc(50% - 29px); bottom: 7px; width: 58px; height: 58px; color: var(--fg-muted); font-size: var(--text-t7); line-height: 18px; font-weight: var(--fw-ui); visibility: hidden; transform: none; transition: transform 200ms var(--go), visibility 0s 200ms; }
+.root .petal:active { transform: translate(var(--x), var(--y)); }
+.petal span { display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: 3px; border-radius: 50%; background: var(--color-glacier-100); color: var(--color-navy); scale: 0; transition: scale 200ms var(--go), background-color 150ms linear; }
+.opened .petal { visibility: visible; transform: translate(var(--x), var(--y)); transition: transform 420ms var(--spring) calc(var(--i) * 50ms); }
+.opened .petal span { scale: 1; transition: scale 420ms var(--spring) calc(var(--i) * 50ms), background-color 150ms linear; }
+.opened .petal:focus-visible { box-shadow: none; }
+.opened .petal:focus-visible span { box-shadow: var(--ring); }
+.root .chosen { color: var(--color-navy); }
+.opened .chosen span { background: var(--color-glacier); scale: 1.14; transition-delay: 0s; transition-duration: 150ms; }
+
+/* 8 버튼이 메뉴로 커지기 */
+.faint { height: 100%; opacity: .55; }
+.morph { position: absolute; z-index: 3; right: 20px; bottom: 20px; width: 66px; height: 66px; overflow: hidden; border-radius: 33px; background: var(--color-navy); color: var(--white); box-shadow: 0 15px 30px -11px rgba(15, 27, 69, .7); transition: width 300ms var(--glide), height 300ms var(--glide), border-radius 300ms var(--glide); }
+.grown { width: 225px; height: 184px; border-radius: 21px; transition: width 460ms cubic-bezier(.34, 1.2, .64, 1), height 460ms cubic-bezier(.34, 1.2, .64, 1), border-radius 300ms var(--go); }
+.root .fab { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 66px; height: 66px; color: var(--white); --t: scale(.94); transition: opacity 120ms linear 160ms, transform 160ms var(--go); }
+.root .fab:focus-visible { border-radius: 50%; box-shadow: inset 0 0 0 3px var(--color-glacier); }
+.grown .fab { opacity: 0; transition: opacity 120ms linear; }
+.morphList { position: absolute; left: 0; top: 0; width: 225px; padding: 8px; }
+.morphList .late { transform: translateY(10px); }
+.grown .late { opacity: 1; transform: none; transition: opacity 250ms var(--go) calc(160ms + var(--i) * 50ms), transform 250ms var(--go) calc(160ms + var(--i) * 50ms); }
+.root .morphList .item { height: 56px; color: var(--white); font-size: var(--text-t5); }
+.root .morphList .item:active, .root .morphList .item:focus-visible { background: var(--color-blue-gray-800); }
+@media (hover: hover) { .root .morphList .item:hover { background: var(--color-blue-gray-800); } }
+
+/* 9 검색하면 줄어드는 목록 */
+.search { position: relative; flex: none; color: var(--fg-subtle); }
+.search > svg { position: absolute; left: 14px; top: 14px; }
+.root .search input { width: 100%; height: 48px; padding: 0 48px 0 44px; border: 1px solid var(--color-blue-gray-300); border-radius: var(--radius-md); background: var(--white); color: var(--fg); font-family: var(--font-sans); font-size: 16px; -webkit-user-select: text; user-select: text; }
+.root .search button { position: absolute; right: 2px; top: 2px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-md); color: var(--fg-muted); }
+.results li, .files li { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 200ms var(--go), opacity 160ms linear; }
+.results li > div, .files li > div { min-height: 0; overflow: hidden; }
+.results span { display: flex; align-items: center; height: 38px; padding: 0 14px; font-size: var(--text-t5); font-weight: var(--fw-ui); white-space: pre; }
+.results mark { border-radius: 4px; background: var(--color-lemon); color: inherit; }
+.root .hide { grid-template-rows: 0fr; opacity: 0; }
+.empty { position: absolute; left: 0; right: 0; top: 56px; bottom: 0; display: grid; place-items: center; margin: 0; color: var(--fg-muted); font-size: var(--text-t6); animation: fade 200ms linear; }
+
+/* 10 체크가 그려지는 여러 개 선택 */
+.root .choice { overflow: visible; }
+.choice > span { position: absolute; inset: 0; overflow: hidden; border-radius: 12px; transition: transform 200ms var(--go); }
+.checked > span { transform: scale(.9); }
+.root .checked { background: var(--color-glacier-200); }
+.choice > i { position: absolute; right: 6px; top: 6px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(15, 27, 69, .3); box-shadow: inset 0 0 0 2px var(--white); color: var(--white); transition: background-color 160ms linear; }
+.choice i svg { width: 16px; height: 16px; }
+.choice path { transition: none; }
+.choice i path { stroke-dasharray: 1 2; stroke-dashoffset: 1; }
+.checked > i { background: var(--color-navy); }
+.checked i path { stroke-dashoffset: 0; transition: stroke-dashoffset 200ms var(--go) 60ms; }
+.top { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-bottom: -8px; }
+.top b { font-size: var(--text-t6); font-weight: var(--fw-ui); }
+.root .link { min-height: 44px; margin-right: -12px; padding: 0 12px; border-radius: var(--radius-btn-md); color: var(--color-glacier-700); font-size: var(--text-t6); font-weight: var(--fw-ui); }
+.root .link:hover { background: var(--color-glacier-100); }
+
+/* 11 밑줄이 따라가는 탭 */
+.tabs { position: relative; display: flex; gap: 20px; }
+.root .tabs button { min-height: 48px; padding: 0; color: var(--fg-muted); font-size: var(--text-t5); font-weight: var(--fw-ui); white-space: nowrap; }
+.root .tabs button[aria-selected="true"] { color: var(--color-navy); }
+.line { position: absolute; left: 0; bottom: 0; width: 100px; height: 3px; background: var(--color-glacier); transform-origin: 0 50%; transform: translateX(var(--x, 0)) scaleX(var(--w, 0)); transition: transform 250ms var(--glide); }
+.panel { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--space-md); padding-top: var(--space-md); animation: fade 200ms linear; }
+.panel b { font-size: var(--text-t4); font-weight: var(--fw-heading); font-variant-numeric: tabular-nums; }
+.panel > div { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+
+/* 12 실행 취소가 붙은 알림 */
+.files li > div { display: flex; align-items: center; gap: 12px; }
+.files .shot { flex: none; width: 60px; height: 44px; margin: 5px 0; }
+.files b { font-size: var(--text-t5); font-weight: var(--fw-ui); }
+.root .files button { display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; border-radius: var(--radius-md); color: var(--fg-muted); }
+.root .files button:hover { background: var(--color-glacier-100); }
+.root .refill { position: absolute; left: 50%; top: 50%; translate: -50% -50%; background: var(--color-glacier-100); color: var(--color-navy); animation: fade 200ms linear; }
+.toast { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 6px 0 16px; overflow: hidden; border-radius: var(--radius-md); background: var(--color-navy); color: var(--white); font-size: var(--text-t6); animation: toast 300ms var(--go); }
+@keyframes toast { from { transform: translateY(100%); opacity: 0; } }
+.root .toast button { min-height: 44px; padding: 0 12px; border-radius: var(--radius-btn-md); color: var(--color-glacier-300); font-size: var(--text-t6); font-weight: var(--fw-ui); }
+.root .toast button:hover { background: var(--color-blue-gray-800); }
+.root .toast button:focus-visible { box-shadow: inset 0 0 0 2px var(--color-glacier); }
+.toast i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--color-glacier); transform-origin: 0 50%; animation: left 5s linear forwards; }
+.toast:hover i, .toast:focus-within i { animation-play-state: paused; }
+@keyframes left { to { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .root button:not(:disabled) { --t: none; }
+  .fromPress, .fromDot, .fromMiddle, .peekShot, .peekMenu, .toast { animation: fade 160ms linear; }
+  .behind { transform: none; }
+  .sheet, .up, .behind, .thumb, .panes, .pane, .late, .deep .late, .grown .late, .morphList .late, .hub svg, .morph, .grown, .line, .results li, .files li, .choice > span, .checked i path { transition: none; }
+  .root .petal, .opened .petal, .petal span, .opened .petal span { transition: none; }
+  .root .holding, .root .holding:active, .checked > span { transform: none; }
+}

@@ -15,7 +15,12 @@
 .art i { display: grid; place-items: center; width: 100%; max-width: 320px; height: 72px; border-radius: var(--radius-lg); background: var(--color-glacier); color: var(--color-navy); font-size: var(--text-t4); font-style: normal; font-weight: var(--fw-ui); }
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); width: 100%; max-width: 320px; }
 .tiles svg { width: 100%; height: 88px; border-radius: var(--radius-md); }
+.pop { display: grid; width: 220px; padding: var(--space-md); border-radius: var(--radius-lg); background: var(--white); color: var(--color-navy); font-size: var(--text-t5); font-weight: var(--fw-ui); transform-origin: 0 0; }
+.pop span { padding: var(--space-md) var(--space-lg); border-radius: var(--radius-sm); line-height: 28px; }
+.pop span:first-child { background: var(--color-glacier-100); }
 @media (prefers-reduced-motion: no-preference) {
+  .pop { animation: pop 3s cubic-bezier(.33, 1, .68, 1) infinite; }
+  @keyframes pop { 0%, 12% { opacity: 0; transform: scale(.95); } 18%, 92% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
   .tiles svg { animation: rise 3.6s cubic-bezier(.33, 1, .68, 1) infinite backwards; }
   .tiles svg:nth-child(2) { animation-delay: 50ms; }
   .tiles svg:nth-child(3) { animation-delay: 100ms; }

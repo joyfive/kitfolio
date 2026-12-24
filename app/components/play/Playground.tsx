@@ -9,7 +9,7 @@ import { copyText } from "../../lib/clipboard";
 import { downloadBlob } from "../../lib/downloadBlob";
 import { toast } from "../../lib/toast";
 import { PLAY_WEB_PATH, buildSkill } from "../../lib/play/web/skill";
-import type { PlayEpisode, PlayItem, PlayRuler } from "../../lib/play/web/types";
+import type { PlayChoice, PlayEpisode, PlayItem, PlayRuler } from "../../lib/play/web/types";
 import type { DemoProps } from "./demo";
 import { PlayIcon } from "./icons";
 import s from "./Playground.module.css";
@@ -22,6 +22,7 @@ const pick = (map: Record<string, (p: DemoProps) => ReactNode>) =>
   };
 const DEMOS: Record<string, ComponentType<DemoProps & { id: string }>> = {
   button: dynamic(() => import("./ButtonDemos").then((m) => pick(m.BUTTON_DEMOS))),
+  menu: dynamic(() => import("./MenuDemos").then((m) => pick(m.MENU_DEMOS))),
   card: dynamic(() => import("./CardDemos").then((m) => pick(m.CARD_DEMOS))),
 };
 
@@ -30,7 +31,7 @@ const IN_APP = /Instagram|FBAN|FBAV|KAKAOTALK|Threads|musical_ly|NAVER\(inapp/i;
 
 export default function Playground({ ep, siteUrl }: { ep: PlayEpisode; siteUrl: string }) {
   const [i, setI] = useState(0);
-  const [value, setValue] = useState(ep.ruler?.answer ?? 1);
+  const [value, setValue] = useState(ep.ruler?.answer ?? ep.choice?.answer ?? 0);
   const stage = useRef<HTMLDivElement>(null);
   const item = ep.items[i];
   const Demo = DEMOS[ep.slug];
@@ -122,6 +123,7 @@ export default function Playground({ ep, siteUrl }: { ep: PlayEpisode; siteUrl: 
           <p className={s.hint}>{item.hint}</p>
           <p className={s.calm}>움직임 줄이기 설정이 켜져 있어 크기 변화와 이동을 뺐습니다.</p>
           {i === 0 && ep.ruler && <Ruler r={ep.ruler} value={value} onChange={setValue} />}
+          {i === 0 && ep.choice && <Choice c={ep.choice} value={value} onChange={setValue} />}
         </section>
 
         <div className={s.right}>
@@ -215,10 +217,7 @@ function Ruler({ r, value, onChange }: { r: PlayRuler; value: number; onChange: 
   const show = (v: number) => v.toFixed(2) + (r.unit ?? "");
   return (
     <div className={s.ruler}>
-      <div className={s.say}>
-        <Image src="/play/hankkeut-ui.png" alt="" width={36} height={36} />
-        <p aria-live="polite">{say}</p>
-      </div>
+      <Say>{say}</Say>
       <div className={s.gauge}>
         <label htmlFor="play-ruler">{r.label}</label>
         <output className={good ? s.good : undefined} htmlFor="play-ruler">{show(value)}</output>
@@ -233,6 +232,29 @@ function Ruler({ r, value, onChange }: { r: PlayRuler; value: number; onChange: 
         {[r.from, r.to, r.answer].map((v) => (
           <button key={v} type="button" aria-pressed={v === value} onClick={() => onChange(v)}>{show(v)}</button>
         ))}
+      </div>
+    </div>
+  );
+}
+
+function Say({ children }: { children: ReactNode }) {
+  return (
+    <div className={s.say}>
+      <Image src="/play/hankkeut-ui.png" alt="" width={36} height={36} />
+      <p aria-live="polite">{children}</p>
+    </div>
+  );
+}
+
+function Choice({ c, value, onChange }: { c: PlayChoice; value: number; onChange: (v: number) => void }) {
+  return (
+    <div className={s.ruler}>
+      <Say>{c.options[value].say}</Say>
+      <div className={s.choice}>
+        <p id="play-choice">{c.label}{value === c.answer && <span className={s.good}>{c.note}</span>}</p>
+        <div className={s.presets} role="group" aria-labelledby="play-choice">
+          {c.options.map((o, i) => <button key={o.name} type="button" aria-pressed={i === value} onClick={() => onChange(i)}>{o.name}</button>)}
+        </div>
       </div>
     </div>
   );

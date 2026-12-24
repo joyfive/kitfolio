@@ -42,6 +42,12 @@
 .presets button:hover { background: var(--color-glacier-100); }
 .presets button[aria-pressed="true"] { background: var(--color-glacier); color: var(--color-navy); }
 
+.choice { padding: var(--space-lg); border-radius: var(--radius-lg); background: var(--surface); }
+.choice p { display: flex; align-items: center; justify-content: space-between; min-height: 32px; margin: 0 0 var(--space-md); font-size: var(--text-body-sm); font-weight: var(--fw-ui); color: var(--fg-body); }
+.choice .good { padding: 0 var(--space-md); border-radius: var(--radius-sm); background: var(--color-lemon); font-size: var(--text-t4); line-height: 32px; font-weight: var(--fw-title); font-variant-numeric: tabular-nums; }
+.choice .presets button { padding: 0 var(--space-xs); background: var(--white); font-family: var(--font-sans); }
+.choice .presets button[aria-pressed="true"] { background: var(--color-glacier); }
+
 .right { min-width: 0; display: grid; align-content: start; gap: var(--space-xl); }
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); }
 .grid button { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-xs); min-height: 76px; padding: var(--space-md); border-radius: var(--radius-md); background: var(--surface); color: var(--fg-body); font-size: var(--text-t7); line-height: 1.35; font-weight: var(--fw-ui); text-align: left; }

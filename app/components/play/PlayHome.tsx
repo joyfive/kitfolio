@@ -9,6 +9,7 @@ import s from "./PlayHome.module.css";
 const ART: Record<string, ReactNode> = {
   button: <i>담기</i>,
   card: <span className={s.tiles}>{(["jeju", "busan", "kyoto", "lisbon"] as const).map((k) => <Land key={k} k={k} />)}</span>,
+  menu: <span className={s.pop}><span>보내기</span><span>앨범에 넣기</span><span>지우기</span></span>,
 };
 
 export default function PlayHome() {

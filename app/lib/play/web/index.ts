@@ -10,13 +10,14 @@ import type { Metadata } from "next";
 import { SITE, brandedTitle } from "../../content";
 import { BUTTON } from "./button";
 import { CARD } from "./card";
+import { MENU } from "./menu";
 import { PLAY_WEB_PATH, episodePath } from "./skill";
 import type { PlayEntry, PlayEpisode } from "./types";
 
 export { PLAY_WEB_PATH, buildSkill, episodePath } from "./skill";
 export type { PlayEntry, PlayEpisode, PlayItem, PlayRuler } from "./types";
 
-export const EPISODES: PlayEpisode[] = [BUTTON, CARD];
+export const EPISODES: PlayEpisode[] = [BUTTON, CARD, MENU];
 
 export const LINEUP: PlayEntry[] = [
   { no: "001", slug: "button", topic: "버튼", teaser: "3%만 줄이면 누르는 맛이 납니다." },
