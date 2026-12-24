@@ -1,6 +1,6 @@
 "use client";
 
-/* 한끗UI 005 입력란 12종. 움직임 라이브러리 없이 CSS · React 로만 만든다.
+/* 플레이그라운드 입력란 12종. 움직임 라이브러리 없이 CSS · React 로만 만든다.
    시간과 크기는 영상과 같은 값이고, 프롬프트(app/lib/play/web/input.ts)에 적은 숫자와 맞춘다.
    입력한 내용은 어디에도 저장하거나 보내지 않는다. 계측에도 넣지 않는다. */
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type InputHTMLAttributes, type KeyboardEvent, type ReactNode, type Ref } from "react";

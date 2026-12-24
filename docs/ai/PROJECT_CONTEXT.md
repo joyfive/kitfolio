@@ -36,7 +36,7 @@ Value: easy to find, short to use, result usable right away.
 - Classification is by the problem solved, never by job title or layout. Procedure: `/build-tool` Step 0.5; mapping: `docs/plans/taxonomy-recategorization.md`
 
 ### Playground (`/play/web`, 2026-12-24, Korean only)
-Built-in pages for the 한끗UI short-form channel: one page per episode (`/play/web/<slug>`), 12 live UI interactions each. Every item carries its proper names, a copyable prompt, libraries and exceptions; there are no separate prompt pages. It is a documented exception to flat URLs and the three layouts, is not in the tool registry, uses Kitfolio color tokens only, and shows no ads. Source of truth: `app/lib/play/web/`; rules in `CLAUDE.md`.
+Built-in UI playground: one page per element type (`/play/web/<slug>`), 12 live UI interactions each. Never show a channel name, episode number or video title. Every item carries its proper names, a copyable prompt, libraries and exceptions; there are no separate prompt pages. It is a documented exception to flat URLs and the three layouts, is not in the tool registry, uses Kitfolio color tokens only, and shows no ads. Source of truth: `app/lib/play/web/`; rules in `CLAUDE.md`.
 
 ## Design System
 Only three layouts exist:

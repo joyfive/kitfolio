@@ -1,4 +1,4 @@
-/* 한끗UI 플레이그라운드 데이터 타입.
+/* UI 플레이그라운드 데이터 타입.
    한 편(episode)이 페이지 하나이고, 요소(item) 하나가 명칭 · 프롬프트 · 라이브러리를 함께 갖는다. */
 
 export type PlayLib = {
@@ -54,7 +54,6 @@ export type PlayChoice = {
 };
 
 export type PlayEpisode = {
-  no: string;
   slug: string;
   topic: string;
   /** 화면 h1 */
@@ -75,4 +74,4 @@ export type PlayEpisode = {
 };
 
 /** 아직 열지 않은 편까지 포함한 목록 항목 */
-export type PlayEntry = { no: string; slug: string; topic: string; teaser: string };
+export type PlayEntry = { slug: string; topic: string; teaser: string };

@@ -1,14 +1,14 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { trackEvent } from "../../lib/analytics";
 import { copyText } from "../../lib/clipboard";
 import { downloadBlob } from "../../lib/downloadBlob";
 import { toast } from "../../lib/toast";
-import { PLAY_WEB_PATH, buildSkill } from "../../lib/play/web/skill";
+import { installCommand } from "../../lib/play/install";
+import { PLAY_WEB_PATH, buildSkill, promptText } from "../../lib/play/web/skill";
 import type { PlayChoice, PlayEpisode, PlayItem, PlayRuler } from "../../lib/play/web/types";
 import type { DemoProps } from "./demo";
 import { PlayIcon } from "./icons";
@@ -65,8 +65,16 @@ export default function Playground({ ep, siteUrl }: { ep: PlayEpisode; siteUrl: 
 
   const copyPrompt = async () => {
     try {
-      await copyText(item.prompt, { success: `「${item.name}」 프롬프트를 복사했습니다` });
+      await copyText(promptText(item), { success: `「${item.name}」 프롬프트를 복사했습니다` });
       trackEvent("tool_run", { slug, action: "copy_prompt", item: item.id });
+    } catch {
+      /* 실패 안내는 copyText 가 띄운다 */
+    }
+  };
+  const copyBit = async (text: string, action: "copy_name" | "copy_install") => {
+    try {
+      await copyText(text, { success: action === "copy_name" ? `「${text}」 요소명을 복사했습니다` : "설치 명령을 복사했습니다" });
+      trackEvent("tool_run", { slug, action, item: item.id });
     } catch {
       /* 실패 안내는 copyText 가 띄운다 */
     }
@@ -89,7 +97,7 @@ export default function Playground({ ep, siteUrl }: { ep: PlayEpisode; siteUrl: 
     const url = window.location.href;
     if (navigator.share) {
       try {
-        await navigator.share({ title: `한끗UI ${ep.topic}: ${item.name}`, url });
+        await navigator.share({ title: `${ep.topic} 인터랙션: ${item.name} (${item.terms[0].en})`, url });
       } catch {
         /* 사용자가 공유 창을 닫은 경우 */
       }
@@ -102,10 +110,8 @@ export default function Playground({ ep, siteUrl }: { ep: PlayEpisode; siteUrl: 
     <div className={s.root}>
       <div className={s.strip}>
         <Link href={PLAY_WEB_PATH} className={s.brand}>
-          <Image src="/play/hankkeut-ui.png" alt="" width={32} height={32} />
-          한끗UI
+          <PlayIcon n="left" size={20} />UI 플레이그라운드
         </Link>
-        <span className={s.no}>{ep.no} {ep.topic}</span>
         <button type="button" className={s.share} onClick={share}><PlayIcon n="share" size={18} />공유</button>
       </div>
       <header className={s.head}>
@@ -120,7 +126,7 @@ export default function Playground({ ep, siteUrl }: { ep: PlayEpisode; siteUrl: 
           </div>
           <div className={s.nav}>
             <button type="button" onClick={() => select(i - 1)} aria-label="이전 요소"><PlayIcon n="left" /></button>
-            <p aria-live="polite"><b>{item.name}</b><span className="num">{i + 1} / {ep.items.length}</span></p>
+            <p aria-live="polite"><b>{item.name}</b><span lang="en">{item.terms[0].en}</span><span className="num">{i + 1} / {ep.items.length}</span></p>
             <button type="button" onClick={() => select(i + 1)} aria-label="다음 요소"><PlayIcon n="right" /></button>
           </div>
           <p className={s.hint}>{item.hint}</p>
@@ -135,11 +141,12 @@ export default function Playground({ ep, siteUrl }: { ep: PlayEpisode; siteUrl: 
               <button key={it.id} type="button" className={n === i ? s.on : undefined} aria-current={n === i ? "true" : undefined} onClick={() => select(n, true)}>
                 <span className="num">{n + 1}</span>
                 {it.name}
+                <small lang="en">{it.terms[0].en}</small>
               </button>
             ))}
           </nav>
           {ep.items.map((it, n) => (
-            <Info key={it.id} it={it} hidden={n !== i} onCopy={copyPrompt} />
+            <Info key={it.id} it={it} hidden={n !== i} onCopy={copyPrompt} onBit={copyBit} />
           ))}
         </div>
       </div>
@@ -148,7 +155,7 @@ export default function Playground({ ep, siteUrl }: { ep: PlayEpisode; siteUrl: 
         <div>
           <h2>{ep.topic} {ep.items.length}종을 스킬 하나로</h2>
           <p>
-            {ep.items.length}종의 값과 예외를 SKILL.md 한 파일에 담았습니다. Claude Code를 쓴다면 프로젝트의 <code>.claude/skills/{ep.skill.name}/</code> 폴더에 넣고 &lsquo;{ep.skill.example}&rsquo;처럼 말하면 됩니다.
+            {ep.items.length}종의 프롬프트와 값, 예외를 SKILL.md 한 파일에 담았습니다. Claude Code를 쓴다면 프로젝트의 <code>.claude/skills/{ep.skill.name}/</code> 폴더에 넣고 &lsquo;{ep.skill.example}&rsquo;처럼 말하면 됩니다.
           </p>
         </div>
         <div className={s.skillActions}>
@@ -165,24 +172,28 @@ export default function Playground({ ep, siteUrl }: { ep: PlayEpisode; siteUrl: 
   );
 }
 
-function Info({ it, hidden, onCopy }: { it: PlayItem; hidden: boolean; onCopy: () => void }) {
+function Info({ it, hidden, onCopy, onBit }: { it: PlayItem; hidden: boolean; onCopy: () => void; onBit: (text: string, action: "copy_name" | "copy_install") => void }) {
   return (
     <article className={s.info} hidden={hidden}>
-      <h2>{it.name}</h2>
+      <h2>{it.name}<small lang="en">{it.terms[0].en}</small></h2>
       <p className={s.summary}>{it.summary}</p>
 
       <div className={s.block}>
-        <h3>이렇게 부릅니다</h3>
+        <h3>요소명</h3>
         <dl className={s.terms}>
           {it.terms.map((t) => (
-            <div key={t.en}><dt lang="en">{t.en}</dt><dd>{t.ko}</dd></div>
+            <div key={t.en}>
+              <dt lang="en">{t.en}</dt>
+              <dd>{t.ko}</dd>
+              <dd className={s.copyName}><button type="button" aria-label={`${t.en} 복사`} onClick={() => onBit(t.en, "copy_name")}><PlayIcon n="copy" size={18} /></button></dd>
+            </div>
           ))}
         </dl>
       </div>
 
       <div className={s.prompt}>
         <h3>프롬프트</h3>
-        <p>{it.prompt}</p>
+        <p>{promptText(it)}</p>
         <button type="button" className="btn btn-primary" onClick={onCopy}><PlayIcon n="copy" />프롬프트 복사</button>
       </div>
 
@@ -190,19 +201,23 @@ function Info({ it, hidden, onCopy }: { it: PlayItem; hidden: boolean; onCopy: (
         <h3>라이브러리</h3>
         <p className={s.made}>{it.made}</p>
         <ul className={s.libs}>
-          {it.libs.map((l) => (
+          {it.libs.map((l) => {
+            const cmd = installCommand(l);
+            return (
             <li key={l.name}>
               <a href={l.url} target="_blank" rel="noopener noreferrer">
                 <b>{l.name}</b><span>{l.use}</span><PlayIcon n="arrow" size={18} />
                 <span className="sr-only">(새 창)</span>
               </a>
+              {cmd && <button type="button" aria-label={`${l.name} 설치 명령 복사`} onClick={() => onBit(cmd, "copy_install")}><code>{cmd}</code><PlayIcon n="copy" size={18} /></button>}
             </li>
-          ))}
+            );
+          })}
         </ul>
       </div>
 
       <div className={s.block}>
-        <h3>한끗 더</h3>
+        <h3>이유와 예외</h3>
         <ul className={s.tips}>{it.tips.map((t) => <li key={t}>{t}</li>)}</ul>
       </div>
     </article>
@@ -241,12 +256,7 @@ function Ruler({ r, value, onChange }: { r: PlayRuler; value: number; onChange: 
 }
 
 function Say({ children }: { children: ReactNode }) {
-  return (
-    <div className={s.say}>
-      <Image src="/play/hankkeut-ui.png" alt="" width={36} height={36} />
-      <p aria-live="polite">{children}</p>
-    </div>
-  );
+  return <p className={s.say} aria-live="polite">{children}</p>;
 }
 
 function Choice({ c, value, onChange }: { c: PlayChoice; value: number; onChange: (v: number) => void }) {

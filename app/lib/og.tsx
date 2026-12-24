@@ -260,9 +260,9 @@ export function promptOgImage(title: string, lang: Lang) {
   return renderOg({ category: PROMPT_OG_BADGE[lang], title: titleWords(title), chips: [] });
 }
 
-/** 한끗UI 플레이그라운드 OG 이미지. 편 페이지는 요소 수를 칩으로 붙인다. */
+/** UI 플레이그라운드 OG 이미지. 편 페이지는 체험 칩을 붙인다. */
 export function playOgImage(title: string, count?: number) {
-  return renderOg({ category: "한끗UI", title: titleWords(title), chips: count ? [`${count}종 체험`] : [] });
+  return renderOg({ category: "UI 플레이그라운드", title: titleWords(title), chips: count ? ["직접 체험"] : [] });
 }
 
 const HUB_OG_CHIP = { ko: "웹 도구 모음", en: "Web tools" } as const;

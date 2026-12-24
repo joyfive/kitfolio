@@ -1,4 +1,4 @@
-/* 한끗UI 003 메뉴. 움직임 값은 영상과 같은 값이다.
+/* 플레이그라운드 메뉴. 움직임 값은 영상과 같은 값이다.
    라이브러리 이름과 라이선스는 2026-12-25 npm 등록 정보로 확인했다. */
 import type { PlayEpisode } from "./types";
 
@@ -7,23 +7,22 @@ const BASE = "https://base-ui.com";
 const RADIX = "https://www.radix-ui.com/primitives";
 
 export const MENU: PlayEpisode = {
-  no: "003",
   slug: "menu",
   topic: "메뉴",
-  heading: "메뉴, 실무에서는 이렇게 엽니다",
-  lead: "메뉴 마이크로인터랙션 12종을 직접 열어 보고, 마음에 드는 움직임의 이름과 프롬프트를 가져가세요.",
+  heading: "메뉴 마이크로인터랙션 12종",
+  lead: "직접 열어 보고, 마음에 드는 움직임을 프롬프트, 스킬, 라이브러리로 내 프로젝트에 적용하세요.",
   seo: {
     title: "메뉴 UI 인터랙션 12종 | 열어 보고 프롬프트 복사",
     description: "드롭다운, 바텀시트, 탭처럼 메뉴에 쓰는 움직임 12종을 직접 열어 봅니다. 요소마다 명칭과 라이브러리, AI에게 줄 프롬프트를 담았습니다.",
   },
-  ogTitle: "메뉴, 실무에서는 이렇게 엽니다",
+  ogTitle: "메뉴 마이크로인터랙션 12종",
   choice: {
     label: "메뉴가 열리는 자리",
     start: 2,
     options: [
       { name: "한 점에서", say: "점에서 튀어나오면 안 됩니다." },
       { name: "화면 가운데", say: "화면 가운데서 열어도 안 됩니다." },
-      { name: "누른 자리", say: "누른 자리에서 여세요. 이게 한끗입니다.", note: "0.18초" },
+      { name: "누른 자리", say: "누른 자리에서 여세요.", note: "0.18초" },
     ],
   },
   items: [
@@ -33,8 +32,8 @@ export const MENU: PlayEpisode = {
       summary: "메뉴가 손끝에서 0.95배로 시작해 바로 제 크기가 됩니다. 시선을 옮기지 않아도 다음에 누를 것이 보입니다.",
       hint: "사진 아무 곳이나 눌러 보고, 아래에서 열리는 자리를 바꿔 보세요.",
       terms: [
-        { en: "Origin-aware popover", ko: "누른 곳을 기준으로 커지는 메뉴입니다." },
-        { en: "Dropdown menu", ko: "버튼에 붙어 열리는 메뉴를 부르는 가장 흔한 이름입니다." },
+        { en: "Dropdown Menu", ko: "버튼에 붙어 열리는 메뉴를 부르는 가장 흔한 이름입니다." },
+        { en: "Origin-aware Popover", ko: "누른 곳을 기준으로 커지는 메뉴입니다." },
         { en: "transform-origin", ko: "커지고 작아지는 기준점을 정하는 CSS 속성입니다." },
       ],
       prompt:
@@ -55,8 +54,8 @@ export const MENU: PlayEpisode = {
       summary: "선택창이 화면 아래에서 올라오고 뒤 화면은 살짝 물러납니다. 휴대폰에서 엄지가 닿는 곳에 메뉴를 둘 때 씁니다.",
       hint: "사진 메뉴 열기를 눌러 보세요.",
       terms: [
-        { en: "Bottom sheet", ko: "화면 아래에서 올라오는 판입니다. 가장 널리 쓰는 이름입니다." },
-        { en: "Action sheet", ko: "그 안에 할 일 목록이 들어 있는 경우를 부르는 말입니다." },
+        { en: "Bottom Sheet", ko: "화면 아래에서 올라오는 판입니다. 가장 널리 쓰는 이름입니다." },
+        { en: "Action Sheet", ko: "그 안에 할 일 목록이 들어 있는 경우를 부르는 말입니다." },
         { en: "Drawer", ko: "라이브러리에서는 이 이름으로 찾는 경우가 많습니다." },
       ],
       prompt:
@@ -77,8 +76,8 @@ export const MENU: PlayEpisode = {
       summary: "고른 항목으로 배경이 미끄러져 갑니다. 어디에서 어디로 옮겼는지 눈으로 이어집니다.",
       hint: "다른 항목을 차례로 눌러 보세요.",
       terms: [
-        { en: "Sliding indicator", ko: "고른 표시가 미끄러져 옮겨 가는 부품입니다." },
-        { en: "Magic motion highlight", ko: "라이브러리 예제에서 자주 쓰는 이름입니다." },
+        { en: "Sliding Highlight", ko: "고른 표시가 미끄러져 옮겨 가는 부품입니다." },
+        { en: "Magic Motion Highlight", ko: "라이브러리 예제에서 자주 쓰는 이름입니다." },
       ],
       prompt:
         "메뉴에서 항목을 고르면 배경 색이 그 자리로 미끄러져 가게 해 줘. 항목마다 배경을 켜고 끄지 말고 배경 하나를 옮겨 줘. 400ms 동안 살짝 넘쳤다가 멈추는 느낌으로 움직이고, 빠르게 여러 번 눌러도 지금 위치에서 바로 방향을 바꾸게 해 줘. 글자는 배경 위에서도 대비 4.5:1 이상을 지켜 줘. 고른 항목에는 aria-current를 넣고, 움직임 줄이기 설정을 켠 사람에게는 바로 옮겨 줘.",
@@ -95,8 +94,8 @@ export const MENU: PlayEpisode = {
       summary: "하위 메뉴가 같은 상자 안에서 옆으로 밀려 들어옵니다. 좁은 화면에서도 깊은 메뉴를 한자리에서 보여 줍니다.",
       hint: "앨범에 넣기를 누르고, 위쪽 화살표로 돌아와 보세요.",
       terms: [
-        { en: "Drill-down menu", ko: "한 단계씩 안으로 들어가는 메뉴입니다." },
-        { en: "Nested menu", ko: "메뉴 안에 메뉴가 있는 구조를 부르는 말입니다." },
+        { en: "Drill-down Menu", ko: "한 단계씩 안으로 들어가는 메뉴입니다." },
+        { en: "Nested Menu", ko: "메뉴 안에 메뉴가 있는 구조를 부르는 말입니다." },
       ],
       prompt:
         "하위 메뉴가 있는 항목을 누르면 같은 상자 안에서 다음 메뉴가 오른쪽에서 밀려 들어오게 해 줘. 340ms 동안 ease-in-out으로 움직이고, 앞 메뉴는 75px만 왼쪽으로 밀리며 흐려지게 해 줘. 상자 높이도 다음 메뉴에 맞춰 함께 바꿔 줘. 새 항목은 50ms씩 늦게 나타나게 해 줘. 맨 위에는 이전으로 돌아가는 버튼을 두고, 돌아올 때는 반대 방향으로 움직이며 눌렀던 항목에 초점을 돌려 줘.",
@@ -116,7 +115,7 @@ export const MENU: PlayEpisode = {
       summary: "사진을 꾹 누르면 살짝 눌렸다가 크게 떠오르고, 바로 아래에 할 일이 나옵니다. 화면을 옮기지 않고 확인하게 합니다.",
       hint: "사진을 0.4초쯤 꾹 눌러 보세요. PC에서는 오른쪽 버튼이나 엔터로도 열립니다.",
       terms: [
-        { en: "Context menu preview", ko: "미리 보기가 붙은 상황 메뉴입니다. 애플 문서에서 쓰는 이름입니다." },
+        { en: "Context Menu", ko: "누른 대상에 할 수 있는 일만 모아 보여 주는 메뉴입니다." },
         { en: "Peek", ko: "살짝 들여다보는 동작을 짧게 부르는 말입니다." },
       ],
       prompt:
@@ -137,8 +136,8 @@ export const MENU: PlayEpisode = {
       summary: "버튼을 누르면 자주 쓰는 일 네 가지가 부채꼴로 펼쳐집니다. 엄지로 바로 닿는 거리에 둘 때 씁니다.",
       hint: "더하기를 누르고 펼쳐진 것 중 하나를 골라 보세요.",
       terms: [
-        { en: "Radial menu", ko: "둥글게 배치한 메뉴입니다." },
-        { en: "Speed dial", ko: "떠 있는 버튼에서 빠른 메뉴가 펼쳐지는 부품입니다. 머티리얼 계열에서 쓰는 이름입니다." },
+        { en: "Radial Menu", ko: "둥글게 배치한 메뉴입니다." },
+        { en: "Speed Dial", ko: "떠 있는 버튼에서 빠른 메뉴가 펼쳐지는 부품입니다. 머티리얼 계열에서 쓰는 이름입니다." },
       ],
       prompt:
         "둥근 더하기 버튼을 누르면 버튼 네 개가 위쪽으로 부채꼴처럼 펼쳐지게 해 줘. 가운데에서 약 120px 떨어진 자리로, 420ms 동안 살짝 넘쳤다가 멈추게 하고 50ms씩 늦게 시작해 줘. 더하기는 45도 돌아 닫기 모양이 되게 해 줘. 고른 버튼은 1.14배로 커지며 색이 바뀌고 0.5초 뒤에 메뉴가 닫히게 해 줘. 아이콘 아래에는 이름을 꼭 넣고, 화살표 키로 옮기고 Esc로 닫히게 해 줘.",
@@ -155,8 +154,8 @@ export const MENU: PlayEpisode = {
       summary: "선택창의 손잡이를 끌어내리면 손을 따라 내려가고, 뒤 화면이 그만큼 돌아옵니다. 여는 만큼 닫기도 쉬워집니다.",
       hint: "손잡이를 아래로 끌어내려 보세요. 손잡이나 바깥을 눌러도 닫힙니다.",
       terms: [
-        { en: "Swipe to dismiss", ko: "밀어서 닫는 동작입니다." },
-        { en: "Drag handle", ko: "끌 수 있다고 알려 주는 짧은 막대입니다." },
+        { en: "Swipe to Dismiss", ko: "밀어서 닫는 동작입니다." },
+        { en: "Drag Handle", ko: "끌 수 있다고 알려 주는 짧은 막대입니다." },
       ],
       prompt:
         "아래에서 올라온 선택창을 손잡이로 끌어내려 닫을 수 있게 해 줘. 끄는 동안 선택창은 손을 그대로 따라오고, 어두운 배경과 줄어든 뒤 화면도 내려간 만큼 함께 돌아오게 해 줘. 86px 넘게 끌고 놓으면 360ms 동안 ease-in-out으로 내려가며 닫고, 덜 끌면 제자리로 돌아오게 해 줘. 위로 끌면 뻑뻑하게 조금만 움직이게 해 줘. 손잡이를 누르거나 바깥을 누르거나 Esc를 눌러도 닫히게 해 줘.",
@@ -176,8 +175,8 @@ export const MENU: PlayEpisode = {
       summary: "둥근 버튼이 그대로 커져 메뉴 상자가 됩니다. 버튼과 메뉴가 같은 것이라고 느끼게 합니다.",
       hint: "오른쪽 아래 더하기를 눌러 보세요.",
       terms: [
-        { en: "Morphing FAB", ko: "떠 있는 버튼이 다른 모양으로 바뀌는 움직임입니다." },
-        { en: "Container transform", ko: "상자가 이어지며 바뀌는 전환을 부르는 말입니다." },
+        { en: "FAB Menu", ko: "화면에 떠 있는 버튼(FAB)이 메뉴로 펼쳐지는 부품입니다." },
+        { en: "Container Transform", ko: "상자가 이어지며 바뀌는 전환을 부르는 말입니다." },
       ],
       prompt:
         "오른쪽 아래 둥근 버튼을 누르면 그 버튼이 왼쪽 위로 커지며 메뉴 상자가 되게 해 줘. 66px 원에서 225x184px 상자로 460ms 동안 살짝 넘쳤다가 멈추게 하고, 모서리는 33px에서 21px로 바꿔 줘. 더하기 아이콘은 120ms 만에 사라지고, 메뉴 항목은 50ms씩 늦게 10px 아래에서 올라오게 해 줘. 닫을 때는 300ms로 더 빠르게 버튼으로 돌아가게 해 줘. Esc와 바깥 누르기로도 닫히게 해 줘.",
@@ -194,7 +193,7 @@ export const MENU: PlayEpisode = {
       summary: "글자를 칠 때마다 맞지 않는 항목이 접히고, 맞은 글자에 표시가 됩니다. 항목이 많은 메뉴에 씁니다.",
       hint: "제주 또는 바다를 입력해 보세요.",
       terms: [
-        { en: "Type-ahead filter", ko: "치는 대로 걸러 주는 기능입니다." },
+        { en: "Type-ahead Filter", ko: "치는 대로 걸러 주는 기능입니다." },
         { en: "Combobox", ko: "입력란과 목록이 붙은 부품입니다. 라이브러리에서 찾을 때 이 말을 쓰세요." },
       ],
       prompt:
@@ -216,7 +215,7 @@ export const MENU: PlayEpisode = {
       hint: "사진을 여러 장 눌러 보고, 모두 풀기도 눌러 보세요.",
       terms: [
         { en: "Multi-select", ko: "여러 개를 함께 고르는 방식입니다." },
-        { en: "Animated checkmark", ko: "선이 그려지듯 나타나는 체크 표시입니다." },
+        { en: "Animated Checkmark", ko: "선이 그려지듯 나타나는 체크 표시입니다." },
       ],
       prompt:
         "사진을 누르면 여러 장을 고를 수 있게 해 줘. 고른 사진은 200ms 동안 ease-out으로 0.9배로 줄고, 오른쪽 위 동그라미가 진해지면서 체크 선이 200ms 동안 그려지게 해 줘. 풀 때는 선을 그리지 말고 바로 지워 줘. 아래에는 '3장 골랐습니다'처럼 개수를 보여 주고 '모두 풀기'와 '모두 고르기' 버튼을 넣어 줘. 고른 상태는 aria-pressed로도 알려 줘.",
@@ -236,8 +235,8 @@ export const MENU: PlayEpisode = {
       summary: "고른 탭으로 밑줄이 옮겨 가면서 글자 길이에 맞춰 늘어나고 줄어듭니다. 같은 화면 안에서 보기를 바꿀 때 씁니다.",
       hint: "길이가 다른 탭을 번갈아 눌러 보세요. 키보드 좌우 화살표도 됩니다.",
       terms: [
-        { en: "Animated tab underline", ko: "밑줄이 따라 움직이는 탭입니다." },
-        { en: "Active indicator", ko: "지금 고른 탭을 알려 주는 표시입니다." },
+        { en: "Animated Tab Underline", ko: "밑줄이 따라 움직이는 탭입니다." },
+        { en: "Active Indicator", ko: "지금 고른 탭을 알려 주는 표시입니다." },
       ],
       prompt:
         "탭을 누르면 밑줄이 그 탭으로 옮겨 가며 글자 폭에 맞게 늘어나고 줄어들게 해 줘. 밑줄은 하나만 두고 250ms 동안 ease-in-out으로 움직여 줘. 탭 폭이 바뀌는 화면 크기 변경이나 글꼴 로딩 뒤에는 위치를 다시 재 줘. 내용은 200ms 동안 서서히 바꿔 줘. role=tablist 구조로 만들고, 좌우 화살표로 옮기고, 고른 탭만 Tab 키 순서에 넣어 줘.",
@@ -257,7 +256,7 @@ export const MENU: PlayEpisode = {
       summary: "지운 다음에 되돌릴 기회를 줍니다. 지우기 전에 매번 묻는 창보다 빠르고, 실수도 막아 줍니다.",
       hint: "휴지통을 누르고 실행 취소를 눌러 보세요.",
       terms: [
-        { en: "Undo toast", ko: "되돌리기 버튼이 들어 있는 짧은 알림입니다." },
+        { en: "Undo Toast", ko: "되돌리기 버튼이 들어 있는 짧은 알림입니다." },
         { en: "Snackbar", ko: "같은 부품을 머티리얼 계열에서 부르는 이름입니다." },
       ],
       prompt:
@@ -305,8 +304,8 @@ export const MENU: PlayEpisode = {
     { label: "W3C, WCAG 2.2 Dragging Movements 해설", url: "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements" },
   ],
   skill: {
-    name: "hankkeut-menu",
-    description: "웹 메뉴와 선택창, 탭에 열기, 닫기, 고르기 같은 마이크로인터랙션을 넣거나 다듬을 때 사용합니다. 한끗UI 메뉴 12종의 값과 예외를 담고 있습니다.",
+    name: "menu-interactions",
+    description: "웹 메뉴와 선택창, 탭에 열기, 닫기, 고르기 같은 마이크로인터랙션을 넣거나 다듬을 때 사용합니다. 메뉴 12종의 값과 예외를 담고 있습니다.",
     example: "사진 카드의 더보기 메뉴에 누른 자리에서 열리기를 적용해 줘",
   },
 };

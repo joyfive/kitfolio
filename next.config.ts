@@ -93,7 +93,7 @@ const nextConfig: NextConfig = {
     ]);
 
     const emptyPromptRedirects = [
-      // 플레이그라운드는 아직 한끗UI 하나라 첫 화면으로 보낸다 (채널이 늘면 목록 페이지가 될 자리라 임시 이동)
+      // 플레이그라운드는 아직 웹 UI 하나라 첫 화면으로 보낸다 (주제가 늘면 목록 페이지가 될 자리라 임시 이동)
       { source: "/play", destination: "/play/web", permanent: false },
       ...(hasPublishedPrompts("ko") ? [] : [{ source: "/prompts", destination: "/", permanent: false }]),
       ...(hasPublishedPrompts("en") ? [] : [{ source: "/en/prompts", destination: "/en", permanent: false }]),

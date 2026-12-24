@@ -38,8 +38,7 @@ export default function EpisodePage({ ep }: { ep: PlayEpisode }) {
         {/* 아직 열지 않은 편은 링크를 만들지 않는다 */}
         {next && (
           <Link className={s.next} href={episodePath(next.slug)}>
-            <span className="num">{next.no}</span>
-            <b>다음은 {next.topic}입니다</b>
+            <b>{next.topic} 인터랙션도 만져 보기</b>
             <span>{next.teaser}</span>
             <PlayIcon n="arrow" />
           </Link>

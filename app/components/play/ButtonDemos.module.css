@@ -1,4 +1,4 @@
-/* 한끗UI 001 버튼 예시. 움직임의 크기와 시간은 영상 값이라 px·ms 를 직접 쓴다 (디자인 토큰 규칙의 예외).
+/* 플레이그라운드 버튼 예시. 움직임의 크기와 시간은 영상 값이라 px·ms 를 직접 쓴다 (디자인 토큰 규칙의 예외).
    전역 button:active 의 scale(.96) 이 예시 값과 섞이지 않도록 무대 안 버튼의 transform 은 --t 하나로만 정한다. */
 .item { display: flex; align-items: center; gap: var(--space-lg); }
 .thumb { display: grid; place-items: center; flex: none; width: 88px; height: 88px; border-radius: var(--radius-lg); background: var(--color-glacier-100); }

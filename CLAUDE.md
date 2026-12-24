@@ -189,18 +189,20 @@ AI 검색 엔진은 페이지 구조와 명시적 설명을 소비한다. 각 �
 - 코드: `app/lib/prompts.ts` · `app/lib/ui-paths.ts` · `app/components/Prompt*.tsx` · 검사 `prompts.test.ts`.
 
 #### 플레이그라운드 (`/play/web`): 2026-12-24 추가
-> 쇼츠 채널 **한끗UI** 영상에서 넘어온 사람이 화면 요소의 움직임을 직접 만져 보고 가져가는 내장 페이지.
+> 화면 요소의 움직임을 직접 만져 보고 고른 뒤, 요소명 · 프롬프트 · 스킬 · 라이브러리 중 편한 방법으로 자기 프로젝트에 적용하는 도구. Kitfolio 도구 모음의 한 기능이다 (외부 채널은 여기로 보내기만 한다). 화면 이름은 **UI 플레이그라운드**.
+- **외부 채널명 · 편 번호 · 영상 제목을 쓰지 않는다** (화면·메타데이터·OG·스킬 파일 모두, 2026-12-25 운영자 확정). 채널 프로필 마크도 넣지 않고 "버튼 마이크로인터랙션 12종"처럼 요소 이름으로만 소개한다.
 - **편 하나 = 페이지 하나** (`/play/web/<slug>`), 편마다 요소 12종. 별도 프롬프트 상세 페이지는 만들지 않는다.
+  요소 이름은 어디서나 풀어쓴 국문 이름과 실제 통용되는 요소명(`terms[0].en`)을 병기하고, 복사하는 프롬프트 첫 줄에도 넣는다 (`promptText()`).
   요소마다 **명칭(영문·국문 설명) · 프롬프트 복사 · 라이브러리 · 이유와 예외**를 한자리에 담고, 12종을 묶은 `SKILL.md` 를 내려받는다.
-- **규칙 예외 두 가지**: ① 플랫 URL 원칙의 예외로 `/play/<채널>/<편>` 을 쓴다 (도구가 아니므로 레지스트리·허브 카드에 넣지 않는다).
+- **규칙 예외 두 가지**: ① 플랫 URL 원칙의 예외로 `/play/<주제>/<요소>` 을 쓴다 (도구가 아니므로 레지스트리·허브 카드에 넣지 않는다).
   ② 레이아웃 3종의 예외로 무대 + 요소 격자 + 정보 화면을 쓴다. PC 는 왼쪽 체험 · 오른쪽 선택과 정보, 모바일은 체험이 맨 위이고 하단 고정 바에 [프롬프트 복사][스킬 받기].
-- **색은 Kitfolio 토큰만** 쓴다 (버튼 예시 포함). 한끗 파랑은 채널 프로필 마크(`public/play/hankkeut-ui.png`)에만 남긴다. 예시의 크기·시간은 영상 값이라 px·ms 를 직접 쓴다.
+- **색은 Kitfolio 토큰만** 쓴다 (버튼 예시 포함). 예시의 크기·시간은 영상 값이라 px·ms 를 직접 쓴다.
   사진을 대신하는 삽화(`icons.tsx` 의 `Land`)만 영상과 같은 팔레트 밖 색을 쓴다.
 - 국문 전용: EN 헤더에는 메뉴가 없고, 플레이그라운드에서 EN 토글은 `/en` 으로 간다. hreflang 은 `ko`·`x-default` 만.
 - 움직임 라이브러리를 설치하지 않고 CSS · React · Pointer Events 로 만든다. `prefers-reduced-motion`, 키보드, 끌기 없는 조작(WCAG 2.5.7)을 예시마다 지킨다.
-- 광고를 넣지 않는다. 계측은 `tool_run`(`action: copy_prompt | copy_skill`, `item`) · `tool_download`, `slug` 는 `play-web-<편>`.
+- 광고를 넣지 않는다. 계측은 `tool_run`(`action: copy_prompt | copy_skill | copy_name | copy_install`, `item`) · `tool_download`, `slug` 는 `play-web-<편>`.
 - 데이터 단일 출처 `app/lib/play/web/<slug>.ts` → `EPISODES` 에 넣으면 목록·sitemap·메타데이터·JSON-LD·스킬이 따라온다. 아직 열지 않은 편은 `LINEUP` 에만 있고 링크 없이 "준비 중" 으로 보인다.
-  화면 `app/components/play/`, 예시 `<Topic>Demos.tsx`(`Playground.tsx` 의 `DEMOS` 에 dynamic import 로 등록, 공용 훅은 `demo.ts`), 첫 화면 그림 `PlayHome.tsx` 의 `ART`, 검사 `play.test.ts`. 프롬프트의 숫자와 예시 CSS 의 값은 같은 변경에서 함께 고친다.
+  화면 `app/components/play/`, 예시 `<Topic>Demos.tsx`(`Playground.tsx` 의 `DEMOS` 에 dynamic import 로 등록, 공용 훅은 `demo.ts`), 첫 화면 그림 `PlayHome.tsx` 의 `ART`, 검사 `play.test.ts`. 라이브러리 설치 명령은 `app/lib/play/install.ts`. 프롬프트의 숫자와 예시 CSS 의 값은 같은 변경에서 함께 고친다.
 
 ### 도구 레지스트리 구조 (권장 스키마)
 각 도구는 레지스트리 항목 하나에 완결 정의:

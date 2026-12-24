@@ -1,4 +1,4 @@
-/* 한끗UI 004 로딩 예시. 움직임의 크기와 시간은 영상 값이라 px·ms 를 직접 쓴다 (디자인 토큰 규칙의 예외).
+/* 플레이그라운드 로딩 예시. 움직임의 크기와 시간은 영상 값이라 px·ms 를 직접 쓴다 (디자인 토큰 규칙의 예외).
    .root 를 앞에 붙여 전역 button 규칙(전환 시간, :active 의 scale)보다 먼저 적용한다. */
 .root { --go: cubic-bezier(.33, 1, .68, 1); --glide: cubic-bezier(.65, 0, .35, 1); --spring: cubic-bezier(.34, 1.4, .64, 1); position: relative; flex: 1; min-height: 0; -webkit-user-select: none; user-select: none; }
 .root button { -webkit-tap-highlight-color: transparent; font-family: var(--font-sans); }

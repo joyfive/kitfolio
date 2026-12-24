@@ -1,6 +1,6 @@
 "use client";
 
-/* 한끗UI 003 메뉴 12종. 움직임 라이브러리 없이 CSS · React · Pointer Events 로만 만든다.
+/* 플레이그라운드 메뉴 12종. 움직임 라이브러리 없이 CSS · React · Pointer Events 로만 만든다.
    시간과 크기는 영상과 같은 값이고, 프롬프트(app/lib/play/web/menu.ts)에 적은 숫자와 맞춘다. */
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { cx, useTimer, vars, type DemoProps } from "./demo";

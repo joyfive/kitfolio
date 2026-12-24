@@ -1,8 +1,12 @@
 /* 화면(클라이언트)에서도 쓰는 부분. 도구 레지스트리(content.ts)를 함께 받지 않도록 여기에 import 하지 않는다. */
-import type { PlayEpisode } from "./types";
+import { installCommand } from "../install";
+import type { PlayEpisode, PlayItem } from "./types";
 
 export const PLAY_WEB_PATH = "/play/web";
 export const episodePath = (slug: string) => `${PLAY_WEB_PATH}/${slug}`;
+
+/** 복사하는 프롬프트. AI가 바로 알아듣도록 통용되는 요소명을 첫 줄에 적는다. */
+export const promptText = (it: PlayItem) => `요소: ${it.terms[0].en} (${it.name})\n${it.prompt}`;
 
 /** 스킬 받기로 내려받는 SKILL.md. 화면의 프롬프트와 같은 데이터에서 만든다. */
 export function buildSkill(ep: PlayEpisode, siteUrl: string): string {
@@ -12,7 +16,7 @@ export function buildSkill(ep: PlayEpisode, siteUrl: string): string {
     `description: ${ep.skill.description}`,
     "---",
     "",
-    `# 한끗UI ${ep.no} ${ep.topic}`,
+    `# ${ep.heading}`,
     "",
     "## 먼저 지킬 것",
     "",
@@ -25,14 +29,16 @@ export function buildSkill(ep: PlayEpisode, siteUrl: string): string {
   ];
   ep.items.forEach((it, i) => {
     lines.push(
-      `## ${i + 1}. ${it.name} (${it.terms.map((t) => t.en).join(", ")})`,
+      `## ${i + 1}. ${it.terms[0].en} (${it.name})`,
+      "",
+      `다른 이름: ${it.terms.slice(1).map((t) => t.en).join(", ")}`,
       "",
       it.summary,
       "",
       `지시: ${it.prompt}`,
       "",
       ...it.tips.map((t) => `- ${t}`),
-      `- 라이브러리를 쓴다면: ${it.libs.map((l) => `${l.name} (${l.use})`).join(", ")}`,
+      `- 라이브러리를 쓴다면: ${it.libs.map((l) => { const c = installCommand(l); return `${l.name} (${l.use}${c ? `, ${c}` : ""})`; }).join(", ")}`,
       "",
     );
   });

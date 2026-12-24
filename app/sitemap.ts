@@ -52,7 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // 한끗UI 플레이그라운드: 국문 페이지만 있다.
+  // UI 플레이그라운드: 국문 페이지만 있다.
   for (const p of playPaths()) {
     const url = SITE.url + p;
     entries.push({ url, changeFrequency: "weekly", priority: 0.7, alternates: { languages: { ko: url, "x-default": url } } });
