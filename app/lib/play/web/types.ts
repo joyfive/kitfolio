@@ -47,11 +47,10 @@ export type PlayRuler = {
 /** 숫자 대신 방식 두세 가지를 견주는 조절. 값은 고른 순서(0부터)다. */
 export type PlayChoice = {
   label: string;
-  /** 정답의 순서 */
-  answer: number;
-  /** 정답일 때 옆에 보이는 값 */
-  note: string;
-  options: { name: string; say: string }[];
+  /** 처음 열었을 때 고른 순서 */
+  start: number;
+  /** note: 그 방식이 맞을 때 옆에 강조해 보이는 값 */
+  options: { name: string; say: string; note?: string }[];
 };
 
 export type PlayEpisode = {

@@ -22,6 +22,7 @@ const pick = (map: Record<string, (p: DemoProps) => ReactNode>) =>
   };
 const DEMOS: Record<string, ComponentType<DemoProps & { id: string }>> = {
   button: dynamic(() => import("./ButtonDemos").then((m) => pick(m.BUTTON_DEMOS))),
+  loading: dynamic(() => import("./LoadingDemos").then((m) => pick(m.LOADING_DEMOS))),
   menu: dynamic(() => import("./MenuDemos").then((m) => pick(m.MENU_DEMOS))),
   card: dynamic(() => import("./CardDemos").then((m) => pick(m.CARD_DEMOS))),
 };
@@ -31,7 +32,7 @@ const IN_APP = /Instagram|FBAN|FBAV|KAKAOTALK|Threads|musical_ly|NAVER\(inapp/i;
 
 export default function Playground({ ep, siteUrl }: { ep: PlayEpisode; siteUrl: string }) {
   const [i, setI] = useState(0);
-  const [value, setValue] = useState(ep.ruler?.answer ?? ep.choice?.answer ?? 0);
+  const [value, setValue] = useState(ep.ruler?.answer ?? ep.choice?.start ?? 0);
   const stage = useRef<HTMLDivElement>(null);
   const item = ep.items[i];
   const Demo = DEMOS[ep.slug];
@@ -251,7 +252,7 @@ function Choice({ c, value, onChange }: { c: PlayChoice; value: number; onChange
     <div className={s.ruler}>
       <Say>{c.options[value].say}</Say>
       <div className={s.choice}>
-        <p id="play-choice">{c.label}{value === c.answer && <span className={s.good}>{c.note}</span>}</p>
+        <p id="play-choice">{c.label}{c.options[value].note && <span className={s.good}>{c.options[value].note}</span>}</p>
         <div className={s.presets} role="group" aria-labelledby="play-choice">
           {c.options.map((o, i) => <button key={o.name} type="button" aria-pressed={i === value} onClick={() => onChange(i)}>{o.name}</button>)}
         </div>

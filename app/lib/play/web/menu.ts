@@ -19,12 +19,11 @@ export const MENU: PlayEpisode = {
   ogTitle: "메뉴, 실무에서는 이렇게 엽니다",
   choice: {
     label: "메뉴가 열리는 자리",
-    answer: 2,
-    note: "0.18초",
+    start: 2,
     options: [
       { name: "한 점에서", say: "점에서 튀어나오면 안 됩니다." },
       { name: "화면 가운데", say: "화면 가운데서 열어도 안 됩니다." },
-      { name: "누른 자리", say: "누른 자리에서 여세요. 이게 한끗입니다." },
+      { name: "누른 자리", say: "누른 자리에서 여세요. 이게 한끗입니다.", note: "0.18초" },
     ],
   },
   items: [

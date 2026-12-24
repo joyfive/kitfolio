@@ -18,7 +18,12 @@
 .pop { display: grid; width: 220px; padding: var(--space-md); border-radius: var(--radius-lg); background: var(--white); color: var(--color-navy); font-size: var(--text-t5); font-weight: var(--fw-ui); transform-origin: 0 0; }
 .pop span { padding: var(--space-md) var(--space-lg); border-radius: var(--radius-sm); line-height: 28px; }
 .pop span:first-child { background: var(--color-glacier-100); }
+.wait { display: grid; gap: var(--space-md); width: 240px; color: var(--color-navy); font-size: var(--text-t5); }
+.wait b { font-weight: var(--fw-ui); }
+.wait i { height: 16px; border-radius: var(--radius-sm); background: linear-gradient(var(--color-navy) 0 0) 0 0 / 60% 100% no-repeat var(--white); }
 @media (prefers-reduced-motion: no-preference) {
+  .wait i { animation: wait 4s cubic-bezier(.65, 0, .35, 1) infinite; }
+  @keyframes wait { 0% { background-size: 0% 100%; } 80%, 100% { background-size: 100% 100%; } }
   .pop { animation: pop 3s cubic-bezier(.33, 1, .68, 1) infinite; }
   @keyframes pop { 0%, 12% { opacity: 0; transform: scale(.95); } 18%, 92% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
   .tiles svg { animation: rise 3.6s cubic-bezier(.33, 1, .68, 1) infinite backwards; }
