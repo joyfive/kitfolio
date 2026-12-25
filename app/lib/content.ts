@@ -509,7 +509,7 @@ export const LEGAL_EFFECTIVE = {
 
 /** 소개·문의 페이지의 최종 업데이트일. 시행일자와 성격이 달라 따로 관리한다.
  *  (약관은 개정 시점, 안내 페이지는 내용을 마지막으로 손본 시점) */
-export const LEGAL_UPDATED = { ko: "2026년 10월 24일", en: "October 24, 2026" };
+export const LEGAL_UPDATED = { ko: "2026년 12월 26일", en: "December 26, 2026" };
 
 /** 문서별 날짜 선택: 약관·방침은 시행일자, 안내 페이지는 최종 업데이트일. */
 export function legalDateOf(slug: LegalSlug, lang: Lang): string {
@@ -581,7 +581,7 @@ export const LEGAL: Record<LegalSlug, LegalEntry> = {
           {
             heading: "왜 만드나요",
             body: [
-              "좋은 도구는 작은 마찰을 없애 하루의 흐름을 지켜 줍니다. Kitfolio의 목표는 콘텐츠를 많이 발행하는 것이 아니라, 반복되는 업무 문제를 무료로·빠르게·프라이버시를 지키며 풀 수 있는 실용적인 도구를 하나씩 늘려가는 것입니다.",
+              "좋은 도구는 작은 마찰을 없애 하루의 흐름을 지켜 줍니다. Kitfolio는 반복되는 업무 문제를 바로 풀 수 있는 도구를 하나씩 늘리고, 그 계산과 변환을 직접 돌려 확인한 결과를 가이드와 블로그에 기록합니다. 부가세 1원 차이나 이미지 형식별 용량처럼 써 보기 전에는 알기 어려운 내용을 숫자와 함께 남기는 것이 목표입니다.",
               `Kitfolio는 ${LEGAL_OPERATOR.ko.name}에서 직접 기획하고 운영하는 프로젝트이며, 실제 업무에서 필요하다고 느낀 도구를 우선 만듭니다. 도구 제안이나 의견은 언제든 환영합니다: 문의 페이지를 통해 연락해 주세요.`,
             ],
           },
@@ -642,7 +642,7 @@ export const LEGAL: Record<LegalSlug, LegalEntry> = {
           {
             heading: "Why we build it",
             body: [
-              "Good tools remove small frictions and protect the flow of your day. Kitfolio's goal is not to publish a lot of content, but to keep adding practical tools that solve recurring work problems for free, fast, and privately.",
+              "Good tools remove small frictions and protect the flow of your day. Kitfolio keeps adding tools that solve recurring work problems right away, and records what we find when we run those calculations and conversions ourselves in the guides and blog. The goal is to write down, with numbers, the things you would otherwise learn only by trying, such as one-won VAT gaps or image size by format.",
               `Kitfolio is planned and run by ${LEGAL_OPERATOR.en.name}, prioritizing tools that were genuinely needed in real work. Tool suggestions and feedback are always welcome: please reach out via the Contact page.`,
             ],
           },
@@ -1391,6 +1391,7 @@ export const TOOLS: Tool[] = [
       ko: ["PDF 합치기", "PDF 나누기", "PDF 페이지 삭제", "PDF 회전", "계약서 PDF 합치기", "PDF 페이지 나누기", "PDF 한 장 빼기", "PDF 페이지 돌리기", "PDF 순서 바꿔 합치기"],
       en: ["merge pdf", "split pdf", "delete pages from pdf", "rotate pdf", "merge pdf without uploading", "merge contract PDFs", "split a PDF", "remove a page from PDF"],
     },
+    verifiedAt: "2026-12-26",
     ready: true,
     indexable: true,
     name: { ko: "PDF 합치기·나누기", en: "Merge and Split PDF" },
@@ -1462,6 +1463,15 @@ export const TOOLS: Tool[] = [
               "빈 페이지, 표지, 두 번 스캔된 페이지처럼 최종본에 필요 없는 페이지를 정리할 때 씁니다. 실행 전에는 실행 취소와 전체 원상 복구로 선택을 다시 조정할 수 있고, 원본 파일은 바뀌지 않습니다.",
             ],
           },
+          {
+            heading: "샘플 파일로 확인한 전후 비교",
+            body: [
+              "이 도구와 같은 코드로 샘플 PDF를 돌려 본 결과입니다. 사진 한 장이 든 10페이지 PDF(616,621바이트), 글자만 있는 3페이지 PDF(1,248바이트), 입력 칸이 하나 있는 2페이지 PDF(1,960바이트)를 합치면 15페이지에 618,091바이트가 됩니다. 세 파일을 더한 크기와 거의 같으니, 합쳐도 용량은 줄지 않습니다.",
+              "합친 뒤에는 입력 칸이 1개에서 0개가 되고 문서 제목도 비었습니다. 작성 중인 신청서는 내용을 다 채우고 PDF로 다시 인쇄한 다음 합치세요.",
+              "페이지를 뺐을 때 줄어드는 용량은 그 페이지에 무엇이 있었는지에 달렸습니다. 같은 10페이지 PDF에서 사진이 있는 페이지를 빼면 2,370바이트가 되지만, 글자만 있는 페이지를 빼면 616,420바이트로 거의 그대로입니다. 용량이 문제라면 사진이 많은 페이지부터 확인하세요.",
+              "전자서명은 PDF 표준(ISO 32000-2)에서 파일의 정해진 바이트 범위를 기준으로 계산합니다. 합치기·회전·삭제는 파일을 새로 쓰므로 서명한 문서는 원본을 따로 보관하세요.",
+            ],
+          },
         ],
         examples: [
           {
@@ -1493,6 +1503,16 @@ export const TOOLS: Tool[] = [
             input: "10페이지 중 표지 1페이지·빈 페이지 1페이지 선택 (페이지 삭제 탭)",
             result: "8페이지짜리 새 PDF",
             note: "스캔 중에 섞여 들어간 빈 페이지나 사내용 표지처럼 배포본에 필요 없는 페이지를 정리할 때 씁니다.",
+          },
+        ],
+        sources: [
+          {
+            label: "ISO · ISO 32000-2:2020 PDF 2.0",
+            url: "https://www.iso.org/standard/75839.html",
+          },
+          {
+            label: "PDF Association · ISO 32000-2 12절 (전자서명 · 양식 필드)",
+            url: "https://pdf-issues.pdfa.org/32000-2-2020/clause12.html",
           },
         ],
         limitations: [
@@ -1555,6 +1575,15 @@ export const TOOLS: Tool[] = [
               "Use it to clear out blank pages, cover sheets or duplicate scans before sharing a final version. Before you run it, Undo and Reset all let you adjust the selection, and the original file is never changed.",
             ],
           },
+          {
+            heading: "Before and after, measured on sample files",
+            body: [
+              "These results come from running sample PDFs through the same code this tool uses. Merging a 10-page PDF with one photo (616,621 bytes), a 3-page text PDF (1,248 bytes) and a 2-page PDF with one form field (1,960 bytes) gives 15 pages and 618,091 bytes. That is about the sum of the three, so merging does not reduce size.",
+              "After the merge, the form field count went from 1 to 0 and the document title was empty. Fill in a form completely and print it to PDF before merging it.",
+              "How much a deleted page saves depends on what was on it. Removing the photo page from that 10-page PDF leaves 2,370 bytes, while removing a text-only page leaves 616,420 bytes, almost unchanged. If size is the problem, look at image-heavy pages first.",
+              "In the PDF standard (ISO 32000-2), a digital signature is computed over a set byte range of the file. Merging, rotating and deleting write a new file, so keep the original of any signed document.",
+            ],
+          },
         ],
         examples: [
           {
@@ -1586,6 +1615,16 @@ export const TOOLS: Tool[] = [
             input: "A cover sheet and one blank page selected out of 10 (Delete Pages tab)",
             result: "A new 8-page PDF",
             note: "Use it for blank pages that slipped in during scanning, or internal cover sheets that shouldn't go out with the final version.",
+          },
+        ],
+        sources: [
+          {
+            label: "ISO · ISO 32000-2:2020 PDF 2.0",
+            url: "https://www.iso.org/standard/75839.html",
+          },
+          {
+            label: "PDF Association · ISO 32000-2 clause 12 (digital signatures, form fields)",
+            url: "https://pdf-issues.pdfa.org/32000-2-2020/clause12.html",
           },
         ],
         limitations: [
@@ -2353,6 +2392,7 @@ export const TOOLS: Tool[] = [
       ko: ["경력기술서 작성", "경력기술서 만들기", "경력기술서 양식", "경력기술서 템플릿", "경력기술서 PDF", "이력서 PDF 만들기", "회사별 이력서 관리", "영문 경력기술서"],
       en: ["resume builder", "resume builder free no sign up", "make a resume pdf", "tailor resume per company", "resume template a4", "build resume in browser"],
     },
+    verifiedAt: "2026-12-26",
     ready: true,
     indexable: false,
     name: { ko: "경력기술서 빌더", en: "Resume Builder" },
@@ -2410,6 +2450,21 @@ export const TOOLS: Tool[] = [
               "섹션이나 프로젝트 블록이 페이지 경계에서 잘리지 않도록 블록 단위로 다음 페이지로 넘깁니다. 그래서 페이지 하단에 빈 공간이 생길 수 있는데, 문장을 줄이거나 프로젝트 순서를 바꾸면 대부분 해결됩니다.",
             ],
           },
+          {
+            heading: "고치기 전과 후: 프로젝트 한 칸",
+            body: [
+              "이해를 돕기 위해 만든 가상 예시입니다. 고치기 전 성과 칸: '문의 대응 프로세스를 개선하여 업무 효율을 높임'. 읽는 사람은 무엇을 바꿨는지, 얼마나 나아졌는지 알 수 없습니다.",
+              "고친 뒤 성과 칸: '반복 문의 12종에 답변 양식을 만들어 첫 응답까지 걸리는 시간을 평균 6시간에서 2시간으로 줄임'. 한 일(양식 12종), 잰 값(첫 응답 시간), 이전 값과 결과(6시간 → 2시간)가 한 문장에 들어 있습니다.",
+              "숫자가 없으면 지어내지 말고 범위나 상태의 변화를 쓰세요. '담당자마다 다르던 답변을 한 문서로 통일해 신규 입사자 교육 자료로 씀'처럼 확인할 수 있는 사실이면 충분합니다. 면접에서 어떻게 쟀는지 물었을 때 답할 수 있는 값만 남기는 것이 기준입니다.",
+            ],
+          },
+          {
+            heading: "이력서에 쓰지 않아도 되는 개인정보",
+            body: [
+              "채용절차의 공정화에 관한 법률은 직무에 필요하지 않은 개인정보를 이력서 같은 기초심사자료에 쓰도록 요구하지 못하게 합니다. 용모·키·체중 같은 신체 조건, 출신지역·혼인 여부·재산, 부모와 형제자매의 학력·직업·재산이 여기에 들어갑니다. 법이 적용되는 사업장 범위는 아래 법령에서 확인하세요.",
+              "그래서 이 빌더의 기본 정보에는 이름과 연락처, 소개만 있고 위 항목을 적는 칸이 없습니다. 남는 자리는 경력과 프로젝트에 쓰세요.",
+            ],
+          },
         ],
         examples: [
           {
@@ -2423,6 +2478,20 @@ export const TOOLS: Tool[] = [
             input: "company_name·primary·headline·projects 가 있는 회사 yml 파일을 '불러오기'로 선택",
             result: "새 문서로 추가되고 공통 프로필과 합쳐진 미리보기가 바로 표시됨",
             note: "파일 안에 이름·경력 같은 공통 항목이 있으면 그 문서에서는 파일의 값이 우선합니다.",
+          },
+        ],
+        sources: [
+          {
+            label: "국가법령정보센터 · 채용절차의 공정화에 관한 법률 (제4조의3 출신지역 등 개인정보 요구 금지)",
+            url: "https://www.law.go.kr/법령/채용절차의공정화에관한법률",
+          },
+          {
+            label: "W3C · CSS Paged Media Module Level 3 (A4 인쇄 크기)",
+            url: "https://www.w3.org/TR/css-page-3/",
+          },
+          {
+            label: "WHATWG · HTML Standard, Web storage (브라우저 저장)",
+            url: "https://html.spec.whatwg.org/multipage/webstorage.html",
           },
         ],
         limitations: [
@@ -2472,6 +2541,21 @@ export const TOOLS: Tool[] = [
               "Sections and project blocks move to the next page as a whole instead of splitting across a page break. This can leave space at the bottom of a page; trimming a sentence or reordering projects usually fixes it.",
             ],
           },
+          {
+            heading: "Before and after: one project block",
+            body: [
+              "This is a made-up example. Impact field before: 'Improved the support process and increased efficiency.' The reader cannot tell what changed or by how much.",
+              "After: 'Wrote reply templates for 12 recurring questions, cutting average first response time from 6 hours to 2.' One sentence now holds the action (12 templates), the measure (first response time) and the before and after values (6 hours to 2).",
+              "If you have no number, do not invent one. Describe a change in scope or state, such as 'merged replies that varied by agent into one document now used to train new hires.' Keep only figures you could explain in an interview.",
+            ],
+          },
+          {
+            heading: "Personal details you can leave out in Korea",
+            body: [
+              "Korea's Fair Hiring Procedure Act bars employers from asking for personal details the job does not need in application documents. That covers physical traits such as appearance, height and weight, region of origin, marital status and assets, and the education, occupation and assets of parents and siblings. Check the law below for which workplaces it covers.",
+              "That is why Basics in this builder has only your name, contacts and intro, with no field for those items. Use the space for experience and projects.",
+            ],
+          },
         ],
         examples: [
           {
@@ -2485,6 +2569,20 @@ export const TOOLS: Tool[] = [
             input: "Choose a company YAML file with company_name, primary, headline and projects under 'Import'",
             result: "It is added as a new document and the preview merged with the shared profile appears right away",
             note: "If the file also contains shared fields such as name or experience, the file's values win for that document.",
+          },
+        ],
+        sources: [
+          {
+            label: "Korean Law Information Center · Fair Hiring Procedure Act (Art. 4-3)",
+            url: "https://www.law.go.kr/법령/채용절차의공정화에관한법률",
+          },
+          {
+            label: "W3C · CSS Paged Media Module Level 3 (A4 print size)",
+            url: "https://www.w3.org/TR/css-page-3/",
+          },
+          {
+            label: "WHATWG · HTML Standard, Web storage",
+            url: "https://html.spec.whatwg.org/multipage/webstorage.html",
           },
         ],
         limitations: [
@@ -2577,6 +2675,7 @@ export const TOOLS: Tool[] = [
       ko: ["포트폴리오 만들기", "포트폴리오 만들기 사이트", "포트폴리오 만들기 무료", "포트폴리오 PDF", "포트폴리오 PDF 만들기", "포트폴리오 템플릿", "기획자 포트폴리오 양식", "프로젝트 포트폴리오 정리"],
       en: ["portfolio maker", "free portfolio maker pdf", "portfolio template pdf", "make a portfolio pdf", "product manager portfolio template", "case study slides", "project portfolio deck"],
     },
+    verifiedAt: "2026-12-26",
     ready: true,
     indexable: false,
     name: { ko: "포트폴리오 빌더", en: "Portfolio Builder" },
@@ -2634,6 +2733,21 @@ export const TOOLS: Tool[] = [
               "각 페이지의 '하단 키 메시지'는 푸터 바로 위에 강조색으로 표시됩니다. 그 페이지에서 한 문장만 기억하게 한다면 무엇일지 쓰면 됩니다.",
             ],
           },
+          {
+            heading: "고치기 전과 후: 문제 정의 한 장",
+            body: [
+              "이해를 돕기 위해 만든 가상 예시입니다. 고치기 전: '예약 화면이 불편해서 개선이 필요했습니다'. 누가, 어디서, 얼마나 불편했는지 없어 뒤에 나오는 솔루션이 맞는지 판단할 수 없습니다.",
+              "고친 뒤: '예약을 시작한 100명 중 38명이 날짜 선택 화면에서 나갔고, 문의 기록에는 마감된 날짜를 눌러 보고서야 알았다는 말이 반복됐습니다'. 위치(날짜 선택 화면), 크기(100명 중 38명), 근거(문의 기록)가 있어 '마감된 날짜를 미리 보여 준다'는 솔루션으로 자연스럽게 이어집니다.",
+              "하단 키 메시지는 같은 내용을 한 문장으로 줄입니다. 예: '문제는 버튼이 아니라 늦게 알려 주는 마감 정보였다'. 성과 페이지에는 문제 정의에서 쓴 것과 같은 지표를 다시 적어야 전후를 비교할 수 있습니다.",
+            ],
+          },
+          {
+            heading: "회사 자료를 넣기 전에 확인할 것",
+            body: [
+              "회사에서 만든 화면과 수치에는 공개되지 않은 정보가 섞여 있기 쉽습니다. 외부에 알려지지 않은 영업·기술 정보는 부정경쟁방지 및 영업비밀보호에 관한 법률의 보호를 받을 수 있으니, 넣어도 되는지 회사 규정과 계약서를 먼저 확인하세요.",
+              "안전한 방법은 값을 바꿔 쓰는 것입니다. 매출액 대신 증감률이나 '100을 기준으로 한 값'을 쓰고, 고객사 이름은 업종으로, 출시 전 화면은 직접 다시 그린 도식으로 바꾸세요. 바꿔 쓴 값이라는 표시도 함께 남기세요.",
+            ],
+          },
         ],
         examples: [
           {
@@ -2646,6 +2760,20 @@ export const TOOLS: Tool[] = [
             title: "같은 포트폴리오를 다른 회사용으로",
             input: "'복제' 후 회사명과 강조색을 #00A86B 로 바꾸고 엔딩 문장 수정",
             result: "표지 로고 자리의 회사명, 강조점·탭·성과 강조색이 바뀐 새 문서",
+          },
+        ],
+        sources: [
+          {
+            label: "국가법령정보센터 · 부정경쟁방지 및 영업비밀보호에 관한 법률",
+            url: "https://www.law.go.kr/법령/부정경쟁방지및영업비밀보호에관한법률",
+          },
+          {
+            label: "W3C · CSS Paged Media Module Level 3 (슬라이드 인쇄 크기)",
+            url: "https://www.w3.org/TR/css-page-3/",
+          },
+          {
+            label: "WHATWG · HTML Standard, Web storage (브라우저 저장)",
+            url: "https://html.spec.whatwg.org/multipage/webstorage.html",
           },
         ],
         limitations: [
@@ -2694,6 +2822,21 @@ export const TOOLS: Tool[] = [
               "Each page's 'Key message' appears in the accent color just above the footer. Write the one sentence you want the reader to remember from that page.",
             ],
           },
+          {
+            heading: "Before and after: one problem page",
+            body: [
+              "This is a made-up example. Before: 'The booking screen was inconvenient and needed improvement.' It does not say who struggled, where or how much, so nobody can judge the solution that follows.",
+              "After: '38 of every 100 people who started a booking left at the date picker, and support messages kept saying they only learned a date was full after tapping it.' It gives the place (date picker), the size (38 of 100) and the evidence (support messages), which leads straight to 'show full dates up front.'",
+              "The key message cuts that to one sentence, such as 'The problem was late information, not the button.' On the outcome page, use the same metric as the problem page so readers can compare before and after.",
+            ],
+          },
+          {
+            heading: "Check before you add company material",
+            body: [
+              "Screens and figures from work often contain information that is not public. In Korea, undisclosed business and technical information can be protected under the Unfair Competition Prevention and Trade Secret Protection Act, and other countries have similar laws. Check your company policy and contract first.",
+              "The safer route is to change the values. Use a percentage change or an index of 100 instead of revenue, an industry instead of a client name, and a redrawn diagram instead of an unreleased screen. Note that the values were changed.",
+            ],
+          },
         ],
         examples: [
           {
@@ -2706,6 +2849,20 @@ export const TOOLS: Tool[] = [
             title: "Reusing a portfolio for another company",
             input: "'Duplicate', then change the company and the accent color to #00A86B and edit the closing lines",
             result: "A new document with the company name on the cover and the accent dots, tabs and result highlights in the new color",
+          },
+        ],
+        sources: [
+          {
+            label: "Korean Law Information Center · Unfair Competition Prevention and Trade Secret Protection Act",
+            url: "https://www.law.go.kr/법령/부정경쟁방지및영업비밀보호에관한법률",
+          },
+          {
+            label: "W3C · CSS Paged Media Module Level 3 (slide print size)",
+            url: "https://www.w3.org/TR/css-page-3/",
+          },
+          {
+            label: "WHATWG · HTML Standard, Web storage",
+            url: "https://html.spec.whatwg.org/multipage/webstorage.html",
           },
         ],
         limitations: [
@@ -8813,6 +8970,7 @@ export const TOOLS: Tool[] = [
       ko: ["JSON 정렬", "JSON 뷰어", "JSON 유효성 검사", "JSON 보기 좋게", "JSON 들여쓰기", "JSON 한 줄로 압축", "JSON 문법 오류 찾기"],
       en: ["json formatter", "json validator", "json viewer", "pretty print json", "minify json", "find json syntax error"],
     },
+    verifiedAt: "2026-12-26",
     ready: true,
     indexable: true,
     name: { ko: "JSON 포매터", en: "JSON Formatter" },
@@ -8865,6 +9023,14 @@ export const TOOLS: Tool[] = [
               "그래서 사내 API 응답이나 인증 토큰이 든 데이터도 붙여 넣을 수 있고, 페이지를 연 뒤에는 인터넷 연결이 끊겨도 동작합니다. 사이트는 방문 통계(Google Analytics)를 쓰지만 붙여 넣은 내용은 담기지 않습니다.",
             ],
           },
+          {
+            heading: "정렬만 했는데 값이 달라지는 네 가지 경우",
+            body: [
+              "이 도구는 JSON을 한 번 읽은 뒤 다시 씁니다. 그래서 대부분은 공백만 바뀌지만, 네 가지는 값이나 순서가 달라집니다. {\"id\":9007199254740993,\"price\":1.10,\"b\":1,\"b\":2,\"10\":\"x\",\"2\":\"y\"} 를 넣으면 {\"2\":\"y\",\"10\":\"x\",\"id\":9007199254740992,\"price\":1.1,\"b\":2} 가 나옵니다.",
+              "큰 정수는 끝자리가 바뀌고(…993이 …992), 1.10은 1.1이 되고, 같은 키가 두 번 나오면 마지막 값만 남고, 숫자로만 된 키는 작은 수부터 맨 앞에 옵니다. JSON 표준인 RFC 8259도 겹치는 키를 받는 프로그램의 동작은 예측할 수 없다고 적고, 숫자는 배정밀도 범위 안에서 주고받기를 권합니다.",
+              "주문 번호처럼 자릿수가 긴 ID는 보내는 쪽에서 문자열(\"9007199254740993\")로 바꾸는 것이 안전합니다. 금액의 끝자리 0이나 겹친 키를 확인해야 한다면 정렬한 결과가 아니라 원문을 보세요.",
+            ],
+          },
         ],
               examples: [
           {
@@ -8882,8 +9048,14 @@ export const TOOLS: Tool[] = [
           {
             title: "커밋 전 설정 파일 들여쓰기 통일",
             input: "탭과 공백이 섞여 들여쓰기가 어긋난 package.json 조각",
-            result: "전체가 동일한 들여쓰기 폭으로 다시 출력되고, 키 순서는 원본 그대로 유지됩니다.",
-            note: "포매터는 값이나 키 순서를 바꾸지 않으므로 diff에는 공백 변경만 남습니다.",
+            result: "전체가 같은 들여쓰기 폭으로 다시 출력되고, 글자로 된 키는 원래 순서를 유지합니다.",
+            note: "package.json처럼 키가 글자이고 큰 숫자가 없는 파일이면 diff에는 공백 변경만 남습니다. 숫자로만 된 키나 겹친 키가 있으면 순서와 값이 달라질 수 있습니다.",
+          },
+        ],
+        sources: [
+          {
+            label: "IETF · RFC 8259 The JavaScript Object Notation (JSON) Data Interchange Format (4절 객체 · 6절 숫자)",
+            url: "https://www.rfc-editor.org/rfc/rfc8259.txt",
           },
         ],
         limitations: [
@@ -8930,6 +9102,14 @@ export const TOOLS: Tool[] = [
               "So you can paste internal API responses or data with auth tokens, and once the page is open it keeps working without a connection. The site uses visit statistics (Google Analytics), but what you paste is not included.",
             ],
           },
+          {
+            heading: "Four cases where formatting changes the data",
+            body: [
+              "This tool reads the JSON once and writes it back. Usually only whitespace changes, but in four cases values or order change too. Paste {\"id\":9007199254740993,\"price\":1.10,\"b\":1,\"b\":2,\"10\":\"x\",\"2\":\"y\"} and you get {\"2\":\"y\",\"10\":\"x\",\"id\":9007199254740992,\"price\":1.1,\"b\":2}.",
+              "Large integers can change in the last digit (…993 becomes …992), 1.10 becomes 1.1, a repeated key keeps only its last value, and keys made only of digits move to the front in ascending order. RFC 8259, the JSON standard, also says that behavior with repeated names is unpredictable and recommends staying within double precision for numbers.",
+              "Long IDs such as order numbers are safer as strings (\"9007199254740993\") at the source. To check trailing zeros in an amount or a repeated key, look at the original text rather than the formatted result.",
+            ],
+          },
         ],
               examples: [
           {
@@ -8947,8 +9127,14 @@ export const TOOLS: Tool[] = [
           {
             title: "Normalizing indentation before a commit",
             input: "A package.json fragment with mixed tabs and spaces",
-            result: "Re-emitted with a single consistent indent width, key order untouched.",
-            note: "The formatter never reorders keys or rewrites values, so the diff contains whitespace changes only.",
+            result: "Re-emitted with one consistent indent width; keys made of letters keep their order.",
+            note: "For a file like package.json, with text keys and no very large numbers, the diff contains whitespace changes only. Digit-only or repeated keys can change order or values.",
+          },
+        ],
+        sources: [
+          {
+            label: "IETF · RFC 8259 The JavaScript Object Notation (JSON) Data Interchange Format (sections 4 and 6)",
+            url: "https://www.rfc-editor.org/rfc/rfc8259.txt",
           },
         ],
         limitations: [

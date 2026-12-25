@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { LEGAL_SLUGS, SITE, localizedHref, publishedTools } from "./lib/content";
-import { getAllSlugs } from "./lib/blog";
-import { getPromptSlugs } from "./lib/prompts";
+import { getAllPostsMeta, getAllSlugs } from "./lib/blog";
+import { getAllPromptsMeta, getPromptSlugs } from "./lib/prompts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // 도구는 페이지 기준: 공개된(ready) 도구 페이지는 전부 넣는다 (2026-10-24).
@@ -14,6 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const legal = new Set(legalPaths);
   const blog = new Set(blogPaths);
   const entries: MetadataRoute.Sitemap = [];
+  // 글은 프론트매터의 수정일(없으면 발행일)을 lastmod 로 낸다. 도구·안내 페이지는 근거 날짜가 없어 넣지 않는다.
+  const lastmod = new Map<string, string>();
+  for (const lang of ["ko", "en"] as const) {
+    for (const m of getAllPostsMeta(lang)) lastmod.set(SITE.url + localizedHref(lang, "/blog/" + m.slug), m.updated ?? m.date);
+    for (const m of getAllPromptsMeta(lang)) lastmod.set(SITE.url + localizedHref(lang, "/prompts/" + m.slug), m.updated ?? m.date);
+  }
 
   for (const p of paths) {
     const koUrl = SITE.url + localizedHref("ko", p);
@@ -23,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const url of [koUrl, enUrl]) {
       entries.push({
         url,
+        lastModified: lastmod.get(url),
         changeFrequency: legal.has(p) ? "yearly" : "weekly",
         priority: p === "/" ? 1 : legal.has(p) ? 0.3 : blog.has(p) ? 0.7 : 0.8,
         alternates: { languages },
@@ -47,7 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (inEn) languages.en = SITE.url + localizedHref("en", p);
     languages["x-default"] = languages.ko ?? languages.en;
     for (const url of [languages.ko, languages.en].filter((u): u is string => !!u)) {
-      entries.push({ url, changeFrequency: "weekly", priority: 0.7, alternates: { languages } });
+      entries.push({ url, lastModified: lastmod.get(url), changeFrequency: "weekly", priority: 0.7, alternates: { languages } });
     }
   }
   return entries;
