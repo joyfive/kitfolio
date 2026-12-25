@@ -260,25 +260,6 @@ button:disabled { cursor: not-allowed; }
 }
 
 /* ============================================================
-   Route loading fallback (app/loading.tsx)
-   ============================================================ */
-.kf-loading {
-  display: flex; align-items: center; justify-content: center;
-  min-height: 50vh; width: 100%;
-}
-.kf-loading-mark {
-  width: 48px; height: 48px;
-  animation: kf-loading-pulse 1.2s ease-in-out infinite;
-}
-@keyframes kf-loading-pulse {
-  0%, 100% { opacity: 0.45; transform: scale(0.94); }
-  50%      { opacity: 1;    transform: scale(1); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .kf-loading-mark { animation: none; }
-}
-
-/* ============================================================
    Common Footer
    ============================================================ */
 .kf-footer {
