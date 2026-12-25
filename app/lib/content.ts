@@ -2462,7 +2462,7 @@ export const TOOLS: Tool[] = [
             heading: "이력서에 쓰지 않아도 되는 개인정보",
             body: [
               "채용절차의 공정화에 관한 법률은 직무에 필요하지 않은 개인정보를 이력서 같은 기초심사자료에 쓰도록 요구하지 못하게 합니다. 용모·키·체중 같은 신체 조건, 출신지역·혼인 여부·재산, 부모와 형제자매의 학력·직업·재산이 여기에 들어갑니다. 법이 적용되는 사업장 범위는 아래 법령에서 확인하세요.",
-              "그래서 이 빌더의 기본 정보에는 이름과 연락처, 소개만 있고 위 항목을 적는 칸이 없습니다. 남는 자리는 경력과 프로젝트에 쓰세요.",
+              "그래서 이 빌더의 기본 정보에는 이름·연락처·총 경력·소개만 있고 위 항목을 적는 칸이 없습니다. 남는 자리는 경력과 프로젝트에 쓰세요.",
             ],
           },
         ],
@@ -2553,7 +2553,7 @@ export const TOOLS: Tool[] = [
             heading: "Personal details you can leave out in Korea",
             body: [
               "Korea's Fair Hiring Procedure Act bars employers from asking for personal details the job does not need in application documents. That covers physical traits such as appearance, height and weight, region of origin, marital status and assets, and the education, occupation and assets of parents and siblings. Check the law below for which workplaces it covers.",
-              "That is why Basics in this builder has only your name, contacts and intro, with no field for those items. Use the space for experience and projects.",
+              "That is why Basics in this builder has only your name, contacts, total experience and intro, with no field for those items. Use the space for experience and projects.",
             ],
           },
         ],

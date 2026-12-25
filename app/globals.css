@@ -3911,6 +3911,11 @@ a.qr-tab:hover { color: var(--color-blue-gray-900); background: var(--color-glac
 .kf-article-body th { background: var(--surface); font-weight: var(--fw-ui); }
 .kf-article-body tr > :first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
 .kf-article-body tr > :last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+/* 열이 많은 표는 화면을 밀지 않고 표 안에서 가로로 스크롤한다 */
+@media (max-width: 640px) {
+  .kf-article-body table { display: block; overflow-x: auto; }
+  .kf-article-body :is(th, td) { padding: var(--space-md); }
+}
 .kf-article-body hr { border: none;  margin: var(--space-3xl) 0; border: none;}
 
 /* 관련 도구 */
