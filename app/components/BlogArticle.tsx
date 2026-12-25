@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ToolIcon from "./ToolIcon";
-import { getTool, localizedHref, toolNames, type Lang } from "../lib/content";
+import { AUTHOR, getTool, localizedHref, toolNames, type Lang } from "../lib/content";
 import { getPost, formatDate, blogLabel } from "../lib/blog";
 
 /** 단일 아티클 렌더. 서버 컴포넌트: md → HTML 은 blog.ts(marked)에서. */
@@ -45,9 +45,10 @@ export default function BlogArticle({
               {formatDate(meta.updated, lang)}
             </span>
           )}
-          <span className="kf-article-author">
+          {/* 작성 주체와 검증 원칙은 소개 페이지에 있다 (JSON-LD author.url 과 같은 곳) */}
+          <Link className="kf-article-author" href={localizedHref(lang, AUTHOR.path)}>
             {meta.authorType === "Person" ? `@${meta.author}` : meta.author}
-          </span>
+          </Link>
         </div>
         <h1>{meta.title}</h1>
         {meta.description && <p className="kf-article-lead">{meta.description}</p>}

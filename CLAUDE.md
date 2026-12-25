@@ -700,6 +700,7 @@ Tailwind CSS v4 `@theme` 블록에 아래 토큰을 등록해서 사용한다.
 - **콘텐츠 레지스트리**: `app/lib/content.ts`에서 공통 카피와 도구별 메타데이터, 단계(`howItWorks`), 예시, 배경 설명, FAQ를 관리한다. 가이드의 구체적인 사용 상황은 `app/lib/tool-guide-context.ts`에 한/영으로 등록한다.
 - **UI 마이크로카피**: 공통 라벨은 `app/lib/i18n.tsx`의 `COMMON`, 도구별 라벨과 필요한 모드별 문구는 현지화한 도구 데이터나 로컬 `DICT`에 둔다.
 - **FAQ**: 실제 작업 질문을 `ToolSupport`에서 접기/펼치기로 제공한다. `toolJsonLd()`는 화면에 표시하는 `faq`만 `FAQPage`에 포함한다. `content.aeo.what` 은 정의 문장의 단일 출처다 (2026-12-02): 첫 문장이 상세 h1 아래에, 전체가 WebApplication `description` 에 나간다. 도구명으로 시작하는 한 문장 정의로 쓰고, 도구명(`name`)을 바꾸면 함께 고친다. `who`·`how`·`why` 는 색인 품질 검증용 편집 데이터다.
+- **라우트 `loading.tsx` 금지 (2026-12-26)**: 두면 React 가 큰 본문을 `<div hidden>` 에 담아 보내 JS 를 실행하지 않는 크롤러가 로딩 화면만 본다 (130페이지 중 98페이지가 그랬다). 전 페이지가 정적이라 필요 없다. 검사 `ssr-visibility.test.ts`. 렌더·청크 오류 화면은 `app/error.tsx`.
 - 도구 클라이언트 컴포넌트는 `app/components/` 에. 페이지(`page.tsx`)는 메타+JSON-LD+컴포넌트를 묶는 얇은 래퍼.
 - **공통 레이아웃**: 루트 `layout.tsx` = `SiteHeader` + `<main class="kf-main">`(max 1216px) + `SiteFooter`.
   헤더·푸터는 `usePathname()`으로 언어(`/en` 프리픽스)와 액티브 카테고리를 도출 (`routeLang()` in `lib/i18n`).

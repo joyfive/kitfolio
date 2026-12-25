@@ -260,25 +260,6 @@ button:disabled { cursor: not-allowed; }
 }
 
 /* ============================================================
-   Route loading fallback (app/loading.tsx)
-   ============================================================ */
-.kf-loading {
-  display: flex; align-items: center; justify-content: center;
-  min-height: 50vh; width: 100%;
-}
-.kf-loading-mark {
-  width: 48px; height: 48px;
-  animation: kf-loading-pulse 1.2s ease-in-out infinite;
-}
-@keyframes kf-loading-pulse {
-  0%, 100% { opacity: 0.45; transform: scale(0.94); }
-  50%      { opacity: 1;    transform: scale(1); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .kf-loading-mark { animation: none; }
-}
-
-/* ============================================================
    Common Footer
    ============================================================ */
 .kf-footer {
@@ -3930,6 +3911,11 @@ a.qr-tab:hover { color: var(--color-blue-gray-900); background: var(--color-glac
 .kf-article-body th { background: var(--surface); font-weight: var(--fw-ui); }
 .kf-article-body tr > :first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
 .kf-article-body tr > :last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+/* 열이 많은 표는 화면을 밀지 않고 표 안에서 가로로 스크롤한다 */
+@media (max-width: 640px) {
+  .kf-article-body table { display: block; overflow-x: auto; }
+  .kf-article-body :is(th, td) { padding: var(--space-md); }
+}
 .kf-article-body hr { border: none;  margin: var(--space-3xl) 0; border: none;}
 
 /* 관련 도구 */

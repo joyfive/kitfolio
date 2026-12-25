@@ -2,12 +2,13 @@
 title: 광고 지표 한 번에 이해하기 | 캠페인 하나를 숫자로 끝까지 따라가기
 description: ROAS·CPA·CPC·CPM·CTR이 어디서 나오는지 캠페인 하나의 노출부터 매출까지 숫자로 따라가며 정리했습니다.
 date: 2026-08-06
-updated: 2026-08-18
-reviewedAt: 2026-08-18
+updated: 2026-12-26
+reviewedAt: 2026-12-26
 cover: /blog/ad-metrics-explained.png
 coverAlt: 광고 성과 지표를 나타낸 대표 이미지
 relatedTools: ad-metrics-calculator, ad-budget-pacing-calculator, funnel-conversion-calculator
 tags: 마케팅, 광고, 지표
+sources: Google Ads 고객센터 · CPM 정의|https://support.google.com/google-ads/answer/6310?hl=ko, Google Ads 고객센터 · 전환율 정의|https://support.google.com/google-ads/answer/2684489?hl=ko, Google Ads 고객센터 · 전환 가치/비용 정의|https://support.google.com/google-ads/answer/13405059?hl=ko, Google Ads 고객센터 · 전환 추적 기간|https://support.google.com/google-ads/answer/3123169?hl=ko
 ---
 
 광고 리포트를 열면 ROAS, CPA, CPC, CPM, CTR이 한꺼번에 쏟아집니다. 각각의 정의를 외워도 정작 필요한 순간에는 답이 나오지 않습니다. "이 캠페인 계속 돌려야 하나?"라는 질문 앞에서 어느 숫자를 봐야 할지 모르기 때문입니다.
@@ -66,6 +67,27 @@ CPA 하나만 보고 있으면 이 셋을 구분할 수 없습니다. 그래서 
 **첫 구매만으로 신규 획득 캠페인을 평가한다.** 재구매가 있는 사업이라면 신규 고객 캠페인의 ROAS는 구조적으로 낮게 나옵니다. 고객 생애 가치(LTV) 기준을 함께 봐야 합니다.
 
 **CTR을 성과 지표로 쓴다.** CTR은 소재의 매력도를 재는 진단 지표이지 성과 지표가 아닙니다. 자극적인 소재로 CTR을 올리면 클릭은 늘지만 전환율이 떨어져 CPA는 오히려 나빠지는 경우가 흔합니다.
+
+### 같은 캠페인도 집계 기간에 따라 달라진다
+
+Google Ads는 광고를 본 방식마다 전환을 세는 기간이 다릅니다. 2026년 12월 고객센터 기준 기본값은 이렇습니다.
+
+| 광고와 만난 방식 | 전환으로 세는 기본 기간 |
+|---|---|
+| 클릭 | 30일 |
+| 동영상을 일정 시간 이상 시청 | 3일 |
+| 노출만 되고 클릭하지 않음 | 1일 |
+
+앞의 캠페인에 넣어 보겠습니다. 전환 120건 중 **24건이 클릭 후 8~30일 사이에 일어났다고 가정**하면, 광고비는 같은데 기간만 바꿔도 숫자가 달라집니다.
+
+| 클릭 후 집계 기간 | 전환 | CPA | ROAS (객단가 105,000원) |
+|---|---:|---:|---:|
+| 30일 | 120건 | 25,000원 | 420% |
+| 7일 | 96건 | 31,250원 | 336% |
+
+손익분기가 400%라면 30일 기준으로는 흑자, 7일 기준으로는 적자입니다. **두 매체를 비교하기 전에 기간부터 같게 맞추고, 리포트에는 지표 옆에 집계 기간을 적어 두세요.**
+
+이름도 매체마다 다릅니다. 이 글의 ROAS는 Google Ads에서 '전환 가치/비용'에 해당하고, 전환율은 전환수를 광고 상호작용수로 나눈 값입니다.
 
 ## 지표로 판단하면 안 되는 것
 

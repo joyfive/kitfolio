@@ -2,12 +2,13 @@
 title: Ad Metrics Made Simple | Following One Campaign All the Way Through
 description: Instead of defining ROAS, CPA, CPC, CPM and CTR one by one, this walks a single campaign from impressions to revenue with real numbers, showing where each metric comes from and which one points at the actual problem.
 date: 2026-08-06
-updated: 2026-08-18
-reviewedAt: 2026-08-18
+updated: 2026-12-26
+reviewedAt: 2026-12-26
 cover: /blog/ad-metrics-explained.png
 coverAlt: Illustration representing advertising performance metrics
 relatedTools: ad-metrics-calculator, ad-budget-pacing-calculator, funnel-conversion-calculator
 tags: marketing, advertising, metrics
+sources: Google Ads Help · CPM definition|https://support.google.com/google-ads/answer/6310?hl=en, Google Ads Help · Conversion rate definition|https://support.google.com/google-ads/answer/2684489?hl=en, Google Ads Help · Conversion value per cost|https://support.google.com/google-ads/answer/13405059?hl=en, Google Ads Help · About conversion windows|https://support.google.com/google-ads/answer/3123169?hl=en
 ---
 
 Open an ad report and ROAS, CPA, CPC, CPM and CTR all arrive at once. Memorizing the definitions does not help much, because the question you actually face is "should we keep running this?" and it is not obvious which number answers it.
@@ -66,6 +67,27 @@ Watching CPA alone cannot distinguish these three cases, which is exactly why al
 **Judging prospecting campaigns on the first purchase.** Where customers buy again, new-customer campaigns show structurally low ROAS. They need to be evaluated against lifetime value as well.
 
 **Treating CTR as a performance metric.** CTR is a diagnostic for how compelling the creative is, not a measure of success. Pushing CTR up with sensational creative often raises clicks while conversion rate falls, leaving CPA worse than before.
+
+### The same campaign changes with the counting window
+
+Google Ads counts conversions over a different period depending on how someone met the ad. As of December 2026, its Help Center lists these defaults.
+
+| How they met the ad | Default window |
+|---|---|
+| Clicked | 30 days |
+| Watched enough of a video ad | 3 days |
+| Saw it without clicking | 1 day |
+
+Apply that to the campaign above. **Suppose 24 of the 120 conversions came 8 to 30 days after the click.** Spend is identical, but the window alone changes the result.
+
+| Window after click | Conversions | CPA | ROAS (order value 105,000) |
+|---|---:|---:|---:|
+| 30 days | 120 | 25,000 | 420% |
+| 7 days | 96 | 31,250 | 336% |
+
+With break-even at 400%, the campaign is profitable on a 30-day window and losing money on a 7-day one. **Match the windows before comparing two platforms, and write the window next to the metric in your report.**
+
+Names differ too. What this article calls ROAS appears in Google Ads as "Conv. value / cost," and conversion rate there is conversions divided by ad interactions.
 
 ## What these metrics cannot tell you
 
