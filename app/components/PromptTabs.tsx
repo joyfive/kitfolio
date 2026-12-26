@@ -24,11 +24,12 @@ function CopyButton({ slug, lang, text, command, onFailure }: Context & {
   const action = command ? "skill_command" : "prompt";
   async function copy() {
     setBusy(true);
-    trackEvent(action + "_copy_click", { slug, command });
+    trackEvent(action + "_copy_click", { slug, locale: lang, command });
     try {
       await copyText(text);
-      trackEvent(action + "_copy_success", { slug, command });
+      trackEvent(action + "_copy_success", { slug, locale: lang, command });
     } catch {
+      trackEvent(action + "_copy_error", { slug, locale: lang, command, error_type: "clipboard" });
       onFailure?.();
     } finally {
       setBusy(false);
@@ -69,7 +70,7 @@ export default function PromptTabs({ text, content, slug, lang }: Context & {
     else url.searchParams.delete("tab");
     window.history.pushState(null, "", url);
     setTab(next);
-    trackEvent("prompt_tab_select", { slug, tab: next });
+    trackEvent("prompt_tab_select", { slug, locale: lang, tab: next });
   }
 
   return (
@@ -97,7 +98,10 @@ export default function PromptTabs({ text, content, slug, lang }: Context & {
           <div className={styles.actions}>
             <CopyButton slug={slug} lang={lang} text={text} onFailure={() => setExpanded(true)} />
             <button type="button" className={styles.expand} aria-controls="primary-prompt-text"
-              aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+              aria-expanded={expanded} onClick={() => {
+                if (!expanded) trackEvent("prompt_expand", { slug, locale: lang });
+                setExpanded(!expanded);
+              }}>
               {ko ? (expanded ? "프롬프트 접기" : "프롬프트 전문 보기")
                 : (expanded ? "Collapse prompt" : "Show full prompt")}
               {" · "}{text.length.toLocaleString(lang)}{ko ? "자" : " characters"}

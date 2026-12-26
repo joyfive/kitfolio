@@ -1,9 +1,13 @@
 /* ============================================================
    GA4 커스텀 이벤트 (도구 공통).
 
-   GA4 자체는 layout.tsx 의 <GoogleAnalytics> 가 로드하며 페이지뷰는 자동
-   수집된다. 이 모듈은 "도구를 실제로 썼는가"를 보기 위한 커스텀 이벤트만
-   담당한다.
+   경로 (2026-12-20 GTM 이관): trackEvent → window.dataLayer.push →
+   GTM 커스텀 이벤트 트리거 → GTM GA4 이벤트 태그 → GA4.
+   GTM 은 layout.tsx 의 <GoogleTagManager> 가 로드하고, 페이지뷰는 GTM 안의
+   Google 태그가 수집한다. 이 모듈은 커스텀 이벤트만 담당한다.
+   GTM 이 아직 로드되지 않았어도 dataLayer 큐에 쌓였다가 로드 후 처리된다.
+   새 이벤트·파라미터를 추가하면 GTM 에도 트리거·태그·DLV 변수를 만든다
+   (docs/plans/gtm-setup.md).
 
    ── 이름 규칙 (2026-09, 이 파일이 최초 정의) ──────────────
    전 도구 공통 접두사 `tool_` + 동사. 도구 구분은 이름이 아니라 `slug`
@@ -24,28 +28,22 @@
 
 export type AnalyticsParams = Record<string, string | number | boolean | undefined>;
 
-type GtagWindow = Window & {
-  gtag?: (command: "event", name: string, params?: AnalyticsParams) => void;
-  dataLayer?: unknown[];
-};
+type DataLayerWindow = Window & { dataLayer?: unknown[] };
 
 /**
- * 커스텀 이벤트 전송. GA4 가 없는 환경(개발·차단됨)에서는 조용히 무시한다.
+ * 커스텀 이벤트 전송. GTM 이 없는 환경(개발·차단됨)에서는 큐에만 쌓이고 아무 일도 없다.
  * 분석이 도구 동작을 막아서는 안 되므로 어떤 예외도 밖으로 던지지 않는다.
  */
 export function trackEvent(name: string, params: AnalyticsParams = {}): void {
   if (typeof window === "undefined") return;
   try {
-    const w = window as GtagWindow;
+    const w = window as DataLayerWindow;
     const clean: AnalyticsParams = {};
     for (const [k, v] of Object.entries(params)) {
       if (v !== undefined) clean[k] = v;
     }
-    if (typeof w.gtag === "function") {
-      w.gtag("event", name, clean);
-    } else if (Array.isArray(w.dataLayer)) {
-      w.dataLayer.push({ event: name, ...clean });
-    }
+    w.dataLayer = w.dataLayer || [];
+    w.dataLayer.push({ event: name, ...clean });
   } catch {
     // 분석 실패는 무시한다.
   }
